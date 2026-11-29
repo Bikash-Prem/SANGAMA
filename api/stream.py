@@ -14,7 +14,7 @@ from __future__ import annotations
 import asyncio
 import json
 import threading
-from typing import AsyncIterator, Callable
+from collections.abc import AsyncIterator, Callable
 
 
 class Broadcaster:
@@ -46,7 +46,7 @@ class Broadcaster:
             while max_events is None or sent < max_events:
                 try:
                     ev = await asyncio.wait_for(q.get(), timeout=heartbeat_s)
-                except asyncio.TimeoutError:
+                except TimeoutError:
                     yield ": keep-alive\n\n"
                     continue
                 sent += 1

@@ -10,8 +10,9 @@ from __future__ import annotations
 import random
 import threading
 import time
+from collections.abc import Callable
 from dataclasses import dataclass, field
-from typing import Callable, TypeVar
+from typing import TypeVar
 
 T = TypeVar("T")
 
@@ -76,7 +77,7 @@ def all_breakers() -> dict[str, str]:
 
 def backoff_delays(attempts: int, base_s: float = 0.2, cap_s: float = 5.0, rng: random.Random | None = None) -> list[float]:
     """Full-jitter exponential backoff (AWS architecture blog), one delay per retry."""
-    r = rng or random.Random()
+    r = rng or random.Random()  # noqa: S311  # nosec B311 - retry jitter, not a security use
     return [r.uniform(0, min(cap_s, base_s * (2 ** i))) for i in range(max(0, attempts - 1))]
 
 
@@ -105,5 +106,6 @@ def resilient(
             if cb.state == "open" or i == attempts - 1:
                 break
             sleep(delays[i])
-    assert last is not None
+    if last is None:  # unreachable: the loop either returned or recorded an error
+        raise RuntimeError(f"{name}: no attempts were made")
     raise last

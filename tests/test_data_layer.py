@@ -1,7 +1,7 @@
 """Step 1: encryption at rest, reservations with TTL, projections, consent & DPDP rights,
 craft schemas, credential-backed labels, DB constraints, migration parity. Synthetic data."""
 
-from datetime import date, timedelta
+from datetime import date
 
 import pytest
 from alembic import command

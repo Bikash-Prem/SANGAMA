@@ -2,7 +2,8 @@ import pytest
 from sqlalchemy import text
 
 from core.audit import GENESIS, event_hash, verify_chain
-from core.lifecycle import TRANSITIONS, IllegalTransition, OrderState as S, check_transition
+from core.lifecycle import TRANSITIONS, IllegalTransition, check_transition
+from core.lifecycle import OrderState as S
 from db import eventstore
 from db.models import AppendOnlyViolation, EventRecord
 from tests.helpers import ADMIN, T0, World

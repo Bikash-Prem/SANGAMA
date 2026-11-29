@@ -10,8 +10,8 @@ Unit pay is fixed when the maker approves her line and never changes after.
 
 from __future__ import annotations
 
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
-from typing import Mapping, Sequence
 
 from core.allocator import floor_budget_paise
 

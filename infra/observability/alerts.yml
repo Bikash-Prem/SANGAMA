@@ -1,0 +1,41 @@
+# Alerts map to the SLOs in docs/SLO.md and the runbooks in docs/RUNBOOKS.md.
+groups:
+  - name: sangama-slo
+    rules:
+      - alert: HighErrorRate
+        expr: |
+          sum(rate(sangama_http_requests_total{status=~"5.."}[5m]))
+            / clamp_min(sum(rate(sangama_http_requests_total[5m])), 1e-9) > 0.02
+        for: 10m
+        labels: { severity: page, runbook: "RUNBOOKS.md#1-api-error-rate" }
+        annotations: { summary: "5xx above 2% for 10 min (burns the 99.5% monthly budget about 4x too fast)" }
+      - alert: SlowP95
+        expr: |
+          histogram_quantile(0.95, sum by (le) (rate(sangama_http_request_seconds_bucket{route!~"/v1/stream.*"}[10m]))) > 0.3
+        for: 15m
+        labels: { severity: ticket, runbook: "RUNBOOKS.md#2-latency" }
+        annotations: { summary: "API p95 above 300 ms for 15 min" }
+      - alert: QueueBacklog
+        expr: max(sangama_queue_depth) > 500
+        for: 10m
+        labels: { severity: ticket, runbook: "RUNBOOKS.md#3-worker-backlog" }
+      - alert: DeadLetters
+        expr: increase(sangama_dead_letters[1h]) > 0
+        labels: { severity: ticket, runbook: "RUNBOOKS.md#3-worker-backlog" }
+        annotations: { summary: "a background task exhausted its retries: a call, message or payout may not have happened" }
+      - alert: OutboxLag
+        expr: sangama_outbox_unpublished > 1000
+        for: 10m
+        labels: { severity: ticket, runbook: "RUNBOOKS.md#3-worker-backlog" }
+      - alert: TelephonyCircuitOpen
+        expr: max by (adapter) (sangama_circuit_open{adapter=~"exotel|twilio|bhashini"}) == 1
+        for: 5m
+        labels: { severity: page, runbook: "RUNBOOKS.md#4-telephony-or-speech-down" }
+        annotations: { summary: "makers cannot be called back; the IVR degrades to SMS and coordinator calls" }
+      - alert: GuardRefusalSpike
+        expr: |
+          sum(rate(sangama_guard_decisions_total{decision!="APPROVED"}[1h]))
+            / clamp_min(sum(rate(sangama_guard_decisions_total[1h])), 1e-9) > 0.8
+        for: 1h
+        labels: { severity: ticket, runbook: "RUNBOOKS.md#5-guard-refusals" }
+        annotations: { summary: "most proposals refused: a capacity shortage, or a proposer (agent or person) misbehaving" }

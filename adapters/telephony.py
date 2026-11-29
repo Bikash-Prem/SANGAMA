@@ -93,7 +93,7 @@ class TwilioTelephony:
 
 def twiml_say_gather(text: str, lang: str, action: str, num_digits: int = 1, audio_url: str | None = None) -> str:
     """Minimal TwiML for one IVR turn. Exotel's ExoML gather is equivalent."""
-    voice = "<Play>{}</Play>".format(audio_url) if audio_url else f'<Say language="{lang}">{_x(text)}</Say>'
+    voice = f"<Play>{audio_url}</Play>" if audio_url else f'<Say language="{lang}">{_x(text)}</Say>'
     return (f'<?xml version="1.0" encoding="UTF-8"?><Response><Gather input="dtmf speech" numDigits="{num_digits}" '
             f'timeout="8" action="{_x(action)}" method="POST">{voice}</Gather><Redirect method="POST">'
             f"{_x(action)}?{urlencode({'timeout': 1})}</Redirect></Response>")

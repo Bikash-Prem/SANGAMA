@@ -32,7 +32,7 @@ class JobsMixin(ServiceBase):
             due = s.execute(select(OrderProjection.order_id, OrderProjection.state).where(
                 OrderProjection.state.in_((S.REQUESTED.value, S.SOURCING.value, S.QUOTED.value,
                                            S.IN_PRODUCTION.value, S.RE_PLANNING.value)))).all()
-            for order_id, state in due:
+            for order_id, _state in due:
                 v = self.order(s, order_id)
                 if v.state in (S.REQUESTED, S.SOURCING, S.QUOTED) and now >= v.sourcing_deadline:
                     self.move(s, v, S.LAPSED, "LAPSED", {"reason": "sourcing deadline passed"}, actor)

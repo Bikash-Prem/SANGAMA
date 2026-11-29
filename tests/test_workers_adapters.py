@@ -19,11 +19,11 @@ from adapters.telephony import ExotelTelephony, MockTelephony, TwilioTelephony
 from adapters.whatsapp import MetaWhatsApp, MockWhatsApp
 from common.resilience import CircuitBreaker, CircuitOpen, RetryableError, backoff_delays, breaker, resilient
 from db.models import DeadLetter, OutboxRecord
+from tests.helpers import World
 from workers.outbox import MemoryBus, relay
 from workers.queue import InProcessQueue
 from workers.runtime import PermanentError, TaskSpec, execute
 from workers.tasks import Context, build_tasks
-from tests.helpers import World
 
 NOSLEEP = lambda s: None  # noqa: E731
 

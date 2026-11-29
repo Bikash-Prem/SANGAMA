@@ -9,8 +9,9 @@ the next run retries it.
 from __future__ import annotations
 
 import json
+from collections.abc import Callable
 from datetime import datetime, timezone
-from typing import Callable, Protocol
+from typing import Protocol
 
 from sqlalchemy import select
 

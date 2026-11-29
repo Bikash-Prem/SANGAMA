@@ -58,7 +58,7 @@ class Settings:
     def is_prod(self) -> bool:
         return self.env in ("prod", "staging")
 
-    def validate(self) -> "Settings":
+    def validate(self) -> Settings:
         if self.is_prod:
             missing = [n for n in ("signing_key", "field_key", "pii_pepper", "jwt_secret") if not getattr(self, n)]
             if missing:

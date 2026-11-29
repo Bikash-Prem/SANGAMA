@@ -1,6 +1,6 @@
 """Order lifecycle through the service layer. Synthetic data, fake clock."""
 
-from datetime import date, timedelta
+from datetime import date
 
 import pytest
 

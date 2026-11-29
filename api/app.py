@@ -16,16 +16,20 @@ from fastapi import FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 
-from adapters.payments_sandbox import SandboxPayments
 from api import metrics_prom, problems
 from api.middleware import (
-    BodyLimitMiddleware, RateLimitMiddleware, SecurityHeadersMiddleware, TimeoutMiddleware, TraceMiddleware,
+    BodyLimitMiddleware,
+    RateLimitMiddleware,
+    SecurityHeadersMiddleware,
+    TimeoutMiddleware,
+    TraceMiddleware,
 )
 from api.ratelimit import MemoryRateLimiter, RedisRateLimiter
 from api.routes import admin, hooks, identity, makers, orders
 from api.stream import Broadcaster
 from common import crypto
-from common.config import Settings, settings as load_settings
+from common.config import Settings
+from common.config import settings as load_settings
 from services import Clock, FakeClock, Sangama
 
 API_VERSION = "1.0.0"
@@ -60,8 +64,10 @@ def create_app(service: Sangama | None = None, cfg: Settings | None = None, redi
         # Graceful shutdown: uvicorn stops accepting, drains in-flight requests, then we close the pool.
         try:
             svc.sm.kw["bind"].dispose()
-        except Exception:  # noqa: BLE001
-            pass
+        except Exception as exc:  # noqa: BLE001 - shutdown must not raise
+            from api.observability import info
+
+            info("pool dispose failed on shutdown", error=type(exc).__name__)
 
     app = FastAPI(
         title="SANGAMA API", version=API_VERSION, lifespan=lifespan,

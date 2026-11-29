@@ -43,10 +43,13 @@ extend-exclude = ["db/migrations/versions", "web"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "S", "BLE"]
-ignore = ["E501", "B008", "S101", "UP017", "B904"]
+# E741: "l" is the established name for a plan line across core/ and services/.
+# UP042: str-Enums are part of frozen core/ (ADR-002). E702: core's MILP matrix assembly.
+ignore = ["E501", "B008", "S101", "UP017", "B904", "E741", "UP042"]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**" = ["S", "B", "E731"]
+"tests/**" = ["S", "B", "E731", "E702"]
+"core/**" = ["E702"]
 "scripts/**" = ["S"]
 "sim/**" = ["S"]
 

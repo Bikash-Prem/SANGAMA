@@ -21,7 +21,7 @@ class InProcessQueue:
         self.tasks, self.sm, self.sync = tasks, sm, sync
         self.sleep = sleep or (lambda s: None if sync else __import__("time").sleep(s))
         self.results: list[tuple[str, Outcome]] = []
-        self._q: "queue.Queue[tuple[str, dict] | None]" = queue.Queue()
+        self._q: queue.Queue[tuple[str, dict] | None] = queue.Queue()
         self._thread: threading.Thread | None = None
 
     def enqueue(self, name: str, payload: dict) -> Outcome | None:

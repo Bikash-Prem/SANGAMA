@@ -6,13 +6,20 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from api.auth import Actor, Forbidden, Role, require, require_self
+from api.observability import current_trace_id
 from common import crypto
 from db import eventstore
 from db.models import (
-    CONSENT_ITEMS, ConsentRecord, DataAccessLog, DataRequest, MakerRecord, MandateRecord, MediaRecord,
-    ReservationRecord, UserRecord,
+    CONSENT_ITEMS,
+    ConsentRecord,
+    DataAccessLog,
+    DataRequest,
+    MakerRecord,
+    MandateRecord,
+    MediaRecord,
+    ReservationRecord,
+    UserRecord,
 )
-from api.observability import current_trace_id
 from services.base import ServiceBase, new_id
 from services.errors import Conflict, Invalid, NotFound
 

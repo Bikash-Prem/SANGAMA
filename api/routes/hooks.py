@@ -7,15 +7,15 @@ the same transaction as the nonce claim, so each provider event takes effect onc
 from __future__ import annotations
 
 import json
-from typing import Callable
+from collections.abc import Callable
 
 from fastapi import APIRouter, Request
 from sqlalchemy.orm import Session
 
+from api.observability import current_trace_id
 from api.problems import problem
 from api.webhooks import WebhookRejected, claim_nonce, verify
 from db import eventstore
-from api.observability import current_trace_id
 
 router = APIRouter(prefix="/v1/webhooks", tags=["webhooks"])
 SOURCES = ("telephony", "whatsapp", "payments")

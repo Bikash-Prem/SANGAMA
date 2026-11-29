@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import time
-from typing import Callable
+from collections.abc import Callable
 
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.requests import Request
@@ -74,7 +74,7 @@ class TimeoutMiddleware(BaseHTTPMiddleware):
             return await call_next(request)
         try:
             return await asyncio.wait_for(call_next(request), timeout=self.timeout_s)
-        except asyncio.TimeoutError:
+        except TimeoutError:
             return problem(504, "Timeout", f"request exceeded {self.timeout_s:.0f}s", "timeout", request)
 
 

@@ -7,10 +7,10 @@ import pytest
 
 from api.webhooks import sign
 from db.seed import seed_catalog
+from tests.helpers import BUYER, COORD, PRICE_300, World, client
 from voice.flow import CallEvent, VoiceFlow
 from voice.prompts import parse_spoken_number
 from voice.simulator import replay
-from tests.helpers import BUYER, COORD, DESIGN, PRICE_300, World, client
 
 PHONE = "+919845012345"
 

@@ -5,11 +5,11 @@ the IVR/WhatsApp workers and the agents. Modules share plumbing through
 ``ServiceBase`` (transactions, idempotency, events, projections, locks).
 """
 
-from services.base import ServiceBase
-from services.catalog import CatalogMixin, FlagsMixin
 import secrets
 
 from adapters.sms import MockSms
+from services.base import ServiceBase
+from services.catalog import CatalogMixin, FlagsMixin
 from services.errors import Clock, Conflict, FakeClock, Invalid, NotFound, PreconditionFailed, ServiceError
 from services.identity import IdentityMixin, OidcVerifier
 from services.jobs import JobsMixin

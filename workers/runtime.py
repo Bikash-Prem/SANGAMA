@@ -12,9 +12,10 @@ from __future__ import annotations
 import concurrent.futures
 import time
 import traceback
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
-from typing import Any, Callable
+from typing import Any
 
 from api.observability import info
 from common.resilience import backoff_delays

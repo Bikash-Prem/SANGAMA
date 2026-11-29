@@ -33,9 +33,8 @@ def replay(flow: VoiceFlow, scenario: dict, call_ref: str = "sim-call") -> list[
 
 
 def main() -> None:  # pragma: no cover - CLI over the synthetic demo world
-    from tests.helpers import World
     from db.seed import seed_catalog
-    from tests.helpers import COORD
+    from tests.helpers import COORD, World
 
     w = World()
     seed_catalog(w.svc)

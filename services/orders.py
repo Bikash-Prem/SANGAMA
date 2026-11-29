@@ -203,8 +203,14 @@ class OrdersMixin(ServiceBase):
             cfg = self.guard_config(s, v.design_class)
             mandates = [m for m in self.mandates_for(s, v.design_class) if m.mandate_id not in v.declined_mandates]
             offer = Offer(order_id, v.design_class, v.qty, v.deadline, price_paise)
-            result = guard(offer, mandates, self.key, now, reliability_means(self.histories(s)), cfg,
-                           committed=self.committed(s, exclude_order=order_id))
+            from opentelemetry import trace  # no-op unless OTEL is configured
+
+            with trace.get_tracer("sangama").start_as_current_span("guard.quote") as span:
+                result = guard(offer, mandates, self.key, now, reliability_means(self.histories(s)), cfg,
+                               committed=self.committed(s, exclude_order=order_id))
+                span.set_attribute("sangama.order_id", order_id)
+                span.set_attribute("sangama.guard.decision", result.decision.value)
+                span.set_attribute("sangama.guard.mandates", len(mandates))
             self.metrics.guard_decisions[result.decision.value] += 1
             self.track(s, "guard_decision", decision=result.decision.value, proposer=proposer)
             if not result.ok:

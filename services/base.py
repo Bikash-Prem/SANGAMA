@@ -16,9 +16,10 @@ from __future__ import annotations
 import hashlib
 import json
 import uuid
+from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from datetime import datetime, timedelta
-from typing import Any, Callable, Iterator
+from typing import Any
 
 from sqlalchemy import func, select, text
 from sqlalchemy.orm import Session, sessionmaker
@@ -35,8 +36,16 @@ from core.order import OrderView, replay
 from core.reliability import History, p_on_time
 from db import eventstore
 from db.models import (
-    AnalyticsEvent, ClusterRecord, CraftRecord, DataAccessLog, DesignRecord, IdempotencyRecord, MakerRecord,
-    MandateRecord, OrderProjection, ReservationRecord,
+    AnalyticsEvent,
+    ClusterRecord,
+    CraftRecord,
+    DataAccessLog,
+    DesignRecord,
+    IdempotencyRecord,
+    MakerRecord,
+    MandateRecord,
+    OrderProjection,
+    ReservationRecord,
 )
 from services.errors import Clock, Conflict, NotFound
 

@@ -45,7 +45,8 @@ class TokenPair:
 
     def as_dict(self) -> dict:
         return {"access_token": self.access_token, "refresh_token": self.refresh_token,
-                "token_type": "Bearer", "expires_in": self.expires_in, "role": self.role}
+                "token_type": "Bearer",  # nosec B105 - OAuth token type name, not a secret
+                "expires_in": self.expires_in, "role": self.role}
 
 
 def _sha(v: str) -> str:

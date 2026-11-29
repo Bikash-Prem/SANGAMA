@@ -1,0 +1,14 @@
+receivers:
+  otlp: { protocols: { http: { endpoint: 0.0.0.0:4318 } } }
+processors:
+  batch: {}
+  attributes/strip-pii:   # belt and braces: spans must never carry phones, floors or tokens
+    actions:
+      - { key: http.request.header.authorization, action: delete }
+      - { key: enduser.id, action: hash }
+exporters:
+  debug: { verbosity: basic }
+  # googlecloud: {}       # Cloud Trace on GCP (see infra/terraform)
+service:
+  pipelines:
+    traces: { receivers: [otlp], processors: [attributes/strip-pii, batch], exporters: [debug] }

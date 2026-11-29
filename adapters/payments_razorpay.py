@@ -23,7 +23,7 @@ class LivePaymentsRefused(RuntimeError):
 
 
 class RazorpayPayments:
-    def __init__(self, key_id: str, key_secret: str, payout_account: str, webhook_secret: str = "",
+    def __init__(self, key_id: str, key_secret: str, payout_account: str, webhook_secret: str = "",  # nosec B107 - empty = not configured; verify_webhook then refuses everything
                  client: httpx.Client | None = None):
         if key_id.startswith("rzp_live_") and os.environ.get("SANGAMA_ALLOW_LIVE_PAYMENTS") != "1":
             raise LivePaymentsRefused("live Razorpay keys are refused in this build; use rzp_test_ keys")

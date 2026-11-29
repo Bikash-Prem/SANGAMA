@@ -19,9 +19,9 @@ from __future__ import annotations
 import hashlib
 import hmac
 import json
+from collections.abc import Iterable
 from dataclasses import dataclass, field, replace
 from datetime import date, datetime, timezone
-from typing import Iterable
 
 SIGNATURE_VERSION = "v1"
 
