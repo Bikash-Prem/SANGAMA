@@ -41,9 +41,11 @@ def default_service(cfg: Settings) -> Sangama:
     clock: Clock = FakeClock(Clock().now()) if cfg.dev_clock else Clock()
     from datetime import timedelta
 
-    return Sangama(make_sessionmaker(cfg.database_url), cfg.signing_key, ad.payments, clock, sms=ad.sms,
-                   jwt_secret=cfg.jwt_secret, access_ttl_s=cfg.access_token_ttl_s,
-                   refresh_ttl_s=cfg.refresh_token_ttl_s, quote_ttl=timedelta(seconds=cfg.quote_ttl_s))
+    svc = Sangama(make_sessionmaker(cfg.database_url), cfg.signing_key, ad.payments, clock, sms=ad.sms,
+                  jwt_secret=cfg.jwt_secret, access_ttl_s=cfg.access_token_ttl_s,
+                  refresh_ttl_s=cfg.refresh_token_ttl_s, quote_ttl=timedelta(seconds=cfg.quote_ttl_s))
+    svc.adapters = ad
+    return svc
 
 
 def create_app(service: Sangama | None = None, cfg: Settings | None = None, redis_client=None) -> FastAPI:
