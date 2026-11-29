@@ -23,6 +23,18 @@ Signed Capacity Mandates for artisan clusters. Every offer passes a deterministi
 | `GET` | `/healthz` | Liveness: the process is up |
 | `GET` | `/readyz` | Readiness: dependencies reachable |
 
+## passport
+
+| Method | Path | Summary |
+|---|---|---|
+| `GET` | `/p/{passport_id}` | Public craft passport page |
+| `GET` | `/p/{passport_id}.json` | Public craft passport (JSON) |
+| `GET` | `/p/{passport_id}/qr.svg` | QR code for the printed tag |
+| `GET` | `/p/{passport_id}/voice/{n}` | Consented voice clip |
+| `POST` | `/v1/makers/{maker_id}/story` | Her story in her words (shown only with consent) |
+| `POST` | `/v1/makers/{maker_id}/story/audio` | Voice clip of her story (raw audio body) |
+| `POST` | `/v1/orders/{order_id}/passport` | Issue |
+
 ## admin
 
 | Method | Path | Summary |
@@ -104,6 +116,21 @@ Signed Capacity Mandates for artisan clusters. Every offer passes a deterministi
 | `POST` | `/v1/mandates/drafts/{draft_id}/confirm` | Confirm |
 | `POST` | `/v1/mandates/{mandate_id}/revoke` | Revoke |
 | `GET` | `/v1/signals/{design_class}` | Market signals: settled only, k>=5, rounded, delayed |
+
+## quality
+
+| Method | Path | Summary |
+|---|---|---|
+| `POST` | `/v1/orders/{order_id}/makers/{maker_id}/photos` | Upload one photo: reference piece on the left, new piece on the right |
+| `GET` | `/v1/quality/queue` | Coordinator review queue (flags are hints, not verdicts) |
+
+## voice
+
+| Method | Path | Summary |
+|---|---|---|
+| `POST` | `/v1/voice/missed-call` | Signed missed-call notification; schedules a callback |
+| `POST` | `/v1/voice/session` | Generic IVR turn (signed JSON): returns the next prompt |
+| `POST` | `/v1/voice/twilio` | Twilio voice webhook (TwiML) |
 
 ## webhooks
 

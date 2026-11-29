@@ -1,0 +1,45 @@
+{
+ "language": "en",
+ "caller": "+919845012345",
+ "direction": "outbound",
+ "note": "synthetic dialogue; low ASR confidence forces keypad",
+ "steps": [
+  {
+   "digits": "2"
+  },
+  {
+   "digits": "1"
+  },
+  {
+   "digits": "1"
+  },
+  {
+   "digits": "1"
+  },
+  {
+   "speech": "sixty",
+   "confidence": 0.4
+  },
+  {
+   "digits": "60#"
+  },
+  {
+   "digits": "1"
+  },
+  {
+   "digits": "20#"
+  },
+  {
+   "digits": "1"
+  },
+  {
+   "digits": "200#"
+  },
+  {
+   "digits": "1"
+  },
+  {
+   "digits": "1"
+  }
+ ]
+}

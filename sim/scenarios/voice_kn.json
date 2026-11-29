@@ -1,0 +1,42 @@
+{
+ "language": "kn",
+ "caller": "+919845012345",
+ "direction": "outbound",
+ "note": "synthetic dialogue",
+ "steps": [
+  {
+   "digits": "1"
+  },
+  {
+   "digits": "1"
+  },
+  {
+   "digits": "1"
+  },
+  {
+   "digits": "1"
+  },
+  {
+   "speech": "ಅರವತ್ತು",
+   "confidence": 0.95
+  },
+  {
+   "digits": "1"
+  },
+  {
+   "digits": "20#"
+  },
+  {
+   "digits": "1"
+  },
+  {
+   "digits": "200#"
+  },
+  {
+   "digits": "1"
+  },
+  {
+   "digits": "1"
+  }
+ ]
+}

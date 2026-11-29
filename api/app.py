@@ -70,6 +70,17 @@ def create_app(service: Sangama | None = None, cfg: Settings | None = None, redi
         servers=[{"url": cfg.public_base_url}],
     )
     app.state.svc, app.state.settings, app.state.broadcaster = svc, cfg, broadcaster
+    if getattr(svc, "adapters", None) is None:
+        from adapters.registry import build_adapters
+
+        svc.adapters = build_adapters(cfg)  # mocks unless providers are configured
+    from workers.outbox import MemoryBus
+    from workers.queue import InProcessQueue
+    from workers.tasks import Context, build_tasks
+
+    # Background work never blocks a request. Arq (Redis) replaces this queue in production.
+    app.state.queue = InProcessQueue(build_tasks(Context(svc, svc.adapters, MemoryBus())), svc.sm,
+                                     sync=cfg.env == "test")
     app.state.webhook_handlers = hooks.default_handlers()
     app.state.oidc = None  # set to services.OidcVerifier(...) when an IdP is configured
 

@@ -270,6 +270,13 @@ class ProductionMixin(ServiceBase):
             else:
                 v = self.emit(s, order_id, "QC_RESULT", {"maker_id": maker_id, "result": result, "notes": notes,
                                                          "decided_by": actor.label, "check_id": check_id}, actor)
+            if check_id:
+                from db.models import QualityCheckRecord
+
+                qc = s.get(QualityCheckRecord, check_id)
+                if qc is None or qc.order_id != order_id or qc.maker_id != maker_id:
+                    raise NotFound("quality check not found for this maker and order")
+                qc.status = "DECIDED"
             return self.board_dict(v)  # type: ignore[attr-defined]
 
         return self.run(actor, "order.qc_result", idem_key, req, fn)
