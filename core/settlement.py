@@ -63,13 +63,21 @@ def maker_budget(price_paise: int, fee_bps: int) -> int:
     return floor_budget_paise(price_paise, fee_bps)
 
 
-def stage_value(design_class: str, unit_pay: int, stages_done: Mapping[str, int], qty: int) -> int:
+def stage_value(
+    design_class: str,
+    unit_pay: int,
+    stages_done: Mapping[str, int],
+    qty: int,
+    stages: Sequence[tuple[str, int]] | None = None,
+) -> int:
     """Pay owed for finished stages, e.g. 40 pieces turned but not lacquered.
 
     Rounded UP to the paisa, so rounding never goes against the maker.
+    ``stages`` lets a registered craft schema supply its own weights; when it is
+    omitted the built-in defaults above apply (unchanged behaviour).
     """
     total = 0
-    for stage, weight_bps in stages_for(design_class):
+    for stage, weight_bps in (stages if stages is not None else stages_for(design_class)):
         done = min(qty, max(0, int(stages_done.get(stage, 0))))
         total += weight_bps * done * unit_pay
     return -(-total // 10000)

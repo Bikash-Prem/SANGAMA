@@ -363,7 +363,7 @@ def test_repeated_order_request_creates_one_order(w):
     a = w.svc.request_order(BUYER, DESIGN, 300, date(2026, 12, 31), idem_key="same")
     b = w.svc.request_order(BUYER, DESIGN, 300, date(2026, 12, 31), idem_key="same")
     assert a["order_id"] == b["order_id"]
-    assert len(w.svc.board(COORD)) == 1
+    assert len(w.svc.board(COORD)["items"]) == 1
 
 
 def test_idempotency_key_with_different_payload_refused(w):

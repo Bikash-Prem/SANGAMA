@@ -59,6 +59,7 @@ class Metrics:
     mandate_completion_s: list[float] = field(default_factory=list)
     on_time: Counter = field(default_factory=Counter)  # "on_time" / "late"
     forecasts: list[tuple[float, bool]] = field(default_factory=list)  # (p_on_time, outcome)
+    queue_depth: Counter = field(default_factory=Counter)
 
     def snapshot(self) -> dict:
         total = sum(self.guard_decisions.values())

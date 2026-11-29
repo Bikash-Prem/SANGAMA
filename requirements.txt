@@ -1,3 +1,2 @@
-numpy>=1.26
-scipy>=1.11
-pytest>=8
+# Runtime + dev dependencies; exact versions are pinned in requirements.lock
+-e .[dev]

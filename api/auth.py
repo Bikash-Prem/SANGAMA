@@ -48,6 +48,14 @@ PERMISSIONS: dict[str, frozenset[Role]] = {
     "jobs.run": frozenset({R.SYSTEM, R.COORDINATOR, R.ADMIN}),
     "audit.verify": frozenset({R.ADMIN, R.COORDINATOR}),
     "metrics.read": frozenset({R.ADMIN, R.COORDINATOR}),
+    "maker.read_profile": frozenset({R.COORDINATOR, R.ADMIN}),
+    "privacy.manage": frozenset({R.ADMIN}),
+    "admin.catalog": frozenset({R.ADMIN}),
+    "signals.read": frozenset({R.MAKER, R.COORDINATOR, R.ADMIN}),
+    "quality.submit": frozenset({R.MAKER, R.SYSTEM}),
+    "quality.review": frozenset({R.COORDINATOR}),
+    "passport.create": frozenset({R.COORDINATOR, R.ADMIN}),
+    "deadletter.manage": frozenset({R.ADMIN}),
 }
 
 
@@ -55,6 +63,7 @@ PERMISSIONS: dict[str, frozenset[Role]] = {
 class Actor:
     role: Role
     actor_id: str
+    cluster: str | None = None  # coordinators are scoped to one cluster (row-level access)
 
     @property
     def label(self) -> str:

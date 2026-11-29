@@ -14,7 +14,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from core.audit import GENESIS, ChainCheck, event_hash, verify_chain
-from db.models import ChainHead, EventRecord
+from db.models import ChainHead, EventRecord, OutboxRecord
 
 
 def _jsonable(obj: Any) -> Any:
@@ -58,6 +58,15 @@ def append(
     # ChainHead is bookkeeping, not part of the audit log, so updating it is allowed.
     head.seq = seq
     head.hash = h
+    session.flush()
+    # Transactional outbox: same transaction as the event, so publishing can never
+    # be lost or run ahead of the commit. Payload is a pointer, never personal data:
+    # consumers re-read the projection they are allowed to see.
+    session.add(OutboxRecord(
+        event_seq=seq, topic=stream.split(":", 1)[0],
+        payload={"seq": seq, "stream": stream, "type": type_, "at": at_s},
+        created_at=at,
+    ))
     session.flush()
     return rec
 
