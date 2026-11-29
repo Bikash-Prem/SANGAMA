@@ -82,3 +82,28 @@ class World:
 
     def event_types(self, order_id: str) -> list[str]:
         return [e["type"] for e in self.board(order_id)["events"]]
+
+
+def test_settings(**over):
+    """Settings for API tests: dev header auth on, deterministic webhook secrets, in-memory DB."""
+    import secrets as _s
+
+    from common.config import Settings
+
+    base = dict(env="test", database_url="sqlite://", signing_key=KEY, field_key=_s.token_bytes(32),
+                pii_pepper=b"pepper", jwt_secret=b"j" * 32, dev_header_auth=True,
+                webhook_secrets={"telephony": b"wh-tel", "whatsapp": b"wh-wa", "payments": b"wh-pay"},
+                cors_origins=("http://localhost:5173",), rate_limit_per_min=6000)
+    base.update(over)
+    return Settings(**base)
+
+
+test_settings.__test__ = False  # not a pytest test
+
+
+def client(world, **over):
+    from fastapi.testclient import TestClient
+
+    from api.app import create_app
+
+    return TestClient(create_app(world.svc, test_settings(**over)))

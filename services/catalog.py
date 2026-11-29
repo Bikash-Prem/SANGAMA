@@ -122,3 +122,32 @@ class CatalogMixin(ServiceBase):
 
 
 __all__ = ["CatalogMixin", "LABEL_REQUIRES", "Conflict"]
+
+
+# --------------------------------------------------------------------------- feature flags
+import zlib  # noqa: E402
+
+from db.models import FeatureFlag  # noqa: E402
+
+
+class FlagsMixin(ServiceBase):
+    def set_flag(self, actor: Actor, key: str, enabled: bool, rollout_pct: int = 100) -> dict:
+        require(actor, "admin.flags")
+        with self.tx() as s:
+            f = s.get(FeatureFlag, key) or FeatureFlag(key=key)
+            f.enabled, f.rollout_pct = enabled, rollout_pct
+            s.merge(f)
+            return {"key": key, "enabled": enabled, "rollout_pct": rollout_pct}
+
+    def flags(self) -> dict[str, dict]:
+        with self.tx() as s:
+            return {f.key: {"enabled": f.enabled, "rollout_pct": f.rollout_pct}
+                    for f in s.execute(select(FeatureFlag)).scalars()}
+
+    def flag_enabled(self, key: str, subject: str = "") -> bool:
+        """Deterministic percentage rollout: the same subject always gets the same answer."""
+        with self.tx() as s:
+            f = s.get(FeatureFlag, key)
+            if f is None or not f.enabled:
+                return False
+            return (zlib.crc32(f"{key}:{subject}".encode()) % 100) < f.rollout_pct

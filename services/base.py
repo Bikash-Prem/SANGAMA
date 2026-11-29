@@ -128,6 +128,9 @@ class ServiceBase:
                     actor.label, self.clock.now(), current_trace_id(),
                 )
             self.metrics.transitions_rejected += 1
+            from api import metrics_prom
+
+            metrics_prom.TRANSITIONS_REJECTED.inc()
             info("transition rejected", order_id=order_id, frm=exc.current.value, to=exc.target.value)
             raise Conflict(str(exc)) from exc
 
@@ -270,6 +273,14 @@ class ServiceBase:
     def track(self, s: Session, name: str, **props: Any) -> None:
         """Privacy-safe analytics: callers pass only counts, durations, enums and ratios."""
         s.add(AnalyticsEvent(name=name, props=props, at=self.clock.now()))
+        from api import metrics_prom as mp
+
+        if name == "guard_decision":
+            mp.GUARD_DECISIONS.labels(props.get("decision", "?"), props.get("proposer", "?")).inc()
+        elif name == "mandate_confirmed":
+            mp.MANDATE_COMPLETION.observe(float(props.get("seconds", 0)))
+        elif name == "order_settled":
+            mp.ORDERS_SETTLED.labels(str(bool(props.get("on_time")))).inc()
 
     def log_access(self, s: Session, actor: Actor, maker_id: str, fields: list[str], purpose: str) -> None:
         s.add(DataAccessLog(actor=actor.label, subject_maker_id=maker_id, fields=fields, purpose=purpose,

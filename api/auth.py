@@ -56,6 +56,10 @@ PERMISSIONS: dict[str, frozenset[Role]] = {
     "quality.review": frozenset({R.COORDINATOR}),
     "passport.create": frozenset({R.COORDINATOR, R.ADMIN}),
     "deadletter.manage": frozenset({R.ADMIN}),
+    "admin.users": frozenset({R.ADMIN}),
+    "admin.flags": frozenset({R.ADMIN}),
+    "voice.handle": frozenset({R.SYSTEM}),
+    "agent.dialogue": frozenset({R.BUYER, R.COORDINATOR}),
 }
 
 

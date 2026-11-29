@@ -6,8 +6,12 @@ the IVR/WhatsApp workers and the agents. Modules share plumbing through
 """
 
 from services.base import ServiceBase
-from services.catalog import CatalogMixin
+from services.catalog import CatalogMixin, FlagsMixin
+import secrets
+
+from adapters.sms import MockSms
 from services.errors import Clock, Conflict, FakeClock, Invalid, NotFound, PreconditionFailed, ServiceError
+from services.identity import IdentityMixin, OidcVerifier
 from services.jobs import JobsMixin
 from services.makers import MakersMixin
 from services.mandates import MandatesMixin
@@ -16,9 +20,14 @@ from services.production import ProductionMixin
 from services.reporting import ReportingMixin
 
 
-class Sangama(ReportingMixin, JobsMixin, ProductionMixin, OrdersMixin, MandatesMixin, MakersMixin, CatalogMixin,
-              ServiceBase):
+class Sangama(IdentityMixin, ReportingMixin, JobsMixin, ProductionMixin, OrdersMixin, MandatesMixin, MakersMixin,
+              CatalogMixin, FlagsMixin, ServiceBase):
     """The modular monolith's application facade."""
 
+    def __init__(self, sm, signing_key, payments, clock=None, *, sms=None, jwt_secret=None,
+                 access_ttl_s: int = 900, refresh_ttl_s: int = 30 * 24 * 3600, **kw):
+        super().__init__(sm, signing_key, payments, clock, **kw)
+        self.configure_identity(sms or MockSms(), jwt_secret or secrets.token_bytes(32), access_ttl_s, refresh_ttl_s)
 
-__all__ = ["Sangama", "Clock", "FakeClock", "Conflict", "Invalid", "NotFound", "PreconditionFailed", "ServiceError"]
+
+__all__ = ["Sangama", "OidcVerifier", "Clock", "FakeClock", "Conflict", "Invalid", "NotFound", "PreconditionFailed", "ServiceError"]

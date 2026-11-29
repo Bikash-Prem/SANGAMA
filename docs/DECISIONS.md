@@ -42,3 +42,19 @@ Format: Context, Decision, Consequences. Status is Accepted unless noted. Newest
 
 ## ADR-009: No label without a credential
 **Decision.** "GI", "Handloom" and "Handmade" render only when a `credentials` row with a registry reference exists for the design. Seed data contains no credentials, even where a real GI exists, because we have not verified a registration ourselves.
+
+## ADR-010: Authentication and sessions
+**Decision.** Makers log in with phone OTP. The phone must already be registered by a coordinator with phone consent. Buyers use email OTP (self-signup) or OIDC SSO (RS256 ID tokens verified against the IdP's JWKS). Admins create staff accounts. Access tokens are HS256 JWTs (15 min) carrying role, cluster and maker_id. Refresh tokens are opaque, stored hashed, and rotate on every use. Reusing a rotated token revokes its whole family, which detects token theft. Browsers keep the refresh token in an `httpOnly; SameSite=Strict` cookie scoped to `/v1/auth`. Refreshing via the cookie needs a double-submit CSRF header. Native clients send the token in the body. OTP requests answer identically for unknown logins, so accounts cannot be enumerated.
+**Consequences.** Token checks use the service clock, so simulations and tests can move time. `X-Role` header auth exists only behind `SANGAMA_DEV_HEADER_AUTH`, and config validation refuses it in staging and prod.
+
+## ADR-011: Versioned REST, RFC 9457 errors, cursors, ETags
+**Decision.** All routes live under `/v1`. Errors are `application/problem+json` with stable `code`s. Lists use opaque cursors over `(updated_at, order_id)` from the projection. Order reads carry weak ETags (`W/"<id>-<version>"`). `If-None-Match` returns `304`, and `If-Match` on buyer acceptance gives optimistic concurrency. The OpenAPI spec is committed (`docs/openapi.json`) and a test fails on drift.
+
+## ADR-012: Server-Sent Events for live status
+**Decision.** We use SSE, not WebSockets. SSE is one-way, which is all we need. It works through proxies and over HTTP/2, the browser reconnects itself, and the load balancer needs no extra protocol. Events carry only `{order_id, type, state, version}`, and clients re-fetch the view their role permits. With several replicas, the outbox relay publishes to Redis pub/sub for fan-out.
+
+## ADR-013: Webhook verification
+**Decision.** Provider-specific signatures are normalised by each adapter to one scheme: `HMAC-SHA256(secret, "<ts>.<body>")`, a 300 s window, and a provider event id as nonce. The nonce insert shares a transaction with the handler's effect, so a retried webhook takes effect exactly once.
+
+## ADR-014: Compression, limits, timeouts
+**Decision.** Brotli with gzip fallback (≥500 B). Body limit of 1 MB, or 8 MB for media and quality uploads. 10 s request timeout (SSE exempt). Token-bucket rate limits per IP and per user: atomic Lua in Redis when `REDIS_URL` is set, otherwise in-process. If Redis is down, rate limiting fails open. It is not a security boundary: auth and RBAC are.

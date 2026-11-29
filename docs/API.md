@@ -1,0 +1,106 @@
+# SANGAMA API 1.0.0
+
+Generated from `docs/openapi.json` by `scripts/export_openapi.py`. Do not edit by hand.
+
+Signed Capacity Mandates for artisan clusters. Every offer passes a deterministic guard. Payments are sandbox-only in this build; SANGAMA never holds funds.
+
+## Conventions
+
+- Base path `/v1`. Breaking changes ship as `/v2`; `/v1` stays supported for 12 months after.
+- Auth: `Authorization: Bearer <access token>` (15 min). Refresh with `POST /v1/auth/refresh`.
+- Every mutating call needs `Idempotency-Key` (<=120 chars). A retry with the same key and body returns the first response with `idempotent_replay: true`; the same key with a different body is `409`.
+- Errors are RFC 9457 `application/problem+json`: `type`, `title`, `status`, `detail`, `code`, `trace_id`, `instance`.
+- Lists use cursor pagination: `?limit=` and `?cursor=` from `next_cursor`.
+- `GET /v1/orders/{id}` returns a weak `ETag`; send `If-None-Match` for `304`, and `If-Match` on `accept` for optimistic concurrency (`412` if stale).
+- Live updates: `GET /v1/stream/orders/{id}` and `/v1/stream/board` (Server-Sent Events).
+- Webhooks: `POST /v1/webhooks/{telephony|whatsapp|payments}` with `X-Sangama-Timestamp`, `X-Sangama-Signature: v1=<hmac>`, `X-Sangama-Event-Id`; 300 s replay window.
+- Rate limits: token bucket per IP and per user; `429` with `Retry-After`.
+
+## ops
+
+| Method | Path | Summary |
+|---|---|---|
+| `GET` | `/healthz` | Liveness: the process is up |
+| `GET` | `/readyz` | Readiness: dependencies reachable |
+
+## admin
+
+| Method | Path | Summary |
+|---|---|---|
+| `GET` | `/v1/admin/audit/verify` | Audit |
+| `PUT` | `/v1/admin/clusters/{cluster_id}` | Cluster settings, including the coordinator fee |
+| `PUT` | `/v1/admin/crafts/{craft_id}` | Craft |
+| `POST` | `/v1/admin/credentials` | Credential |
+| `GET` | `/v1/admin/data-requests` | Data Requests |
+| `GET` | `/v1/admin/dead-letters` | Dead Letters |
+| `PUT` | `/v1/admin/designs/{design_class}` | Design |
+| `GET` | `/v1/admin/flags` | Flags |
+| `PUT` | `/v1/admin/flags/{key}` | Set Flag |
+| `POST` | `/v1/admin/jobs/run-due` | Run Due |
+| `GET` | `/v1/admin/metrics/pilot` | Pilot stop-criteria metrics from persisted analytics |
+| `GET` | `/v1/admin/metrics/process` | Process Metrics |
+| `POST` | `/v1/admin/users` | Staff User |
+| `POST` | `/v1/admin/users/{user_id}/deactivate` | Deactivate |
+
+## auth
+
+| Method | Path | Summary |
+|---|---|---|
+| `POST` | `/v1/auth/logout` | Logout |
+| `GET` | `/v1/auth/me` | Me |
+| `POST` | `/v1/auth/oidc` | Buyer single sign-on with an OIDC ID token |
+| `POST` | `/v1/auth/otp` | Send a one-time code by SMS (phone) or email |
+| `POST` | `/v1/auth/refresh` | Rotate the refresh token |
+| `POST` | `/v1/auth/token` | Exchange a one-time code for tokens |
+
+## orders
+
+| Method | Path | Summary |
+|---|---|---|
+| `GET` | `/v1/board` | Board |
+| `GET` | `/v1/board/{order_id}` | Board Detail |
+| `POST` | `/v1/orders` | Request Order |
+| `GET` | `/v1/orders` | My Orders |
+| `GET` | `/v1/orders/{order_id}` | Buyer View |
+| `POST` | `/v1/orders/{order_id}/accept` | Accept |
+| `POST` | `/v1/orders/{order_id}/adjustments` | Propose Adjustment |
+| `POST` | `/v1/orders/{order_id}/adjustments/{adj_id}/decision` | Decide Adjustment |
+| `POST` | `/v1/orders/{order_id}/makers/{maker_id}/approve` | Approve |
+| `POST` | `/v1/orders/{order_id}/makers/{maker_id}/checkin` | Checkin |
+| `POST` | `/v1/orders/{order_id}/makers/{maker_id}/decline` | Decline |
+| `POST` | `/v1/orders/{order_id}/makers/{maker_id}/quality` | Quality |
+| `POST` | `/v1/orders/{order_id}/makers/{maker_id}/withdraw` | Withdraw |
+| `POST` | `/v1/orders/{order_id}/quote` | Propose a price; the guard decides |
+| `POST` | `/v1/orders/{order_id}/replan` | Replan |
+| `POST` | `/v1/orders/{order_id}/revise` | Revise |
+| `POST` | `/v1/orders/{order_id}/settle` | Settle |
+| `POST` | `/v1/orders/{order_id}/start-production` | Start Production |
+| `POST` | `/v1/orders/{order_id}/start-qc` | Start Qc |
+| `GET` | `/v1/stream/board` | Live order board for coordinators |
+| `GET` | `/v1/stream/orders/{order_id}` | Live status for one order (buyer or coordinator) |
+
+## makers
+
+| Method | Path | Summary |
+|---|---|---|
+| `GET` | `/v1/catalog` | Catalog |
+| `POST` | `/v1/makers` | Register Maker |
+| `GET` | `/v1/makers` | Directory |
+| `GET` | `/v1/makers/{maker_id}` | Profile |
+| `GET` | `/v1/makers/{maker_id}/consents` | Consents |
+| `POST` | `/v1/makers/{maker_id}/consents` | Change Consent |
+| `POST` | `/v1/makers/{maker_id}/erase` | DPDP right to erasure |
+| `GET` | `/v1/makers/{maker_id}/export` | DPDP right to information: everything held about her |
+| `GET` | `/v1/makers/{maker_id}/mandates` | My Mandates |
+| `GET` | `/v1/makers/{maker_id}/pending` | Pending |
+| `POST` | `/v1/mandates/drafts` | Draft |
+| `POST` | `/v1/mandates/drafts/{draft_id}/confirm` | Confirm |
+| `POST` | `/v1/mandates/{mandate_id}/revoke` | Revoke |
+| `GET` | `/v1/signals/{design_class}` | Market signals: settled only, k>=5, rounded, delayed |
+
+## webhooks
+
+| Method | Path | Summary |
+|---|---|---|
+| `POST` | `/v1/webhooks/{source}` | Receive |
+
