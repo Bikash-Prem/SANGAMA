@@ -42,6 +42,13 @@ Signed Capacity Mandates for artisan clusters. Every offer passes a deterministi
 | `POST` | `/v1/admin/users` | Staff User |
 | `POST` | `/v1/admin/users/{user_id}/deactivate` | Deactivate |
 
+## agents
+
+| Method | Path | Summary |
+|---|---|---|
+| `POST` | `/v1/agent/orders/{order_id}/dialogue` | Talk to the quoting assistant; replies come from the guard |
+| `GET` | `/v1/agent/orders/{order_id}/discovery` | Who to call to close a sourcing gap (suggestions only) |
+
 ## auth
 
 | Method | Path | Summary |

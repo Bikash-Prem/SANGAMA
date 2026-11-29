@@ -58,3 +58,10 @@ Format: Context, Decision, Consequences. Status is Accepted unless noted. Newest
 
 ## ADR-014: Compression, limits, timeouts
 **Decision.** Brotli with gzip fallback (≥500 B). Body limit of 1 MB, or 8 MB for media and quality uploads. 10 s request timeout (SSE exempt). Token-bucket rate limits per IP and per user: atomic Lua in Redis when `REDIS_URL` is set, otherwise in-process. If Redis is down, rate limiting fails open. It is not a security boundary: auth and RBAC are.
+
+## ADR-015: The agent can only propose, and buyers only see guard output
+**Decision.** The buyer-dialogue agent is a LangGraph graph (model -> tools -> model ... -> render). It has two tools. `read_guard_result` is a read-only guard preview. `propose_offer` hands a price to `guard()` through the normal quote path, and only that path can write `QUOTED` or `QUOTE_REFUSED`. Unknown tool names are refused and logged. Inputs are validated with strict Pydantic models. Tool rounds are capped at 3. Buyer text is wrapped as untrusted data. The model's free text, including `message_to_buyer`, is discarded: the buyer sees `render()` output, filled only from the guard-derived order view and credential-backed labels. If the model is unavailable or refuses, the conversation is handed to a coordinator.
+**Consequences.** The agent cannot change quantity, date or product claims, by construction. The adversarial suite (`sim/adversarial.py`, 100 scripted buyers, synthetic) checks that no limit-breaking quote, forbidden claim or unexpected ledger write ever reaches a buyer.
+
+## ADR-016: Claude Opus 5.5 behind the LLM port, mock by default
+**Decision.** The real provider is `claude-opus-5-5` through the official SDK, with strict tool schemas and `tool_choice` auto (forced tool choice returns a 400 on this model), effort `medium`, and server-side refusal fallbacks (`fallbacks: "default"`) enabled by default. The mock is deterministic and keyless, with a tunable "susceptibility", so tests exercise the defences, not the model's good behaviour.
