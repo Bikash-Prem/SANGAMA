@@ -22,6 +22,7 @@ Signed Capacity Mandates for artisan clusters. Every offer passes a deterministi
 |---|---|---|
 | `GET` | `/healthz` | Liveness: the process is up |
 | `GET` | `/readyz` | Readiness: dependencies reachable |
+| `GET` | `/v1/meta` | Public deployment facts the web apps need |
 
 ## passport
 

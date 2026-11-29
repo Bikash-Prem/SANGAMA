@@ -116,9 +116,14 @@ class OrdersMixin(ServiceBase):
             "labels": self.labels_for(s, v.design_class),  # type: ignore[attr-defined]
         }
         if v.state is S.SOURCING:
-            out["status_text"] = (f"firm {firm}, {v.qty - firm} still being sourced"
-                                  if v.last_refusal else "sourcing makers")
-            out["options"] = ["split delivery", "later date", "smaller order"] if v.last_refusal else []
+            if v.last_refusal and firm >= v.qty:
+                # Every piece can be made; it was the price that did not reach the makers' floors.
+                out["status_text"] = f"all {v.qty} pieces can be made; waiting for a price the makers accept"
+                out["options"] = []
+            else:
+                out["status_text"] = (f"firm {firm}, {v.qty - firm} still being sourced"
+                                      if v.last_refusal else "sourcing makers")
+                out["options"] = ["split delivery", "later date", "smaller order"] if v.last_refusal else []
         elif v.state is S.RE_PLANNING:
             out["status_text"] = (f"firm {firm}, {v.qty - firm} being re-sourced" if v.gap_qty()
                                   else "replacement makers are confirming")

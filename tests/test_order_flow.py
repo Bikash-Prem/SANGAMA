@@ -386,3 +386,13 @@ def test_maker_cannot_act_for_another(w):
         w.svc.maker_approve(maker("maker1"), oid, "maker2", idem_key="x")
     with pytest.raises(Forbidden):
         w.svc.my_mandates(maker("maker1"), "maker2")
+
+
+def test_price_refusal_is_not_described_as_a_sourcing_gap(w):
+    w.makers(5)
+    oid = w.order()
+    q = w.svc.quote(COORD, oid, 1_000, idem_key="q")
+    assert q["decision"] == "PRICE_TOO_LOW"
+    view = w.svc.buyer_view(BUYER, oid)
+    assert view["status_text"] == "all 300 pieces can be made; waiting for a price the makers accept"
+    assert view["options"] == [] and "200" not in view["status_text"]  # no floor leaks

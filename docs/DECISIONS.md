@@ -74,3 +74,11 @@ Format: Context, Decision, Consequences. Status is Accepted unless noted. Newest
 
 ## ADR-019: Craft passport proof levels and consent at read time
 **Decision.** A public, no-JavaScript page (about 3 KB), JSON and a QR SVG. Makers appear as "Maker N". A first name, story and voice clip appear only while she consents, checked on every request. Every claim carries a proof level: maker-stated, ledger-recorded, photo-checked (gate unflagged and coordinator PASS) or credential-verified (registry reference).
+
+## ADR-020: Design system and the web apps
+**Decision.** An npm workspace in `web/`: `packages/ds` (tokens, React + TypeScript + Tailwind v4 components, Storybook 10), `apps/portal` (buyer, coordinator, admin; role screens lazy-loaded) and `apps/maker` (PWA). The brand palette is fixed by the brief. Measured contrast decided usage: mint and orange are fills or markers only, and navy on orange is for large text only. Type is Baloo Tamma 2, which covers Kannada and Latin, in the portal; the maker app uses system Noto Sans Kannada, with no web fonts, to keep bandwidth down. The signature element is the capacity band, drawn like the lacquer bands of a lathe-turned Channapatna toy: one band per maker's signed share, and a hatched band for unsigned pieces, always repeated as text.
+**Maker app.** One action per screen, 72 px targets, a Listen button on every screen using the device's own speech engine, Kannada first. A service worker precaches the shell and hashed bundles (so it opens offline), serves the API network-first with a cache fallback, and queues check-ins in IndexedDB with their idempotency keys, replayed on `sync` or `online`. A missed-call number is always visible as the no-data fallback. First load is about 57 KB gzipped, and CI enforces a 150 KB budget (`web/scripts/size.mjs`).
+**Windows tooling note.** A lower-case drive letter in the working directory makes Vitest, Playwright and the bundler load two module copies. `web/scripts/run.mjs` normalises the drive letter, and both Vite configs dedupe React.
+
+## ADR-021: Demo server without a database
+**Decision.** `scripts/dev_server.py` runs the real API on in-memory SQLite, seeded with synthetic makers and mandates. Nothing is written to disk and nothing is provisioned, which honours ADR-003. Playwright and the demo use it. Real deployments use the operator's PostgreSQL.

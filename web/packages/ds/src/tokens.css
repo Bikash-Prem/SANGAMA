@@ -1,0 +1,82 @@
+/* SANGAMA design tokens.
+   Brand palette (fixed by the brief): rust #A13E26, cream #FFF4EF, mint #47FFAA, orange #F4702A, navy #2B2A7E.
+   Contrast (WCAG 2.1, checked in src/contrast.test.ts):
+     navy on cream 12.3:1, rust on cream 7.9:1, cream on rust 7.9:1, navy on mint 7.5:1, navy on orange 4.7:1.
+   Mint and orange fail as text on cream, so they are FILLS only, always with navy text. */
+
+@theme {
+  --color-rust: #a13e26;
+  --color-rust-deep: #7d2f1c;
+  --color-cream: #fff4ef;
+  --color-cream-deep: #f7e3d9;
+  --color-mint: #47ffaa;
+  --color-orange: #f4702a;
+  --color-navy: #2b2a7e;
+  --color-navy-soft: #4a4994;
+  --color-line: #2b2a7e26;
+
+  --font-display: "Baloo Tamma 2", "Noto Sans Kannada", system-ui, sans-serif;
+  --font-body: "Baloo Tamma 2", "Noto Sans Kannada", "Noto Sans", system-ui, sans-serif;
+
+  /* Type scale: 1.25 (major third) from 16px; maker views step up one level. */
+  --text-xs: 0.8rem;
+  --text-sm: 0.9rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.563rem;
+  --text-2xl: 1.953rem;
+  --text-3xl: 2.441rem;
+  --text-4xl: 3.052rem;
+
+  /* 4px base spacing; touch targets never below 48px (--size-touch). */
+  --spacing: 0.25rem;
+  --size-touch: 3rem;
+  --size-touch-maker: 4.5rem;
+
+  /* Radius follows hierarchy: small things round, containers barely. */
+  --radius-pill: 999px;
+  --radius-control: 0.75rem;
+  --radius-panel: 0.375rem;
+
+  --ease-turn: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --duration-quick: 140ms;
+  --duration-settle: 420ms;
+}
+
+:root {
+  color-scheme: light;
+  background: var(--color-cream);
+  color: var(--color-navy);
+  font-family: var(--font-body);
+  line-height: 1.55;
+  -webkit-text-size-adjust: 100%;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-navy);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

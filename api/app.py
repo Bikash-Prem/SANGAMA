@@ -117,6 +117,12 @@ def create_app(service: Sangama | None = None, cfg: Settings | None = None, redi
     for extra in _optional_routers():
         app.include_router(extra)
 
+    @app.get("/v1/meta", tags=["ops"], summary="Public deployment facts the web apps need")
+    def meta():
+        return {"version": API_VERSION, "env": cfg.env, "dev_sign_in": cfg.dev_header_auth,
+                "payments": "sandbox" if cfg.payments_provider == "sandbox" else "test-mode",
+                "synthetic_data": cfg.env in ("dev", "test")}
+
     @app.get("/healthz", tags=["ops"], summary="Liveness: the process is up")
     def healthz():
         return {"ok": True, "version": API_VERSION}

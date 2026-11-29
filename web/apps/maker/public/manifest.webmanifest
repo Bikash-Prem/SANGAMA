@@ -1,0 +1,10 @@
+{
+  "name": "ಸಂಗಮ - SANGAMA",
+  "short_name": "ಸಂಗಮ",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFF4EF",
+  "theme_color": "#A13E26",
+  "lang": "kn",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

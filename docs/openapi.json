@@ -4483,6 +4483,25 @@
         ]
       }
     },
+    "/v1/meta": {
+      "get": {
+        "operationId": "meta_v1_meta_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Public deployment facts the web apps need",
+        "tags": [
+          "ops"
+        ]
+      }
+    },
     "/v1/orders": {
       "get": {
         "operationId": "my_orders_v1_orders_get",
