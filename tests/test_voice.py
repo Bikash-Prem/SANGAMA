@@ -172,3 +172,23 @@ def test_generic_session_endpoint_and_duplicate_keypress(w):
     a = _signed_post(c, "/v1/voice/session", {"call_ref": "g1", "caller": PHONE, "digits": "2"}, "e2").json()
     dup = _signed_post(c, "/v1/voice/session", {"call_ref": "g1", "caller": PHONE, "digits": "2"}, "e2").json()
     assert a["state"] == "CONSENT" and dup == {"duplicate": True}
+
+
+def test_twiml_end_of_call_is_escaped(w, monkeypatch):
+    import xml.etree.ElementTree as ET
+
+    from voice.flow import Prompt
+
+    monkeypatch.setattr(VoiceFlow, "handle", lambda self, *a, **k: Prompt("Rattle & <b>toy</b> saved", "en", "none", end=True))
+    c = client(w)
+    r = c.post("/v1/voice/twilio", content=b"CallSid=CA1&From=%2B919845012345&Direction=outbound-api",
+               headers={"Content-Type": "application/x-www-form-urlencoded", "x-mock-signature": "ok"})
+    assert r.status_code == 200
+    root = ET.fromstring(r.content)  # parses: nothing injected into the TwiML
+    assert root.find("Say").text == "Rattle & <b>toy</b> saved" and root.find("Hangup") is not None
+
+
+def test_twilio_webhook_requires_valid_signature(w):
+    c = client(w)
+    r = c.post("/v1/voice/twilio", content=b"CallSid=CA1", headers={"Content-Type": "application/x-www-form-urlencoded"})
+    assert r.status_code == 403

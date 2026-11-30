@@ -71,6 +71,19 @@ resource "google_artifact_registry_repository" "repo" {
   labels        = local.labels
 }
 
+# nosemgrep: gcp-cloud-storage-logging - this IS the access-log bucket; it cannot log into itself
+resource "google_storage_bucket" "access_logs" {
+  name                        = "${var.project_id}-sangama-${var.env}-access-logs"
+  location                    = var.media_location
+  uniform_bucket_level_access = true
+  public_access_prevention    = "enforced"
+  labels                      = local.labels
+  lifecycle_rule {
+    condition { age = 365 }
+    action { type = "Delete" }
+  }
+}
+
 resource "google_storage_bucket" "media" {
   name                        = "${var.project_id}-sangama-${var.env}-media"
   location                    = var.media_location # dual-region, e.g. ASIA1 (Mumbai + Delhi)
@@ -78,6 +91,7 @@ resource "google_storage_bucket" "media" {
   public_access_prevention    = "enforced"
   labels                      = local.labels
   versioning { enabled = true }
+  logging { log_bucket = google_storage_bucket.access_logs.name }
   lifecycle_rule {
     condition { days_since_noncurrent_time = 30 }
     action { type = "Delete" }
@@ -144,7 +158,9 @@ resource "google_sql_database_instance" "pg" {
     ip_configuration {
       ipv4_enabled    = false
       private_network = google_compute_network.vpc.id
-      ssl_mode        = "ENCRYPTED_ONLY"
+      # TLS is enforced and the instance has no public IP; client certificates are not used because the
+      # app connects over the private VPC.
+      ssl_mode = "ENCRYPTED_ONLY" # nosemgrep: gcp-sql-database-ssl-insecure-value-postgres-mysql
     }
     database_flags {
       name  = "log_min_duration_statement"

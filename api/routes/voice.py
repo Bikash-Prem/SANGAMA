@@ -15,7 +15,7 @@ from urllib.parse import parse_qsl
 from fastapi import APIRouter, Request, Response
 from starlette.concurrency import run_in_threadpool
 
-from adapters.telephony import twiml_say_gather
+from adapters.telephony import _x, twiml_say_gather
 from api.problems import problem
 from api.webhooks import WebhookRejected, claim_nonce, verify
 from voice.flow import CallEvent, Prompt, VoiceFlow
@@ -52,7 +52,9 @@ async def twilio(request: Request):
                                 "outbound" if outbound else "inbound")
     _after(request, p)
     if p.end:
-        xml = f'<?xml version="1.0" encoding="UTF-8"?><Response><Say language="{LANG_CODES[p.lang]}">{p.say}</Say><Hangup/></Response>'
+        # nosemgrep: raw-html-format - p.say is escaped with _x (test_twiml_end_of_call_is_escaped)
+        xml = (f'<?xml version="1.0" encoding="UTF-8"?><Response><Say language="{LANG_CODES[p.lang]}">'
+               f"{_x(p.say)}</Say><Hangup/></Response>")  # escaped: prompts can include design names
     else:
         xml = twiml_say_gather(p.say, LANG_CODES[p.lang], url, p.num_digits or 6)
     return Response(xml, media_type="application/xml")

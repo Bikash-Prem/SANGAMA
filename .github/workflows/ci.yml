@@ -1,4 +1,5 @@
 name: ci
+# Third-party actions are pinned to commit SHAs (supply-chain hardening); the tag is in the comment.
 
 on:
   pull_request:
@@ -22,8 +23,8 @@ jobs:
     name: python (lint, types, tests, coverage gate)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
         with: { python-version: "${{ env.PYTHON_VERSION }}", cache: pip, cache-dependency-path: requirements-runtime.txt }
       - run: pip install -r requirements-runtime.txt && pip install --no-deps -e . && pip install pytest pytest-cov pytest-asyncio hypothesis respx fakeredis lupa ruff mypy bandit pip-audit
       - run: ruff check .
@@ -33,7 +34,7 @@ jobs:
         run: >
           pytest --cov=core --cov=services --cov=agents --cov=voice --cov=quality --cov=passport
           --cov-report=xml --cov-report=term --cov-fail-under=85
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
         with: { name: coverage, path: coverage.xml }
 
   postgres-integration:
@@ -51,8 +52,8 @@ jobs:
     env:
       TEST_DATABASE_URL: postgresql+psycopg://postgres:ci@localhost:5432/sangama_test
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
         with: { python-version: "${{ env.PYTHON_VERSION }}", cache: pip, cache-dependency-path: requirements-runtime.txt }
       - run: pip install -r requirements-runtime.txt && pip install --no-deps -e . && pip install pytest hypothesis
       - run: pytest tests/integration -v
@@ -61,8 +62,8 @@ jobs:
     name: security (SAST, dependencies)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
         with: { python-version: "${{ env.PYTHON_VERSION }}" }
       - run: pip install bandit pip-audit
       - run: bandit -q -r core services api adapters agents voice quality passport workers common db -x db/migrations
@@ -77,10 +78,10 @@ jobs:
     runs-on: ubuntu-latest
     defaults: { run: { working-directory: web } }
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4
         with: { node-version: "${{ env.NODE_VERSION }}", cache: npm, cache-dependency-path: web/package-lock.json }
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
         with: { python-version: "${{ env.PYTHON_VERSION }}" }
       - run: npm ci
       - run: npm audit --audit-level=high --omit=dev
@@ -94,7 +95,7 @@ jobs:
           python -m venv ../.venv && ../.venv/bin/pip install -r ../requirements-runtime.txt && ../.venv/bin/pip install --no-deps -e ..
           npx playwright install --with-deps chromium
           npx playwright test
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
         if: failure()
         with: { name: playwright-report, path: web/playwright-report }
 
@@ -104,16 +105,16 @@ jobs:
     runs-on: ubuntu-latest
     permissions: { contents: read, packages: write }
     steps:
-      - uses: actions/checkout@v4
-      - uses: docker/setup-buildx-action@v3
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f  # v3
       - name: build api
         run: docker build -t sangama-api:${{ github.sha }} .
       - name: build web
         run: docker build -f infra/docker/web.Dockerfile -t sangama-web:${{ github.sha }} .
       - name: trivy (fail on fixable HIGH/CRITICAL)
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@915b19bbe73b92a6cf82a1bc12b087c9a19a5fe2  # 0.28.0
         with: { image-ref: "sangama-api:${{ github.sha }}", severity: "HIGH,CRITICAL", ignore-unfixed: true, exit-code: "1" }
-      - uses: aquasecurity/trivy-action@0.28.0
+      - uses: aquasecurity/trivy-action@915b19bbe73b92a6cf82a1bc12b087c9a19a5fe2  # 0.28.0
         with: { image-ref: "sangama-web:${{ github.sha }}", severity: "HIGH,CRITICAL", ignore-unfixed: true, exit-code: "1" }
       - name: helm lint + kubeconform
         run: |
@@ -142,9 +143,9 @@ jobs:
     runs-on: ubuntu-latest
     permissions: { contents: read, id-token: write }
     steps:
-      - uses: google-github-actions/auth@v2
+      - uses: google-github-actions/auth@c200f3691d83b41bf9bbd8638997a462592937ed  # v2
         with: { workload_identity_provider: "${{ vars.GCP_WIF_PROVIDER }}", service_account: "${{ vars.GCP_DEPLOY_SA }}" }
-      - uses: google-github-actions/setup-gcloud@v2
+      - uses: google-github-actions/setup-gcloud@e427ad8a34f8676edf47cf7d7925499adf3eb74f  # v2
       - run: |
           gcloud run deploy sangama-api --project "${{ vars.GCP_PROJECT }}" --region asia-south1 \
             --image "asia-south1-docker.pkg.dev/${{ vars.GCP_PROJECT }}/sangama/api:${{ github.sha }}" \
