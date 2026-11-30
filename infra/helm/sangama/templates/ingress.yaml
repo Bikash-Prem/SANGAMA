@@ -1,0 +1,41 @@
+# TLS and HTTP/2 terminate at the ingress. /v1 and /p go to the API; everything else to nginx.
+{{- define "sangama.ingressRules" -}}
+- host: {{ .host }}
+  http:
+    paths:
+      - { path: /v1, pathType: Prefix, backend: { service: { name: {{ .api }}, port: { number: 8000 } } } }
+      - { path: /p, pathType: Prefix, backend: { service: { name: {{ .api }}, port: { number: 8000 } } } }
+      - { path: /, pathType: Prefix, backend: { service: { name: sangama-web, port: { number: {{ .webPort }} } } } }
+{{- end }}
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: sangama
+  labels: {{- include "sangama.labels" . | nindent 4 }}
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"   # SSE streams
+    nginx.ingress.kubernetes.io/proxy-buffering: "off"
+    nginx.ingress.kubernetes.io/proxy-body-size: 8m
+spec:
+  ingressClassName: nginx
+  tls: [{ hosts: [{{ .Values.host | quote }}, {{ printf "m.%s" .Values.host | quote }}], secretName: {{ .Values.tlsSecretName }} }]
+  rules:
+    {{- include "sangama.ingressRules" (dict "host" .Values.host "api" "sangama-api-stable" "webPort" 8080) | nindent 4 }}
+    {{- include "sangama.ingressRules" (dict "host" (printf "m.%s" .Values.host) "api" "sangama-api-stable" "webPort" 8081) | nindent 4 }}
+{{- if .Values.canary.enabled }}
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: sangama-canary
+  annotations:
+    nginx.ingress.kubernetes.io/canary: "true"
+    nginx.ingress.kubernetes.io/canary-weight: {{ .Values.canary.weight | quote }}
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: {{ .Values.host }}
+      http:
+        paths:
+          - { path: /v1, pathType: Prefix, backend: { service: { name: sangama-api-canary, port: { number: 8000 } } } }
+{{- end }}

@@ -1,0 +1,5 @@
+== sangama-api:local (HIGH,CRITICAL, fixable only)
+Total: 0 (HIGH: 0, CRITICAL: 0)
+== sangama-web:local (HIGH,CRITICAL, fixable only)
+Total: 0 (HIGH: 0, CRITICAL: 0)
+scanned 2026-11-30T00:06Z with aquasec/trivy:0.58.1

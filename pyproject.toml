@@ -22,6 +22,17 @@ dev = [
     "fakeredis>=2.24", "locust>=2.31", "ruff>=0.6", "mypy>=1.11", "bandit>=1.7", "pip-audit>=2.7",
 ]
 
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["core*", "services*", "api*", "adapters*", "agents*", "voice*", "quality*", "passport*", "workers*",
+           "common*", "db*"]
+
+[tool.setuptools.package-data]
+db = ["migrations/*.py", "migrations/*.mako", "migrations/versions/*.py"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]

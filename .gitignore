@@ -17,7 +17,7 @@ storybook-static/
 !.env.example
 *.pem
 *.key
-terraform/.terraform/
+**/.terraform/
 *.tfstate*
 reports/tmp/
 playwright-report/

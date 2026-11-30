@@ -69,9 +69,10 @@ def main() -> None:  # pragma: no cover - process entrypoint
     ap = argparse.ArgumentParser()
     ap.add_argument("--port", type=int, default=8000)
     ap.add_argument("--makers", type=int, default=4)
+    ap.add_argument("--host", default=os.environ.get("HOST", "127.0.0.1"))
     a = ap.parse_args()
     print(f"SANGAMA dev server: SYNTHETIC data, in-memory DB (nothing written to disk), {a.makers} makers signed")
-    uvicorn.run(build(a.makers), host="127.0.0.1", port=a.port, log_level="warning")
+    uvicorn.run(build(a.makers), host=a.host, port=a.port, log_level="warning")
 
 
 if __name__ == "__main__":  # pragma: no cover

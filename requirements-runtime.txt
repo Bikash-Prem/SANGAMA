@@ -1,0 +1,24 @@
+# Runtime pins for containers (generated from requirements.lock; no dev or Windows-only packages)
+numpy==2.4.6
+scipy==1.17.1
+fastapi==0.165.0
+uvicorn[standard]==0.55.0
+pydantic==2.14.4
+httpx==0.29.0
+SQLAlchemy==2.1.9
+alembic==1.20.1
+psycopg[binary]==3.3.9
+redis==5.3.1
+arq==0.28.0
+cryptography==50.0.2
+PyJWT==2.15.1
+python-dotenv==1.2.4
+langgraph==1.2.24
+anthropic==2.14.0
+opencv-python-headless==5.1.0.95
+segno==1.6.6
+prometheus-client==0.26.0
+opentelemetry-sdk==1.45.2
+opentelemetry-instrumentation-fastapi==0.66b2
+opentelemetry-exporter-otlp-proto-http==1.45.2
+brotli-asgi==1.7.0
