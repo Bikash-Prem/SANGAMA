@@ -21,11 +21,11 @@ CIRCUIT_OPEN = Gauge("sangama_circuit_open", "1 if an adapter circuit is open", 
 SSE_SUBSCRIBERS = Gauge("sangama_sse_subscribers", "Open SSE streams", registry=REGISTRY)
 
 
-def observe_request(request, status: int, seconds: float) -> None:
-    route = request.scope.get("route")
-    template = getattr(route, "path", "unmatched")
-    HTTP_REQUESTS.labels(request.method, template, str(status)).inc()
-    HTTP_LATENCY.labels(request.method, template).observe(seconds)
+def observe_scope(scope, status: int, seconds: float) -> None:
+    """Label by the matched route template (bounded cardinality), never by the raw path."""
+    template = getattr(scope.get("route"), "path", "unmatched")
+    HTTP_REQUESTS.labels(scope["method"], template, str(status)).inc()
+    HTTP_LATENCY.labels(scope["method"], template).observe(seconds)
 
 
 def render() -> bytes:

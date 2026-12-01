@@ -400,6 +400,9 @@ def upgrade() -> None:
 
     # ### end Alembic commands ###
 
+    # Seed the single chain-head row so concurrent first appends lock it instead of racing to insert it.
+    op.execute("INSERT INTO chain_head (id, seq, hash) VALUES (1, 0, '" + "0" * 64 + "')")
+
     # PostgreSQL: make the audit log append-only in the database itself, not only in the ORM.
     if op.get_bind().dialect.name == "postgresql":
         op.execute("""

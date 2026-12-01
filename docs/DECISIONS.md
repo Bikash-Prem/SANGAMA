@@ -99,3 +99,11 @@ Format: Context, Decision, Consequences. Status is Accepted unless noted. Newest
 - **Kubernetes alternative:** a Helm chart for GKE, with ingress-nginx canary routing.
 - **Releases:** canary releases, plus expand-and-contract migrations, so an app rollback never needs a database rollback.
 - **CI:** GitHub Actions, gating on lint, types, the OpenAPI drift check, tests with an 85% domain coverage gate, SAST and dependency audits, web lint, unit, a11y, the size budget and e2e, Trivy image scans, Helm and kubeconform, `terraform validate`, and a per-PR Cloud Run preview revision with no traffic. CI alone uses a throwaway Postgres service container for the integration suite; developer machines never get one.
+
+## ADR-024: Verification strategy
+**Decision.**
+- **Property tests** (Hypothesis) on the guard and allocator: approval implies every invariant; the refusal reason matches reality; results are deterministic; adding capacity never hurts; forged or inflated mandates change nothing; the floor budget never errs toward the buyer.
+- **Calibration** (`sim/calibration.py`): the as-built Beta(1,1) prior is measurably underconfident with short histories. An empirical-Bayes prior fixes the mean. An unmodelled common shock makes the model overconfident. These findings are encoded as tests. Switching the prior is an open decision for the pilot, once real histories exist; `core/` is unchanged (ADR-002).
+- **Chaos tests:** a worker killed between side effect and ack, telephony down (circuit plus dead letters), WhatsApp down (SMS fallback), slow database (timeout, then an idempotent retry), Redis down (rate limiter fails open), LLM down (human path unaffected), racing retries, and concurrent writers.
+- **Load tests:** Locust, with the honest single-process caveat in `reports/load.md`.
+- **Middleware:** written as pure ASGI after the load test showed `BaseHTTPMiddleware` overhead.

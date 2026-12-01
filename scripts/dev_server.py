@@ -22,7 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 os.environ.setdefault("SANGAMA_NO_DEFAULT_APP", "1")
 
 
-def build(makers: int = 4):
+def build(makers: int = 4, rate_limit: int = 100_000):
     import uvicorn  # noqa: F401  (import check)
 
     from adapters.registry import build_adapters
@@ -41,7 +41,7 @@ def build(makers: int = 4):
                                     "payments": b"dev-webhook-payments"},
                    cors_origins=("http://localhost:5173", "http://localhost:5174", "http://localhost:4173",
                                  "http://localhost:4174"),
-                   rate_limit_per_min=100_000, public_base_url="http://localhost:8000")
+                   rate_limit_per_min=rate_limit, public_base_url="http://localhost:8000")
     crypto.configure(cfg.field_key, cfg.pii_pepper)
     ad = build_adapters(cfg)
     clock = FakeClock(datetime.now(timezone.utc).replace(microsecond=0))
@@ -70,9 +70,10 @@ def main() -> None:  # pragma: no cover - process entrypoint
     ap.add_argument("--port", type=int, default=8000)
     ap.add_argument("--makers", type=int, default=4)
     ap.add_argument("--host", default=os.environ.get("HOST", "127.0.0.1"))
+    ap.add_argument("--rate-limit", type=int, default=100_000, help="requests/min per IP and per user")
     a = ap.parse_args()
     print(f"SANGAMA dev server: SYNTHETIC data, in-memory DB (nothing written to disk), {a.makers} makers signed")
-    uvicorn.run(build(a.makers), host=a.host, port=a.port, log_level="warning")
+    uvicorn.run(build(a.makers, a.rate_limit), host=a.host, port=a.port, log_level="warning")
 
 
 if __name__ == "__main__":  # pragma: no cover

@@ -10,9 +10,11 @@ tests: it lives in process memory, writes no file, and vanishes with the test.
 
 from __future__ import annotations
 
+import threading
+
 from sqlalchemy import create_engine, event
 from sqlalchemy.engine import Engine
-from sqlalchemy.orm import sessionmaker
+from sqlalchemy.orm import Session, sessionmaker
 from sqlalchemy.pool import StaticPool
 
 from common.config import ConfigError, settings
@@ -44,8 +46,38 @@ def make_engine(url: str | None = None) -> Engine:
                          connect_args={"options": "-c statement_timeout=5000 -c lock_timeout=3000"})
 
 
+class SerializedSession(Session):
+    """In-memory SQLite shares ONE connection across threads (StaticPool), so concurrent
+    sessions would interleave transactions on it (found by the load test: duplicate audit
+    seq and cross-request rollbacks). SQLite allows one writer anyway, so each session holds
+    a process-wide re-entrant lock from creation to close. PostgreSQL never uses this."""
+
+    _lock = threading.RLock()
+
+    def __init__(self, *a, **kw):
+        SerializedSession._lock.acquire()
+        self._holding = True
+        try:
+            super().__init__(*a, **kw)
+        except Exception:
+            self._release()
+            raise
+
+    def _release(self) -> None:
+        if getattr(self, "_holding", False):
+            self._holding = False
+            SerializedSession._lock.release()
+
+    def close(self) -> None:
+        try:
+            super().close()
+        finally:
+            self._release()
+
+
 def make_sessionmaker(url: str | None = None) -> sessionmaker:
     engine = make_engine(url)
     if engine.dialect.name == "sqlite":  # only in-memory SQLite is accepted (see make_engine)
         Base.metadata.create_all(engine)  # throwaway in-memory schema for unit tests only
+        return sessionmaker(bind=engine, expire_on_commit=False, class_=SerializedSession)
     return sessionmaker(bind=engine, expire_on_commit=False)

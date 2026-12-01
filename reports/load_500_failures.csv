@@ -1,0 +1,4 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+GET,GET /v1/board,"ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None)",1,2026-12-01T11:58:39Z,2026-12-01T11:58:39Z
+POST,POST /v1/orders/{id}/quote (guard),HTTPError('409 Client Error: Conflict for url: POST /v1/orders/{id}/quote (guard)'),1,2026-12-01T11:57:28Z,2026-12-01T11:57:28Z
+GET,GET /v1/board,RemoteDisconnected('Remote end closed connection without response'),2,2026-12-01T11:57:51Z,2026-12-01T11:58:01Z

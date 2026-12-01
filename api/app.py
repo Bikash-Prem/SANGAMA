@@ -93,14 +93,14 @@ def create_app(service: Sangama | None = None, cfg: Settings | None = None, redi
     limiter = (RedisRateLimiter(redis_client, cfg.rate_limit_per_min) if redis_client is not None
                else MemoryRateLimiter(cfg.rate_limit_per_min))
 
-    def principal(request: Request) -> str | None:
-        auth = request.headers.get("authorization", "")
+    def principal(headers) -> str | None:
+        auth = headers.get("authorization", "")
         if auth.lower().startswith("bearer "):
             try:
                 return svc.actor_from_token(auth[7:].strip()).actor_id
             except Exception:  # noqa: BLE001 - invalid tokens are rejected later with 401
                 return None
-        return request.headers.get("x-actor-id") if cfg.dev_header_auth else None
+        return headers.get("x-actor-id") if cfg.dev_header_auth else None
 
     # Order matters: outermost first.
     from brotli_asgi import BrotliMiddleware

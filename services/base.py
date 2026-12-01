@@ -22,6 +22,7 @@ from datetime import datetime, timedelta
 from typing import Any
 
 from sqlalchemy import func, select, text
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, sessionmaker
 
 from adapters.payments import PaymentPort
@@ -127,7 +128,20 @@ class ServiceBase:
                 result = fn(s)
                 if full is not None:
                     s.add(IdempotencyRecord(key=full, request_hash=rh, response=result, created_at=self.clock.now()))
+                    s.flush()  # a concurrent execution of the same key fails HERE, before commit
                 return result
+        except IntegrityError:
+            # Two executions of one idempotency key raced (client retry while the first was still
+            # running). This one was rolled back; answer with the winner's stored result.
+            if idem_key is None:
+                raise
+            with self.tx() as s:
+                rec = s.get(IdempotencyRecord, f"{scope}:{actor.label}:{idem_key}"[:240])
+            if rec is None:
+                raise
+            if rec.request_hash != request_hash(request):
+                raise Conflict("idempotency key reused with a different request") from None
+            return {**rec.response, "idempotent_replay": True}
         except IllegalTransition as exc:
             order_id = request.get("order_id", "?")
             with self.tx() as s:
