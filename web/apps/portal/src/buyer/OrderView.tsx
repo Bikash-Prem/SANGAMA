@@ -219,7 +219,7 @@ export function OrderView() {
                       On-time estimate not shown yet
                     </p>
                     <p className="m-0 mt-1 text-navy-soft">
-                      These makers have {q.history_deliveries} past deliveries on SANGAMA, too few for an honest estimate. It appears after
+                      These makers have {q.history_deliveries} past {q.history_deliveries === 1 ? "delivery" : "deliveries"} on SANGAMA, too few for an honest estimate. It appears after
                       a few completed orders.
                     </p>
                   </div>
