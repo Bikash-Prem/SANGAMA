@@ -10,7 +10,7 @@ const fill: Record<OrderState, string> = {
   APPROVED: "bg-mint",
   IN_PRODUCTION: "bg-mint",
   QUALITY_CHECK: "bg-cream-deep ring-2 ring-inset ring-rust",
-  SETTLED: "bg-navy text-cream",
+  SETTLED: "bg-navy !text-cream",
   LAPSED: "bg-cream-deep line-through",
   RE_PLANNING:
     "bg-cream-deep before:mr-2 before:inline-block before:h-3 before:w-3 before:rounded-full before:bg-orange before:content-['']",

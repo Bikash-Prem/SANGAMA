@@ -127,6 +127,11 @@ def board(state: str | None = Query(None, max_length=16), cursor: str | None = Q
     return s.board(a, state, cursor, limit)
 
 
+@router.get("/board/summary", summary="Coordinator dashboard KPIs")
+def board_summary(a: Actor = Depends(actor), s: Sangama = Depends(svc)):
+    return s.board_summary(a)
+
+
 @router.get("/board/{order_id}")
 def board_detail(order_id: str, a: Actor = Depends(actor), s: Sangama = Depends(svc)):
     return s.order_detail(a, order_id)

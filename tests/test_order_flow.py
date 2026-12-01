@@ -396,3 +396,27 @@ def test_price_refusal_is_not_described_as_a_sourcing_gap(w):
     view = w.svc.buyer_view(BUYER, oid)
     assert view["status_text"] == "all 300 pieces can be made; waiting for a price the makers accept"
     assert view["options"] == [] and "200" not in view["status_text"]  # no floor leaks
+
+
+def test_buyer_timeline_and_progress_are_safe_and_useful(w):
+    import json as _json
+
+    w.makers(5, floor=31_337)
+    oid = w.order()
+    w.quoted_and_approved(oid, price=300 * 31_337 * 11 // 10 + 1000)
+    w.svc.start_production(COORD, oid, idem_key="sp")
+    w.svc.checkin(maker("maker1"), oid, "maker1", {"turning": 60, "lacquering": 30}, idem_key="ci")
+    v = w.svc.buyer_view(BUYER, oid)
+    texts = [t["text"] for t in v["timeline"]]
+    assert texts[0] == "Request received" and "Production started" in texts
+    assert v["progress"]["stages"][0] == {"stage": "turning", "done": 60, "of": 300}
+    blob = _json.dumps(v)
+    assert "maker1" not in blob and "31337" not in blob and "mnd_" not in blob
+
+
+def test_board_summary_counts(w):
+    w.makers(4)
+    a = w.order()
+    w.svc.quote(COORD, a, PRICE_300, idem_key="q")  # SHORT: 240/300
+    s = w.svc.board_summary(COORD)
+    assert s["open_orders"] == 1 and s["pieces_to_source"] == 60 and s["by_state"] == {"SOURCING": 1}

@@ -16,7 +16,7 @@
   --color-line: #2b2a7e26;
 
   --font-display: "Baloo Tamma 2", "Noto Sans Kannada", system-ui, sans-serif;
-  --font-body: "Baloo Tamma 2", "Noto Sans Kannada", "Noto Sans", system-ui, sans-serif;
+  --font-body: "Noto Sans", "Noto Sans Kannada", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   /* Type scale: 1.25 (major third) from 16px; maker views step up one level. */
   --text-xs: 0.8rem;

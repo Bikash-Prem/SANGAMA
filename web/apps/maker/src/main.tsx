@@ -2,6 +2,8 @@ import "./styles.css";
 
 import {
   Button,
+  Icon,
+  type IconName,
   ErrorState,
   I18nProvider,
   LanguageToggle,
@@ -38,46 +40,76 @@ function Frame({ title, say, children, onBack }: { title: string; say: string; c
       .catch(() => setN(0));
   }, [title]);
   return (
-    <div className="mx-auto flex min-h-screen max-w-md flex-col">
+    <div className="mx-auto flex min-h-screen max-w-md flex-col bg-cream">
       <OfflineBanner message={t("offline")} queued={n} />
-      <header className="flex items-center gap-3 bg-rust px-4 py-3 text-cream">
+      <header className="flex items-center gap-3 bg-rust px-4 pt-5 pb-6 text-cream">
         {onBack ? (
           <button
             type="button"
             onClick={onBack}
             aria-label={t("back")}
-            className="min-h-[var(--size-touch)] min-w-[var(--size-touch)] text-3xl"
+            className="flex min-h-[var(--size-touch)] min-w-[var(--size-touch)] items-center justify-center rounded-full bg-white/15"
           >
-            ‹
+            <Icon name="back" size={26} />
           </button>
-        ) : null}
-        <h1 className="flex-1 text-2xl font-bold">{title}</h1>
+        ) : (
+          <span aria-hidden="true" className="flex h-12 w-12 items-center justify-center rounded-full bg-white/15">
+            <Icon name="hand" size={26} />
+          </span>
+        )}
+        <h1 className="flex-1 font-display text-2xl leading-tight font-bold">{title}</h1>
         <SpeakButton text={say} lang={lang} label={t("listen")} />
       </header>
-      <main className="flex flex-1 flex-col gap-5 p-4">{children}</main>
-      <footer className="flex items-center justify-between gap-3 p-4">
-        <LanguageToggle lang={lang} onChange={setLang} labels={{ kn: "ಕನ್ನಡ", en: "English", group: "Language" }} />
-        <a href={`tel:${IVR_NUMBER.replace(/\D/g, "")}`} className="text-sm text-navy">
-          {t("nodata")} {IVR_NUMBER}
+      <main className="-mt-3 flex flex-1 flex-col gap-4 rounded-t-2xl bg-cream p-4">{children}</main>
+      <footer className="flex flex-col gap-3 p-4">
+        <a
+          href={`tel:${IVR_NUMBER.replace(/D/g, "")}`}
+          className="flex items-center gap-3 rounded-[var(--radius-control)] border-2 border-navy/20 bg-white px-4 py-3 text-navy no-underline"
+        >
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-navy text-cream">
+            <Icon name="phone" />
+          </span>
+          <span className="text-base leading-snug">
+            {t("nodata")} <strong className="whitespace-nowrap">{IVR_NUMBER}</strong>
+          </span>
         </a>
+        <LanguageToggle lang={lang} onChange={setLang} labels={{ kn: "ಕನ್ನಡ", en: "English", group: "Language" }} />
       </footer>
     </div>
   );
 }
 
-const Tile = ({ icon, label, note, onClick }: { icon: string; label: string; note?: string; onClick: () => void }) => (
+const Tile = ({
+  icon,
+  label,
+  note,
+  onClick,
+  tone = "plain",
+}: {
+  icon: IconName;
+  label: string;
+  note?: string;
+  onClick: () => void;
+  tone?: "plain" | "attention";
+}) => (
   <button
     type="button"
     onClick={onClick}
-    className="flex min-h-28 items-center gap-4 rounded-[var(--radius-control)] bg-white px-5 text-left ring-2 ring-inset ring-navy/20 active:bg-cream-deep"
+    className="flex min-h-28 items-center gap-4 rounded-2xl border-2 border-navy/15 bg-white px-4 text-left active:bg-cream-deep"
   >
-    <span aria-hidden="true" className="text-5xl">
-      {icon}
+    <span
+      aria-hidden="true"
+      className={`flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl ${tone === "attention" ? "bg-rust text-cream" : "bg-cream-deep text-navy"}`}
+    >
+      <Icon name={icon} size={34} />
     </span>
-    <span className="flex flex-col">
-      <span className="text-2xl font-bold">{label}</span>
-      {note ? <span className="text-lg">{note}</span> : null}
+    <span className="flex min-w-0 flex-1 flex-col">
+      <span className="font-display text-xl leading-snug font-bold break-words">{label}</span>
+      {note ? (
+        <span className="mt-1 inline-flex self-start rounded-full bg-orange px-3 py-0.5 text-base font-semibold text-navy">{note}</span>
+      ) : null}
     </span>
+    <Icon name="arrow" size={22} className="shrink-0 text-navy-soft" />
   </button>
 );
 
@@ -86,13 +118,14 @@ function Home({ go, pending }: { go: (s: Screen) => void; pending: number }) {
   return (
     <Frame title={t("home.title")} say={t("home.say", { n: pending })}>
       <Tile
-        icon="🪵"
+        icon="work"
+        tone={pending ? "attention" : "plain"}
         label={t("home.work")}
         note={pending ? t("home.waiting", { n: pending }) : undefined}
         onClick={() => go({ name: "work" })}
       />
-      <Tile icon="✋" label={t("home.progress")} onClick={() => go({ name: "progress" })} />
-      <Tile icon="⚖️" label={t("home.market")} onClick={() => go({ name: "market" })} />
+      <Tile icon="layers" label={t("home.progress")} onClick={() => go({ name: "progress" })} />
+      <Tile icon="scale" label={t("home.market")} onClick={() => go({ name: "market" })} />
     </Frame>
   );
 }

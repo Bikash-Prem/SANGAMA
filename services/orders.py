@@ -114,6 +114,9 @@ class OrdersMixin(ServiceBase):
             "firm_qty": firm, "sourcing_qty": max(0, v.qty - firm),
             "parent_id": v.parent_id, "children": v.children, "version": v.version,
             "labels": self.labels_for(s, v.design_class),  # type: ignore[attr-defined]
+            "design_name": self.design_name(s, v.design_class),
+            "progress": self._progress(s, v),
+            "timeline": self._timeline(s, v),
         }
         if v.state is S.SOURCING:
             if v.last_refusal and firm >= v.qty:
@@ -128,15 +131,63 @@ class OrdersMixin(ServiceBase):
             out["status_text"] = (f"firm {firm}, {v.qty - firm} being re-sourced" if v.gap_qty()
                                   else "replacement makers are confirming")
         else:
-            out["status_text"] = v.state.value.replace("_", " ").lower()
+            out["status_text"] = {
+                "REQUESTED": "request received", "QUOTED": "quote ready",
+                "APPROVED": "approved; production starting", "IN_PRODUCTION": "in production",
+                "QUALITY_CHECK": "quality check", "SETTLED": "delivered", "LAPSED": "lapsed",
+            }.get(v.state.value, v.state.value.replace("_", " ").lower())
         if v.price_paise is not None:
             p = s.get(OrderProjection, v.order_id)
             out["quote"] = {
                 "price_paise": v.price_paise, "qty": v.qty,
                 "p_on_time": v.p_on_time, "p_on_time_note": P_ON_TIME_NOTE,
                 "maker_count": len(v.active_makers()), "buyer_accepted": v.buyer_accepted,
+                # Past deliveries behind the estimate; the UI withholds the number when this is thin.
+                "history_deliveries": sum(h.on_time + h.late for m, h in self.histories(s).items()
+                                          if m in set(v.active_makers())),
                 "expires_at": p.quote_expires_at.isoformat() if p and p.quote_expires_at and v.state is S.QUOTED else None,
             }
+        return out
+
+    def design_name(self, s: Session, design_class: str) -> str:
+        d = self.design(s, design_class)
+        return d.name if d else design_class.replace("-", " ").capitalize()
+
+    def _progress(self, s: Session, v: OrderView) -> dict:
+        """Aggregate production progress per stage (no maker identities)."""
+        stages = [n for n, _ in self.stages(s, v.design_class)]
+        active = set(v.active_makers())
+        done = {st: sum(min(d.get(st, 0), v.qty_by_maker().get(m, 0)) for m, d in v.stages_done.items() if m in active)
+                for st in stages}
+        return {"stages": [{"stage": st, "done": done[st], "of": v.qty} for st in stages],
+                "finished": done[stages[-1]] if stages else 0}
+
+    BUYER_TIMELINE = {
+        "ORDER_REQUESTED": "Request received",
+        "QUOTE_REFUSED": "Not enough signed capacity yet for this request",
+        "QUOTED": "Quote ready for you",
+        "BUYER_ACCEPTED": "You accepted the quote",
+        "APPROVED": "Every maker approved their share; payment authorised",
+        "PRODUCTION_STARTED": "Production started",
+        "WITHDRAWN": "A maker stepped back; their share is being re-sourced",
+        "LOT_REPLACED": "A lot is being remade by another maker",
+        "REPLAN_PROPOSED": "Replacement maker found",
+        "RESUMED": "Plan complete again",
+        "QC_STARTED": "Quality check started",
+        "SETTLED": "Delivered and settled",
+        "LAPSED": "Request lapsed",
+        "ORDER_REVISED": "You changed the request",
+        "ORDER_SPLIT": "Split into a firm delivery and a follow-up order",
+    }
+
+    def _timeline(self, s: Session, v: OrderView) -> list[dict]:
+        out = []
+        for e in eventstore.read_stream(s, order_stream(v.order_id)):
+            text = self.BUYER_TIMELINE.get(e.type)
+            if e.type == "QUOTE_REFUSED" and e.data.get("decision") == "PRICE_TOO_LOW":
+                text = "Price was below what the makers accept"
+            if text:
+                out.append({"at": e.at, "event": e.type, "text": text})
         return out
 
     def accept_quote(self, actor: Actor, order_id: str, idem_key: str | None = None) -> dict:
@@ -273,10 +324,46 @@ class OrdersMixin(ServiceBase):
             return {**self.board_dict(v), "events": [
                 {"seq": e.seq, "type": e.type, "actor": e.actor, "at": e.at, "hash": e.hash[:16]} for e in events]}
 
+    def _design_name_cached(self, design_class: str) -> str:
+        cache = self.__dict__.setdefault("_design_names", {})
+        if design_class not in cache:
+            with self.tx() as s:
+                cache[design_class] = self.design_name(s, design_class)
+        return cache[design_class]
+
+    def board_summary(self, actor: Actor) -> dict:
+        """Coordinator KPIs for the dashboard."""
+        require(actor, "order.read_board")
+        from db.models import QualityCheckRecord
+
+        with self.tx() as s:
+            q = select(OrderProjection)
+            if actor.role is Role.COORDINATOR and actor.cluster:
+                q = q.where(OrderProjection.cluster == actor.cluster)
+            rows = list(s.execute(q).scalars())
+            by_state: dict[str, int] = {}
+            for r in rows:
+                by_state[r.state] = by_state.get(r.state, 0) + 1
+            open_rows = [r for r in rows if r.state in ("SOURCING", "RE_PLANNING")]
+            gap = sum(max(0, r.qty - r.firm_qty) for r in open_rows)
+            missed = 0
+            awaiting_makers = 0
+            for r in rows:
+                if r.state in ("IN_PRODUCTION", "QUOTED", "RE_PLANNING"):
+                    v = self.order(s, r.order_id)
+                    missed += sum(len(x) for x in v.missed.values())
+                    awaiting_makers += sum(1 for l in v.active_lines() if not l.approved)
+            qc_queue = len(s.execute(select(QualityCheckRecord).where(
+                QualityCheckRecord.status.in_(("PENDING_REVIEW", "QUEUED")))).scalars().all())
+            return {"by_state": by_state, "open_orders": len(open_rows), "pieces_to_source": gap,
+                    "missed_checkins": missed, "maker_approvals_pending": awaiting_makers,
+                    "quality_queue": qc_queue, "total_orders": len(rows)}
+
     def board_dict(self, v: OrderView) -> dict:
         """Coordinator view: makers and quantities, no floors, no per-maker pay."""
         return {
             "order_id": v.order_id, "state": v.state.value, "design_class": v.design_class, "qty": v.qty,
+            "design_name": self._design_name_cached(v.design_class), "price_paise": v.price_paise,
             "deadline": v.deadline.isoformat() if v.deadline else None, "version": v.version,
             "firm_qty": v.active_qty() if v.lines else v.firm_qty,
             "gap_qty": v.gap_qty() if v.lines else v.qty - v.firm_qty,

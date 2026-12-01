@@ -82,6 +82,7 @@ class CatalogMixin(ServiceBase):
             d = s.get(DesignRecord, design_class) or DesignRecord(design_class=design_class)
             d.craft_id, d.cluster_id, d.name, d.attributes = craft_id, cluster_id, name, attributes
             s.merge(d)
+            self.__dict__.get("_design_names", {}).pop(design_class, None)
             return {"design_class": design_class}
 
     def add_credential(self, actor: Actor, subject_type: str, subject_id: str, kind: str, registry_ref: str) -> dict:

@@ -10,3 +10,7 @@ export * from "./components/Status";
 export * from "./components/States";
 export * from "./components/Stepper";
 export * from "./api";
+export * from "./components/Icon";
+export * from "./components/Layout";
+export * from "./components/Lifecycle";
+export * from "./components/Toast";

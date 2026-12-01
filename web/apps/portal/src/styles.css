@@ -25,3 +25,22 @@
     text-underline-offset: 3px;
   }
 }
+
+/* Landing hero: each maker's band turns in once, in order (the one orchestrated motion). */
+.hero-band {
+  transform-origin: left center;
+  animation: band-in 700ms var(--ease-turn) both;
+}
+@keyframes band-in {
+  from {
+    transform: scaleX(0);
+    opacity: 0.4;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+html {
+  scroll-behavior: smooth;
+}

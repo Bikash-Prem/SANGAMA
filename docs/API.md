@@ -78,6 +78,7 @@ Signed Capacity Mandates for artisan clusters. Every offer passes a deterministi
 | Method | Path | Summary |
 |---|---|---|
 | `GET` | `/v1/board` | Board |
+| `GET` | `/v1/board/summary` | Coordinator dashboard KPIs |
 | `GET` | `/v1/board/{order_id}` | Board Detail |
 | `POST` | `/v1/orders` | Request Order |
 | `GET` | `/v1/orders` | My Orders |
