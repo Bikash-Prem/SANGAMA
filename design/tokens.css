@@ -1,0 +1,367 @@
+/* =========================================================================
+   SANGAMA design tokens. Owner: Design Director. Source: design/brief.md.
+   Usage: in the app's main CSS, after `@import "tailwindcss";`, add
+   `@import "../../design/tokens.css";` (path relative to that file).
+   Plain CSS + Tailwind v4 `@theme`. No plugins. Rationale and contrast
+   table: design/tokens.md. Component rules: design/components.md.
+   Brief values (do not change): bg, surface, ink, brand, accent, data,
+   live, warn, danger, dark bg/surface/ink, type scale, spacing, radius,
+   easing, focus ring, targets.
+   ========================================================================= */
+
+@theme static {
+  /* ---- Colour: base (light) ------------------------------------------- */
+  --color-bg: #FFF4EF;              /* cream paper (brief) */
+  --color-surface: #FFFFFF;         /* cards, inputs (brief) */
+  --color-surface-sunken: #FBEDE6;  /* wells, table stripes, skeleton base */
+  --color-surface-raised: #FFFFFF;  /* popovers, drawer (shadow carries lift) */
+  --color-ink: #1E1B2E;             /* body text (brief) 15.53:1 on bg */
+  --color-ink-muted: #5F5668;       /* secondary text 6.44:1 bg, 6.96:1 surface */
+  --color-ink-disabled: #8F8796;    /* disabled labels only (3.20:1, WCAG-exempt) */
+  --color-line: #EADBD2;            /* hairline, decorative dividers (1.25:1) */
+  --color-line-strong: #958278;     /* input/control borders, 3.39:1 bg (1.4.11) */
+
+  --color-brand: #A13E26;           /* rust: headings, primary buttons (brief) */
+  --color-brand-hover: #8A3420;     /* primary hover/active */
+  --color-brand-soft: #FBE4DC;      /* selected rows, brand chips */
+  --color-on-brand: #FFFFFF;        /* 6.50:1 on brand */
+
+  --color-accent: #F4702A;          /* orange: graphics + focus ring ONLY (2.70:1 on bg) */
+  --color-accent-soft: #FFE3D1;     /* highlight wash behind ink text */
+
+  --color-data: #2B2A7E;            /* navy: numbers, charts, Firm capacity (brief) */
+  --color-data-soft: #E6E6F7;
+  --color-on-data: #FFFFFF;         /* 12.10:1 */
+
+  --color-live: #47FFAA;            /* mint: fill behind ink only (brief) */
+  --color-live-soft: #D6FFEC;
+  --color-live-ink: #0E6B45;        /* "confirmed" text/icon on light, 6.06:1 bg */
+  --color-on-live: #1E1B2E;         /* 12.91:1 on live */
+
+  --color-warn: #B7791F;            /* icons/graphics only (3.37:1 bg) (brief) */
+  --color-warn-soft: #FBEFD9;
+  --color-warn-ink: #8A5A12;        /* warning text, 5.47:1 bg */
+
+  --color-danger: #B42318;          /* text + danger buttons (brief) 6.09:1 bg */
+  --color-danger-hover: #931C13;
+  --color-danger-soft: #FDE5E2;
+  --color-on-danger: #FFFFFF;       /* 6.57:1 */
+
+  --color-focus: #F4702A;           /* 3px ring (brief) */
+  --color-focus-halo: #1E1B2E;      /* 2px inner halo so ring meets 3:1 on cream */
+
+  /* Charts + capacity bar (meaning always also in text/pattern) */
+  --color-cap-firm: var(--color-data);
+  --color-cap-sourcing: var(--color-accent);
+  --color-cap-unsourced: var(--color-surface-sunken);
+  --color-chart-1: var(--color-data);
+  --color-chart-2: var(--color-brand);
+  --color-chart-3: var(--color-accent);
+  --color-chart-4: var(--color-warn);
+  --color-chart-5: var(--color-ink-muted);
+
+  /* ---- Fonts ---------------------------------------------------------- */
+  --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-kn: "Noto Sans Kannada", "Tunga", "Nirmala UI", sans-serif;
+  --font-kn-display: "Noto Serif Kannada", "Noto Sans Kannada", "Tunga", serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+
+  /* ---- Type scale (desktop; mobile overrides below) -------------------- */
+  --text-display: 3.5rem;            /* 56 */
+  --text-display--line-height: 1.1;  /* 62 */
+  --text-display--letter-spacing: -0.02em;
+  --text-h1: 2.5rem;                 /* 40 */
+  --text-h1--line-height: 1.2;       /* 48 */
+  --text-h1--letter-spacing: -0.015em;
+  --text-h2: 1.75rem;                /* 28 */
+  --text-h2--line-height: 1.286;     /* 36 */
+  --text-h2--letter-spacing: -0.01em;
+  --text-h3: 1.25rem;                /* 20 */
+  --text-h3--line-height: 1.4;       /* 28 */
+  --text-body: 1rem;                 /* 16 */
+  --text-body--line-height: 1.5;     /* 24 (Latin 1.5, brief) */
+  --text-sm: 0.875rem;               /* 14 */
+  --text-sm--line-height: 1.43;      /* 20 */
+  --text-xs: 0.75rem;                /* 12 */
+  --text-xs--line-height: 1.333;     /* 16 */
+  --text-maker-number: 3rem;         /* 48, SpeakNumber */
+  --text-maker-number--line-height: 1.1;
+
+  --font-weight-display: 600;        /* Fraunces 600 (brief) */
+
+  /* ---- Spacing: base 4px so p-1=4 p-2=8 p-3=12 p-4=16 p-6=24 p-8=32
+          p-12=48 p-16=64 p-24=96. Use ONLY these steps. --------------- */
+  --spacing: 0.25rem;
+
+  /* ---- Radius --------------------------------------------------------- */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-full: 999px;
+
+  /* ---- Elevation (warm umber, never neutral grey) --------------------- */
+  /* Utilities inline these values, so colours go through vars that the
+     dark block can swap (--shadow-c*, defined in :root / dark). */
+  --shadow-sm: 0 1px 2px var(--shadow-c1), 0 1px 1px var(--shadow-c0);
+  --shadow-md: 0 4px 12px -2px var(--shadow-c2), 0 2px 4px -2px var(--shadow-c1);
+  --shadow-lg: 0 16px 40px -8px var(--shadow-c3), 0 4px 12px -4px var(--shadow-c2);
+
+  /* ---- Motion --------------------------------------------------------- */
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+  --default-transition-duration: 200ms;
+  --default-transition-timing-function: cubic-bezier(.2, .8, .2, 1);
+
+  --animate-live-pulse: live-pulse 1.8s var(--ease-out) infinite;
+  --animate-shimmer: shimmer 1.4s linear infinite;
+  --animate-seal-draw: seal-draw 300ms var(--ease-out) forwards;
+  --animate-spin: spin 0.8s linear infinite;
+
+  @keyframes live-pulse {
+    0%   { box-shadow: 0 0 0 0 rgb(71 255 170 / 0.55); }
+    70%  { box-shadow: 0 0 0 8px rgb(71 255 170 / 0); }
+    100% { box-shadow: 0 0 0 0 rgb(71 255 170 / 0); }
+  }
+  @keyframes shimmer {
+    from { background-position: -200% 0; }
+    to   { background-position: 200% 0; }
+  }
+  @keyframes seal-draw {
+    from { stroke-dashoffset: var(--seal-length, 48); }
+    to   { stroke-dashoffset: 0; }
+  }
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+}
+
+/* ---- Non-theme custom properties (CSS use, no utility generated) ------- */
+:root {
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px;
+  --space-9: 96px;
+
+  --duration-fast: 150ms;   /* hover, press, colour */
+  --duration-base: 200ms;   /* toggles, tooltips, toasts in */
+  --duration-slow: 300ms;   /* drawer, step change, seal draw */
+  --spring-stiffness: 120;  /* capacity bar (JS spring) */
+  --spring-damping: 18;
+
+  --size-target: 44px;          /* min touch target (brief) */
+  --size-target-maker: 64px;    /* maker view (brief) */
+  --size-maker-hero: 120px;     /* MakerBigButton */
+  --size-yesno: 72px;           /* YesNoBar buttons (docs/UX.md 72px) */
+  --size-control-sm: 32px;      /* desktop-only dense controls; hit area padded to 44 */
+  --size-control-md: 44px;
+  --size-control-lg: 52px;
+
+  --z-sticky: 20; --z-drawer: 40; --z-popover: 50; --z-toast: 60;
+
+  /* Warm umber shadow colours (light). Never neutral grey. */
+  --shadow-c0: rgb(94 40 22 / 0.04);
+  --shadow-c1: rgb(94 40 22 / 0.06);
+  --shadow-c2: rgb(94 40 22 / 0.08);
+  --shadow-c3: rgb(94 40 22 / 0.14);
+
+  --ring-width: 3px;
+  --ring-offset: 2px;
+
+  color-scheme: light;
+}
+
+/* Mobile type scale (< 768px): 36/28/22/18/16/14/12 */
+@media (max-width: 767.98px) {
+  :root {
+    --text-display: 2.25rem;  --text-display--line-height: 1.222; /* 36/44 */
+    --text-h1: 1.75rem;       --text-h1--line-height: 1.286;      /* 28/36 */
+    --text-h2: 1.375rem;      --text-h2--line-height: 1.364;      /* 22/30 */
+    --text-h3: 1.125rem;      --text-h3--line-height: 1.444;      /* 18/26 */
+  }
+}
+
+/* ---- Dark theme -------------------------------------------------------- */
+[data-theme="dark"] {
+  --color-bg: #14122B;
+  --color-surface: #1D1B3F;
+  --color-surface-sunken: #100E24;
+  --color-surface-raised: #26244D;
+  --color-ink: #FFF4EF;
+  --color-ink-muted: #B8B0C8;       /* 8.76 bg, 7.87 surface, 6.99 raised */
+  --color-ink-disabled: #6E6894;
+  --color-line: #34305A;
+  --color-line-strong: #7A74A2;     /* >=3:1 on bg, surface, raised */
+
+  --color-brand: #F2896B;           /* rust lifted for dark: 7.44 bg */
+  --color-brand-hover: #F6A38A;
+  --color-brand-soft: #3A2234;
+  --color-on-brand: #14122B;        /* 7.44 */
+
+  --color-accent: #F4702A;          /* 6.25 bg; still graphics/large only by rule */
+  --color-accent-soft: #3D2526;
+
+  --color-data: #B3B2FF;            /* navy is invisible on dark; periwinkle 9.32 */
+  --color-data-soft: #26265A;
+  --color-on-data: #14122B;
+
+  --color-live: #47FFAA;
+  --color-live-soft: #143A35;
+  --color-live-ink: #5EEBA8;        /* 12.10 bg */
+  --color-on-live: #14122B;         /* 14.03 */
+
+  --color-warn: #E9B15A;
+  --color-warn-soft: #3A2F22;
+  --color-warn-ink: #E9B15A;        /* 9.47 bg */
+
+  --color-danger: #FF8A7A;          /* 7.96 bg */
+  --color-danger-hover: #FFA799;
+  --color-danger-soft: #42202A;
+  --color-on-danger: #14122B;
+
+  --color-focus: #F4702A;           /* 6.25 on bg, halo not needed */
+  --color-focus-halo: #14122B;
+
+  /* Aliases re-declared so they resolve to dark values even when
+     data-theme sits below :root. Prefer data-theme on <html>. */
+  --color-cap-firm: var(--color-data);
+  --color-cap-sourcing: var(--color-accent);
+  --color-cap-unsourced: var(--color-surface-sunken);
+  --color-chart-1: var(--color-data);
+  --color-chart-2: var(--color-brand);
+  --color-chart-3: var(--color-accent);
+  --color-chart-4: var(--color-warn);
+  --color-chart-5: var(--color-ink-muted);
+
+  --shadow-c0: rgb(5 4 16 / 0.30);
+  --shadow-c1: rgb(5 4 16 / 0.40);
+  --shadow-c2: rgb(5 4 16 / 0.50);
+  --shadow-c3: rgb(5 4 16 / 0.65);
+
+  color-scheme: dark;
+}
+
+/* Everything below sits in Tailwind's cascade layers so utilities can
+   still override it. Unlayered CSS would beat every utility. */
+
+/* ---- Base ------------------------------------------------------------- */
+@layer base {
+  html {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
+  :where(h1, h2, h3) {
+    font-family: var(--font-display);
+    font-weight: var(--font-weight-display);
+    color: var(--color-brand);
+    font-optical-sizing: auto;
+  }
+
+  /* Tabular numerals: default on every numeric element */
+  :where(table, td, th, data, time, output, meter, progress,
+         input[type="number"], input[inputmode="numeric"], [data-numeric]) {
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  /* ---- Kannada -------------------------------------------------------- */
+  :lang(kn) {
+    font-family: var(--font-kn);
+    line-height: 1.7;
+    letter-spacing: 0;
+    overflow-wrap: anywhere;
+    /* Utilities set line-height from these vars; force 1.7 for all steps */
+    --text-display--line-height: 1.7; --text-h1--line-height: 1.7;
+    --text-h2--line-height: 1.7;      --text-h3--line-height: 1.7;
+    --text-body--line-height: 1.7;    --text-sm--line-height: 1.7;
+    --text-xs--line-height: 1.7;
+    --text-display--letter-spacing: 0; --text-h1--letter-spacing: 0;
+    --text-h2--letter-spacing: 0;
+    /* Kannada never below 14px: 12px conjuncts fail on low-dpi phones */
+    --text-xs: 0.875rem;
+    --font-display: var(--font-kn-display);
+  }
+  :where(h1, h2, h3):lang(kn) {
+    font-family: var(--font-kn-display);
+    font-weight: 600;
+  }
+
+  /* ---- Focus ---------------------------------------------------------- */
+  :focus-visible {
+    outline: var(--ring-width) solid var(--color-focus);
+    outline-offset: var(--ring-offset);
+    box-shadow: 0 0 0 var(--ring-offset) var(--color-focus-halo);
+  }
+  :focus:not(:focus-visible) { outline: none; }
+
+  /* ---- Maker surface -------------------------------------------------- */
+  [data-surface="maker"] {
+    --text-body: 1.125rem;        /* 18px minimum (brief) */
+    --text-sm: 1.125rem;          /* nothing smaller than 18 on maker */
+    --text-xs: 1.125rem;
+    --size-target: var(--size-target-maker);
+    font-size: 1.125rem;
+  }
+  [data-surface="maker"] :where(button, a, [role="button"], [role="switch"],
+    input:not([type="hidden"]), select, summary) {
+    min-block-size: var(--size-target-maker);
+    min-inline-size: var(--size-target-maker);
+  }
+}
+
+/* ---- Utilities -------------------------------------------------------- */
+@layer utilities {
+  .tabular { font-variant-numeric: tabular-nums lining-nums; }
+}
+
+@layer components {
+  /* Lathe-ring divider (pure CSS, no image): shallow concentric arcs, 6% */
+  .lathe-divider {
+    display: block;
+    inline-size: 100%;
+    block-size: 24px;
+    border: 0;
+    margin-block: var(--space-6);
+    background-image: repeating-radial-gradient(
+      circle at 50% -480px,
+      transparent 0 5px,
+      color-mix(in srgb, var(--color-brand) 6%, transparent) 5px 6px
+    );
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+  }
+  /* Full concentric rings: EmptyState / hero backdrop. Caller sets width. */
+  .lathe-rings {
+    aspect-ratio: 1;
+    border-radius: var(--radius-full);
+    background-image: repeating-radial-gradient(
+      circle at 50% 50%,
+      transparent 0 7px,
+      color-mix(in srgb, var(--color-brand) 6%, transparent) 7px 8px
+    );
+    -webkit-mask-image: radial-gradient(circle, #000 55%, transparent 72%);
+            mask-image: radial-gradient(circle, #000 55%, transparent 72%);
+  }
+}
+
+/* ---- Reduced motion: collapse to 1ms (docs/UX.md). !important in the
+   base layer outranks !important in later layers. ------------------------ */
+@layer base {
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+}

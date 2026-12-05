@@ -22,3 +22,4 @@ storybook-static/
 reports/tmp/
 playwright-report/
 test-results/
+var/
