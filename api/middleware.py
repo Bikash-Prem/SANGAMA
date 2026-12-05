@@ -37,7 +37,8 @@ class TraceMiddleware:
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
         if scope["type"] != "http":
             return await self.app(scope, receive, send)
-        incoming = Headers(scope=scope).get("x-trace-id", "")
+        hdrs = Headers(scope=scope)
+        incoming = hdrs.get("x-trace-id", "") or hdrs.get("x-request-id", "")
         tid = incoming if incoming.isalnum() and len(incoming) <= 64 else new_trace_id()
         token = trace_id_var.set(tid)
         start = time.perf_counter()
@@ -48,6 +49,7 @@ class TraceMiddleware:
                 status["code"] = msg["status"]
                 h = MutableHeaders(scope=msg)
                 h["X-Trace-Id"] = tid
+                h["X-Request-Id"] = tid  # same id under the name many clients and proxies use
                 h["Server-Timing"] = f"app;dur={(time.perf_counter() - start) * 1000:.1f}"
             await send(msg)
 

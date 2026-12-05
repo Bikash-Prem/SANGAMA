@@ -119,12 +119,29 @@ Signed Capacity Mandates for artisan clusters. Every offer passes a deterministi
 | `POST` | `/v1/mandates/{mandate_id}/revoke` | Revoke |
 | `GET` | `/v1/signals/{design_class}` | Market signals: settled only, k>=5, rounded, delayed |
 
+## portal
+
+| Method | Path | Summary |
+|---|---|---|
+| `GET` | `/v1/makers/{maker_id}/contact` | Her cluster coordinator's helpline |
+| `GET` | `/v1/makers/{maker_id}/earnings` | Her pay: settled (paid) and approved-not-settled (pending), paise |
+| `GET` | `/v1/orders/{order_id}/makers` | Makers who consented to be named (first name, initials, village) |
+| `GET` | `/v1/orders/{order_id}/passport` | The order's craft passport link, once issued |
+
 ## quality
 
 | Method | Path | Summary |
 |---|---|---|
 | `POST` | `/v1/orders/{order_id}/makers/{maker_id}/photos` | Upload one photo: reference piece on the left, new piece on the right |
 | `GET` | `/v1/quality/queue` | Coordinator review queue (flags are hints, not verdicts) |
+
+## live
+
+| Method | Path | Summary |
+|---|---|---|
+| `GET` | `/v1/public/capacity` | Live pilot-cluster capacity aggregate (no sign-in) |
+| `GET` | `/v1/public/clusters` | Clusters and k-anonymous village pins (no sign-in) |
+| `GET` | `/v1/stream/public` | SSE of capacity snapshots when they change (no sign-in) |
 
 ## voice
 

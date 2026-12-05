@@ -195,6 +195,9 @@ class MakerRecord(Base):
     prior_unit_income_paise: Mapped[int | None] = mapped_column(EncryptedInt, nullable=True)
     created_at: Mapped[datetime] = mapped_column(UTCDateTime)
     erased_at: Mapped[datetime | None] = mapped_column(UTCDateTime, nullable=True)  # DPDP erasure tombstone
+    # Village name (migration 0002). Shown publicly only as a k-anonymous aggregate, or next to her
+    # first name on a buyer's order when she consented to story_public. Cleared on erasure.
+    village: Mapped[str | None] = mapped_column(String(80), nullable=True)
     __table_args__ = (
         CheckConstraint("on_time >= 0 AND late >= 0", name="ck_maker_history"),
         CheckConstraint("language IN ('kn','en','hi','te','ta','mr')", name="ck_maker_language"),

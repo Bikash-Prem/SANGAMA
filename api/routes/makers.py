@@ -16,7 +16,7 @@ router = APIRouter(prefix="/v1", tags=["makers"])
 def register_maker(body: sc.RegisterMaker, a: Actor = Depends(actor), k: str = Depends(idem), s: Sangama = Depends(svc)):
     return s.register_maker(a, body.maker_id, body.display_name, body.cluster, body.language,
                             body.consents.model_dump(), body.phone, body.evidence, body.prior_unit_income_paise,
-                            idem_key=k)
+                            idem_key=k, village=body.village)
 
 
 @router.get("/makers")

@@ -60,6 +60,9 @@ PERMISSIONS: dict[str, frozenset[Role]] = {
     "admin.flags": frozenset({R.ADMIN}),
     "voice.handle": frozenset({R.SYSTEM}),
     "agent.dialogue": frozenset({R.BUYER, R.COORDINATOR}),
+    "maker.earnings": frozenset({R.MAKER, R.COORDINATOR}),
+    "maker.contact": frozenset({R.MAKER, R.COORDINATOR, R.ADMIN}),
+    "dev.demo": frozenset({R.COORDINATOR, R.ADMIN}),  # dev/test deployments only (routes absent elsewhere)
 }
 
 

@@ -7,6 +7,7 @@ Secrets come from the environment, injected by the platform's secret manager
 from __future__ import annotations
 
 import base64
+import json
 import os
 import secrets
 from dataclasses import dataclass, field
@@ -53,10 +54,19 @@ class Settings:
     storage_provider: str = "local"     # local | gcs
     storage_dir: str = "./var/storage"
     public_base_url: str = "http://localhost:8000"
+    # Cluster coordinator helplines shown to makers ("Call coordinator"): staff numbers, not personal
+    # data. {cluster_id: {"name": ..., "phone": "+91..."}} from SANGAMA_CLUSTER_HELPLINES (JSON).
+    cluster_helplines: dict[str, dict[str, str]] = field(default_factory=dict)
+    pilot_cluster: str = "channapatna"  # the cluster the public landing card aggregates
 
     @property
     def is_prod(self) -> bool:
         return self.env in ("prod", "staging")
+
+    @property
+    def synthetic_data(self) -> bool:
+        """Dev and test deployments run on synthetic data (same rule as GET /v1/meta)."""
+        return self.env in ("dev", "test")
 
     def validate(self) -> Settings:
         if self.is_prod:
@@ -90,6 +100,23 @@ def _secret(name: str, dev_default: bytes | None) -> bytes:
     return raw.encode()
 
 
+# Web app dev servers (Vite dev 5173/5174, preview 4173-4175) on localhost and 127.0.0.1.
+DEV_CORS = ",".join(f"http://{h}:{p}" for h in ("localhost", "127.0.0.1") for p in (5173, 5174, 4173, 4174, 4175))
+
+
+def _json_dict(name: str) -> dict:
+    raw = os.environ.get(name)
+    if not raw:
+        return {}
+    try:
+        v = json.loads(raw)
+    except ValueError as exc:
+        raise ConfigError(f"{name} is not valid JSON") from exc
+    if not isinstance(v, dict):
+        raise ConfigError(f"{name} must be a JSON object")
+    return v
+
+
 def load_settings() -> Settings:
     # .env is the operator's file (never committed). It does not override real env vars.
     try:
@@ -104,6 +131,7 @@ def load_settings() -> Settings:
     def gen(n: int) -> bytes | None:
         return secrets.token_bytes(n) if dev else None
 
+    helplines = _json_dict("SANGAMA_CLUSTER_HELPLINES")
     webhook = {}
     for src in ("telephony", "whatsapp", "payments"):
         v = os.environ.get(f"SANGAMA_WEBHOOK_SECRET_{src.upper()}")
@@ -119,7 +147,8 @@ def load_settings() -> Settings:
         webhook_secrets=webhook,
         access_token_ttl_s=_int("SANGAMA_ACCESS_TTL_S", 900),
         refresh_token_ttl_s=_int("SANGAMA_REFRESH_TTL_S", 30 * 24 * 3600),
-        cors_origins=tuple(o for o in os.environ.get("SANGAMA_CORS_ORIGINS", "http://localhost:5173,http://localhost:5174").split(",") if o),
+        cors_origins=tuple(o for o in os.environ.get("SANGAMA_CORS_ORIGINS", DEV_CORS if dev else
+                                                     "http://localhost:5173,http://localhost:5174").split(",") if o),
         dev_header_auth=_bool("SANGAMA_DEV_HEADER_AUTH", default=False),
         dev_clock=_bool("SANGAMA_DEV_CLOCK"),
         rate_limit_per_min=_int("SANGAMA_RATE_LIMIT_PER_MIN", 120),
@@ -133,6 +162,8 @@ def load_settings() -> Settings:
         storage_provider=os.environ.get("SANGAMA_STORAGE", "local"),
         storage_dir=os.environ.get("SANGAMA_STORAGE_DIR", "./var/storage"),
         public_base_url=os.environ.get("SANGAMA_PUBLIC_URL", "http://localhost:8000"),
+        cluster_helplines=helplines,
+        pilot_cluster=os.environ.get("SANGAMA_PILOT_CLUSTER", "channapatna"),
     )
     return s.validate()
 

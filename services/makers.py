@@ -38,11 +38,13 @@ class MakersMixin(ServiceBase):
     def register_maker(self, actor: Actor, maker_id: str, display_name: str, cluster: str,
                        language: str = "kn", consents: dict | None = None, phone: str | None = None,
                        evidence: str = "", prior_unit_income_paise: int | None = None,
-                       idem_key: str | None = None) -> dict:
+                       idem_key: str | None = None, village: str | None = None) -> dict:
         require(actor, "maker.register")
         consents = {k: bool(v) for k, v in (consents or {}).items()}
         req = {"maker_id": maker_id, "display_name": display_name, "cluster": cluster, "language": language,
                "consents": consents, "phone_given": bool(phone), "evidence": evidence}
+        if village:
+            req["village"] = village  # only when given, so earlier idempotency keys still replay
 
         def fn(s: Session) -> dict:
             if s.get(MakerRecord, maker_id):
@@ -61,7 +63,7 @@ class MakersMixin(ServiceBase):
             now = self.clock.now()
             s.add(MakerRecord(maker_id=maker_id, display_name=display_name, phone_enc=phone_enc,
                               phone_hash=phone_hash, cluster=cluster, language=language, created_at=now,
-                              prior_unit_income_paise=prior_unit_income_paise))
+                              prior_unit_income_paise=prior_unit_income_paise, village=village or None))
             s.flush()
             for item, granted in consents.items():
                 s.add(ConsentRecord(maker_id=maker_id, item=item, purpose=PURPOSES[item], granted=granted,
@@ -203,9 +205,12 @@ class MakersMixin(ServiceBase):
             access = [{"actor": a.actor, "fields": a.fields, "purpose": a.purpose, "at": a.at.isoformat()}
                       for a in s.execute(select(DataAccessLog).where(
                           DataAccessLog.subject_maker_id == maker_id).order_by(DataAccessLog.id)).scalars()]
+            profile = {"display_name": m.display_name, "phone": m.phone_enc, "cluster": m.cluster,
+                       "language": m.language, "history": {"on_time": m.on_time, "late": m.late}}
+            if m.village:
+                profile["village"] = m.village
             return {"maker_id": maker_id, "exported_at": now.isoformat(),
-                    "profile": {"display_name": m.display_name, "phone": m.phone_enc, "cluster": m.cluster,
-                                "language": m.language, "history": {"on_time": m.on_time, "late": m.late}},
+                    "profile": profile,
                     "consents": consents, "mandates": mandates, "media": media, "access_log": access}
 
     def erase_my_data(self, actor: Actor, maker_id: str, idem_key: str | None = None) -> dict:
@@ -231,6 +236,7 @@ class MakersMixin(ServiceBase):
             m.display_name = None
             m.phone_enc = None
             m.phone_hash = None
+            m.village = None
             m.erased_at = now
             for r in s.execute(select(MandateRecord).where(MandateRecord.maker_id == maker_id,
                                                            MandateRecord.revoked.is_(False))).scalars():

@@ -25,7 +25,7 @@ from api.middleware import (
     TraceMiddleware,
 )
 from api.ratelimit import MemoryRateLimiter, RedisRateLimiter
-from api.routes import admin, hooks, identity, makers, orders
+from api.routes import admin, dev, hooks, identity, live, makers, orders, portal
 from api.stream import Broadcaster
 from common import crypto
 from common.config import Settings
@@ -106,20 +106,24 @@ def create_app(service: Sangama | None = None, cfg: Settings | None = None, redi
     from brotli_asgi import BrotliMiddleware
 
     app.add_middleware(RateLimitMiddleware, limiter=limiter, principal=principal)
-    app.add_middleware(TimeoutMiddleware, timeout_s=cfg.request_timeout_s)
+    # Streams have their own heartbeat; dev demo steps make many in-process calls (dev/test only).
+    app.add_middleware(TimeoutMiddleware, timeout_s=cfg.request_timeout_s, exempt=("/v1/stream", "/v1/dev/"))
     app.add_middleware(BodyLimitMiddleware)
     app.add_middleware(SecurityHeadersMiddleware, hsts=cfg.is_prod)
     app.add_middleware(CORSMiddleware, allow_origins=list(cfg.cors_origins), allow_credentials=True,
                        allow_methods=["GET", "POST", "PUT"],
                        allow_headers=["Authorization", "Content-Type", "Idempotency-Key", "If-Match",
-                                      "If-None-Match", "X-CSRF-Token", "X-Trace-Id"],
-                       expose_headers=["ETag", "X-Trace-Id", "Retry-After"], max_age=600)
+                                      "If-None-Match", "X-CSRF-Token", "X-Trace-Id", "X-Request-Id"],
+                       expose_headers=["ETag", "X-Trace-Id", "Retry-After", "X-Request-Id"], max_age=600)
     app.add_middleware(BrotliMiddleware, minimum_size=500, gzip_fallback=True)
     app.add_middleware(TraceMiddleware)
     problems.install(app)
 
-    for r in (identity.router, makers.router, orders.router, admin.router, hooks.router):
+    for r in (identity.router, makers.router, orders.router, admin.router, hooks.router, portal.router,
+              live.router):
         app.include_router(r)
+    if dev.enabled(cfg):  # dev/test with dev sign-in only; the paths do not exist anywhere else
+        app.include_router(dev.router)
     for extra in _optional_routers():
         app.include_router(extra)
 

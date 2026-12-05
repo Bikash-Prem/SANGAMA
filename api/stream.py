@@ -15,6 +15,7 @@ import asyncio
 import json
 import threading
 from collections.abc import AsyncIterator, Callable
+from contextlib import asynccontextmanager
 
 
 class Broadcaster:
@@ -51,6 +52,20 @@ class Broadcaster:
                     continue
                 sent += 1
                 yield f"id: {ev.get('order_id')}-{ev.get('version')}\nevent: order\ndata: {json.dumps(ev)}\n\n"
+        finally:
+            with self._lock:
+                self._subs.discard(entry)
+
+    @asynccontextmanager
+    async def listen(self, allowed: Callable[[dict], bool]) -> AsyncIterator[asyncio.Queue]:
+        """Raw event queue for non-SSE transports (WebSocket fallback, public snapshots)."""
+        loop = asyncio.get_running_loop()
+        q: asyncio.Queue = asyncio.Queue(maxsize=1000)
+        entry = (loop, q, allowed)
+        with self._lock:
+            self._subs.add(entry)
+        try:
+            yield q
         finally:
             with self._lock:
                 self._subs.discard(entry)

@@ -15,7 +15,7 @@ import argparse
 import os
 import secrets
 import sys
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -27,20 +27,20 @@ def build(makers: int = 4, rate_limit: int = 100_000):
 
     from adapters.registry import build_adapters
     from api.app import create_app
-    from api.auth import Actor, Role
     from common import crypto
-    from common.config import Settings
-    from db.seed import seed_catalog
+    from common.config import DEV_CORS, Settings
     from db.session import make_sessionmaker
     from services import FakeClock, Sangama
+    from services.demo_scenario import seed_world
 
     cfg = Settings(env="dev", database_url="sqlite://", signing_key=secrets.token_bytes(32),
                    field_key=secrets.token_bytes(32), pii_pepper=secrets.token_bytes(16),
                    jwt_secret=secrets.token_bytes(32), dev_header_auth=True, dev_clock=True,
                    webhook_secrets={"telephony": b"dev-webhook-telephony", "whatsapp": b"dev-webhook-whatsapp",
                                     "payments": b"dev-webhook-payments"},
-                   cors_origins=("http://localhost:5173", "http://localhost:5174", "http://localhost:4173",
-                                 "http://localhost:4174"),
+                   cors_origins=tuple(DEV_CORS.split(",")),
+                   cluster_helplines={"channapatna": {"name": "Channapatna coordinator desk (synthetic)",
+                                                      "phone": "+919000000500"}},
                    rate_limit_per_min=rate_limit, public_base_url="http://localhost:8000")
     crypto.configure(cfg.field_key, cfg.pii_pepper)
     ad = build_adapters(cfg)
@@ -48,18 +48,7 @@ def build(makers: int = 4, rate_limit: int = 100_000):
     svc = Sangama(make_sessionmaker("sqlite://"), cfg.signing_key, ad.payments, clock, sms=ad.sms,
                   jwt_secret=cfg.jwt_secret)
     svc.adapters = ad
-    seed_catalog(svc)
-    coord = Actor(Role.COORDINATOR, "coord1", "channapatna")
-    ready = clock.now().date() + timedelta(days=20)
-    for i in range(1, makers + 1):
-        mid = f"maker{i}"
-        svc.register_maker(coord, mid, f"Synthetic maker {i}", "channapatna", language="kn",
-                           consents={"mandate": True, "phone": True, "photo": True, "story_public": True,
-                                     "voice_public": True},
-                           phone=f"+9190000000{i:02d}", evidence="synthetic seed", idem_key=f"seed-{mid}")
-        maker = Actor(Role.MAKER, mid)
-        d = svc.draft_mandate(maker, mid, "channapatna-rattle-v1", 60, ready, 20_000, 30, idem_key=f"seed-d-{mid}")
-        svc.confirm_mandate(maker, d["draft_id"], "1", f"seed-call-{mid}", idem_key=f"seed-c-{mid}")
+    seed_world(svc, makers, buyer=True)
     return create_app(svc, cfg)
 
 

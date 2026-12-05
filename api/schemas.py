@@ -32,6 +32,7 @@ class RegisterMaker(Strict):
     consents: Consents = Consents()
     evidence: str = Field(default="", max_length=200)
     prior_unit_income_paise: int | None = Field(default=None, ge=0, le=10**9)
+    village: str | None = Field(default=None, min_length=1, max_length=80)
 
 
 class ConsentChange(Strict):

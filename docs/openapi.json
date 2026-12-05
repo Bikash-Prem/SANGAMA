@@ -638,6 +638,19 @@
               }
             ],
             "title": "Prior Unit Income Paise"
+          },
+          "village": {
+            "anyOf": [
+              {
+                "maxLength": 80,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Village"
           }
         },
         "required": [
@@ -3675,6 +3688,182 @@
         ]
       }
     },
+    "/v1/makers/{maker_id}/contact": {
+      "get": {
+        "operationId": "contact_v1_makers__maker_id__contact_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "maker_id",
+            "required": true,
+            "schema": {
+              "title": "Maker Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-role",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Role"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-actor-id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Actor-Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Her cluster coordinator's helpline",
+        "tags": [
+          "portal"
+        ]
+      }
+    },
+    "/v1/makers/{maker_id}/earnings": {
+      "get": {
+        "operationId": "earnings_v1_makers__maker_id__earnings_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "maker_id",
+            "required": true,
+            "schema": {
+              "title": "Maker Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-role",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Role"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-actor-id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Actor-Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Her pay: settled (paid) and approved-not-settled (pending), paise",
+        "tags": [
+          "portal"
+        ]
+      }
+    },
     "/v1/makers/{maker_id}/erase": {
       "post": {
         "operationId": "erase_v1_makers__maker_id__erase_post",
@@ -5253,6 +5442,94 @@
         ]
       }
     },
+    "/v1/orders/{order_id}/makers": {
+      "get": {
+        "operationId": "order_makers_v1_orders__order_id__makers_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "order_id",
+            "required": true,
+            "schema": {
+              "title": "Order Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-role",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Role"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-actor-id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Actor-Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Makers who consented to be named (first name, initials, village)",
+        "tags": [
+          "portal"
+        ]
+      }
+    },
     "/v1/orders/{order_id}/makers/{maker_id}/approve": {
       "post": {
         "operationId": "approve_v1_orders__order_id__makers__maker_id__approve_post",
@@ -5936,6 +6213,92 @@
       }
     },
     "/v1/orders/{order_id}/passport": {
+      "get": {
+        "operationId": "passport_ref_v1_orders__order_id__passport_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "order_id",
+            "required": true,
+            "schema": {
+              "title": "Order Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-role",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Role"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-actor-id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Actor-Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "The order's craft passport link, once issued",
+        "tags": [
+          "portal"
+        ]
+      },
       "post": {
         "operationId": "issue_v1_orders__order_id__passport_post",
         "parameters": [
@@ -6667,6 +7030,46 @@
         ]
       }
     },
+    "/v1/public/capacity": {
+      "get": {
+        "operationId": "public_capacity_v1_public_capacity_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Live pilot-cluster capacity aggregate (no sign-in)",
+        "tags": [
+          "live",
+          "public"
+        ]
+      }
+    },
+    "/v1/public/clusters": {
+      "get": {
+        "operationId": "public_clusters_v1_public_clusters_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Clusters and k-anonymous village pins (no sign-in)",
+        "tags": [
+          "live",
+          "public"
+        ]
+      }
+    },
     "/v1/quality/queue": {
       "get": {
         "operationId": "queue_v1_quality_queue_get",
@@ -7050,6 +7453,68 @@
         "summary": "Live status for one order (buyer or coordinator)",
         "tags": [
           "orders"
+        ]
+      }
+    },
+    "/v1/stream/public": {
+      "get": {
+        "operationId": "stream_public_v1_stream_public_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "max_events",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maximum": 1000,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Max Events"
+            }
+          },
+          {
+            "in": "query",
+            "name": "recheck_s",
+            "required": false,
+            "schema": {
+              "default": 15.0,
+              "maximum": 60.0,
+              "minimum": 0.05,
+              "title": "Recheck S",
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "SSE of capacity snapshots when they change (no sign-in)",
+        "tags": [
+          "live",
+          "public"
         ]
       }
     },
