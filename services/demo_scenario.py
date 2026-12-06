@@ -180,13 +180,21 @@ class DemoScenario:
         self.board = self.call("GET", f"/v1/board/{oid}", "coordinator", "coord1")
         return self.board
 
+    def fresh_board(self) -> dict:
+        self.board = self.call("GET", f"/v1/board/{self.need_order()}", "coordinator", "coord1")
+        return self.board
+
     def maker_approvals(self) -> dict:  # 5b: maker5 by phone (menu 3), the rest in the maker app
+        """Idempotent against partial progress: lines already approved (in the maker app, say) are skipped."""
         oid = self.need_order()
-        if not self.board:
-            self.board = self.call("GET", f"/v1/board/{oid}", "coordinator", "coord1")
+        board = self.fresh_board()
+        done = {l["maker_id"] for l in board["lines"] if l["approved"]}
         approvals: list[tuple[str, str, str]] = []
-        for m in sorted({l["maker_id"] for l in self.board["lines"]}):
-            if m == "maker5":
+        for m in sorted({l["maker_id"] for l in board["lines"]}):
+            if m in done:
+                via = "ivr (already approved)" if m == "maker5" else "app (already approved)"
+                approvals.append((m, via, "already approved before this step"))
+            elif m == "maker5":
                 for t in [{}, {"digits": "1"}, {"digits": "3"}, {"digits": "1"}]:
                     p = self.ivr("demo-call-2", self.phone, **t)
                 approvals.append((m, "ivr", p["say"]))
@@ -194,30 +202,53 @@ class DemoScenario:
                 self.call("POST", f"/v1/orders/{oid}/makers/{m}/approve", "maker", m)
                 approvals.append((m, "app", "approved in the maker app"))
         state = self.call("GET", f"/v1/orders/{oid}", "buyer", "buyer1")["state"]
+        if state != "APPROVED":
+            raise DemoStepFailed(f"all lines approved but the order is {state}, not APPROVED")
+        self.fresh_board()
         return {"approvals": approvals, "state": state}
 
     def withdrawal(self) -> dict:  # 6
         oid = self.need_order()
-        self.call("POST", f"/v1/orders/{oid}/start-production", "coordinator", "coord1")
-        leaver = sorted(m for m in {l["maker_id"] for l in self.board["lines"]} if m != "maker5")[2]
-        w = self.call("POST", f"/v1/orders/{oid}/makers/{leaver}/withdraw", "maker", leaver)
+        board = self.fresh_board()
+        if not board["withdrawn"]:
+            if board["state"] == "APPROVED":
+                self.call("POST", f"/v1/orders/{oid}/start-production", "coordinator", "coord1")
+            elif board["state"] != "IN_PRODUCTION":
+                raise DemoStepFailed(f"cannot withdraw a maker while the order is {board['state']}")
+            leaver = sorted(m for m in {l["maker_id"] for l in board["lines"]} if m != "maker5")[2]
+            w = self.call("POST", f"/v1/orders/{oid}/makers/{leaver}/withdraw", "maker", leaver)
+            self.fresh_board()
+        else:  # a maker already withdrew (in the app): report that one
+            last = board["withdrawn"][-1]
+            leaver = last["maker_id"]
+            w = {"work_started": last.get("work_started", False), "state": board["state"]}
         status_text = self.call("GET", f"/v1/orders/{oid}", "buyer", "buyer1")["status_text"]
         return {"leaver": leaver, "withdrawal": w, "status_text": status_text}
 
     def replan(self) -> dict:  # 7
         oid = self.need_order()
-        self.call("POST", "/v1/makers", "coordinator", "coord1", {
+        board = self.fresh_board()
+        if board["state"] != "RE_PLANNING":
+            if board["withdrawn"] and board["state"] not in ("APPROVED", "QUOTED", "SOURCING"):
+                return {"proposed": [], "state": board["state"],
+                        "lines": [(l["maker_id"], l["qty"]) for l in board["lines"]]}
+            raise DemoStepFailed(f"nothing to re-plan: order is {board['state']} and nobody has withdrawn")
+        r = self.c.request("POST", "/v1/makers", headers=self.h("coordinator", "coord1"), json={
             "maker_id": "maker6", "display_name": "Synthetic maker 6", "cluster": "channapatna",
             "consents": {"mandate": True}, "evidence": "synthetic"})
-        d = self.call("POST", "/v1/mandates/drafts", "maker", "maker6", {
-            "maker_id": "maker6", "design_class": DESIGN, "qty": 80,
-            "ready_by": (date.today() + timedelta(days=20)).isoformat(), "floor_paise": FLOOR})
-        self.call("POST", f"/v1/mandates/drafts/{d['draft_id']}/confirm", "maker", "maker6",
-                  {"digit": "1", "call_ref": "demo-call-3"})
+        if r.status_code in (200, 201):  # new maker: give her a mandate
+            d = self.call("POST", "/v1/mandates/drafts", "maker", "maker6", {
+                "maker_id": "maker6", "design_class": DESIGN, "qty": 80,
+                "ready_by": (date.today() + timedelta(days=20)).isoformat(), "floor_paise": FLOOR})
+            self.call("POST", f"/v1/mandates/drafts/{d['draft_id']}/confirm", "maker", "maker6",
+                      {"digit": "1", "call_ref": "demo-call-3"})
+        elif r.status_code != 409:
+            raise DemoStepFailed(f"POST /v1/makers -> {r.status_code}: {r.text[:300]}")
         b = self.call("POST", f"/v1/orders/{oid}/replan", "coordinator", "coord1")
         proposed = [(l["maker_id"], l["qty"]) for l in b["lines"] if not l["approved"]]
-        self.call("POST", f"/v1/orders/{oid}/makers/maker6/approve", "maker", "maker6")
-        self.board = self.call("GET", f"/v1/board/{oid}", "coordinator", "coord1")
+        for m in sorted({l["maker_id"] for l in b["lines"] if not l["approved"]}):
+            self.call("POST", f"/v1/orders/{oid}/makers/{m}/approve", "maker", m)
+        self.fresh_board()
         return {"proposed": proposed, "state": self.board["state"],
                 "lines": [(l["maker_id"], l["qty"]) for l in self.board["lines"]]}
 
@@ -239,14 +270,24 @@ class DemoScenario:
 
     def quality(self) -> dict:  # 9
         oid = self.need_order()
-        self.call("POST", f"/v1/orders/{oid}/start-qc", "coordinator", "coord1")
+        board = self.fresh_board()
+        if board["state"] == "IN_PRODUCTION":
+            self.call("POST", f"/v1/orders/{oid}/start-qc", "coordinator", "coord1")
+        elif board["state"] not in ("QUALITY_CHECK", "SETTLED"):
+            raise DemoStepFailed(f"cannot start quality checks while the order is {board['state']}")
         check = {qc["maker_id"]: qc["check_id"] for qc in self.queue}
         for m in self.makers:
+            if board["qc"].get(m) == "PASS":
+                continue
             self.call("POST", f"/v1/orders/{oid}/makers/{m}/quality", "coordinator", "coord1",
                       {"result": "PASS", "notes": "matches reference", "check_id": check.get(m)})
         return {"passed": len(self.makers)}
 
     def settle(self) -> dict:  # 10
+        board = self.fresh_board()
+        if board["state"] == "SETTLED":  # already settled (in the app): report it
+            return {"order_id": board["order_id"], "state": "SETTLED", "makers_paid": len(board["lines"]),
+                    "order_on_time": None}
         return self.call("POST", f"/v1/orders/{self.need_order()}/settle", "coordinator", "coord1")
 
     def passport(self) -> dict:  # 11
@@ -306,7 +347,11 @@ def _replan(d: DemoScenario) -> dict:
 
 
 def _quality(d: DemoScenario) -> dict:
-    queue = d.checkins_and_photo()
+    if d.fresh_board()["state"] == "IN_PRODUCTION":
+        queue = d.checkins_and_photo()
+    else:  # already past production (in the app): only what is still missing gets done
+        queue = d.queue
+        d.makers = sorted({l["maker_id"] for l in d.board["lines"]})
     r = d.quality()
     return {"photo_checks": [{"check_id": qc["check_id"], "flags": qc["flags"],
                               "delta_e_2000": qc["metrics"].get("delta_e_2000")} for qc in queue],

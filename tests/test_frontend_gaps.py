@@ -348,3 +348,65 @@ def test_public_stream_pushes_snapshot_on_change():
     snaps = [json.loads(line[6:]) for line in text.splitlines() if line.startswith("data: ")]
     assert len(snaps) == 2 and snaps[0]["open_orders"] == 0 and snaps[1]["open_orders"] == 1
     assert "event: capacity" in text
+
+
+# ---------------------------------------------------------------- BUG-009: demo steps tolerate UI progress
+def _steps(c, names, tag):
+    out = {}
+    for n in names:
+        r = c.post(f"/v1/dev/demo/step/{n}", headers=H("coordinator", "c1", f"{tag}-{n}"))
+        assert r.status_code == 200, (n, r.text)
+        out[n] = r.json()
+    return out
+
+
+_TO_ACCEPT = ["request_300", "fifth_maker_signs", "quote", "buyer_accept"]
+
+
+def _fresh_demo(c, tag):
+    assert c.post("/v1/dev/demo/reset", headers=H("admin", "a1", f"{tag}-reset")).status_code == 200
+    return _steps(c, _TO_ACCEPT, tag)
+
+
+def test_maker_approvals_tolerates_line_already_approved_in_app(demo_client):
+    c = demo_client
+    s = _fresh_demo(c, "b9")
+    oid = s["request_300"]["order_id"]
+    r = c.post(f"/v1/orders/{oid}/makers/maker1/approve", headers=H("maker", "maker1", "b9-m1"))
+    assert r.status_code == 200, r.text
+    out = _steps(c, ["maker_approvals"], "b9")["maker_approvals"]
+    assert out["ok"] is True and out["result"]["state"] == "APPROVED"
+    via = {a["maker_id"]: a["via"] for a in out["result"]["approvals"]}
+    assert via["maker1"] == "app (already approved)" and via["maker2"] == "app" and via["maker5"] == "ivr"
+    assert c.get(f"/v1/orders/{oid}", headers=H("buyer", "buyer1")).json()["state"] == "APPROVED"
+
+
+def test_maker_approvals_when_everything_already_approved(demo_client):
+    c = demo_client
+    _fresh_demo(c, "b9b")
+    _steps(c, ["maker_approvals"], "b9b")
+    out = c.post("/v1/dev/demo/step/maker_approvals", headers=H("coordinator", "c1", "b9b-again"))
+    assert out.status_code == 200, out.text
+    assert out.json()["result"]["state"] == "APPROVED"
+    assert all("already approved" in a["via"] for a in out.json()["result"]["approvals"])
+
+
+def test_later_steps_tolerate_ui_progress(demo_client):
+    c = demo_client
+    s = _fresh_demo(c, "b9c")
+    oid = s["request_300"]["order_id"]
+    _steps(c, ["maker_approvals"], "b9c")
+    # Coordinator already started production and a maker already withdrew in the UI.
+    assert c.post(f"/v1/orders/{oid}/start-production", headers=H("coordinator", "c1", "ui-sp")).status_code == 200
+    w = _steps(c, ["withdrawal"], "b9c")["withdrawal"]
+    leaver = w["result"]["maker_id"]
+    again = c.post("/v1/dev/demo/step/withdrawal", headers=H("coordinator", "c1", "b9c-w2"))
+    assert again.status_code == 200, again.text
+    assert again.json()["result"]["maker_id"] == leaver
+    _steps(c, ["replan"], "b9c")
+    r = c.post("/v1/dev/demo/step/replan", headers=H("coordinator", "c1", "b9c-r2"))
+    assert r.status_code == 200, r.text
+    _steps(c, ["quality", "settle"], "b9c")
+    r = c.post("/v1/dev/demo/step/settle", headers=H("coordinator", "c1", "b9c-s2"))
+    assert r.status_code == 200, r.text
+    assert r.json()["result"]["state"] == "SETTLED"
