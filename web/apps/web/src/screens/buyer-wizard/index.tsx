@@ -156,6 +156,7 @@ export default function BuyerWizard() {
       )}
 
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start">
+        {/* eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- Enter advances; the form wraps real inputs */}
         <form
           noValidate
           onKeyDown={onKeyDown}

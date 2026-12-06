@@ -44,8 +44,9 @@ function useSpeaker() {
   return { playing, failed, toggle };
 }
 
-function StateLine({ job }: { job: Job }) {
+function StateLine({ job, answered }: { job: Job; answered: boolean }) {
   const { t } = useTranslation();
+  if (job.awaiting && answered) return null;
   if (job.awaiting)
     return (
       <p className="inline-flex items-center gap-2 rounded-full bg-accent-soft px-3 py-1 text-ink">
@@ -268,7 +269,7 @@ export function MakerHome({ makerId }: { makerId: string }) {
                 {decided.answer === "yes" ? t("maker.saidYes") : t("maker.saidNo")}
               </p>
             )}
-            {decided?.queued && <p className="text-warn-ink">{t("maker.queuedNote")}</p>}
+            {decided?.queued && queuedForJob && <p className="text-warn-ink">{t("maker.queuedNote")}</p>}
             {withdrawn && (
               <>
                 <p className="flex items-center gap-2 text-ink">
@@ -320,7 +321,7 @@ export function MakerHome({ makerId }: { makerId: string }) {
         ) : (
           <>
             <div className="mt-2 flex flex-wrap items-center gap-2">
-              <StateLine job={job} />
+              <StateLine job={job} answered={!!queuedForJob || decided?.orderId === job.orderId} />
             </div>
             <div className="mt-5">
               <MakerBigButton
@@ -361,7 +362,7 @@ export function MakerHome({ makerId }: { makerId: string }) {
             )}
             {more > 0 && <p className="mt-2 text-ink-muted">{t("maker.moreJobs", { count: more })}</p>}
 
-            {queuedForJob && (
+            {queuedForJob && !decided && (
               <p className="mt-4 flex items-center gap-2 rounded-md bg-warn-soft p-3 text-warn-ink">
                 <WifiOff aria-hidden className="size-6 shrink-0" />
                 {t("maker.queuedNote")}

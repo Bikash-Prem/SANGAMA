@@ -17,6 +17,8 @@ type Options<A, R> = {
   onSuccess?: (result: R, args: A) => void;
   /** Max attempts for network / 502 / 503 / 504 failures (same key every time). */
   attempts?: number;
+  /** 409 handling: "refresh" (default) toasts and refetches; "show" leaves the server reason to the screen (refusals like erase). */
+  onConflict?: "refresh" | "show";
 };
 
 export type Action<A, R> = {
@@ -50,7 +52,7 @@ export function useAction<A = void, R = unknown>(opts: Options<A, R>): Action<A,
       busy.current = true;
       setPending(true);
       setError(null);
-      const { run: exec, invalidate = [], onSuccess, attempts = 3 } = optsRef.current;
+      const { run: exec, invalidate = [], onSuccess, attempts = 3, onConflict = "refresh" } = optsRef.current;
       try {
         for (let attempt = 0; ; attempt++) {
           try {
@@ -72,8 +74,10 @@ export function useAction<A = void, R = unknown>(opts: Options<A, R>): Action<A,
       } catch (e) {
         const err = e as ApiError;
         setError(err);
-        if (err.kind === "conflict") {
-          notify({ tone: "warn", text: "This changed while you were looking. Refreshing to the latest state." });
+        if (err.kind === "conflict" && onConflict === "show") {
+          key.current = newKey();
+        } else if (err.kind === "conflict") {
+          notify({ tone: "warn", text: `This changed while you were looking: ${err.message} Refreshing to the latest state.` });
           key.current = newKey();
           await Promise.all(invalidate.map((k) => qc.invalidateQueries({ queryKey: k })));
         } else if (err.kind === "auth") {

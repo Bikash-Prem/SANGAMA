@@ -66,7 +66,7 @@ export default function Landing() {
   ] as const;
 
   return (
-    <div className="min-h-dvh bg-bg">
+    <div className="min-h-dvh overflow-x-clip bg-bg">
       <a href="#main" className="skip-link">{t("common.skip")}</a>
       <LandingNav />
       <main id="main" tabIndex={-1} className="outline-none">

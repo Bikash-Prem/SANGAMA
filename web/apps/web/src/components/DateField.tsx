@@ -96,6 +96,7 @@ export function DateField({ label, value, onChange, min, helper, error, required
               <div
                 ref={grid}
                 role="grid"
+                tabIndex={-1}
                 aria-label={`${MONTHS[focus.getMonth()]} ${focus.getFullYear()}`}
                 className="grid grid-cols-7 gap-0.5 text-center"
                 onKeyDown={(e) => {

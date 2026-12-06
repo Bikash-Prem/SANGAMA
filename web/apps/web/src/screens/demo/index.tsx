@@ -19,6 +19,11 @@ import { num } from "../../lib/format";
 import { StepBody, StepFailure, StepFrame } from "./StepCards";
 import { useDemoRunner, type StepStatus } from "./useDemoRunner";
 
+// Workaround (filed in design/shared-requests.md): Button's cn() lets tailwind-merge drop
+// `text-on-brand` / `text-on-danger` because `text-body` sits in the same group, so filled
+// buttons render dark ink on rust. Passing the colour last restores it.
+const ON_FILL = { primary: "text-on-brand", danger: "text-on-danger" } as const;
+
 const RUN_ROLES = new Set(["coordinator", "admin"]);
 
 function subscribeOnline(cb: () => void) {
@@ -97,6 +102,8 @@ function Runner() {
   const offlineReason = online ? null : t("demo.offlineReason");
   const busy = run.running || run.resetting;
   const firstRun = !run.seeded;
+  const stepBlocked = offlineReason ?? (allDone ? t("demo.allDoneReason") : busy ? t("demo.busyReason") : null);
+  const resetBlocked = offlineReason ?? (run.running ? t("demo.busyReason") : null);
 
   return (
     <>
@@ -112,7 +119,8 @@ function Runner() {
         <Button
           icon={<Play aria-hidden className="size-4" />}
           onClick={() => void run.runStep()}
-          disabledReason={offlineReason ?? (allDone ? t("demo.allDoneReason") : busy ? t("demo.busyReason") : null)}
+          disabledReason={stepBlocked}
+          className={stepBlocked ? undefined : ON_FILL.primary}
         >
           {t("demo.runStep")}
         </Button>
@@ -122,6 +130,7 @@ function Runner() {
             icon={<Square aria-hidden className="size-4" />}
             onClick={run.stop}
             disabledReason={run.stopping ? t("demo.stoppingReason") : null}
+            className={run.stopping ? undefined : ON_FILL.danger}
           >
             {run.stopping ? t("demo.stopping") : t("demo.stop")}
           </Button>
@@ -136,12 +145,13 @@ function Runner() {
           </Button>
         )}
         <Button
-          variant="ghost"
+          variant={allDone ? "primary" : "ghost"}
           icon={<RotateCcw aria-hidden className="size-4" />}
           onClick={() => void run.reset()}
           pending={run.resetting}
           pendingLabel={t("demo.resetting")}
-          disabledReason={offlineReason ?? (run.running ? t("demo.busyReason") : null)}
+          disabledReason={resetBlocked}
+          className={allDone && !resetBlocked ? ON_FILL.primary : undefined}
         >
           {t("demo.reset")}
         </Button>

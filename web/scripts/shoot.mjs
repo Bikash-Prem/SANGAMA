@@ -31,11 +31,12 @@ for (const width of [360, 768, 1440]) {
     }, [role, actors[role] ?? role]);
   }
   const page = await ctx.newPage();
-  page.on("console", (m) => (m.type() === "error" || m.type() === "warning") && errors.push(`[${width}] ${m.type()}: ${m.text()}`));
+  page.on("console", (m) => (m.type() === "error" || m.type() === "warning") && !/GL Driver Message|GPU stall/.test(m.text()) && errors.push(`[${width}] ${m.type()}: ${m.text()}`));
   page.on("pageerror", (e) => errors.push(`[${width}] pageerror: ${e.message}`));
-  await page.goto(base + route, { waitUntil: "networkidle" });
+  await page.goto(base + route, { waitUntil: "load" });
   if (waitSel) await page.waitForSelector(waitSel, { timeout: 15000 });
-  await page.waitForTimeout(600);
+  if (!waitSel) await page.waitForSelector("h1", { timeout: 15000 }).catch(() => {});
+  await page.waitForTimeout(1200);
   const file = path.join(outDir, `round${round}-${width}.png`);
   await page.screenshot({ path: file, fullPage: full });
   console.log("wrote", path.relative(root, file));

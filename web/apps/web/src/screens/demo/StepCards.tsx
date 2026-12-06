@@ -116,7 +116,7 @@ export function StepFrame({
         >
           {n}
         </span>
-        <h3 id={`demo-step-${n}`} className="min-w-0 flex-1 text-h3 font-semibold text-ink">
+        <h3 id={`demo-step-${n}`} className="min-w-40 flex-1 text-h3 font-semibold text-ink">
           <span className="sr-only">{t("demo.stepN", { n })} </span>
           {title}
         </h3>

@@ -69,16 +69,16 @@ export function AppShell({ nav = [], right, children, wide = false }: { nav?: Na
       <header className={cn("sticky top-0 z-30 transition-[background-color,border-color] duration-150", scrolled ? "border-b border-line bg-bg/90 backdrop-blur-[8px] backdrop-saturate-[1.2]" : "border-b border-transparent")}>
         <div className={cn("mx-auto flex h-16 items-center gap-6 px-4 sm:px-6", wide ? "max-w-[1440px]" : "max-w-6xl")}>
           <Wordmark to={provider ? `/${provider.role}` : "/"} />
-          <nav aria-label="Main" className="hidden items-center gap-5 md:flex">
+          <nav aria-label="Main" className="hidden items-center gap-5 lg:flex">
             {links("text-sm font-medium")}
           </nav>
-          <div className="ml-auto hidden items-center gap-3 md:flex">
+          <div className="ml-auto hidden items-center gap-3 lg:flex">
             {right}
             <LanguageSwitch />
             <DevRoleSwitcher />
             <SignOutButton />
           </div>
-          <button type="button" aria-label="Open menu" onClick={() => setMenu(true)} className="ml-auto grid size-11 place-items-center rounded-md text-ink hover:bg-surface-sunken md:hidden">
+          <button type="button" aria-label="Open menu" onClick={() => setMenu(true)} className="ml-auto grid size-11 place-items-center rounded-md text-ink hover:bg-surface-sunken lg:hidden">
             <Menu aria-hidden className="size-5" />
           </button>
         </div>

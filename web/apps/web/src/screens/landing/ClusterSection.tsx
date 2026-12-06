@@ -73,7 +73,7 @@ export function ClusterSection() {
   let mapSlot: ReactNode;
   let listSlot: ReactNode;
   if (q.isPending) {
-    mapSlot = <Skeleton shape="block" className="h-[320px] w-full md:h-full" />;
+    mapSlot = <Skeleton shape="block" className="h-[320px] w-full lg:h-full" />;
     listSlot = (
       <Loading label={t("landing.map.loadingList")} className="space-y-3 rounded-lg border border-line bg-surface p-4">
         {[0, 1].map((i) => (
@@ -113,11 +113,11 @@ export function ClusterSection() {
         <Suspense
           fallback={
             <Loading label={t("landing.map.loadingMap")} className="h-full">
-              <Skeleton shape="block" className="h-[320px] w-full md:h-full" />
+              <Skeleton shape="block" className="h-[320px] w-full lg:h-full" />
             </Loading>
           }
         >
-          <div className="h-[320px] rounded-lg border border-line shadow-sm md:h-full md:min-h-[400px]">
+          <div className="h-[320px] rounded-lg border border-line shadow-sm lg:h-full lg:min-h-[400px]">
             <ClusterMap clusters={q.data} label={t("landing.map.mapLabel")} onFail={() => setMapFailed(true)} />
           </div>
         </Suspense>
@@ -127,8 +127,8 @@ export function ClusterSection() {
   }
 
   return (
-    <div className="grid gap-6 md:grid-cols-[1.6fr_1fr]">
-      <div className="min-w-0">{mapSlot}</div>
+    <div className={mapSlot ? "grid gap-6 lg:grid-cols-[1.6fr_1fr]" : "max-w-xl"}>
+      {mapSlot && <div className="min-w-0">{mapSlot}</div>}
       <div>
         <h3 className="mb-3 text-sm font-semibold text-ink">{t("landing.map.listTitle")}</h3>
         {listSlot}

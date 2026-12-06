@@ -47,10 +47,10 @@ export function LandingNav() {
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-4 sm:px-6">
         <Wordmark />
-        <nav aria-label={t("landing.nav.label")} className="hidden items-center gap-6 md:flex">
+        <nav aria-label={t("landing.nav.label")} className="hidden items-center gap-6 lg:flex">
           {links}
         </nav>
-        <div className="ml-auto hidden items-center gap-4 md:flex">
+        <div className="ml-auto hidden items-center gap-4 lg:flex">
           <LanguageSwitch />
           <Link
             to="/signin"
@@ -61,7 +61,7 @@ export function LandingNav() {
         </div>
         <button
           type="button"
-          className="ml-auto grid size-11 place-items-center rounded-md text-ink hover:bg-surface-sunken md:hidden"
+          className="ml-auto grid size-11 place-items-center rounded-md text-ink hover:bg-surface-sunken lg:hidden"
           aria-expanded={open}
           aria-controls={panelId}
           aria-label={open ? t("landing.nav.closeMenu") : t("landing.nav.menu")}
@@ -71,7 +71,7 @@ export function LandingNav() {
         </button>
       </div>
       {open && (
-        <div id={panelId} className="border-t border-line px-4 pb-6 pt-2 md:hidden">
+        <div id={panelId} className="border-t border-line px-4 pb-6 pt-2 lg:hidden">
           <nav aria-label={t("landing.nav.label")} className="flex flex-col">
             {links}
             <Link className={linkCls} to="/signin" onClick={close}>{t("landing.nav.signin")}</Link>

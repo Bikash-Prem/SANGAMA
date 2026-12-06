@@ -151,11 +151,11 @@ function Makers({ onConsents, onErase }: { onConsents: (m: MakerRow) => void; on
       ) : q.data.length === 0 ? (
         <EmptyState icon={<Users aria-hidden />} title={t("admin.privacy.makersEmpty")} body={t("admin.privacy.makersEmptyBody")} />
       ) : (
-        <Ledger label={t("admin.privacy.makers")} className="mt-2">
+        <Ledger label={t("admin.privacy.makers")} className="mt-2" minW="min-w-0 md:min-w-[560px]">
           <thead>
             <tr>
               <th scope="col" className={th}>{t("admin.privacy.colMaker")}</th>
-              <th scope="col" className={th}>{t("admin.privacy.colCluster")}</th>
+              <th scope="col" className={cn(th, "hidden sm:table-cell")}>{t("admin.privacy.colCluster")}</th>
               <th scope="col" className={cn(th, "text-right")}>{t("admin.privacy.colMandates")}</th>
               <th scope="col" className={cn(th, "hidden text-right md:table-cell")}>{t("admin.actions")}</th>
             </tr>
@@ -168,7 +168,7 @@ function Makers({ onConsents, onErase }: { onConsents: (m: MakerRow) => void; on
                   <span className="block font-mono text-xs text-ink-muted">{m.maker_id}</span>
                   <div className="mt-2 md:hidden">{actions(m)}</div>
                 </td>
-                <td className={td}>{m.cluster ?? "—"}</td>
+                <td className={cn(td, "hidden sm:table-cell")}>{m.cluster ?? "—"}</td>
                 <td className={cn(td, "tabular text-right text-data")}>
                   {t("admin.privacy.signed", { count: m.active_mandates, qty: num(m.signed_qty) })}
                 </td>
@@ -244,6 +244,7 @@ function EraseDialog({ maker, onClose }: { maker: MakerRow | null; onClose: () =
   const [typed, setTyped] = useState("");
   const id = maker?.maker_id ?? "";
   const erase = useAction<string>({
+    onConflict: "show",
     run: (mid, key) => eraseMaker(mid, key),
     invalidate: [qk.dataRequests, qk.makers],
     onSuccess: (_r, mid) => {

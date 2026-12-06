@@ -101,11 +101,15 @@ export default function ClusterMap({ clusters, label, onFail }: { clusters: Publ
     m.on("error", () => {
       /* a missing optional resource must not break the page; the list carries the data */
     });
+    // The container's size settles after layout (grid, lazy chunk): keep the canvas in step.
+    const ro = new ResizeObserver(() => m.resize());
+    ro.observe(el.current);
     m.on("load", () => {
       ready.current = true;
       sync(latest.current, false);
     });
     return () => {
+      ro.disconnect();
       ready.current = false;
       markers.current.forEach((mk) => mk.remove());
       markers.current = [];

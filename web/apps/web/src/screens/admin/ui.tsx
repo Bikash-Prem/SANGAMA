@@ -37,11 +37,11 @@ export function SectionTitle({ children, sub, id }: { children: ReactNode; sub?:
 }
 
 /** Ledger-style table frame: horizontal scroll inside the card, never the page. */
-export function Ledger({ label, children, className }: { label: string; children: ReactNode; className?: string }) {
+export function Ledger({ label, children, className, minW = "min-w-[560px]" }: { label: string; children: ReactNode; className?: string; minW?: string }) {
   return (
     <div className={cn("overflow-hidden rounded-lg border border-line bg-surface shadow-sm", className)}>
       <div className="overflow-x-auto">
-        <table aria-label={label} className="w-full min-w-[560px] border-collapse text-left text-sm">
+        <table aria-label={label} className={cn("w-full border-collapse text-left text-sm", minW)}>
           {children}
         </table>
       </div>

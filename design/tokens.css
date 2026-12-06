@@ -365,3 +365,9 @@
   }
 }
 }
+
+/* Landmarks and headings focused from code (route change, step change) must not draw the full ring. */
+@layer base {
+  main[tabindex="-1"]:focus,
+  [tabindex="-1"]:focus:not(:focus-visible) { outline: none; box-shadow: none; }
+}
