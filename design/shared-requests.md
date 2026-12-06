@@ -36,3 +36,14 @@
 
 1. **`Button`: primary and danger buttons render dark ink on the filled background (contrast bug, all screens).** `cn()` runs tailwind-merge, which treats `text-on-brand` (colour) and `text-body` (size, from `sizes.md`) as the same `text-*` group, keeps the later one, and drops `text-on-brand`. Measured on `/demo`: computed colour `rgb(30, 27, 46)` on `rgb(161, 62, 38)`. Same for `text-on-danger` and `text-sm` on `sm`. Fix: configure tailwind-merge in `src/lib/cn.ts` with `extendTailwindMerge({ extend: { classGroups: { "font-size": [{ text: ["display", "h1", "h2", "h3", "body", "sm", "xs", "maker-number"] }] } } })`. Workaround in demo: pass `className="text-on-brand"` / `"text-on-danger"` when the button is enabled.
 2. **`useAction` does not fit per-step keys.** Demo needs one Idempotency-Key per step, created at reset and reused on retry, and a 409 `demo_step_failed` is a designed result, not a "This changed" toast. Demo runs its own small runner (`screens/demo/useDemoRunner.ts`) with the same retry rule (network/502/503/504, same key). A `useAction` option for caller-supplied keys plus `conflictToast: false` would let it go back to the shared hook.
+
+## tracker (round 3)
+- AvatarStack "Show names" toggle: render as 44px outline button (currently bare text link). Shared component.
+- Timeline: dot colours have no legend; add per-event icons or limit to 2 colours. Shared component.
+
+## maker (round 3): first-load budget BUG-001 (190.06 KB gz vs 150 KB)
+Measured: entry index chunk 135.8 KB gz (shared, loaded for every route), endpoints chunk (zod schemas) 25.9 KB gz, maker chunk 10.1 KB gz, rest icons/Banner/Wordmark. Maker folder cannot shrink the entry. Shared changes that would:
+1. i18n JSON is small (maker en+kn ~3 KB gz): not the cause. Real cost is the 136 KB entry (react, router, query, i18next, openapi-fetch, shared components). Run a bundle visualizer on the entry and lazy-load what first paint does not need.
+2. Split `api/schemas.ts` zod schemas per domain so maker loads only maker/earnings/contact schemas (endpoints chunk 26 KB gz now), or drop runtime zod parse on hot paths.
+3. Review entry for libs not needed at first paint (Tooltip/Toaster/DevRoleSwitcher) and move them behind lazy boundaries.
+4. Alternative: raise maker budget to ~195 KB gz with Integrator sign-off (repeat visits are served from the service worker cache).

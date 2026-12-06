@@ -78,6 +78,8 @@ export function MakerEarnings({ makerId }: { makerId: string }) {
             </div>
           </dl>
 
+          <p className="mt-3 text-ink-muted">{t("maker.earnings.note")}</p>
+
           <div className="lathe-divider my-8" aria-hidden />
 
           <h2 className="font-display text-h3 font-semibold text-ink">{t("maker.earnings.orders")}</h2>

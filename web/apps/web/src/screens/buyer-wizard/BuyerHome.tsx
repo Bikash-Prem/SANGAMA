@@ -24,7 +24,6 @@ function OrderRow({ o }: { o: BuyerOrder }) {
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <StatusPill state={o.state} />
-            <span className="font-mono text-xs text-ink-muted">{o.order_id}</span>
           </div>
           <h2 className="mt-2 text-h3 font-semibold text-ink">
             <Link to={`/buyer/orders/${encodeURIComponent(o.order_id)}`} className="after:absolute after:inset-0 after:rounded-lg after:content-[''] hover:text-brand">
@@ -87,7 +86,7 @@ export default function BuyerHome() {
 
   return (
     <AppShell nav={nav}>
-      <div className="flex flex-wrap items-end justify-between gap-4">
+      <div className="flex flex-wrap items-end justify-between gap-4 pt-6">
         <div>
           <p className="text-sm font-semibold text-ink-muted">{t("buyer-wizard.home.eyebrow")}</p>
           <h1 className="mt-1 font-display text-h1 font-semibold text-brand">{t("buyer-wizard.home.title")}</h1>

@@ -1,0 +1,11 @@
+import { shoot, reset, close, api } from "./r2lib.mjs";
+console.log((await reset()).status);
+await shoot("landing", "/", "-", { wait: "#cap-title", full: true, state: "reset, 4 makers" });
+await shoot("signin", "/signin", "-", { state: "dev sign-in" });
+await shoot("demo", "/demo", "-", { state: "before run", full: true });
+await shoot("passport-404", "/passport/doesnotexist", "-", { state: "unknown id" });
+await shoot("maker", "/maker", "maker", { state: "empty (no job)", full: true });
+await shoot("admin", "/admin", "admin", { full: true });
+await shoot("admin-privacy", "/admin/privacy", "admin", { full: true });
+await shoot("admin-audit", "/admin/audit", "admin", { full: true });
+await close();

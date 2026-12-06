@@ -23,7 +23,7 @@ function Row({ label, children }: { label: ReactNode; children: ReactNode }) {
 }
 
 /** Quote facts as returned by the API. On-time probability only with enough delivery history. */
-function QuoteFacts({ quote }: { quote: BuyerQuote }) {
+function QuoteFacts({ quote, delivered = false }: { quote: BuyerQuote; delivered?: boolean }) {
   const { t, i18n } = useTranslation();
   const lang = i18n.language;
   const perPiece = quote.qty > 0 ? Math.round(quote.price_paise / quote.qty) : null;
@@ -50,6 +50,7 @@ function QuoteFacts({ quote }: { quote: BuyerQuote }) {
           </Row>
         )}
       </dl>
+      {!delivered && (
       <div className="mt-3 rounded-md bg-surface-sunken p-3 text-sm">
         {enough && quote.p_on_time != null ? (
           <>
@@ -58,8 +59,8 @@ function QuoteFacts({ quote }: { quote: BuyerQuote }) {
               <span className="font-semibold tabular-nums text-data">{pct(quote.p_on_time)}</span>
             </p>
             {quote.p_on_time_note && (
-              <p className="mt-1 text-xs text-ink-muted">
-                <span className="font-semibold uppercase tracking-wide text-warn-ink">{t("tracker.quote.assumed")}</span> · {quote.p_on_time_note}
+              <p className="mt-1 text-sm text-ink-muted">
+                <span className="font-semibold uppercase tracking-wide text-warn-ink">{t("tracker.quote.assumed")}</span> · {quote.p_on_time_note.replace(/^assumed( model)?:\s*/i, "")}
               </p>
             )}
           </>
@@ -67,6 +68,7 @@ function QuoteFacts({ quote }: { quote: BuyerQuote }) {
           <p className="text-ink-muted">{t("tracker.quote.noHistory", { count: quote.history_deliveries })}</p>
         )}
       </div>
+      )}
     </div>
   );
 }
@@ -86,7 +88,7 @@ function AcceptCard({ order, etag }: { order: BuyerOrder; etag: string | null })
           <Button className="w-full" onClick={() => void accept.run()} pending={accept.pending} pendingLabel={t("tracker.quote.accepting")}>
             {t("tracker.quote.accept")}
           </Button>
-          <p className="mt-3 text-xs text-ink-muted">{t("tracker.quote.acceptHint")}</p>
+          <p className="mt-3 text-sm text-ink-muted">{t("tracker.quote.acceptHint")}</p>
           {accept.error && accept.error.kind !== "conflict" && (
             <p role="alert" className="mt-3 flex items-start gap-2 text-sm text-danger">
               <AlertCircle aria-hidden className="mt-0.5 size-4 shrink-0" />
@@ -167,7 +169,7 @@ function Options({ order, onResult }: { order: BuyerOrder; onResult: (r: RevResu
                 >
                   {t("tracker.refused.split")}
                 </Button>
-                <p className="mt-1 text-xs text-ink-muted tabular-nums">{t("tracker.refused.splitBody", { firm: num(firm, lang), rest: num(rest, lang) })}</p>
+                <p className="mt-1 text-sm text-ink-muted tabular-nums">{t("tracker.refused.splitBody", { firm: num(firm, lang), rest: num(rest, lang) })}</p>
               </li>
             )}
             {opts.includes("later date") && (
@@ -177,7 +179,7 @@ function Options({ order, onResult }: { order: BuyerOrder; onResult: (r: RevResu
                     <Button variant="secondary" className="w-full justify-start" icon={<CalendarClock aria-hidden className="size-4" />} pending={busy} onClick={() => setDateOpen(true)}>
                       {t("tracker.refused.later")}
                     </Button>
-                    <p className="mt-1 text-xs text-ink-muted">{t("tracker.refused.laterBody")}</p>
+                    <p className="mt-1 text-sm text-ink-muted">{t("tracker.refused.laterBody")}</p>
                   </>
                 ) : (
                   <form onSubmit={submitDate} className="rounded-md border border-line p-3" aria-label={t("tracker.refused.later")}>
@@ -214,7 +216,7 @@ function Options({ order, onResult }: { order: BuyerOrder; onResult: (r: RevResu
                 >
                   {t("tracker.refused.smaller")}
                 </Button>
-                <p className="mt-1 text-xs text-ink-muted tabular-nums">{t("tracker.refused.smallerBody", { firm: num(firm, lang) })}</p>
+                <p className="mt-1 text-sm text-ink-muted tabular-nums">{t("tracker.refused.smallerBody", { firm: num(firm, lang) })}</p>
               </li>
             )}
           </ul>
@@ -283,7 +285,7 @@ function QuoteBody({ order, etag, onResult }: { order: BuyerOrder; etag: string 
             title: t("tracker.quote.accepted"),
             body: (
               <>
-                <QuoteFacts quote={q} />
+                <QuoteFacts quote={q} delivered={order.state === "SETTLED"} />
                 {order.state === "QUOTED" && <p className="mt-3 text-sm text-ink-muted">{t("tracker.quote.acceptedBody")}</p>}
               </>
             ),
@@ -294,7 +296,7 @@ function QuoteBody({ order, etag, onResult }: { order: BuyerOrder; etag: string 
       <Card>
         <h3 className="text-h3 font-semibold text-ink">{t("tracker.quote.closed")}</h3>
         <p className="mt-1 mb-4 text-sm text-ink-muted">{t("tracker.quote.closedBody")}</p>
-        <QuoteFacts quote={q} />
+        <QuoteFacts quote={q} delivered={order.state === "SETTLED"} />
       </Card>
     );
   }

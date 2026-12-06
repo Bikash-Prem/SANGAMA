@@ -74,7 +74,7 @@ const KANNADA = /[ಀ-೿]/;
 const kn = (s: string) => (KANNADA.test(s) ? "kn" : undefined);
 
 function Mono({ children }: { children: ReactNode }) {
-  return <span className="rounded-sm bg-surface-sunken px-1.5 py-0.5 font-mono text-xs text-ink">{children}</span>;
+  return <span className="rounded-sm bg-surface-sunken px-1.5 py-0.5 font-mono text-sm text-ink">{children}</span>;
 }
 
 function Row({ label, children }: { label: ReactNode; children: ReactNode }) {
@@ -112,7 +112,7 @@ export function StepFrame({
       <header className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-line px-4 py-3 sm:px-6">
         <span
           aria-hidden
-          className="grid size-7 shrink-0 place-items-center rounded-full bg-brand-soft text-xs font-semibold tabular-nums text-brand"
+          className="grid size-7 shrink-0 place-items-center rounded-full bg-brand-soft text-sm font-semibold tabular-nums text-brand"
         >
           {n}
         </span>
@@ -124,7 +124,7 @@ export function StepFrame({
       </header>
       <div className="px-4 py-5 sm:px-6">{children}</div>
       {orderId && (
-        <footer className="flex flex-wrap items-center gap-2 border-t border-line px-4 py-2.5 text-xs text-ink-muted sm:px-6">
+        <footer className="flex flex-wrap items-center gap-2 border-t border-line px-4 py-2.5 text-sm text-ink-muted sm:px-6">
           {t("demo.order")} <Mono>{orderId}</Mono>
         </footer>
       )}
@@ -137,7 +137,7 @@ function Unexpected({ raw }: { raw: unknown }) {
   return (
     <div>
       <p className="text-sm text-warn-ink">{t("demo.unexpected")}</p>
-      <pre className="mt-2 max-h-64 overflow-auto rounded-md bg-surface-sunken p-3 font-mono text-xs text-ink">
+      <pre className="mt-2 max-h-64 overflow-auto rounded-md bg-surface-sunken p-3 font-mono text-sm text-ink">
         {JSON.stringify(raw, null, 2)}
       </pre>
     </div>
@@ -220,16 +220,16 @@ function IvrCall({ r }: { r: z.infer<(typeof R)["fifth_maker_signs"]> }) {
           <li key={i} className="space-y-2">
             <div className="flex justify-end">
               <div className="max-w-[85%] rounded-lg rounded-br-sm bg-data-soft px-3 py-2">
-                <p className="text-xs font-semibold text-data">{t("demo.ivr.maker")}</p>
-                <p className="text-sm text-ink" lang={kn(turn.caller)}>
+                <p className="text-sm font-semibold text-data">{t("demo.ivr.maker")}</p>
+                <p className="text-body text-ink" lang={kn(turn.caller)}>
                   {turn.caller}
                 </p>
               </div>
             </div>
             <div className="flex">
               <div className="max-w-[85%] rounded-lg rounded-bl-sm border border-line bg-surface-sunken px-3 py-2">
-                <p className="text-xs font-semibold text-brand">{t("demo.ivr.system")}</p>
-                <p className="text-ink" lang="kn">
+                <p className="text-sm font-semibold text-brand">{t("demo.ivr.system")}</p>
+                <p className="text-body text-ink" lang="kn">
                   {turn.ivr}
                 </p>
               </div>
@@ -249,7 +249,7 @@ function IvrCall({ r }: { r: z.infer<(typeof R)["fifth_maker_signs"]> }) {
           {all ? t("demo.ivr.less") : t("demo.ivr.more", { count: r.turns.length })}
         </button>
       )}
-      <p className="mt-3 text-xs text-ink-muted">{t("demo.ivr.note")}</p>
+      <p className="mt-3 text-sm text-ink-muted">{t("demo.ivr.note")}</p>
     </div>
   );
 }
@@ -257,7 +257,7 @@ function IvrCall({ r }: { r: z.infer<(typeof R)["fifth_maker_signs"]> }) {
 function Quote({ r }: { r: z.infer<(typeof R)["quote"]> }) {
   const { t, i18n } = useTranslation();
   const q = r.quote;
-  const lowHistory = q.history_deliveries != null && q.history_deliveries < 3;
+  const lowHistory = q.history_deliveries == null || q.history_deliveries < 3;
   return (
     <GuardCard
       guard={r.guard}
@@ -274,7 +274,7 @@ function Quote({ r }: { r: z.infer<(typeof R)["quote"]> }) {
               <span className="text-sm text-ink-muted">{t("demo.quote.noHistory")}</span>
             ) : (
               <span className="inline-flex items-center gap-2">
-                <span className="rounded-full border border-dashed border-line-strong px-2 text-xs font-semibold text-ink-muted">
+                <span className="rounded-full border border-dashed border-line-strong px-2 text-sm font-semibold text-ink-muted">
                   {t("demo.assumed")}
                 </span>
                 <span className="tabular-nums text-data">{pct(q.p_on_time)}</span>
@@ -293,7 +293,7 @@ function Via({ via }: { via: string }) {
   const ivr = via === "ivr";
   const Icon = ivr ? Phone : Smartphone;
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full bg-surface-sunken px-2 py-0.5 text-xs font-semibold text-ink">
+    <span className="inline-flex items-center gap-1.5 rounded-full bg-surface-sunken px-2 py-0.5 text-sm font-semibold text-ink">
       <Icon aria-hidden className="size-3.5" />
       {ivr ? t("demo.via.ivr") : via === "app" ? t("demo.via.app") : via}
     </span>
@@ -397,7 +397,7 @@ function Replan({ r }: { r: z.infer<(typeof R)["replan"]> }) {
                 <span className="inline-flex items-center gap-2">
                   <Mono>{l.maker_id}</Mono>
                   {added.has(l.maker_id) && (
-                    <span className="rounded-full bg-brand-soft px-2 text-xs font-semibold text-brand">{t("demo.replan.new")}</span>
+                    <span className="rounded-full bg-brand-soft px-2 text-sm font-semibold text-brand">{t("demo.replan.new")}</span>
                   )}
                 </span>
               </td>
@@ -487,7 +487,7 @@ function Passport({ r }: { r: z.infer<(typeof R)["passport"]> }) {
           return (
             <li key={c.claim} className="flex flex-wrap items-center justify-between gap-2 border-b border-line py-2.5 last:border-b-0">
               <span className="text-ink">{c.claim}</span>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-data-soft px-2 py-0.5 text-xs font-semibold text-data">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-data-soft px-2 py-0.5 text-sm font-semibold text-data">
                 <Icon aria-hidden className="size-3.5" />
                 {t(`demo.proof.${c.proof}`, { defaultValue: c.proof })}
               </span>
@@ -548,7 +548,7 @@ export function StepFailure({
           <p className="font-semibold text-ink">{refused ? t("demo.fail.refused") : t("demo.fail.error")}</p>
           <p className="mt-1 text-ink">{error.message}</p>
           <p className="mt-1 text-sm text-ink-muted">{refused ? t("demo.fail.refusedHint") : t("demo.fail.errorHint")}</p>
-          {error.traceId && <p className="mt-2 font-mono text-xs text-ink-muted">trace {error.traceId}</p>}
+          {error.traceId && <p className="mt-2 font-mono text-sm text-ink-muted">trace {error.traceId}</p>}
         </div>
       </div>
       <Button variant="secondary" className="mt-4" onClick={onRetry} pending={retrying}>

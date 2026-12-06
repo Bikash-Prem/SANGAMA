@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { CheckCircle2, Circle, Loader2, Play, PlayCircle, RotateCcw, Server, Square, XCircle } from "lucide-react";
+import { CheckCircle2, ChevronDown, Circle, Loader2, Play, PlayCircle, RotateCcw, Server, Square, XCircle } from "lucide-react";
 import { getMeta } from "../../api/endpoints";
 import { DEMO_STEPS, type DemoStep } from "../../api/schemas";
 import { DEV_ACTORS, DEV_AUTH_ENABLED, DevAuthProvider, session, useSession } from "../../auth/session";
@@ -82,6 +82,7 @@ function Runner() {
   const online = useOnline();
   const meta = useQuery({ queryKey: ["meta"], queryFn: ({ signal }) => getMeta(signal) });
   const [said, setSaid] = useState("");
+  const [stepsOpen, setStepsOpen] = useState(false);
   const announce = useCallback((s: string) => setSaid(s), []);
   const label = useCallback((s: DemoStep) => t(`demo.steps.${s}`), [t]);
   const run = useDemoRunner(announce, label);
@@ -176,12 +177,24 @@ function Runner() {
 
       <div className="lathe-divider mt-8 h-6" aria-hidden />
 
-      <div className="mt-6 grid gap-8 lg:grid-cols-[320px_1fr]">
-        <nav aria-labelledby="demo-steps-h" className="lg:sticky lg:top-6 lg:self-start">
+      <div className="mt-6 grid gap-8 lg:grid-cols-[280px_1fr] lg:items-start">
+        <nav aria-labelledby="demo-steps-h" className="lg:sticky lg:top-24 lg:self-start">
           <h2 id="demo-steps-h" className="font-display text-h3 font-semibold text-ink">
-            {t("demo.stepsHeading")}
+            <button
+              type="button"
+              aria-expanded={stepsOpen}
+              aria-controls="demo-steps-list"
+              onClick={() => setStepsOpen((v) => !v)}
+              className="flex min-h-11 w-full items-center justify-between gap-2 text-left lg:pointer-events-none lg:min-h-0"
+            >
+              <span>{t("demo.stepsHeading")}</span>
+              <span className="flex items-center gap-2 text-sm font-normal text-ink-muted lg:hidden">
+                {t("demo.progress", { done: num(doneCount, i18n.language), total: num(DEMO_STEPS.length, i18n.language) })}
+                <ChevronDown aria-hidden className={cn("size-4 transition-transform duration-150", stepsOpen && "rotate-180")} />
+              </span>
+            </button>
           </h2>
-          <ol className="mt-3 space-y-0.5">
+          <ol id="demo-steps-list" className={cn("mt-3 space-y-0.5", !stepsOpen && "hidden lg:block")}>
             {DEMO_STEPS.map((s, i) => {
               const st = run.steps[s].status;
               const { Icon, cls } = STATUS_ICON[st];
@@ -291,7 +304,7 @@ export default function DemoScreen() {
           <Skeleton shape="block" className="h-11 w-32" />
           <Skeleton shape="block" className="h-11 w-28" />
         </div>
-        <div className="grid gap-8 lg:grid-cols-[320px_1fr]">
+        <div className="grid gap-8 lg:grid-cols-[280px_1fr]">
           <div className="space-y-2">
             {DEMO_STEPS.map((s) => (
               <Skeleton key={s} className="h-8" />

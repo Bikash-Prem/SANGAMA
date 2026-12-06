@@ -17,7 +17,7 @@ import { StatusPill } from "../../components/StatusPill";
 import { Timeline } from "../../components/Timeline";
 import { cn } from "../../lib/cn";
 import { day, num } from "../../lib/format";
-import { COLUMNS, attentionReasons, columnOf, humanEvent, makersWaiting, shortRef, transition, type BoardOrder, type ColumnId } from "./board";
+import { COLUMNS, attentionReasons, fetchMakerNames, columnOf, humanEvent, makersWaiting, shortRef, transition, type BoardOrder, type ColumnId } from "./board";
 
 const INVALIDATE = [["board"], ["board-summary"], ["board-order"]];
 
@@ -91,6 +91,8 @@ function Section({ title, children, className }: { title: ReactNode; children: R
 
 function DrawerBody({ o, move, moving }: { o: BoardOrder; move: Props["move"]; moving: boolean }) {
   const { t, i18n } = useTranslation();
+  const names = useQuery({ queryKey: ["maker-names"], queryFn: ({ signal }) => fetchMakerNames(signal), staleTime: 300_000, retry: false });
+  const nameOf = (id: string) => names.data?.[id] ?? t("kanban.drawer.makerId", { id });
   const lang = i18n.language;
   const reasons = attentionReasons(o, t);
   const sourcing = ["REQUESTED", "SOURCING", "QUOTED"].includes(o.state) ? o.gap_qty : 0;
@@ -162,7 +164,7 @@ function DrawerBody({ o, move, moving }: { o: BoardOrder; move: Props["move"]; m
               <tbody>
                 {o.lines.map((l) => (
                   <tr key={l.mandate_id} className="border-b border-line last:border-0">
-                    <td className="py-2 pr-3 font-mono text-xs text-ink">{l.maker_id}</td>
+                    <td className="py-2 pr-3 text-ink">{nameOf(l.maker_id)}</td>
                     <td className="py-2 pr-3 text-right tabular-nums text-data">{num(l.qty, lang)}</td>
                     <td className={cn("py-2 pr-3", l.approved ? "text-live-ink" : "text-ink-muted")}>
                       {l.approved ? t("kanban.yes") : t("kanban.no")}
@@ -181,7 +183,7 @@ function DrawerBody({ o, move, moving }: { o: BoardOrder; move: Props["move"]; m
           <ul className="space-y-2 text-sm">
             {Object.entries(stages).map(([maker, done]) => (
               <li key={maker} className="flex flex-wrap gap-x-3 gap-y-1">
-                <span className="w-20 font-mono text-xs leading-5 text-ink">{maker}</span>
+                <span className="w-36 leading-5 text-ink">{nameOf(maker)}</span>
                 {Object.entries(done).map(([stage, n]) => (
                   <span key={stage} className="text-ink-muted">
                     {stage} <span className="tabular-nums text-data">{num(Number(n), lang)}</span>
@@ -198,7 +200,7 @@ function DrawerBody({ o, move, moving }: { o: BoardOrder; move: Props["move"]; m
           <ul className="space-y-1 text-sm">
             {withdrawn.map((w, i) => (
               <li key={`${w.maker_id}-${i}`} className="text-ink">
-                <span className="font-mono text-xs">{w.maker_id}</span>{" "}
+                <span>{nameOf(w.maker_id ?? "")}</span>{" "}
                 <span className="text-ink-muted">{w.work_started ? t("kanban.drawer.withdrawnStarted") : t("kanban.drawer.withdrawnBefore")}</span>
               </li>
             ))}
@@ -319,6 +321,7 @@ function SimpleAction({
       <Button icon={icon} pending={action.pending} pendingLabel={pendingLabel} disabledReason={disabledReason} onClick={() => void action.run()}>
         {label}
       </Button>
+      {disabledReason && <p className="mt-2 text-sm text-ink-muted">{disabledReason}</p>}
       <ActionError error={action.error} />
     </div>
   );
@@ -423,6 +426,8 @@ const RESULTS = ["PASS", "REWORK", "REPLACE"] as const;
 function QcRow({ orderId, makerId, current }: { orderId: string; makerId: string; current: string | null }) {
   const { t } = useTranslation();
   const [confirmReplace, setConfirmReplace] = useState(false);
+  const names = useQuery({ queryKey: ["maker-names"], queryFn: ({ signal }) => fetchMakerNames(signal), staleTime: 300_000, retry: false });
+  const label = names.data?.[makerId] ?? t("kanban.drawer.makerId", { id: makerId });
   const action = useAction<(typeof RESULTS)[number], unknown>({
     run: (r, k) => E.recordQuality(orderId, makerId, r, "", k),
     invalidate: INVALIDATE,
@@ -432,12 +437,12 @@ function QcRow({ orderId, makerId, current }: { orderId: string; makerId: string
   return (
     <li className="p-3">
       <div className="flex flex-wrap items-center gap-2">
-        <span className="font-mono text-xs text-ink">{makerId}</span>
+        <span className="text-sm text-ink">{label}</span>
         <span className={cn("text-xs", current === "PASS" ? "text-live-ink" : "text-ink-muted")}>
           {current ? t(`kanban.qc.${current}`, { defaultValue: current }) : t("kanban.drawer.notChecked")}
         </span>
       </div>
-      <div role="group" aria-label={t("kanban.qc.group", { maker: makerId })} className="mt-2 flex flex-wrap gap-2">
+      <div role="group" aria-label={t("kanban.qc.group", { maker: label })} className="mt-2 flex flex-wrap gap-2">
         {RESULTS.map((r) => (
           <Button
             key={r}

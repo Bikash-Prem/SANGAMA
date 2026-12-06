@@ -1,0 +1,29 @@
+[
+ {
+  "name": "demo-done",
+  "route": "/demo",
+  "role": "-",
+  "state": "after Reset then Run all",
+  "files": [
+   "D:\\SANGAMA\\screenshots\\demo-done\\round2-360.png",
+   "D:\\SANGAMA\\screenshots\\demo-done\\round2-768.png",
+   "D:\\SANGAMA\\screenshots\\demo-done\\round2-1440.png"
+  ],
+  "errors": [],
+  "overflow": {
+   "360": [
+    360,
+    360
+   ],
+   "768": [
+    768,
+    768
+   ],
+   "1440": [
+    1440,
+    1440
+   ]
+  },
+  "bad": []
+ }
+]

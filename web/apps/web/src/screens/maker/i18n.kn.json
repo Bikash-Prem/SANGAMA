@@ -94,6 +94,7 @@
     "emptyBody": "[needs-review] ಹಣ ಬಂದ ಕೆಲಸ ಇಲ್ಲಿ ಬರುತ್ತದೆ.",
     "asOf": "[needs-review] {{time}}ರ ಮಾಹಿತಿ",
     "loading": "[needs-review] ಗಳಿಕೆ ತರುತ್ತಿದೆ",
-    "errorTitle": "[needs-review] ಗಳಿಕೆ ಬರಲಿಲ್ಲ"
+    "errorTitle": "[needs-review] ಗಳಿಕೆ ಬರಲಿಲ್ಲ",
+    "note": "[needs-review] ಮೊತ್ತಗಳು ಪ್ರತಿ ಕೆಲಸಕ್ಕೆ ದಾಖಲಾದ ಒಟ್ಟು ಮೊತ್ತ. ಕಡಿತಗಳು ಇದ್ದರೆ ಅವು ತುಂಡುಗಳು ಗುಣಿಸು ದರಕ್ಕಿಂತ ಕಡಿಮೆ ಇರಬಹುದು."
   }
 }

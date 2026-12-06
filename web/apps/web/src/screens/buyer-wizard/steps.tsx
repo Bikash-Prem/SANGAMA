@@ -81,7 +81,7 @@ export function ProductStep({
               )}
             >
               <input type="radio" name="design" value={d.design_class} checked={sel} onChange={() => onChange(d.design_class)} className="sr-only" />
-              <PhotoPlaceholder ratio="4/3" label={t("buyer-wizard.product.photo")} />
+              <PhotoPlaceholder ratio="4/3" className="max-sm:!aspect-auto max-sm:h-30" label={t("buyer-wizard.product.photo")} />
               <div className="p-2 pt-4">
                 <div className="flex items-start justify-between gap-3">
                   <span className="text-h3 font-semibold text-ink">{d.name}</span>
@@ -303,10 +303,10 @@ export function ReviewStep({
     <Card className="p-0 sm:p-0">
       <dl>
         {rows.map((r) => (
-          <div key={r.label} className="flex flex-wrap items-start gap-x-6 gap-y-1 border-b border-line px-4 py-4 last:border-b-0 sm:px-6">
-            <dt className="w-40 shrink-0 text-sm text-ink-muted">{r.label}</dt>
+          <div key={r.label} className="relative grid grid-cols-1 gap-x-6 gap-y-1 border-b border-line px-4 py-4 last:border-b-0 sm:grid-cols-[10rem_minmax(0,1fr)_auto] sm:items-start sm:px-6">
+            <dt className="text-sm text-ink-muted">{r.label}</dt>
             <dd className="min-w-0 flex-1">{r.value}</dd>
-            <dd>
+            <dd className="max-sm:absolute max-sm:right-2 max-sm:top-2">
               <button
                 type="button"
                 onClick={() => onEdit(r.step)}

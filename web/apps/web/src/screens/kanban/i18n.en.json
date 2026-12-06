@@ -3,6 +3,7 @@
   "eyebrow": "Coordinator · Channapatna cluster",
   "title": "Order board",
   "filters": "Board filters",
+  "jump": "Jump to column",
   "needsAttention": "Needs attention",
   "attention": "Needs attention",
   "showLapsed": "Lapsed",
@@ -85,6 +86,7 @@
   },
   "drawer": {
     "loadingTitle": "Loading order",
+    "makerId": "Maker id {{id}}",
     "loading": "Loading the order",
     "notFound": "This order does not exist",
     "next": "Next step",

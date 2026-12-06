@@ -104,9 +104,9 @@ function Makers({ id }: { id: string }) {
   );
 }
 
-function PassportLink({ id }: { id: string }) {
+function PassportLink({ id, settled }: { id: string; settled: boolean }) {
   const { t } = useTranslation();
-  const q = useQuery({ queryKey: ["order-passport", id], queryFn: ({ signal }) => getOrderPassport(id, signal), retry: false });
+  const q = useQuery({ queryKey: ["order-passport", id], queryFn: ({ signal }) => getOrderPassport(id, signal), retry: false, enabled: settled });
   if (!q.data) return null;
   return (
     <Card variant="sunken" className="flex items-start gap-4">
@@ -169,7 +169,6 @@ function OrderView({ order, etag, offline }: { order: BuyerOrder; etag: string |
         <h1 className="mt-1 font-display text-h1 text-ink">{order.design_name ?? order.design_class}</h1>
         <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
           <StatusPill state={order.state} />
-          {order.status_text && <span className="text-ink">{order.status_text.charAt(0).toUpperCase() + order.status_text.slice(1)}</span>}
           <span className="text-ink-muted tabular-nums">
             {t("tracker.neededBy", { date: day(order.deadline, lang) })} · <span className="text-data">{t("tracker.quote.pieces", { n: num(order.qty, lang) })}</span>
           </span>
@@ -192,8 +191,12 @@ function OrderView({ order, etag, offline }: { order: BuyerOrder; etag: string |
           </Banner>
         )}
       </div>
-      <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1fr)_360px]">
-        <div className="min-w-0 space-y-6">
+      <div className="mt-6 grid gap-x-8 gap-y-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:grid-rows-[auto_1fr]">
+        <section className="min-w-0 lg:col-start-2 lg:row-start-1" aria-label={t("tracker.quote.title")}>
+          <h2 className="sr-only">{t("tracker.quote.title")}</h2>
+          <QuotePanel key={order.order_id} order={order} etag={etag} />
+        </section>
+        <div className="min-w-0 space-y-6 lg:col-start-1 lg:row-span-2 lg:row-start-1">
           <Card>
             <h2 className="sr-only">{t("tracker.steps.label")}</h2>
             <TrackerStepper steps={steps} />
@@ -213,11 +216,9 @@ function OrderView({ order, etag, offline }: { order: BuyerOrder; etag: string |
             <Timeline items={order.timeline} label={t("tracker.timeline.label")} />
           </Card>
         </div>
-        <aside className="min-w-0 space-y-6" aria-label={t("tracker.quote.title")}>
-          <h2 className="sr-only">{t("tracker.quote.title")}</h2>
-          <QuotePanel key={order.order_id} order={order} etag={etag} />
+        <aside className="min-w-0 space-y-6 lg:col-start-2 lg:row-start-2">
           {order.state !== "LAPSED" && <Makers id={order.order_id} />}
-          {order.state === "SETTLED" && <PassportLink id={order.order_id} />}
+          {order.state === "SETTLED" && <PassportLink id={order.order_id} settled />}
           <Related order={order} />
         </aside>
       </div>

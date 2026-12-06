@@ -13,7 +13,8 @@ import { MakerCard } from "../../components/maker/MakerCard";
 import { SpeakNumber } from "../../components/maker/SpeakNumber";
 import { YesNoBar } from "../../components/maker/YesNoBar";
 import { speak } from "../../components/maker/speech";
-import { day, num, rupees } from "../../lib/format";
+import { num, rupees } from "../../lib/format";
+import { day } from "./job";
 import { CheckIn } from "./CheckIn";
 import { CHECKIN_STATES, designName, lineSegment, toJob, type Job } from "./job";
 import { useOutbox } from "./outbox";
@@ -148,7 +149,7 @@ function ContactCard({ makerId }: { makerId: string }) {
   const q = useQuery({ queryKey: ["maker", "contact", makerId], queryFn: ({ signal }) => getContact(makerId, signal), retry: (n, e) => n < 2 && !(e instanceof ApiError && e.kind === "not_found"), staleTime: 300_000 });
   if (q.isPending && q.fetchStatus !== "idle") return <Skeleton shape="block" className="h-[72px] w-full" />;
   if (q.data)
-    return <MakerCard icon={<Phone />} href={q.data.tel} label={t("maker.cards.call")} sub={`${q.data.name} · ${q.data.phone_masked}`} />;
+    return <MakerCard icon={<Phone />} href={q.data.tel} label={t("maker.cards.call")} sub={<><span className="block">{q.data.name}</span><span className="block tabular-nums">{q.data.phone_masked}</span></>} />;
   const noHelpline = q.error instanceof ApiError && q.error.kind === "not_found";
   return (
     <div className="flex min-h-[72px] items-center gap-4 rounded-lg border border-line bg-surface-sunken p-4">
@@ -255,7 +256,7 @@ export function MakerHome({ makerId }: { makerId: string }) {
   const showBar = !!job && job.awaiting && !queuedForJob && !(decided && decided.orderId === job.orderId);
 
   return (
-    <div className={showBar ? "pb-[120px]" : "pb-8"}>
+    <div className={showBar ? "pb-[160px]" : "pb-8"}>
       <section id="job" aria-labelledby="job-h" className="pt-4">
         <h1 ref={jobRef} id="job-h" tabIndex={-1} className="font-display text-h2 font-semibold text-ink">
           {t("maker.title")}
@@ -313,7 +314,7 @@ export function MakerHome({ makerId }: { makerId: string }) {
             body={t("maker.emptyBody")}
             className="py-6"
             action={
-              <Button size="maker" variant="secondary" icon={speaker.playing ? <Pause aria-hidden className="size-6" /> : <Volume2 aria-hidden className="size-6" />} aria-pressed={speaker.playing} onClick={() => void speaker.toggle(spokenJob)}>
+              <Button size="maker" variant="primary" className="min-h-16 min-w-48" icon={speaker.playing ? <Pause aria-hidden className="size-6" /> : <Volume2 aria-hidden className="size-6" />} aria-pressed={speaker.playing} onClick={() => void speaker.toggle(spokenJob)}>
                 {speaker.playing ? t("maker.stop") : t("maker.listen")}
               </Button>
             }
@@ -399,16 +400,6 @@ export function MakerHome({ makerId }: { makerId: string }) {
           {t("maker.menu")}
         </h2>
         <ul className="space-y-3">
-          <li>
-            <MakerCard
-              icon={<Hammer />}
-              label={t("maker.cards.job")}
-              onClick={() => {
-                document.getElementById("job")?.scrollIntoView({ behavior: "smooth", block: "start" });
-                jobRef.current?.focus({ preventScroll: true });
-              }}
-            />
-          </li>
           <li>
             <MakerCard icon={<IndianRupee />} label={t("maker.cards.earnings")} to="/maker/earnings" />
           </li>

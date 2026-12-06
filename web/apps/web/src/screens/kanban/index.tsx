@@ -143,7 +143,10 @@ export default function KanbanScreen() {
 
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
-    useSensor(KeyboardSensor, { coordinateGetter: columnJump, keyboardCodes: { start: ["Space"], cancel: ["Escape"], end: ["Space", "Enter"] } }),
+    useSensor(KeyboardSensor, {
+      coordinateGetter: columnJump,
+      keyboardCodes: { start: ["Space"], cancel: ["Escape"], end: ["Space", "Enter"] },
+    }),
   );
 
   const byId = (id: string | number) => orders.find((o) => o.order_id === String(id));
@@ -157,14 +160,18 @@ export default function KanbanScreen() {
       const o = byId(a.id);
       if (!o || !over) return undefined;
       const tr = transition(o, over.id as ColumnId, t);
-      return tr.ok ? t("kanban.a11y.overOk", { column: colName(over.id) }) : t("kanban.a11y.overNo", { column: colName(over.id), reason: tr.reason });
+      return tr.ok
+        ? t("kanban.a11y.overOk", { column: colName(over.id) })
+        : t("kanban.a11y.overNo", { column: colName(over.id), reason: tr.reason });
     },
     onDragEnd: ({ active: a, over }) => {
       const o = byId(a.id);
       if (!o) return undefined;
       if (!over) return t("kanban.a11y.cancel", { ref: shortRef(o.order_id) });
       const tr = transition(o, over.id as ColumnId, t);
-      return tr.ok ? t("kanban.a11y.dropOk", { ref: shortRef(o.order_id), column: colName(over.id) }) : t("kanban.a11y.dropNo", { reason: tr.reason });
+      return tr.ok
+        ? t("kanban.a11y.dropOk", { ref: shortRef(o.order_id), column: colName(over.id) })
+        : t("kanban.a11y.dropNo", { reason: tr.reason });
     },
     onDragCancel: ({ active: a }) => {
       const o = byId(a.id);
@@ -187,7 +194,7 @@ export default function KanbanScreen() {
 
   return (
     <AppShell wide nav={[{ to: "/coordinator", label: t("kanban.nav") }]} right={<LiveIndicator status={live} />}>
-      <div className="mx-auto w-full max-w-[1440px] px-4 py-8 sm:px-6">
+      <div className="w-full">
         <header className="flex flex-wrap items-end justify-between gap-6">
           <div>
             <p className="text-sm text-ink-muted">{t("kanban.eyebrow")}</p>
@@ -200,38 +207,42 @@ export default function KanbanScreen() {
         <div className="lathe-divider mt-8" aria-hidden />
 
         <div role="group" aria-label={t("kanban.filters")} className="mt-6 flex flex-wrap items-center gap-3">
-          <button
-            type="button"
-            aria-pressed={attentionOnly}
-            onClick={() => setAttentionOnly((v) => !v)}
-            disabled={board.isPending}
-            className={cn(
-              "inline-flex h-11 items-center gap-2 rounded-full border px-4 text-sm font-semibold transition-colors duration-150",
-              attentionOnly ? "border-warn-ink bg-warn-ink text-on-brand" : "border-warn bg-warn-soft text-warn-ink hover:bg-surface",
-            )}
-          >
-            <AlertTriangle aria-hidden className={cn("size-4", attentionOnly ? "text-on-brand" : "text-warn")} />
-            {t("kanban.needsAttention")}
-            <data value={attentionCount} className="tabular-nums">
-              {attentionCount}
-            </data>
-          </button>
-          <button
-            type="button"
-            aria-pressed={showLapsed}
-            onClick={() => setShowLapsed((v) => !v)}
-            disabled={board.isPending}
-            className={cn(
-              "inline-flex h-11 items-center gap-2 rounded-full border px-4 text-sm font-semibold transition-colors duration-150",
-              showLapsed ? "border-ink bg-ink text-bg" : "border-line-strong bg-surface text-ink-muted hover:text-ink",
-            )}
-          >
-            <TimerOff aria-hidden className="size-4" />
-            {t("kanban.showLapsed")}
-            <data value={lapsedCount} className="tabular-nums">
-              {lapsedCount}
-            </data>
-          </button>
+          {(attentionCount > 0 || attentionOnly) && (
+            <button
+              type="button"
+              aria-pressed={attentionOnly}
+              onClick={() => setAttentionOnly((v) => !v)}
+              disabled={board.isPending}
+              className={cn(
+                "inline-flex h-11 items-center gap-2 rounded-full border px-4 text-sm font-semibold transition-colors duration-150",
+                attentionOnly ? "border-warn-ink bg-warn-ink text-on-brand" : "border-warn bg-warn-soft text-warn-ink hover:bg-surface",
+              )}
+            >
+              <AlertTriangle aria-hidden className={cn("size-4", attentionOnly ? "text-on-brand" : "text-warn")} />
+              {t("kanban.needsAttention")}
+              <data value={attentionCount} className="tabular-nums">
+                {attentionCount}
+              </data>
+            </button>
+          )}
+          {(lapsedCount > 0 || showLapsed) && (
+            <button
+              type="button"
+              aria-pressed={showLapsed}
+              onClick={() => setShowLapsed((v) => !v)}
+              disabled={board.isPending}
+              className={cn(
+                "inline-flex h-11 items-center gap-2 rounded-full border px-4 text-sm font-semibold transition-colors duration-150",
+                showLapsed ? "border-ink bg-ink text-bg" : "border-line-strong bg-surface text-ink-muted hover:text-ink",
+              )}
+            >
+              <TimerOff aria-hidden className="size-4" />
+              {t("kanban.showLapsed")}
+              <data value={lapsedCount} className="tabular-nums">
+                {lapsedCount}
+              </data>
+            </button>
+          )}
           {attentionOnly && (
             <p role="status" className="text-sm text-ink-muted">
               {t("kanban.filteredNote", { count: attentionCount })}
@@ -245,21 +256,65 @@ export default function KanbanScreen() {
           ) : board.isError ? (
             <ErrorState error={board.error} onRetry={() => void board.refetch()} title={t("kanban.errorTitle")} />
           ) : (
-            <DndContext sensors={sensors} collisionDetection={collision} onDragStart={onDragStart} onDragEnd={onDragEnd} onDragCancel={() => setActive(null)} accessibility={{ announcements, screenReaderInstructions: { draggable: t("kanban.a11y.instructions") } }}>
-              <div className="-mx-4 overflow-x-auto px-4 pb-4 sm:-mx-6 sm:px-6">
+            <DndContext
+              sensors={sensors}
+              collisionDetection={collision}
+              onDragStart={onDragStart}
+              onDragEnd={onDragEnd}
+              onDragCancel={() => setActive(null)}
+              accessibility={{ announcements, screenReaderInstructions: { draggable: t("kanban.a11y.instructions") } }}
+            >
+              <nav aria-label={t("kanban.jump")} className="-mx-4 mb-3 flex gap-2 overflow-x-auto px-4 sm:-mx-6 sm:px-6 xl:hidden">
+                {columns.map((c) => {
+                  const n = shown.filter((o) => (pending[o.order_id] ?? columnOf(o.state)) === c.id).length;
+                  return (
+                    <button
+                      key={c.id}
+                      type="button"
+                      onClick={() =>
+                        document
+                          .getElementById(`colwrap-${c.id}`)
+                          ?.scrollIntoView({ behavior: "smooth", inline: "start", block: "nearest" })
+                      }
+                      className={cn(
+                        "inline-flex h-11 shrink-0 items-center gap-2 rounded-full border border-line-strong bg-surface px-4 text-sm font-semibold text-ink",
+                        n === 0 && "text-ink-muted",
+                      )}
+                    >
+                      {t(`kanban.columns.${c.id}`)}
+                      <data value={n} className="tabular-nums text-data">
+                        {n}
+                      </data>
+                    </button>
+                  );
+                })}
+              </nav>
+              <div className="-mx-4 snap-x snap-mandatory scroll-px-4 overflow-x-auto px-4 pb-4 sm:-mx-6 sm:px-6 xl:snap-none">
                 <div className="flex gap-4">
                   {columns.map((c) => {
                     const cards = shown.filter((o) => (pending[o.order_id] ?? columnOf(o.state)) === c.id);
                     const drop = !active ? null : columnOf(active.state) === c.id ? ("origin" as const) : transition(active, c.id, t);
                     return (
-                      <KanbanColumn key={c.id} id={c.id} count={cards.length} attention={cards.filter(needsAttention).length} drop={drop && drop !== "origin" ? (drop.ok ? { ok: true } : { ok: false, reason: drop.reason }) : drop}>
-                        {cards.length === 0 ? <EmptyColumn /> : cards.map((o) => <KanbanCard key={o.order_id} order={o} pending={!!pending[o.order_id]} onOpen={open} />)}
+                      <KanbanColumn
+                        key={c.id}
+                        id={c.id}
+                        count={cards.length}
+                        attention={cards.filter(needsAttention).length}
+                        drop={drop && drop !== "origin" ? (drop.ok ? { ok: true } : { ok: false, reason: drop.reason }) : drop}
+                      >
+                        {cards.length === 0 ? (
+                          <EmptyColumn />
+                        ) : (
+                          cards.map((o) => <KanbanCard key={o.order_id} order={o} pending={!!pending[o.order_id]} onOpen={open} />)
+                        )}
                       </KanbanColumn>
                     );
                   })}
                 </div>
               </div>
-              <DragOverlay dropAnimation={{ duration: 150, easing: "cubic-bezier(.2,.8,.2,1)" }}>{active ? <CardFace order={active} overlay /> : null}</DragOverlay>
+              <DragOverlay dropAnimation={{ duration: 150, easing: "cubic-bezier(.2,.8,.2,1)" }}>
+                {active ? <CardFace order={active} overlay /> : null}
+              </DragOverlay>
             </DndContext>
           )}
         </div>
@@ -287,7 +342,11 @@ function SummaryRow({ summary }: { summary: UseQueryResult<BoardSummary> }) {
     return (
       <p role="alert" className="mt-8 flex flex-wrap items-center gap-3 text-sm text-danger">
         {t("kanban.summaryError")}
-        <button type="button" onClick={() => void summary.refetch()} className="inline-flex h-11 items-center font-semibold text-brand underline-offset-4 hover:underline">
+        <button
+          type="button"
+          onClick={() => void summary.refetch()}
+          className="inline-flex h-11 items-center font-semibold text-brand underline-offset-4 hover:underline"
+        >
           {t("common.retry")}
         </button>
       </p>

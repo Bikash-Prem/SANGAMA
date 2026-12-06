@@ -94,6 +94,7 @@
     "emptyBody": "Paid jobs show here.",
     "asOf": "As of {{time}}",
     "loading": "Loading earnings",
-    "errorTitle": "Earnings did not load"
+    "errorTitle": "Earnings did not load",
+    "note": "Amounts are the totals recorded for each job. They can be less than pieces times rate when deductions apply."
   }
 }

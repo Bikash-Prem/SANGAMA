@@ -32,6 +32,7 @@
   "pilot": {
     "title": "Pilot stop criteria",
     "none": "No data yet",
+    "underOne": "under 1 s (demo run)",
     "seconds": "{{n}} s",
     "n": "n = {{n}}",
     "mandateTime": "Median time to confirm a mandate",

@@ -81,7 +81,14 @@ export function CapacityCard({ clusterName }: { clusterName?: string }) {
   return (
     <section aria-labelledby="cap-title" className={shell}>
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-        <LiveIndicator status={status} />
+        {status === "live" ? (
+          <span role="status" className="inline-flex items-center gap-2 text-xs text-ink-muted">
+            <span aria-hidden className="size-2 rounded-full bg-live ring-1 ring-live-ink animate-live-pulse motion-reduce:animate-none" />
+            {t("landing.capacity.liveDemo")}
+          </span>
+        ) : (
+          <LiveIndicator status={status} />
+        )}
         {d.synthetic && <SyntheticBadge />}
       </div>
       <h2 id="cap-title" className="mt-4 text-sm font-semibold text-ink">

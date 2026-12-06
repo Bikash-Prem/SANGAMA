@@ -36,7 +36,25 @@ export function Clusters() {
         ) : q.data.clusters.length === 0 ? (
           <EmptyState icon={<MapPinned aria-hidden />} title={t("admin.clusters.emptyTitle")} body={t("admin.clusters.emptyBody")} />
         ) : (
-          <Ledger label={t("admin.clusters.tableLabel")}>
+          <>
+          <ul className="flex flex-col gap-3 sm:hidden">
+            {q.data.clusters.map((c) => (
+              <li key={c.cluster_id} className="rounded-lg border border-line bg-surface p-4 shadow-sm">
+                <p className="font-semibold text-ink">{c.name}</p>
+                <p className="font-mono text-xs break-all text-ink-muted">{c.cluster_id}</p>
+                <p className="mt-1 text-sm text-ink-muted">{craftName(c.craft_id)}</p>
+                <dl className="mt-3 grid grid-cols-3 gap-2 text-sm">
+                  <div><dt className="text-xs text-ink-muted">{t("admin.clusters.feeCol")}</dt><dd className="tabular text-data">{bpsPct(c.fee_bps)}</dd></div>
+                  <div><dt className="text-xs text-ink-muted">{t("admin.clusters.shareCol")}</dt><dd className="tabular text-data">{bpsPct(c.max_share_bps)}</dd></div>
+                  <div><dt className="text-xs text-ink-muted">{t("admin.clusters.designsCol")}</dt><dd className="tabular text-data">{num(q.data.designs.filter((d) => d.cluster_id === c.cluster_id).length)}</dd></div>
+                </dl>
+                <Button className="mt-3" variant="secondary" icon={<Pencil aria-hidden className="size-4" />} onClick={() => setEditing(c)} aria-label={t("admin.clusters.editAria", { name: c.name })}>
+                  {t("admin.edit")}
+                </Button>
+              </li>
+            ))}
+          </ul>
+          <Ledger label={t("admin.clusters.tableLabel")} className="hidden sm:block">
             <thead>
               <tr>
                 <th scope="col" className={th}>{t("admin.clusters.name")}</th>
@@ -67,6 +85,7 @@ export function Clusters() {
               ))}
             </tbody>
           </Ledger>
+          </>
         )}
       </section>
       <div className="lathe-divider my-12" aria-hidden />
@@ -76,7 +95,14 @@ export function Clusters() {
   );
 }
 
-function Metric({ label, value, note }: { label: string; value: string; note?: string }) {
+function Metric({ label, value, note }: { label: string; value: string | null; note?: string }) {
+  if (value == null)
+    return (
+      <div className="rounded-md border border-dashed border-line bg-surface-sunken px-4 py-3">
+        <dt className="text-sm text-ink-muted">{label}</dt>
+        <dd className="mt-0.5 text-base text-ink-muted">— {note ? <span className="text-xs">{note}</span> : null}</dd>
+      </div>
+    );
   return (
     <div className="rounded-md border border-line bg-surface p-4">
       <dt className="text-sm text-ink-muted">{label}</dt>
@@ -89,10 +115,10 @@ function Metric({ label, value, note }: { label: string; value: string; note?: s
 function PilotMetrics() {
   const { t } = useTranslation();
   const q = useQuery({ queryKey: qk.pilot, queryFn: ({ signal }) => getPilotMetrics(signal) });
-  const none = t("admin.pilot.none");
+  const none = null;
   return (
     <section aria-labelledby="pilot-h">
-      <SectionTitle id="pilot-h" sub={q.data?.label}>
+      <SectionTitle id="pilot-h" sub={q.data?.label ? q.data.label.charAt(0).toUpperCase() + q.data.label.slice(1) : undefined}>
         {t("admin.pilot.title")}
       </SectionTitle>
       {q.isPending ? (
@@ -111,7 +137,7 @@ function PilotMetrics() {
         <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           <Metric
             label={t("admin.pilot.mandateTime")}
-            value={q.data.mandate_completion_s.median == null ? none : t("admin.pilot.seconds", { n: Math.round(q.data.mandate_completion_s.median) })}
+            value={q.data.mandate_completion_s.median == null ? none : q.data.mandate_completion_s.median < 1 ? t("admin.pilot.underOne") : t("admin.pilot.seconds", { n: Math.round(q.data.mandate_completion_s.median) })}
             note={t("admin.pilot.n", { n: q.data.mandate_completion_s.n })}
           />
           <Metric label={t("admin.pilot.refusal")} value={q.data.guard_refusal_rate == null ? none : pct(q.data.guard_refusal_rate)} />

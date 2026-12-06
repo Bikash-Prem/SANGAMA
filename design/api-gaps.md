@@ -17,3 +17,6 @@ Status values: OPEN, DONE (route, test file), REJECTED (reason).
 | G11 | `GET /v1/public/capacity` unauthenticated: live aggregate `{firm_qty, sourcing_qty, open_orders, as_of}` across the pilot cluster, synthetic flag | Landing live card | DONE (`GET /v1/public/capacity` in api/routes/live.py; cluster from `SANGAMA_PILOT_CLUSTER` (default channapatna); also returns `cluster`; tests/test_frontend_gaps.py) |
 | G12 | `GET /v1/stream/public` SSE of G11 snapshots on change | Landing live card | DONE (`GET /v1/stream/public` in api/routes/live.py, `event: capacity` SSE, emits on order events and re-checks every 15 s for mandate changes; tests/test_frontend_gaps.py) |
 | G13 | `GET /v1/admin/audit/verify` should also return `head_seq` and `head_hash` (hex) of the last chained event | Admin > Audit: "Chain intact: N events" with the head hash in mono. Today the UI says "The API does not report the head hash yet." | OPEN |
+
+## maker earnings fee breakdown (maker screen, round 3)
+- Route: GET /v1/makers/{id}/earnings (existing). Add per-order `gross_paise`, `deductions_paise` (with reason) so the maker app can explain qty x rate vs paid. Today only paid/pending are returned; UI shows a generic note.

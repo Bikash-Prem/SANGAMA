@@ -30,10 +30,10 @@ function Header() {
             session.getState().signOut();
             navigate("/signin");
           }}
-          className="flex shrink-0 flex-col items-center justify-center rounded-md px-2 text-ink-muted hover:bg-surface-sunken"
+          className="flex min-h-16 min-w-16 shrink-0 flex-col items-center justify-center rounded-md px-2 text-ink-muted hover:bg-surface-sunken"
         >
           <LogOut aria-hidden className="size-6" />
-          <span aria-hidden className="text-sm leading-tight">
+          <span aria-hidden className="text-base leading-tight">
             {t("maker.signOutShort")}
           </span>
         </button>

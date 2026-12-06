@@ -114,9 +114,9 @@ function Makers({ onConsents, onErase }: { onConsents: (m: MakerRow) => void; on
   const [exporting, setExporting] = useState<string | null>(null);
 
   const actions = (m: MakerRow) => (
-    <div className="flex flex-wrap gap-1 md:justify-end">
+    <div className="flex gap-1 md:justify-end">
                     <Button variant="ghost" icon={<Eye aria-hidden className="size-4" />} onClick={() => onConsents(m)} aria-label={t("admin.privacy.consentsAria", { id: m.maker_id })}>
-                      {t("admin.privacy.consents")}
+                      <span className="sr-only md:not-sr-only">{t("admin.privacy.consents")}</span>
                     </Button>
                     <Button
                       variant="ghost"
@@ -130,10 +130,10 @@ function Makers({ onConsents, onErase }: { onConsents: (m: MakerRow) => void; on
                       }}
                       aria-label={t("admin.privacy.exportAria", { id: m.maker_id })}
                     >
-                      {t("admin.privacy.export")}
+                      <span className="sr-only md:not-sr-only">{t("admin.privacy.export")}</span>
                     </Button>
                     <Button variant="ghost" className="text-danger" icon={<Trash2 aria-hidden className="size-4" />} onClick={() => onErase(m)} aria-label={t("admin.privacy.eraseAria", { id: m.maker_id })}>
-                      {t("admin.privacy.erase")}
+                      <span className="sr-only md:not-sr-only">{t("admin.privacy.erase")}</span>
                     </Button>
                   </div>
   );
@@ -156,7 +156,7 @@ function Makers({ onConsents, onErase }: { onConsents: (m: MakerRow) => void; on
             <tr>
               <th scope="col" className={th}>{t("admin.privacy.colMaker")}</th>
               <th scope="col" className={cn(th, "hidden sm:table-cell")}>{t("admin.privacy.colCluster")}</th>
-              <th scope="col" className={cn(th, "text-right")}>{t("admin.privacy.colMandates")}</th>
+              <th scope="col" className={cn(th, "hidden text-right sm:table-cell")}>{t("admin.privacy.colMandates")}</th>
               <th scope="col" className={cn(th, "hidden text-right md:table-cell")}>{t("admin.actions")}</th>
             </tr>
           </thead>
@@ -166,10 +166,11 @@ function Makers({ onConsents, onErase }: { onConsents: (m: MakerRow) => void; on
                 <td className={td}>
                   <span className="font-semibold">{m.display_name ?? t("admin.privacy.erasedName")}</span>
                   <span className="block font-mono text-xs text-ink-muted">{m.maker_id}</span>
+                  <span className="tabular mt-1 block text-sm text-data sm:hidden">{t("admin.privacy.signed", { count: m.active_mandates, qty: num(m.signed_qty) })}</span>
                   <div className="mt-2 md:hidden">{actions(m)}</div>
                 </td>
                 <td className={cn(td, "hidden sm:table-cell")}>{m.cluster ?? "—"}</td>
-                <td className={cn(td, "tabular text-right text-data")}>
+                <td className={cn(td, "tabular hidden text-right text-data sm:table-cell")}>
                   {t("admin.privacy.signed", { count: m.active_mandates, qty: num(m.signed_qty) })}
                 </td>
                 <td className={cn(td, "hidden text-right md:table-cell")}>{actions(m)}</td>

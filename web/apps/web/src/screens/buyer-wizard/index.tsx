@@ -142,7 +142,7 @@ export default function BuyerWizard() {
 
   return (
     <AppShell nav={nav}>
-      <div className="max-w-3xl">
+      <div className="max-w-3xl pt-6">
         <p className="text-sm font-semibold text-ink-muted">{t("buyer-wizard.eyebrow")}</p>
         <h1 className="mt-1 font-display text-h1 font-semibold text-brand">{t("buyer-wizard.title")}</h1>
       </div>
@@ -239,15 +239,16 @@ export default function BuyerWizard() {
                 {t("common.back")}
               </Button>
             )}
-            <div className="ml-auto flex items-center gap-3">
+            <div className="flex items-center gap-3 max-sm:w-full sm:ml-auto">
               {step < 3 && <span className="hidden text-xs text-ink-muted sm:inline">{t("buyer-wizard.enterHint")}</span>}
               {step < 3 ? (
-                <Button type="submit" trailingIcon={<ArrowRight aria-hidden className="size-4" />} disabledReason={step === 0 && (catalog.isPending || catalog.isError) ? t("buyer-wizard.product.waitCatalog") : null}>
+                <Button type="submit" className="max-sm:min-h-12 max-sm:w-full" trailingIcon={<ArrowRight aria-hidden className="size-4" />} disabledReason={step === 0 && (catalog.isPending || catalog.isError) ? t("buyer-wizard.product.waitCatalog") : null}>
                   {t("common.next")}
                 </Button>
               ) : (
                 <Button
                   type="submit"
+                  className="max-sm:min-h-12 max-sm:w-full"
                   icon={<Send aria-hidden className="size-4" />}
                   pending={send.pending}
                   pendingLabel={t("buyer-wizard.review.sending")}

@@ -54,8 +54,14 @@ export default function ClusterMap({ clusters, label, onFail }: { clusters: Publ
         clusters: { type: "geojson", data: points([]), promoteId: "id" },
       },
       layers: [
-        { id: "bg", type: "background", paint: { "background-color": token("bg") } },
-        { id: "grid", type: "line", source: "grid", paint: { "line-color": token("line"), "line-width": 1 } },
+        { id: "bg", type: "background", paint: { "background-color": token("surface-sunken") } },
+        { id: "grid", type: "line", source: "grid", paint: { "line-color": token("line"), "line-width": 1, "line-opacity": 0.5 } },
+        ...[64, 112, 168].map((r) => ({
+          id: `ring-${r}`,
+          type: "circle" as const,
+          source: "clusters",
+          paint: { "circle-radius": r, "circle-color": token("brand"), "circle-opacity": 0.03, "circle-stroke-color": token("line-strong"), "circle-stroke-width": 1, "circle-stroke-opacity": 0.45 },
+        })),
         {
           id: "halo",
           type: "circle",
@@ -72,7 +78,7 @@ export default function ClusterMap({ clusters, label, onFail }: { clusters: Publ
           source: "clusters",
           paint: {
             "circle-color": ["case", ["==", ["get", "hidden"], 1], token("surface"), token("brand")],
-            "circle-radius": 8,
+            "circle-radius": 6,
             "circle-stroke-color": token("brand"),
             "circle-stroke-width": 2,
           },
@@ -139,10 +145,16 @@ export default function ClusterMap({ clusters, label, onFail }: { clusters: Publ
     // Name labels as DOM markers: no glyph server needed.
     markers.current.forEach((mk) => mk.remove());
     markers.current = cs.map((c) => {
-      const node = document.createElement("div");
-      node.className = "pointer-events-none mt-6 whitespace-nowrap rounded-sm bg-surface/90 px-2 py-0.5 text-xs font-semibold text-ink shadow-sm";
-      node.textContent = c.name;
-      return new maplibregl.Marker({ element: node, anchor: "top" }).setLngLat([c.lon, c.lat]).addTo(m);
+      const node = document.createElement("button");
+      node.type = "button";
+      node.className = "group flex min-h-11 min-w-11 cursor-pointer flex-col items-center justify-start bg-transparent pt-8";
+      node.setAttribute("aria-label", c.name);
+      const lab = document.createElement("span");
+      lab.className = "whitespace-nowrap rounded-sm bg-surface/90 px-2 py-0.5 text-xs font-semibold text-ink shadow-sm";
+      lab.textContent = c.name;
+      node.appendChild(lab);
+      node.addEventListener("click", () => m.easeTo({ center: [c.lon, c.lat], duration: prefersReducedMotion() ? 0 : 400 }));
+      return new maplibregl.Marker({ element: node, anchor: "top", offset: [0, -22] }).setLngLat([c.lon, c.lat]).addTo(m);
     });
     if (fitted.current) {
       /* keep the viewer's pan and zoom on refetch */

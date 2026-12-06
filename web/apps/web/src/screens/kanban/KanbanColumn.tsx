@@ -27,9 +27,10 @@ export function KanbanColumn({
   return (
     <section
       ref={setNodeRef}
+      id={`colwrap-${id}`}
       aria-labelledby={headingId}
       className={cn(
-        "flex w-[296px] shrink-0 flex-col rounded-lg bg-surface-sunken p-3 xl:w-auto xl:min-w-[248px] xl:flex-1 xl:shrink transition-[background-color,outline-color] duration-150",
+        "flex w-[280px] shrink-0 snap-start flex-col rounded-lg bg-surface-sunken p-3 xl:w-auto xl:min-w-[248px] xl:flex-1 xl:shrink transition-[background-color,outline-color] duration-150",
         allowed && "bg-brand-soft outline-2 -outline-offset-2 outline-dashed outline-brand/50",
         allowed && isOver && "outline-brand",
         refused && "cursor-not-allowed",

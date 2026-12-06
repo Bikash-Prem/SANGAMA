@@ -1,0 +1,394 @@
+[
+ {
+  "route": "/",
+  "role": "-",
+  "buttons": [
+   "A:Skip to content [clickErr locator.click: Timeout 4000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[]",
+   "A:SANGAMA home",
+   "A:How it works",
+   "A:For makers",
+   "A:Run the demo",
+   "BUTTON:EN",
+   "BUTTON:ಕನ್ನಡ",
+   "A:Sign in",
+   "A:Request a bulk order",
+   "A:Watch the demo run",
+   "BUTTON:Zoom in",
+   "BUTTON:Zoom out",
+   "A:How it works",
+   "A:Run the demo",
+   "A:Sign in",
+   "BUTTON:EN",
+   "BUTTON:ಕನ್ನಡ"
+  ],
+  "contrast": [
+   {
+    "text": "Sign in",
+    "color": "rgb(161, 62, 38)",
+    "bg": "rgb(255, 255, 255)",
+    "ratio": "6.50"
+   },
+   {
+    "text": "Request a bulk order",
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(161, 62, 38)",
+    "ratio": "6.50"
+   },
+   {
+    "text": "Watch the demo run",
+    "color": "rgb(161, 62, 38)",
+    "bg": "rgb(255, 255, 255)",
+    "ratio": "6.50"
+   }
+  ],
+  "focus": "outline:none 3px shadow:none",
+  "dead": []
+ },
+ {
+  "route": "/signin",
+  "role": "-",
+  "buttons": [
+   "A:Skip to content [clickErr locator.click: Timeout 4000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[]",
+   "A:SANGAMA home",
+   "BUTTON:EN",
+   "BUTTON:ಕನ್ನಡ",
+   "BUTTON:Buyerbuyer1",
+   "BUTTON:Makermaker1",
+   "BUTTON:Coordinatorcoord1",
+   "BUTTON:Adminadmin1"
+  ],
+  "contrast": [],
+  "focus": "outline:none 3px shadow:none",
+  "dead": []
+ },
+ {
+  "route": "/buyer",
+  "role": "buyer",
+  "buttons": [
+   "A:Skip to content [clickErr locator.click: Timeout 4000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[]",
+   "A:SANGAMA home",
+   "A:Orders",
+   "A:New request",
+   "BUTTON:EN",
+   "BUTTON:ಕನ್ನಡ",
+   "BUTTON:Dev role",
+   "BUTTON:Sign out",
+   "A:New request",
+   "A:Lacquered rattle (synthetic)",
+   "A:Lacquered rattle (synthetic)",
+   "A:Lacquered rattle (synthetic)",
+   "A:How it works",
+   "A:Run the demo",
+   "A:Sign in",
+   "BUTTON:EN",
+   "BUTTON:ಕನ್ನಡ"
+  ],
+  "contrast": [
+   {
+    "text": "New request",
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(161, 62, 38)",
+    "ratio": "6.50"
+   }
+  ],
+  "focus": "outline:none 3px shadow:none",
+  "dead": []
+ },
+ {
+  "route": "/buyer/new",
+  "role": "buyer",
+  "buttons": [
+   "A:Skip to content [clickErr locator.click: Timeout 4000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[]",
+   "A:SANGAMA home",
+   "A:Orders",
+   "A:New request",
+   "BUTTON:EN",
+   "BUTTON:ಕನ್ನಡ",
+   "BUTTON:Dev role",
+   "BUTTON:Sign out",
+   "BUTTON:Next",
+   "A:How it works",
+   "A:Run the demo",
+   "A:Sign in",
+   "BUTTON:EN",
+   "BUTTON:ಕನ್ನಡ"
+  ],
+  "contrast": [
+   {
+    "text": "Next",
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(161, 62, 38)",
+    "ratio": "6.50"
+   }
+  ],
+  "focus": "outline:none 3px shadow:none",
+  "dead": []
+ },
+ {
+  "route": "/buyer/orders/ord_5ec0768639f6",
+  "role": "buyer",
+  "buttons": [
+   "A:Skip to content [clickErr locator.click: Timeout 4000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[]",
+   "A:SANGAMA home",
+   "A:Orders",
+   "A:New request",
+   "BUTTON:EN",
+   "BUTTON:ಕನ್ನಡ",
+   "BUTTON:Dev role",
+   "BUTTON:Sign out",
+   "A:All orders",
+   "BUTTON:Show names",
+   "A:View craft passport",
+   "A:How it works",
+   "A:Run the demo",
+   "A:Sign in",
+   "BUTTON:EN",
+   "BUTTON:ಕನ್ನಡ"
+  ],
+  "contrast": [],
+  "focus": "outline:none 3px shadow:none",
+  "dead": []
+ },
+ {
+  "route": "/maker",
+  "role": "maker",
+  "buttons": [
+   "A:SANGAMA home",
+   "BUTTON:EN",
+   "BUTTON:ಕನ್ನಡ",
+   "BUTTON:ಹೊರಗೆ ಹೋಗಿ",
+   "BUTTON:ಕೇಳಿ",
+   "BUTTON:ಇಂದಿನ ಕೆಲಸ",
+   "A:ನನ್ನ ಗಳಿಕೆ",
+   "A:ಸಂಯೋಜಕರಿಗೆ ಕರೆ ಮಾಡಿChannapatna coordinat"
+  ],
+  "contrast": [
+   {
+    "text": "ಕೇಳಿ",
+    "color": "rgb(161, 62, 38)",
+    "bg": "rgb(255, 255, 255)",
+    "ratio": "6.50"
+   },
+   {
+    "text": "ಇಂದಿನ ಕೆಲಸ",
+    "color": "rgb(30, 27, 46)",
+    "bg": "rgb(255, 255, 255)",
+    "ratio": "16.78"
+   },
+   {
+    "text": "ನನ್ನ ಗಳಿಕೆ",
+    "color": "rgb(30, 27, 46)",
+    "bg": "rgb(255, 255, 255)",
+    "ratio": "16.78"
+   },
+   {
+    "text": "ಸಂಯೋಜಕರಿಗೆ ಕರೆ ಮಾಡಿChannapatna",
+    "color": "rgb(30, 27, 46)",
+    "bg": "rgb(255, 255, 255)",
+    "ratio": "16.78"
+   }
+  ],
+  "focus": "outline:none 3px shadow:none",
+  "dead": []
+ },
+ {
+  "route": "/maker/earnings",
+  "role": "maker",
+  "buttons": [
+   "A:SANGAMA home",
+   "BUTTON:EN",
+   "BUTTON:ಕನ್ನಡ",
+   "BUTTON:ಹೊರಗೆ ಹೋಗಿ",
+   "A:ಹಿಂದೆ",
+   "BUTTON:ಕೇಳಿ: ನಿಮಗೆ ಸಿಕ್ಕಿದೆ: ₹12,054",
+   "BUTTON:ಕೇಳಿ: ಇನ್ನೂ ಸಿಕ್ಕಿಲ್ಲ: ₹0"
+  ],
+  "contrast": [],
+  "focus": "outline:none 3px shadow:none",
+  "dead": []
+ },
+ {
+  "route": "/coordinator",
+  "role": "coordinator",
+  "buttons": [
+   "A:Skip to content [clickErr locator.click: Timeout 4000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[]",
+   "A:SANGAMA home",
+   "A:Board",
+   "BUTTON:EN",
+   "BUTTON:ಕನ್ನಡ",
+   "BUTTON:Dev role",
+   "BUTTON:Sign out",
+   "BUTTON:Needs attention0",
+   "BUTTON:Lapsed0",
+   "A:How it works",
+   "A:Run the demo",
+   "A:Sign in",
+   "BUTTON:EN",
+   "BUTTON:ಕನ್ನಡ"
+  ],
+  "contrast": [],
+  "focus": "outline:none 3px shadow:none",
+  "dead": []
+ },
+ {
+  "route": "/coordinator/orders/ord_5ec0768639f6",
+  "role": "coordinator",
+  "buttons": [
+   "A:Skip to content [clickErr locator.click: Timeout 4000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[]",
+   "A:SANGAMA home [clickErr locator.click: Timeout 4000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[]",
+   "A:Board [clickErr locator.click: Timeout 4000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[]",
+   "BUTTON:EN [clickErr locator.click: Timeout 4000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[]",
+   "BUTTON:ಕನ್ನಡ [clickErr locator.click: Timeout 4000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[]",
+   "BUTTON:Dev role [clickErr locator.click: Timeout 4000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[]",
+   "BUTTON:Sign out [clickErr locator.click: Timeout 4000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[]",
+   "BUTTON:Needs attention0 [clickErr locator.click: Timeout 4000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[]",
+   "BUTTON:Lapsed0 [clickErr locator.click: Timeout 4000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[]",
+   "A:How it works [clickErr locator.click: Timeout 4000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[]",
+   "A:Run the demo [clickErr locator.click: Timeout 4000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[]",
+   "A:Sign in [clickErr locator.click: Timeout 4000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[]",
+   "BUTTON:EN [clickErr locator.click: Timeout 4000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[]",
+   "BUTTON:ಕನ್ನಡ [clickErr locator.click: Timeout 4000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[]",
+   "BUTTON:Close",
+   "A:View passport",
+   "BUTTON:Dispatched"
+  ],
+  "contrast": [],
+  "focus": "outline:none 3px shadow:none",
+  "dead": []
+ },
+ {
+  "route": "/admin",
+  "role": "admin",
+  "buttons": [
+   "A:Skip to content [clickErr locator.click: Timeout 4000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[]",
+   "A:SANGAMA home",
+   "A:Clusters",
+   "A:Crafts",
+   "A:Fees",
+   "A:Privacy",
+   "A:Audit",
+   "BUTTON:EN",
+   "BUTTON:ಕನ್ನಡ",
+   "BUTTON:Dev role",
+   "BUTTON:Sign out",
+   "BUTTON:Edit Channapatna cluster (pilot)",
+   "BUTTON:Edit Ilkal cluster",
+   "A:How it works",
+   "A:Run the demo",
+   "A:Sign in",
+   "BUTTON:EN",
+   "BUTTON:ಕನ್ನಡ"
+  ],
+  "contrast": [
+   {
+    "text": "Edit",
+    "color": "rgb(161, 62, 38)",
+    "bg": "rgb(255, 255, 255)",
+    "ratio": "6.50"
+   },
+   {
+    "text": "Edit",
+    "color": "rgb(161, 62, 38)",
+    "bg": "rgb(255, 255, 255)",
+    "ratio": "6.50"
+   }
+  ],
+  "focus": "outline:none 3px shadow:none",
+  "dead": []
+ },
+ {
+  "route": "/admin/privacy",
+  "role": "admin",
+  "buttons": [
+   "A:Skip to content [clickErr locator.click: Timeout 4000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[]",
+   "A:SANGAMA home",
+   "A:Clusters",
+   "A:Crafts",
+   "A:Fees",
+   "A:Privacy",
+   "A:Audit",
+   "BUTTON:EN",
+   "BUTTON:ಕನ್ನಡ",
+   "BUTTON:Dev role",
+   "BUTTON:Sign out",
+   "BUTTON:View consents for maker1",
+   "BUTTON:Export data for maker1",
+   "BUTTON:Erase personal data for maker1",
+   "BUTTON:View consents for maker2",
+   "BUTTON:Export data for maker2",
+   "BUTTON:Erase personal data for maker2",
+   "BUTTON:View consents for maker3",
+   "BUTTON:Export data for maker3",
+   "BUTTON:Erase personal data for maker3",
+   "BUTTON:View consents for maker4",
+   "BUTTON:Export data for maker4",
+   "BUTTON:Erase personal data for maker4",
+   "BUTTON:View consents for maker5",
+   "BUTTON:Export data for maker5",
+   "BUTTON:Erase personal data for maker5",
+   "BUTTON:View consents for maker6",
+   "BUTTON:Export data for maker6",
+   "BUTTON:Erase personal data for maker6",
+   "A:How it works",
+   "A:Run the demo",
+   "A:Sign in",
+   "BUTTON:EN",
+   "BUTTON:ಕನ್ನಡ"
+  ],
+  "contrast": [],
+  "focus": "outline:none 3px shadow:none",
+  "dead": []
+ },
+ {
+  "route": "/admin/audit",
+  "role": "admin",
+  "buttons": [
+   "A:Skip to content [clickErr locator.click: Timeout 4000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[]",
+   "A:SANGAMA home",
+   "A:Clusters",
+   "A:Crafts",
+   "A:Fees",
+   "A:Privacy",
+   "A:Audit",
+   "BUTTON:EN",
+   "BUTTON:ಕನ್ನಡ",
+   "BUTTON:Dev role",
+   "BUTTON:Sign out",
+   "BUTTON:Verify chain",
+   "BUTTON:Add flag",
+   "A:How it works",
+   "A:Run the demo",
+   "A:Sign in",
+   "BUTTON:EN",
+   "BUTTON:ಕನ್ನಡ"
+  ],
+  "contrast": [
+   {
+    "text": "Verify chain",
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(161, 62, 38)",
+    "ratio": "6.50"
+   },
+   {
+    "text": "Add flag",
+    "color": "rgb(161, 62, 38)",
+    "bg": "rgb(255, 255, 255)",
+    "ratio": "6.50"
+   }
+  ],
+  "focus": "outline:none 3px shadow:none",
+  "dead": []
+ },
+ {
+  "route": "/passport/ez6tvhncg8",
+  "role": "-",
+  "buttons": [
+   "A:SANGAMA home",
+   "BUTTON:EN",
+   "BUTTON:ಕನ್ನಡ"
+  ],
+  "contrast": [],
+  "focus": "outline:none 3px shadow:none",
+  "dead": []
+ }
+]

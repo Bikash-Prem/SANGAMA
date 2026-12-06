@@ -3,6 +3,7 @@
   "eyebrow": "[needs-review] Coordinator · Channapatna cluster",
   "title": "[needs-review] ಆರ್ಡರ್ ಬೋರ್ಡ್",
   "filters": "[needs-review] Board filters",
+  "jump": "[needs-review] Jump to column",
   "needsAttention": "[needs-review] ಗಮನ ಬೇಕು",
   "attention": "[needs-review] ಗಮನ ಬೇಕು",
   "showLapsed": "[needs-review] Lapsed",
@@ -84,6 +85,7 @@
     "saving": "[needs-review] Saving…"
   },
   "drawer": {
+    "makerId": "[needs-review] Maker id {{id}}",
     "loadingTitle": "[needs-review] Loading order",
     "loading": "[needs-review] Loading the order",
     "notFound": "[needs-review] This order does not exist",

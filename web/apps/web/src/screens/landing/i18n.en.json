@@ -25,6 +25,7 @@
     "asOf": "As of",
     "asOfInline": "as of {{time}}",
     "loading": "Loading live capacity",
+    "liveDemo": "Live from demo data",
     "unavailableTitle": "Live figures unavailable",
     "unavailableBody": "We could not reach the capacity feed. The rest of this page still works.",
     "emptyTitle": "Nothing signed yet",

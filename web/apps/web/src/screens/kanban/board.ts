@@ -106,3 +106,12 @@ export function humanEvent(type: string): string {
 export function shortRef(id: string): string {
   return id.replace(/^ord_/, "").slice(0, 8).toUpperCase();
 }
+
+/** maker_id -> display_name from the directory. Empty map on failure: callers fall back to the labelled id. */
+export async function fetchMakerNames(signal?: AbortSignal): Promise<Record<string, string>> {
+  const { data } = await call("GET", "/v1/makers", { signal });
+  const items = (data as { items?: { maker_id?: unknown; display_name?: unknown }[] } | null)?.items ?? [];
+  const out: Record<string, string> = {};
+  for (const m of items) if (typeof m.maker_id === "string" && typeof m.display_name === "string") out[m.maker_id] = m.display_name;
+  return out;
+}

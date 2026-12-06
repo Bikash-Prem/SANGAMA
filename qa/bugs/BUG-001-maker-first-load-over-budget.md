@@ -26,3 +26,15 @@ The whole app shares one 135.7 KB initial chunk (react-dom, router, TanStack Que
 4. Re-measure with `npm run size`.
 
 Do not raise the budget to make this pass.
+
+## Update after round 3 (measured 2026-12-06)
+Maker first load after round 3: 190.06 KB gzip (budget 150 KB): STILL FAILING, 40 KB over.
+
+Composition (share of source bytes, from the source maps):
+- Entry chunk, 132.9 KB gzip, shared by every route: @remix-run/router 20%, react-dom 14%, @tanstack/query-core 13%, i18next 9%, tailwind-merge 8%, react-router + react-router-dom 12%, Radix Tooltip with floating-ui about 12% (loaded by the shared Button and the TooltipProvider).
+- `endpoints` chunk, 25.3 KB gzip: zod is 56% of it, plus openapi-fetch, query-core and Radix toggle-group (SegmentedControl).
+- Maker route chunk: 10.1 KB gzip. It contains no framer-motion, maplibre, wavesurfer or dnd-kit.
+
+Realistic fixes (none done yet): a dedicated lightweight maker entry that avoids the router, i18next and Tooltip; replace zod with a smaller validator for the maker endpoints; load Tooltip lazily. Expected saving is large, but reaching 150 KB needs a separate maker entry. Not attempted in this round.
+
+Status: OPEN. The budget was not changed.

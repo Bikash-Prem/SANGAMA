@@ -25,6 +25,7 @@
     "asOf": "[needs-review] ಸಮಯ",
     "asOfInline": "[needs-review] {{time}} ರಂತೆ",
     "loading": "[needs-review] ಲೈವ್ ಸಾಮರ್ಥ್ಯ ಲೋಡ್ ಆಗುತ್ತಿದೆ",
+    "liveDemo": "[needs-review] ಡೆಮೊ ಡೇಟಾದಿಂದ ನೇರ",
     "unavailableTitle": "[needs-review] ಲೈವ್ ಅಂಕಿಗಳು ಲಭ್ಯವಿಲ್ಲ",
     "unavailableBody": "[needs-review] ಸಾಮರ್ಥ್ಯದ ಮಾಹಿತಿ ತಲುಪಲಿಲ್ಲ. ಪುಟದ ಉಳಿದ ಭಾಗ ಕೆಲಸ ಮಾಡುತ್ತದೆ.",
     "emptyTitle": "[needs-review] ಇನ್ನೂ ಏನೂ ಸಹಿ ಆಗಿಲ್ಲ",
