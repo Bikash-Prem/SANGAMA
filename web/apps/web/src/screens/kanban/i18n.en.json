@@ -49,7 +49,7 @@
     "unsourced": "unsourced",
     "due": "Needed by",
     "saving": "Saving",
-    "label": "Order {{ref}}, {{design}}, {{state}}. Press Enter to open, Space to move."
+    "hint": "Press Enter to open, Space to move."
   },
   "move": {
     "same": "The order is already in this column.",
@@ -109,6 +109,7 @@
     "moveTo": "Move to…",
     "moveHelp": "Only real steps are enabled: Confirmed to In production, In production to QC, QC to Dispatched.",
     "waitingBuyer": "Quote sent. Waiting for the buyer to accept it.",
+    "waitingMakers": "Quote accepted by the buyer. Makers are approving their lines.",
     "replanHelp": "Ask the guard to fill the lost pieces from other signed makers.",
     "lapsedNote": "This order lapsed. No further steps."
   },
@@ -135,5 +136,6 @@
     "none": "No craft passport issued for this order yet.",
     "issue": "Issue craft passport",
     "issuing": "Issuing…"
-  }
+  },
+  "boardRegion": "Order board columns, scroll sideways"
 }

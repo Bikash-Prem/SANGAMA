@@ -148,13 +148,15 @@ export default function ClusterMap({ clusters, label, onFail }: { clusters: Publ
       const node = document.createElement("button");
       node.type = "button";
       node.className = "group flex min-h-11 min-w-11 cursor-pointer flex-col items-center justify-start bg-transparent pt-8";
-      node.setAttribute("aria-label", c.name);
       const lab = document.createElement("span");
       lab.className = "whitespace-nowrap rounded-sm bg-surface/90 px-2 py-0.5 text-xs font-semibold text-ink shadow-sm";
       lab.textContent = c.name;
       node.appendChild(lab);
       node.addEventListener("click", () => m.easeTo({ center: [c.lon, c.lat], duration: prefersReducedMotion() ? 0 : 400 }));
-      return new maplibregl.Marker({ element: node, anchor: "top", offset: [0, -22] }).setLngLat([c.lon, c.lat]).addTo(m);
+      const mk = new maplibregl.Marker({ element: node, anchor: "top", offset: [0, -22] }).setLngLat([c.lon, c.lat]).addTo(m);
+      // MapLibre stamps a generic "Map marker" label; the visible name must be the accessible name.
+      node.removeAttribute("aria-label");
+      return mk;
     });
     if (fitted.current) {
       /* keep the viewer's pan and zoom on refetch */
@@ -178,5 +180,9 @@ export default function ClusterMap({ clusters, label, onFail }: { clusters: Publ
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [clusters]);
 
-  return <div ref={el} role="img" aria-label={label} className="h-full min-h-[320px] w-full overflow-hidden rounded-lg" />;
+  return (
+    <div role="group" aria-label={label} className="h-full min-h-[320px] w-full">
+      <div ref={el} className="h-full min-h-[320px] w-full overflow-hidden rounded-lg" />
+    </div>
+  );
 }

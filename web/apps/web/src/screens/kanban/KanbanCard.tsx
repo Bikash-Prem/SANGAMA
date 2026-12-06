@@ -92,6 +92,9 @@ export function KanbanCard({ order, pending, onOpen }: { order: BoardOrder; pend
   };
   return (
     <li className="list-none">
+      <span id={`hint-${order.order_id}`} className="sr-only">
+        {t("kanban.card.hint")}
+      </span>
       <CardFace
         ref={setNodeRef}
         id={`card-${order.order_id}`}
@@ -101,7 +104,7 @@ export function KanbanCard({ order, pending, onOpen }: { order: BoardOrder; pend
         {...listeners}
         onKeyDown={onKeyDown}
         onClick={() => onOpen(order.order_id)}
-        aria-label={t("kanban.card.label", { ref: shortRef(order.order_id), design: order.design_name ?? order.design_class, state: t(`state.${order.state}`) })}
+        aria-describedby={`${attributes["aria-describedby"] ?? ""} hint-${order.order_id}`.trim()}
         aria-busy={pending || undefined}
         className={cn(isDragging && "border-2 border-dashed border-line-strong bg-surface-sunken shadow-none [&>*]:invisible")}
       />

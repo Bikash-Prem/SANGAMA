@@ -3,7 +3,7 @@ import { defineConfig, devices } from "@playwright/test";
 // Acceptance suite for apps/web against the real API. Expects the API on :8002 and vite on :5177 (started by the QA run).
 export default defineConfig({
   testDir: "e2e/web",
-  timeout: 180_000,
+  timeout: 120_000,
   expect: { timeout: 10_000 },
   fullyParallel: false,
   workers: 1,

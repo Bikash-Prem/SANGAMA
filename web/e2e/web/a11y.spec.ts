@@ -5,7 +5,7 @@ import { api, expect, resetApi, signInUi, test, type Role } from "./helpers";
 
 const STEPS = ["request_300", "fifth_maker_signs", "quote", "buyer_accept", "maker_approvals", "withdrawal", "replan", "quality", "settle", "passport"];
 const key = () => `qa-${Math.random().toString(36).slice(2)}`;
-const OUT = path.resolve(__dirname, "../../../qa/results/axe");
+const OUT = path.resolve(process.cwd(), "../qa/results/axe");
 let settledId = "";
 let openId = "";
 let passportId = "";
@@ -54,14 +54,14 @@ for (const width of [360, 1440]) {
         await page.setViewportSize({ width, height: width === 360 ? 740 : 900 });
         if (s.role) await signInUi(page, s.role);
         await page.goto(s.path());
-        await page.waitForLoadState("networkidle").catch(() => {});
+        await page.waitForLoadState("load");
         await page.waitForTimeout(1200); // let count-up and entry animations settle
         const res = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "best-practice"]).analyze();
         fs.writeFileSync(path.join(OUT, `${s.name}-${width}.json`), JSON.stringify(res, null, 1));
         const bad = res.violations.filter((v) => v.impact === "critical" || v.impact === "serious");
         const list = bad.map((v) => `${v.impact} ${v.id} (${v.nodes.length} nodes): ${v.help}\n    ${v.nodes.slice(0, 3).map((n) => n.target.join(" ")).join("\n    ")}`);
         console.log(`AXE ${s.name} ${width}: critical=${bad.filter((v) => v.impact === "critical").length} serious=${bad.filter((v) => v.impact === "serious").length} total=${res.violations.length}`);
-        expect(bad, `critical/serious axe violations:\n${list.join("\n")}`).toEqual([]);
+        expect(list, `critical/serious axe violations:\n${list.join("\n")}`).toEqual([]);
       });
     }
   });

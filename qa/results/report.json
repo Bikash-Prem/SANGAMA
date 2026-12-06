@@ -6,7 +6,9 @@
       "test",
       "-c",
       "playwright.web.config.ts",
-      "demo.full"
+      "roles.smoke",
+      "-g",
+      "maker"
     ],
     "configFile": "D:\\SANGAMA\\web\\playwright.web.config.ts",
     "rootDir": "D:/SANGAMA/web/e2e/web",
@@ -38,7 +40,7 @@
         "testMatch": [
           "**/*.@(spec|test).?(c|m)[jt]s?(x)"
         ],
-        "timeout": 180000
+        "timeout": 120000
       }
     ],
     "filteredProjects": [
@@ -56,7 +58,7 @@
         "snapshotDir": "D:\\SANGAMA\\web\\e2e\\web",
         "testIgnore": [],
         "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
-        "timeout": 180000,
+        "timeout": 120000,
         "use": {
           "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
           "viewport": {
@@ -107,19 +109,24 @@
   },
   "suites": [
     {
-      "title": "demo.full.spec.ts",
-      "file": "demo.full.spec.ts",
+      "title": "roles.smoke.spec.ts",
+      "file": "roles.smoke.spec.ts",
       "column": 0,
       "line": 0,
       "specs": [
         {
-          "title": "demo full story: UI + backend state, buyer / coordinator / maker UIs",
+          "title": "maker",
           "ok": true,
           "tags": [],
           "tests": [
             {
-              "timeout": 180000,
-              "annotations": [],
+              "timeout": 420000,
+              "annotations": [
+                {
+                  "type": "controls",
+                  "description": "/maker clicked=4 skipped=3 dead=0 | /maker/earnings clicked=6 skipped=1 dead=0"
+                }
+              ],
               "expectedStatus": "passed",
               "projectId": "chromium",
               "projectName": "chromium",
@@ -128,56 +135,31 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 22778,
+                  "duration": 20516,
                   "errors": [],
-                  "stdout": [],
+                  "stdout": [
+                    {
+                      "text": "SMOKE maker\n  /maker: clicked 4, skipped 3 [SANGAMA home (link to the current page); ಹೊರಗೆ ಹೋಗಿ (destructive/session); ಸಂಯೋಜಕರಿಗೆ ಕರೆ ಮಾಡಿ Channapatna coordinator desk (synthetic) (external tel:+919000000500)], dead 0\n  /maker/earnings: clicked 6, skipped 1 [ಹೊರಗೆ ಹೋಗಿ (destructive/session)], dead 0\n"
+                    }
+                  ],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-06T09:41:04.961Z",
-                  "annotations": [],
+                  "startTime": "2026-12-06T19:32:11.015Z",
+                  "annotations": [
+                    {
+                      "type": "controls",
+                      "description": "/maker clicked=4 skipped=3 dead=0 | /maker/earnings clicked=6 skipped=1 dead=0"
+                    }
+                  ],
                   "attachments": []
                 }
               ],
               "status": "expected"
             }
           ],
-          "id": "397216d275fb8184bde1-ff2bf2323aa3c75eee70",
-          "file": "demo.full.spec.ts",
-          "line": 5,
-          "column": 1
-        },
-        {
-          "title": "maker approves a pending line on /maker (state built by demo API up to buyer_accept)",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 180000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "chromium",
-              "projectName": "chromium",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 3927,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-06T09:41:27.893Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "397216d275fb8184bde1-58261379fbd0a8bac80c",
-          "file": "demo.full.spec.ts",
-          "line": 164,
+          "id": "77dd95e2f4a70f187d82-351b4ba6eb8e38803b7a",
+          "file": "roles.smoke.spec.ts",
+          "line": 214,
           "column": 1
         }
       ]
@@ -185,9 +167,9 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-06T09:41:04.479Z",
-    "duration": 27510.73,
-    "expected": 2,
+    "startTime": "2026-12-06T19:32:10.548Z",
+    "duration": 23436.688000000002,
+    "expected": 1,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0

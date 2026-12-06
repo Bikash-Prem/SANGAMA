@@ -180,15 +180,16 @@ function Runner() {
       <div className="mt-6 grid gap-8 lg:grid-cols-[280px_1fr] lg:items-start">
         <nav aria-labelledby="demo-steps-h" className="lg:sticky lg:top-24 lg:self-start">
           <h2 id="demo-steps-h" className="font-display text-h3 font-semibold text-ink">
+            <span className="hidden lg:block">{t("demo.stepsHeading")}</span>
             <button
               type="button"
               aria-expanded={stepsOpen}
               aria-controls="demo-steps-list"
               onClick={() => setStepsOpen((v) => !v)}
-              className="flex min-h-11 w-full items-center justify-between gap-2 text-left lg:pointer-events-none lg:min-h-0"
+              className="flex min-h-11 w-full items-center justify-between gap-2 text-left lg:hidden"
             >
               <span>{t("demo.stepsHeading")}</span>
-              <span className="flex items-center gap-2 text-sm font-normal text-ink-muted lg:hidden">
+              <span className="flex items-center gap-2 text-sm font-normal text-ink-muted">
                 {t("demo.progress", { done: num(doneCount, i18n.language), total: num(DEMO_STEPS.length, i18n.language) })}
                 <ChevronDown aria-hidden className={cn("size-4 transition-transform duration-150", stepsOpen && "rotate-180")} />
               </span>

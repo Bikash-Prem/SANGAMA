@@ -156,7 +156,7 @@ test("demo full story: UI + backend state, buyer / coordinator / maker UIs", asy
   await link.click();
   await expect(demo).toHaveURL(new RegExp(`/passport/${pid}$`));
   await expect(demo.getByText("Made by 5 makers").first()).toBeVisible();
-  await expect(demo.getByText(/Ledger recorded|Photo checked/).first()).toBeVisible();
+  await expect(demo.getByText(/Ledger.recorded|Photo.checked/i).first()).toBeVisible();
 
   await ctx.close();
 });

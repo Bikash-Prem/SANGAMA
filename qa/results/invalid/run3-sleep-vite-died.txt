@@ -1,0 +1,719 @@
+
+Running 53 tests using 1 worker
+
+AXE landing 360: critical=0 serious=2 total=2
+  x   1 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @360 › landing @360 (3.0s)
+AXE signin 360: critical=0 serious=0 total=0
+  ok  2 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @360 › signin @360 (2.4s)
+AXE demo 360: critical=0 serious=0 total=0
+  ok  3 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @360 › demo @360 (2.3s)
+AXE passport 360: critical=0 serious=0 total=0
+  ok  4 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @360 › passport @360 (2.6s)
+AXE passport-404 360: critical=0 serious=0 total=0
+  ok  5 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @360 › passport-404 @360 (2.3s)
+AXE notfound 360: critical=0 serious=0 total=1
+  ok  6 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @360 › notfound @360 (2.2s)
+AXE buyer-home 360: critical=0 serious=0 total=0
+  ok  7 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @360 › buyer-home @360 (2.8s)
+AXE buyer-new 360: critical=0 serious=0 total=0
+  ok  8 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @360 › buyer-new @360 (3.5s)
+AXE tracker-open 360: critical=0 serious=0 total=0
+  ok  9 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @360 › tracker-open @360 (2.9s)
+AXE tracker-settled 360: critical=0 serious=0 total=0
+  ok 10 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @360 › tracker-settled @360 (3.3s)
+AXE maker-home 360: critical=0 serious=0 total=0
+  ok 11 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @360 › maker-home @360 (2.8s)
+AXE maker-earnings 360: critical=0 serious=0 total=0
+  ok 12 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @360 › maker-earnings @360 (2.7s)
+AXE kanban 360: critical=0 serious=1 total=1
+  x  13 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @360 › kanban @360 (2.9s)
+AXE kanban-drawer 360: critical=0 serious=0 total=0
+  ok 14 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @360 › kanban-drawer @360 (3.2s)
+AXE admin-clusters 360: critical=0 serious=0 total=0
+  ok 15 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @360 › admin-clusters @360 (3.0s)
+AXE admin-crafts 360: critical=0 serious=0 total=0
+  ok 16 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @360 › admin-crafts @360 (3.8s)
+AXE admin-fees 360: critical=0 serious=0 total=0
+  ok 17 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @360 › admin-fees @360 (3.1s)
+AXE admin-privacy 360: critical=0 serious=0 total=0
+  ok 18 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @360 › admin-privacy @360 (2.9s)
+AXE admin-audit 360: critical=0 serious=0 total=0
+  ok 19 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @360 › admin-audit @360 (2.9s)
+AXE landing 1440: critical=0 serious=2 total=2
+  x  20 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @1440 › landing @1440 (2.9s)
+AXE signin 1440: critical=0 serious=0 total=0
+  ok 21 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @1440 › signin @1440 (2.6s)
+AXE demo 1440: critical=0 serious=0 total=0
+  x  22 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @1440 › demo @1440 (3.3s)
+AXE passport 1440: critical=0 serious=0 total=0
+  ok 23 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @1440 › passport @1440 (3.9s)
+AXE passport-404 1440: critical=0 serious=0 total=0
+  ok 24 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @1440 › passport-404 @1440 (2.6s)
+AXE notfound 1440: critical=0 serious=0 total=1
+  ok 25 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @1440 › notfound @1440 (2.3s)
+AXE buyer-home 1440: critical=0 serious=0 total=0
+  ok 26 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @1440 › buyer-home @1440 (3.1s)
+AXE buyer-new 1440: critical=0 serious=0 total=0
+  ok 27 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @1440 › buyer-new @1440 (2.6s)
+AXE tracker-open 1440: critical=0 serious=0 total=0
+  ok 28 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @1440 › tracker-open @1440 (2.7s)
+AXE tracker-settled 1440: critical=0 serious=0 total=0
+  ok 29 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @1440 › tracker-settled @1440 (2.8s)
+AXE maker-home 1440: critical=0 serious=0 total=0
+  ok 30 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @1440 › maker-home @1440 (2.7s)
+AXE maker-earnings 1440: critical=0 serious=0 total=0
+  ok 31 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @1440 › maker-earnings @1440 (2.7s)
+AXE kanban 1440: critical=0 serious=1 total=1
+  x  32 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @1440 › kanban @1440 (2.8s)
+AXE kanban-drawer 1440: critical=0 serious=0 total=0
+  ok 33 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @1440 › kanban-drawer @1440 (2.7s)
+AXE admin-clusters 1440: critical=0 serious=0 total=0
+  ok 34 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @1440 › admin-clusters @1440 (2.4s)
+AXE admin-crafts 1440: critical=0 serious=0 total=0
+  ok 35 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @1440 › admin-crafts @1440 (2.6s)
+AXE admin-fees 1440: critical=0 serious=0 total=0
+  ok 36 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @1440 › admin-fees @1440 (2.4s)
+AXE admin-privacy 1440: critical=0 serious=0 total=0
+  x  37 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @1440 › admin-privacy @1440 (2.5s)
+  x  38 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @1440 › admin-audit @1440 (179ms)
+  x  39 [chromium] › e2e\web\demo.full.spec.ts:5:1 › demo full story: UI + backend state, buyer / coordinator / maker UIs (238ms)
+  x  40 [chromium] › e2e\web\demo.full.spec.ts:164:1 › maker approves a pending line on /maker (state built by demo API up to buyer_accept) (454ms)
+  x  41 [chromium] › e2e\web\roles.smoke.spec.ts:187:1 › landing (public) (213ms)
+  x  42 [chromium] › e2e\web\roles.smoke.spec.ts:192:1 › signin (public) (177ms)
+  x  43 [chromium] › e2e\web\roles.smoke.spec.ts:197:1 › signin form: send code, wrong code is handled (209ms)
+  x  44 [chromium] › e2e\web\roles.smoke.spec.ts:210:1 › buyer (235ms)
+  x  45 [chromium] › e2e\web\roles.smoke.spec.ts:216:1 › maker (226ms)
+  x  46 [chromium] › e2e\web\roles.smoke.spec.ts:223:1 › coordinator (258ms)
+  x  47 [chromium] › e2e\web\roles.smoke.spec.ts:229:1 › admin (219ms)
+  x  48 [chromium] › e2e\web\roles.smoke.spec.ts:235:1 › passport (public) (270ms)
+  x  49 [chromium] › e2e\web\roles.smoke.spec.ts:240:1 › passport missing shows the 404 page without unhandled errors (232ms)
+  x  50 [chromium] › e2e\web\roles.smoke.spec.ts:246:1 › not found route (372ms)
+  x  51 [chromium] › e2e\web\roles.smoke.spec.ts:251:1 › demo (224ms)
+  x  52 [chromium] › e2e\web\roles.smoke.spec.ts:256:1 › role guards: signed out and wrong role are redirected (262ms)
+  ok 53 [chromium] › e2e\web\roles.smoke.spec.ts:267:1 › API role guards answer 401/403 (not handled by UI, checked directly) (27ms)
+
+
+  1) [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @360 › landing @360 ──────────────────────────────
+
+    Error: critical/serious axe violations:
+    serious label-content-name-mismatch (2 nodes): Elements must have their visible text as part of their accessible name
+        .group.min-h-11.min-w-11:nth-child(2)
+        .group.min-h-11.min-w-11:nth-child(3)
+    serious nested-interactive (1 nodes): Interactive controls must not be nested
+        .min-h-\[320px\]
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 7
+
+    - Array []
+    + Array [
+    +   "serious label-content-name-mismatch (2 nodes): Elements must have their visible text as part of their accessible name
+    +     .group.min-h-11.min-w-11:nth-child(2)
+    +     .group.min-h-11.min-w-11:nth-child(3)",
+    +   "serious nested-interactive (1 nodes): Interactive controls must not be nested
+    +     .min-h-\\[320px\\]",
+    + ]
+
+      62 |         const list = bad.map((v) => `${v.impact} ${v.id} (${v.nodes.length} nodes): ${v.help}\n    ${v.nodes.slice(0, 3).map((n) => n.target.join(" ")).join("\n    ")}`);
+      63 |         console.log(`AXE ${s.name} ${width}: critical=${bad.filter((v) => v.impact === "critical").length} serious=${bad.filter((v) => v.impact === "serious").length} total=${res.violations.length}`);
+    > 64 |         expect(list, `critical/serious axe violations:\n${list.join("\n")}`).toEqual([]);
+         |                                                                              ^
+      65 |       });
+      66 |     }
+      67 |   });
+        at D:\SANGAMA\web\e2e\web\a11y.spec.ts:64:78
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\qa\results\artifacts\a11y-axe-360-landing-360-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\qa\results\artifacts\a11y-axe-360-landing-360-chromium\error-context.md
+
+  2) [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @360 › kanban @360 ───────────────────────────────
+
+    Error: critical/serious axe violations:
+    serious label-content-name-mismatch (2 nodes): Elements must have their visible text as part of their accessible name
+        #card-ord_ab548aa0e5ca
+        #card-ord_51fc476f47ef
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 5
+
+    - Array []
+    + Array [
+    +   "serious label-content-name-mismatch (2 nodes): Elements must have their visible text as part of their accessible name
+    +     #card-ord_ab548aa0e5ca
+    +     #card-ord_51fc476f47ef",
+    + ]
+
+      62 |         const list = bad.map((v) => `${v.impact} ${v.id} (${v.nodes.length} nodes): ${v.help}\n    ${v.nodes.slice(0, 3).map((n) => n.target.join(" ")).join("\n    ")}`);
+      63 |         console.log(`AXE ${s.name} ${width}: critical=${bad.filter((v) => v.impact === "critical").length} serious=${bad.filter((v) => v.impact === "serious").length} total=${res.violations.length}`);
+    > 64 |         expect(list, `critical/serious axe violations:\n${list.join("\n")}`).toEqual([]);
+         |                                                                              ^
+      65 |       });
+      66 |     }
+      67 |   });
+        at D:\SANGAMA\web\e2e\web\a11y.spec.ts:64:78
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\qa\results\artifacts\a11y-axe-360-kanban-360-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\qa\results\artifacts\a11y-axe-360-kanban-360-chromium\error-context.md
+
+  3) [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @1440 › landing @1440 ────────────────────────────
+
+    Error: critical/serious axe violations:
+    serious label-content-name-mismatch (2 nodes): Elements must have their visible text as part of their accessible name
+        .group.min-h-11.min-w-11:nth-child(2)
+        .group.min-h-11.min-w-11:nth-child(3)
+    serious nested-interactive (1 nodes): Interactive controls must not be nested
+        .min-h-\[320px\]
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 7
+
+    - Array []
+    + Array [
+    +   "serious label-content-name-mismatch (2 nodes): Elements must have their visible text as part of their accessible name
+    +     .group.min-h-11.min-w-11:nth-child(2)
+    +     .group.min-h-11.min-w-11:nth-child(3)",
+    +   "serious nested-interactive (1 nodes): Interactive controls must not be nested
+    +     .min-h-\\[320px\\]",
+    + ]
+
+      62 |         const list = bad.map((v) => `${v.impact} ${v.id} (${v.nodes.length} nodes): ${v.help}\n    ${v.nodes.slice(0, 3).map((n) => n.target.join(" ")).join("\n    ")}`);
+      63 |         console.log(`AXE ${s.name} ${width}: critical=${bad.filter((v) => v.impact === "critical").length} serious=${bad.filter((v) => v.impact === "serious").length} total=${res.violations.length}`);
+    > 64 |         expect(list, `critical/serious axe violations:\n${list.join("\n")}`).toEqual([]);
+         |                                                                              ^
+      65 |       });
+      66 |     }
+      67 |   });
+        at D:\SANGAMA\web\e2e\web\a11y.spec.ts:64:78
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\qa\results\artifacts\a11y-axe-1440-landing-1440-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\qa\results\artifacts\a11y-axe-1440-landing-1440-chromium\error-context.md
+
+  4) [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @1440 › demo @1440 ───────────────────────────────
+
+    Error: unexpected browser problems:
+    [demo] console.error: Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://127.0.0.1:5177/@fs/D:/SANGAMA/web/node_modules/@fontsource/noto-sans-kannada/files/noto-sans-kannada-kannada-400-normal.woff2
+    [demo] console.error: Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://127.0.0.1:5177/@fs/D:/SANGAMA/web/node_modules/@fontsource/noto-sans-kannada/files/noto-sans-kannada-kannada-400-normal.woff
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "[demo] console.error: Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://127.0.0.1:5177/@fs/D:/SANGAMA/web/node_modules/@fontsource/noto-sans-kannada/files/noto-sans-kannada-kannada-400-normal.woff2",
+    +   "[demo] console.error: Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED @ http://127.0.0.1:5177/@fs/D:/SANGAMA/web/node_modules/@fontsource/noto-sans-kannada/files/noto-sans-kannada-kannada-400-normal.woff",
+    + ]
+
+       at helpers.ts:42
+
+      40 |   }
+      41 |   check() {
+    > 42 |     expect(this.problems, `unexpected browser problems:\n${this.problems.join("\n")}`).toEqual([]);
+         |                                                                                        ^
+      43 |   }
+      44 | }
+      45 |
+        at Watch.check (D:\SANGAMA\web\e2e\web\helpers.ts:42:88)
+        at Object.watch (D:\SANGAMA\web\e2e\web\helpers.ts:58:28)
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\qa\results\artifacts\a11y-axe-1440-demo-1440-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\qa\results\artifacts\a11y-axe-1440-demo-1440-chromium\error-context.md
+
+  5) [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @1440 › kanban @1440 ─────────────────────────────
+
+    Error: critical/serious axe violations:
+    serious label-content-name-mismatch (2 nodes): Elements must have their visible text as part of their accessible name
+        #card-ord_2db1c4436033
+        #card-ord_4320f1e383d9
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 5
+
+    - Array []
+    + Array [
+    +   "serious label-content-name-mismatch (2 nodes): Elements must have their visible text as part of their accessible name
+    +     #card-ord_2db1c4436033
+    +     #card-ord_4320f1e383d9",
+    + ]
+
+      62 |         const list = bad.map((v) => `${v.impact} ${v.id} (${v.nodes.length} nodes): ${v.help}\n    ${v.nodes.slice(0, 3).map((n) => n.target.join(" ")).join("\n    ")}`);
+      63 |         console.log(`AXE ${s.name} ${width}: critical=${bad.filter((v) => v.impact === "critical").length} serious=${bad.filter((v) => v.impact === "serious").length} total=${res.violations.length}`);
+    > 64 |         expect(list, `critical/serious axe violations:\n${list.join("\n")}`).toEqual([]);
+         |                                                                              ^
+      65 |       });
+      66 |     }
+      67 |   });
+        at D:\SANGAMA\web\e2e\web\a11y.spec.ts:64:78
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\qa\results\artifacts\a11y-axe-1440-kanban-1440-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\qa\results\artifacts\a11y-axe-1440-kanban-1440-chromium\error-context.md
+
+  6) [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @1440 › admin-privacy @1440 ──────────────────────
+
+    Error: unexpected browser problems:
+    [admin-privacy] console.error: Failed to load resource: net::ERR_CONNECTION_RESET @ http://127.0.0.1:5177/v1/admin/data-requests
+    [admin-privacy] console.error: Failed to load resource: net::ERR_CONNECTION_RESET @ http://127.0.0.1:5177/v1/makers
+    [admin-privacy] console.error: Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:5177/@fs/D:/SANGAMA/web/node_modules/@fontsource/inter/files/inter-latin-500-normal.woff2
+    [admin-privacy] console.error: Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:5177/@fs/D:/SANGAMA/web/node_modules/@fontsource/noto-sans-kannada/files/noto-sans-kannada-kannada-600-normal.woff2
+    [admin-privacy] console.error: Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:5177/@fs/D:/SANGAMA/web/node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2
+    [admin-privacy] console.error: Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:5177/@fs/D:/SANGAMA/web/node_modules/@fontsource/fraunces/files/fraunces-latin-600-normal.woff2
+    [admin-privacy] console.error: Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:5177/@fs/D:/SANGAMA/web/node_modules/@fontsource/inter/files/inter-latin-500-normal.woff
+    [admin-privacy] console.error: Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:5177/v1/makers
+    [admin-privacy] console.error: Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:5177/v1/admin/data-requests
+    [admin-privacy] console.error: Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:5177/v1/admin/data-requests
+    [admin-privacy] console.error: Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:5177/v1/makers
+    [admin-privacy] console.error: Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:5177/v1/makers
+    [admin-privacy] console.error: Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:5177/@fs/D:/SANGAMA/web/node_modules/@fontsource/noto-sans-kannada/files/noto-sans-kannada-kannada-400-normal.woff2
+    [admin-privacy] console.error: Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:5177/@fs/D:/SANGAMA/web/node_modules/@fontsource/noto-sans-kannada/files/noto-sans-kannada-kannada-400-normal.woff
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 16
+
+    - Array []
+    + Array [
+    +   "[admin-privacy] console.error: Failed to load resource: net::ERR_CONNECTION_RESET @ http://127.0.0.1:5177/v1/admin/data-requests",
+    +   "[admin-privacy] console.error: Failed to load resource: net::ERR_CONNECTION_RESET @ http://127.0.0.1:5177/v1/makers",
+    +   "[admin-privacy] console.error: Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:5177/@fs/D:/SANGAMA/web/node_modules/@fontsource/inter/files/inter-latin-500-normal.woff2",
+    +   "[admin-privacy] console.error: Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:5177/@fs/D:/SANGAMA/web/node_modules/@fontsource/noto-sans-kannada/files/noto-sans-kannada-kannada-600-normal.woff2",
+    +   "[admin-privacy] console.error: Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:5177/@fs/D:/SANGAMA/web/node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2",
+    +   "[admin-privacy] console.error: Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:5177/@fs/D:/SANGAMA/web/node_modules/@fontsource/fraunces/files/fraunces-latin-600-normal.woff2",
+    +   "[admin-privacy] console.error: Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:5177/@fs/D:/SANGAMA/web/node_modules/@fontsource/inter/files/inter-latin-500-normal.woff",
+    +   "[admin-privacy] console.error: Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:5177/v1/makers",
+    +   "[admin-privacy] console.error: Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:5177/v1/admin/data-requests",
+    +   "[admin-privacy] console.error: Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:5177/v1/admin/data-requests",
+    +   "[admin-privacy] console.error: Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:5177/v1/makers",
+    +   "[admin-privacy] console.error: Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:5177/v1/makers",
+    +   "[admin-privacy] console.error: Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:5177/@fs/D:/SANGAMA/web/node_modules/@fontsource/noto-sans-kannada/files/noto-sans-kannada-kannada-400-normal.woff2",
+    +   "[admin-privacy] console.error: Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:5177/@fs/D:/SANGAMA/web/node_modules/@fontsource/noto-sans-kannada/files/noto-sans-kannada-kannada-400-normal.woff",
+    + ]
+
+       at helpers.ts:42
+
+      40 |   }
+      41 |   check() {
+    > 42 |     expect(this.problems, `unexpected browser problems:\n${this.problems.join("\n")}`).toEqual([]);
+         |                                                                                        ^
+      43 |   }
+      44 | }
+      45 |
+        at Watch.check (D:\SANGAMA\web\e2e\web\helpers.ts:42:88)
+        at Object.watch (D:\SANGAMA\web\e2e\web\helpers.ts:58:28)
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\qa\results\artifacts\a11y-axe-1440-admin-privacy-1440-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\qa\results\artifacts\a11y-axe-1440-admin-privacy-1440-chromium\error-context.md
+
+  7) [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @1440 › admin-audit @1440 ────────────────────────
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:5177/signin
+    Call log:
+      - navigating to "http://127.0.0.1:5177/signin", waiting until "load"
+
+
+       at helpers.ts:80
+
+      78 | /** Real UI sign-in through the dev role list on /signin. */
+      79 | export async function signInUi(page: Page, role: Role) {
+    > 80 |   await page.goto("/signin");
+         |              ^
+      81 |   const label = { buyer: /buyer1/, maker: /maker1/, coordinator: /coord1/, admin: /admin1/ }[role];
+      82 |   await page.getByRole("button", { name: label }).click();
+      83 |   await expect(page).toHaveURL(new RegExp(`/${role}`));
+        at signInUi (D:\SANGAMA\web\e2e\web\helpers.ts:80:14)
+        at D:\SANGAMA\web\e2e\web\a11y.spec.ts:55:27
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\qa\results\artifacts\a11y-axe-1440-admin-audit-1440-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\qa\results\artifacts\a11y-axe-1440-admin-audit-1440-chromium\error-context.md
+
+  8) [chromium] › e2e\web\demo.full.spec.ts:5:1 › demo full story: UI + backend state, buyer / coordinator / maker UIs 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:5177/demo
+    Call log:
+      - navigating to "http://127.0.0.1:5177/demo", waiting until "load"
+
+
+       8 |   const demo = await ctx.newPage();
+       9 |   const wDemo = watch(demo, "demo");
+    > 10 |   await demo.goto("/demo");
+         |              ^
+      11 |   const list = demo.locator("#demo-steps-list li");
+      12 |   const card = (n: number) => demo.locator(`article:has(#demo-step-${n})`);
+      13 |   const board = async (id: string) => (await api(request, "coordinator", `/v1/board/${id}`)).body;
+        at D:\SANGAMA\web\e2e\web\demo.full.spec.ts:10:14
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\qa\results\artifacts\demo.full-demo-full-story--c9d73-buyer-coordinator-maker-UIs-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\qa\results\artifacts\demo.full-demo-full-story--c9d73-buyer-coordinator-maker-UIs-chromium\error-context.md
+
+  9) [chromium] › e2e\web\demo.full.spec.ts:164:1 › maker approves a pending line on /maker (state built by demo API up to buyer_accept) 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:5177/signin
+    Call log:
+      - navigating to "http://127.0.0.1:5177/signin", waiting until "load"
+
+
+       at helpers.ts:80
+
+      78 | /** Real UI sign-in through the dev role list on /signin. */
+      79 | export async function signInUi(page: Page, role: Role) {
+    > 80 |   await page.goto("/signin");
+         |              ^
+      81 |   const label = { buyer: /buyer1/, maker: /maker1/, coordinator: /coord1/, admin: /admin1/ }[role];
+      82 |   await page.getByRole("button", { name: label }).click();
+      83 |   await expect(page).toHaveURL(new RegExp(`/${role}`));
+        at signInUi (D:\SANGAMA\web\e2e\web\helpers.ts:80:14)
+        at D:\SANGAMA\web\e2e\web\demo.full.spec.ts:181:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\qa\results\artifacts\demo.full-maker-approves-a-81c4d-emo-API-up-to-buyer-accept--chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\qa\results\artifacts\demo.full-maker-approves-a-81c4d-emo-API-up-to-buyer-accept--chromium\error-context.md
+
+  10) [chromium] › e2e\web\roles.smoke.spec.ts:187:1 › landing (public) ────────────────────────────
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:5177/
+    Call log:
+      - navigating to "http://127.0.0.1:5177/", waiting until "load"
+
+
+       96 |   report.push(rep);
+       97 |   const open = async () => {
+    >  98 |     await page.goto(route);
+          |                ^
+       99 |     if (await page.evaluate(() => localStorage.length > 0)) {
+      100 |       await page.evaluate(() => localStorage.clear());
+      101 |       await page.goto(route); // language is read at load; reload in English
+        at open (D:\SANGAMA\web\e2e\web\roles.smoke.spec.ts:98:16)
+        at exerciseRoute (D:\SANGAMA\web\e2e\web\roles.smoke.spec.ts:107:9)
+        at suite (D:\SANGAMA\web\e2e\web\roles.smoke.spec.ts:183:33)
+        at D:\SANGAMA\web\e2e\web\roles.smoke.spec.ts:189:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\qa\results\artifacts\roles.smoke-landing-public--chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\qa\results\artifacts\roles.smoke-landing-public--chromium\error-context.md
+
+  11) [chromium] › e2e\web\roles.smoke.spec.ts:192:1 › signin (public) ─────────────────────────────
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:5177/signin
+    Call log:
+      - navigating to "http://127.0.0.1:5177/signin", waiting until "load"
+
+
+       96 |   report.push(rep);
+       97 |   const open = async () => {
+    >  98 |     await page.goto(route);
+          |                ^
+       99 |     if (await page.evaluate(() => localStorage.length > 0)) {
+      100 |       await page.evaluate(() => localStorage.clear());
+      101 |       await page.goto(route); // language is read at load; reload in English
+        at open (D:\SANGAMA\web\e2e\web\roles.smoke.spec.ts:98:16)
+        at exerciseRoute (D:\SANGAMA\web\e2e\web\roles.smoke.spec.ts:107:9)
+        at suite (D:\SANGAMA\web\e2e\web\roles.smoke.spec.ts:183:33)
+        at D:\SANGAMA\web\e2e\web\roles.smoke.spec.ts:194:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\qa\results\artifacts\roles.smoke-signin-public--chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\qa\results\artifacts\roles.smoke-signin-public--chromium\error-context.md
+
+  12) [chromium] › e2e\web\roles.smoke.spec.ts:197:1 › signin form: send code, wrong code is handled 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:5177/signin
+    Call log:
+      - navigating to "http://127.0.0.1:5177/signin", waiting until "load"
+
+
+      199 |   w.permit(401, /\/v1\/auth\/token$/);
+      200 |   w.permit(400, /\/v1\/auth\/token$/);
+    > 201 |   await page.goto("/signin");
+          |              ^
+      202 |   await page.getByLabel(/phone|email|login/i).first().fill("buyer@demo.sangama.example");
+      203 |   await page.getByRole("button", { name: /send code/i }).click();
+      204 |   await expect(page.getByLabel(/code/i).first()).toBeVisible();
+        at D:\SANGAMA\web\e2e\web\roles.smoke.spec.ts:201:14
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\qa\results\artifacts\roles.smoke-signin-form-send-code-wrong-code-is-handled-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\qa\results\artifacts\roles.smoke-signin-form-send-code-wrong-code-is-handled-chromium\error-context.md
+
+  13) [chromium] › e2e\web\roles.smoke.spec.ts:210:1 › buyer ───────────────────────────────────────
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:5177/signin
+    Call log:
+      - navigating to "http://127.0.0.1:5177/signin", waiting until "load"
+
+
+       at helpers.ts:80
+
+      78 | /** Real UI sign-in through the dev role list on /signin. */
+      79 | export async function signInUi(page: Page, role: Role) {
+    > 80 |   await page.goto("/signin");
+         |              ^
+      81 |   const label = { buyer: /buyer1/, maker: /maker1/, coordinator: /coord1/, admin: /admin1/ }[role];
+      82 |   await page.getByRole("button", { name: label }).click();
+      83 |   await expect(page).toHaveURL(new RegExp(`/${role}`));
+        at signInUi (D:\SANGAMA\web\e2e\web\helpers.ts:80:14)
+        at D:\SANGAMA\web\e2e\web\roles.smoke.spec.ts:212:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\qa\results\artifacts\roles.smoke-buyer-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\qa\results\artifacts\roles.smoke-buyer-chromium\error-context.md
+
+  14) [chromium] › e2e\web\roles.smoke.spec.ts:216:1 › maker ───────────────────────────────────────
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:5177/signin
+    Call log:
+      - navigating to "http://127.0.0.1:5177/signin", waiting until "load"
+
+
+       at helpers.ts:80
+
+      78 | /** Real UI sign-in through the dev role list on /signin. */
+      79 | export async function signInUi(page: Page, role: Role) {
+    > 80 |   await page.goto("/signin");
+         |              ^
+      81 |   const label = { buyer: /buyer1/, maker: /maker1/, coordinator: /coord1/, admin: /admin1/ }[role];
+      82 |   await page.getByRole("button", { name: label }).click();
+      83 |   await expect(page).toHaveURL(new RegExp(`/${role}`));
+        at signInUi (D:\SANGAMA\web\e2e\web\helpers.ts:80:14)
+        at D:\SANGAMA\web\e2e\web\roles.smoke.spec.ts:219:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\qa\results\artifacts\roles.smoke-maker-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\qa\results\artifacts\roles.smoke-maker-chromium\error-context.md
+
+  15) [chromium] › e2e\web\roles.smoke.spec.ts:223:1 › coordinator ─────────────────────────────────
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:5177/signin
+    Call log:
+      - navigating to "http://127.0.0.1:5177/signin", waiting until "load"
+
+
+       at helpers.ts:80
+
+      78 | /** Real UI sign-in through the dev role list on /signin. */
+      79 | export async function signInUi(page: Page, role: Role) {
+    > 80 |   await page.goto("/signin");
+         |              ^
+      81 |   const label = { buyer: /buyer1/, maker: /maker1/, coordinator: /coord1/, admin: /admin1/ }[role];
+      82 |   await page.getByRole("button", { name: label }).click();
+      83 |   await expect(page).toHaveURL(new RegExp(`/${role}`));
+        at signInUi (D:\SANGAMA\web\e2e\web\helpers.ts:80:14)
+        at D:\SANGAMA\web\e2e\web\roles.smoke.spec.ts:225:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\qa\results\artifacts\roles.smoke-coordinator-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\qa\results\artifacts\roles.smoke-coordinator-chromium\error-context.md
+
+  16) [chromium] › e2e\web\roles.smoke.spec.ts:229:1 › admin ───────────────────────────────────────
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:5177/signin
+    Call log:
+      - navigating to "http://127.0.0.1:5177/signin", waiting until "load"
+
+
+       at helpers.ts:80
+
+      78 | /** Real UI sign-in through the dev role list on /signin. */
+      79 | export async function signInUi(page: Page, role: Role) {
+    > 80 |   await page.goto("/signin");
+         |              ^
+      81 |   const label = { buyer: /buyer1/, maker: /maker1/, coordinator: /coord1/, admin: /admin1/ }[role];
+      82 |   await page.getByRole("button", { name: label }).click();
+      83 |   await expect(page).toHaveURL(new RegExp(`/${role}`));
+        at signInUi (D:\SANGAMA\web\e2e\web\helpers.ts:80:14)
+        at D:\SANGAMA\web\e2e\web\roles.smoke.spec.ts:231:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\qa\results\artifacts\roles.smoke-admin-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\qa\results\artifacts\roles.smoke-admin-chromium\error-context.md
+
+  17) [chromium] › e2e\web\roles.smoke.spec.ts:235:1 › passport (public) ───────────────────────────
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:5177/passport/jcen3w4zub
+    Call log:
+      - navigating to "http://127.0.0.1:5177/passport/jcen3w4zub", waiting until "load"
+
+
+       96 |   report.push(rep);
+       97 |   const open = async () => {
+    >  98 |     await page.goto(route);
+          |                ^
+       99 |     if (await page.evaluate(() => localStorage.length > 0)) {
+      100 |       await page.evaluate(() => localStorage.clear());
+      101 |       await page.goto(route); // language is read at load; reload in English
+        at open (D:\SANGAMA\web\e2e\web\roles.smoke.spec.ts:98:16)
+        at exerciseRoute (D:\SANGAMA\web\e2e\web\roles.smoke.spec.ts:107:9)
+        at suite (D:\SANGAMA\web\e2e\web\roles.smoke.spec.ts:183:33)
+        at D:\SANGAMA\web\e2e\web\roles.smoke.spec.ts:237:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\qa\results\artifacts\roles.smoke-passport-public--chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\qa\results\artifacts\roles.smoke-passport-public--chromium\error-context.md
+
+  18) [chromium] › e2e\web\roles.smoke.spec.ts:240:1 › passport missing shows the 404 page without unhandled errors 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:5177/passport/doesnotexist
+    Call log:
+      - navigating to "http://127.0.0.1:5177/passport/doesnotexist", waiting until "load"
+
+
+      240 | test("passport missing shows the 404 page without unhandled errors", async ({ page, watch }) => {
+      241 |   watch(page, "passport-404");
+    > 242 |   await page.goto("/passport/doesnotexist");
+          |              ^
+      243 |   await expect(page.getByRole("heading", { level: 2, name: "This passport does not exist or was withdrawn." })).toBeVisible();
+      244 | });
+      245 |
+        at D:\SANGAMA\web\e2e\web\roles.smoke.spec.ts:242:14
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\qa\results\artifacts\roles.smoke-passport-missi-0bb43-ge-without-unhandled-errors-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\qa\results\artifacts\roles.smoke-passport-missi-0bb43-ge-without-unhandled-errors-chromium\error-context.md
+
+  19) [chromium] › e2e\web\roles.smoke.spec.ts:246:1 › not found route ─────────────────────────────
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:5177/definitely-not-a-page
+    Call log:
+      - navigating to "http://127.0.0.1:5177/definitely-not-a-page", waiting until "load"
+
+
+       96 |   report.push(rep);
+       97 |   const open = async () => {
+    >  98 |     await page.goto(route);
+          |                ^
+       99 |     if (await page.evaluate(() => localStorage.length > 0)) {
+      100 |       await page.evaluate(() => localStorage.clear());
+      101 |       await page.goto(route); // language is read at load; reload in English
+        at open (D:\SANGAMA\web\e2e\web\roles.smoke.spec.ts:98:16)
+        at exerciseRoute (D:\SANGAMA\web\e2e\web\roles.smoke.spec.ts:107:9)
+        at suite (D:\SANGAMA\web\e2e\web\roles.smoke.spec.ts:183:33)
+        at D:\SANGAMA\web\e2e\web\roles.smoke.spec.ts:248:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\qa\results\artifacts\roles.smoke-not-found-route-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\qa\results\artifacts\roles.smoke-not-found-route-chromium\error-context.md
+
+  20) [chromium] › e2e\web\roles.smoke.spec.ts:251:1 › demo ────────────────────────────────────────
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:5177/demo
+    Call log:
+      - navigating to "http://127.0.0.1:5177/demo", waiting until "load"
+
+
+       96 |   report.push(rep);
+       97 |   const open = async () => {
+    >  98 |     await page.goto(route);
+          |                ^
+       99 |     if (await page.evaluate(() => localStorage.length > 0)) {
+      100 |       await page.evaluate(() => localStorage.clear());
+      101 |       await page.goto(route); // language is read at load; reload in English
+        at open (D:\SANGAMA\web\e2e\web\roles.smoke.spec.ts:98:16)
+        at exerciseRoute (D:\SANGAMA\web\e2e\web\roles.smoke.spec.ts:107:9)
+        at suite (D:\SANGAMA\web\e2e\web\roles.smoke.spec.ts:183:33)
+        at D:\SANGAMA\web\e2e\web\roles.smoke.spec.ts:253:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\qa\results\artifacts\roles.smoke-demo-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\qa\results\artifacts\roles.smoke-demo-chromium\error-context.md
+
+  21) [chromium] › e2e\web\roles.smoke.spec.ts:256:1 › role guards: signed out and wrong role are redirected 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:5177/buyer
+    Call log:
+      - navigating to "http://127.0.0.1:5177/buyer", waiting until "load"
+
+
+      256 | test("role guards: signed out and wrong role are redirected", async ({ page, watch }) => {
+      257 |   watch(page, "guards");
+    > 258 |   await page.goto("/buyer");
+          |              ^
+      259 |   await expect(page).toHaveURL(/\/signin\?next=%2Fbuyer/);
+      260 |   await signInUi(page, "buyer");
+      261 |   for (const p of ["/admin", "/coordinator", "/maker"]) {
+        at D:\SANGAMA\web\e2e\web\roles.smoke.spec.ts:258:14
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\qa\results\artifacts\roles.smoke-role-guards-si-ba45b-d-wrong-role-are-redirected-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\qa\results\artifacts\roles.smoke-role-guards-si-ba45b-d-wrong-role-are-redirected-chromium\error-context.md
+
+  21 failed
+    [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @360 › landing @360 ───────────────────────────────
+    [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @360 › kanban @360 ────────────────────────────────
+    [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @1440 › landing @1440 ─────────────────────────────
+    [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @1440 › demo @1440 ────────────────────────────────
+    [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @1440 › kanban @1440 ──────────────────────────────
+    [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @1440 › admin-privacy @1440 ───────────────────────
+    [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @1440 › admin-audit @1440 ─────────────────────────
+    [chromium] › e2e\web\demo.full.spec.ts:5:1 › demo full story: UI + backend state, buyer / coordinator / maker UIs 
+    [chromium] › e2e\web\demo.full.spec.ts:164:1 › maker approves a pending line on /maker (state built by demo API up to buyer_accept) 
+    [chromium] › e2e\web\roles.smoke.spec.ts:187:1 › landing (public) ──────────────────────────────
+    [chromium] › e2e\web\roles.smoke.spec.ts:192:1 › signin (public) ───────────────────────────────
+    [chromium] › e2e\web\roles.smoke.spec.ts:197:1 › signin form: send code, wrong code is handled ─
+    [chromium] › e2e\web\roles.smoke.spec.ts:210:1 › buyer ─────────────────────────────────────────
+    [chromium] › e2e\web\roles.smoke.spec.ts:216:1 › maker ─────────────────────────────────────────
+    [chromium] › e2e\web\roles.smoke.spec.ts:223:1 › coordinator ───────────────────────────────────
+    [chromium] › e2e\web\roles.smoke.spec.ts:229:1 › admin ─────────────────────────────────────────
+    [chromium] › e2e\web\roles.smoke.spec.ts:235:1 › passport (public) ─────────────────────────────
+    [chromium] › e2e\web\roles.smoke.spec.ts:240:1 › passport missing shows the 404 page without unhandled errors 
+    [chromium] › e2e\web\roles.smoke.spec.ts:246:1 › not found route ───────────────────────────────
+    [chromium] › e2e\web\roles.smoke.spec.ts:251:1 › demo ──────────────────────────────────────────
+    [chromium] › e2e\web\roles.smoke.spec.ts:256:1 › role guards: signed out and wrong role are redirected 
+  32 passed (8.0h)

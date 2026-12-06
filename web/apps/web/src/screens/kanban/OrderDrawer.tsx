@@ -245,7 +245,7 @@ function Actions({ o }: { o: BoardOrder }) {
     case "SOURCING":
       return <QuoteForm o={o} />;
     case "QUOTED":
-      return <Note icon={<ScrollText aria-hidden className="size-5" />}>{t("kanban.drawer.waitingBuyer")}</Note>;
+      return <Note icon={<ScrollText aria-hidden className="size-5" />}>{o.buyer_accepted ? t("kanban.drawer.waitingMakers") : t("kanban.drawer.waitingBuyer")}</Note>;
     case "APPROVED":
       return (
         <SimpleAction

@@ -300,7 +300,13 @@ export default function KanbanScreen() {
                   );
                 })}
               </nav>
-              <div className="-mx-4 snap-x snap-mandatory scroll-px-4 overflow-x-auto px-4 pb-4 sm:-mx-6 sm:px-6 xl:snap-none">
+              <div
+                role="region"
+                aria-label={t("kanban.boardRegion")}
+                // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- scrollable region must be keyboard reachable
+                tabIndex={0}
+                className="-mx-4 snap-x snap-mandatory scroll-px-4 overflow-x-auto px-4 pb-4 sm:-mx-6 sm:px-6 xl:snap-none"
+              >
                 <div className="flex gap-4">
                   {columns.map((c) => {
                     const cards = shown.filter((o) => (pending[o.order_id] ?? columnOf(o.state)) === c.id);

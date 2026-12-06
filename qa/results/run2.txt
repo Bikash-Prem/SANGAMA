@@ -1,0 +1,306 @@
+
+Running 53 tests using 1 worker
+
+AXE landing 360: critical=0 serious=2 total=2
+  x   1 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @360 › landing @360 (2.5s)
+AXE signin 360: critical=0 serious=0 total=0
+  ok  2 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @360 › signin @360 (2.1s)
+AXE demo 360: critical=0 serious=0 total=0
+  ok  3 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @360 › demo @360 (2.3s)
+AXE passport 360: critical=0 serious=0 total=0
+  ok  4 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @360 › passport @360 (2.3s)
+AXE passport-404 360: critical=0 serious=0 total=0
+  ok  5 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @360 › passport-404 @360 (2.1s)
+AXE notfound 360: critical=0 serious=0 total=1
+  ok  6 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @360 › notfound @360 (2.0s)
+AXE buyer-home 360: critical=0 serious=0 total=0
+  ok  7 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @360 › buyer-home @360 (2.4s)
+AXE buyer-new 360: critical=0 serious=0 total=0
+  ok  8 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @360 › buyer-new @360 (2.6s)
+AXE tracker-open 360: critical=0 serious=0 total=0
+  ok  9 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @360 › tracker-open @360 (2.6s)
+AXE tracker-settled 360: critical=0 serious=0 total=0
+  ok 10 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @360 › tracker-settled @360 (2.7s)
+AXE maker-home 360: critical=0 serious=0 total=0
+  ok 11 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @360 › maker-home @360 (2.4s)
+AXE maker-earnings 360: critical=0 serious=0 total=0
+  ok 12 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @360 › maker-earnings @360 (2.4s)
+AXE kanban 360: critical=0 serious=1 total=1
+  x  13 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @360 › kanban @360 (2.6s)
+AXE kanban-drawer 360: critical=0 serious=0 total=0
+  ok 14 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @360 › kanban-drawer @360 (2.5s)
+AXE admin-clusters 360: critical=0 serious=0 total=0
+  ok 15 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @360 › admin-clusters @360 (2.4s)
+AXE admin-crafts 360: critical=0 serious=0 total=0
+  ok 16 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @360 › admin-crafts @360 (2.8s)
+AXE admin-fees 360: critical=0 serious=0 total=0
+  ok 17 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @360 › admin-fees @360 (2.4s)
+AXE admin-privacy 360: critical=0 serious=0 total=0
+  ok 18 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @360 › admin-privacy @360 (2.7s)
+AXE admin-audit 360: critical=0 serious=0 total=0
+  ok 19 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @360 › admin-audit @360 (2.5s)
+AXE landing 1440: critical=0 serious=2 total=2
+  x  20 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @1440 › landing @1440 (2.6s)
+AXE signin 1440: critical=0 serious=0 total=0
+  ok 21 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @1440 › signin @1440 (2.1s)
+AXE demo 1440: critical=0 serious=0 total=0
+  ok 22 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @1440 › demo @1440 (2.2s)
+AXE passport 1440: critical=0 serious=0 total=0
+  ok 23 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @1440 › passport @1440 (2.4s)
+AXE passport-404 1440: critical=0 serious=0 total=0
+  ok 24 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @1440 › passport-404 @1440 (2.0s)
+AXE notfound 1440: critical=0 serious=0 total=1
+  ok 25 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @1440 › notfound @1440 (2.1s)
+AXE buyer-home 1440: critical=0 serious=0 total=0
+  ok 26 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @1440 › buyer-home @1440 (2.5s)
+AXE buyer-new 1440: critical=0 serious=0 total=0
+  ok 27 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @1440 › buyer-new @1440 (2.6s)
+AXE tracker-open 1440: critical=0 serious=0 total=0
+  ok 28 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @1440 › tracker-open @1440 (2.6s)
+AXE tracker-settled 1440: critical=0 serious=0 total=0
+  ok 29 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @1440 › tracker-settled @1440 (2.8s)
+AXE maker-home 1440: critical=0 serious=0 total=0
+  ok 30 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @1440 › maker-home @1440 (2.4s)
+AXE maker-earnings 1440: critical=0 serious=0 total=0
+  ok 31 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @1440 › maker-earnings @1440 (2.5s)
+AXE kanban 1440: critical=0 serious=1 total=1
+  x  32 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @1440 › kanban @1440 (2.7s)
+AXE kanban-drawer 1440: critical=0 serious=0 total=0
+  ok 33 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @1440 › kanban-drawer @1440 (2.7s)
+AXE admin-clusters 1440: critical=0 serious=0 total=0
+  ok 34 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @1440 › admin-clusters @1440 (2.6s)
+AXE admin-crafts 1440: critical=0 serious=0 total=0
+  ok 35 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @1440 › admin-crafts @1440 (2.9s)
+AXE admin-fees 1440: critical=0 serious=0 total=0
+  ok 36 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @1440 › admin-fees @1440 (2.5s)
+AXE admin-privacy 1440: critical=0 serious=0 total=0
+  ok 37 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @1440 › admin-privacy @1440 (2.8s)
+AXE admin-audit 1440: critical=0 serious=0 total=0
+  ok 38 [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @1440 › admin-audit @1440 (2.5s)
+  ok 39 [chromium] › e2e\web\demo.full.spec.ts:5:1 › demo full story: UI + backend state, buyer / coordinator / maker UIs (12.2s)
+  ok 40 [chromium] › e2e\web\demo.full.spec.ts:164:1 › maker approves a pending line on /maker (state built by demo API up to buyer_accept) (2.1s)
+SMOKE landing (public)
+  /: clicked 18, skipped 1 [SANGAMA home (link to the current page)], dead 0
+  ok 41 [chromium] › e2e\web\roles.smoke.spec.ts:185:1 › landing (public) (48.5s)
+SMOKE signin (public)
+  /signin: clicked 8, skipped 1 [Send code Enter your phone or email first (disabled with reason)], dead 0
+  ok 42 [chromium] › e2e\web\roles.smoke.spec.ts:190:1 › signin (public) (15.1s)
+  ok 43 [chromium] › e2e\web\roles.smoke.spec.ts:195:1 › signin form: send code, wrong code is handled (673ms)
+SMOKE buyer
+  /buyer: clicked 13, skipped 3 [SANGAMA home (link to the current page); Orders (link to the current page); Sign out (destructive/session)], dead 0
+  /buyer/new: clicked 14, skipped 2 [New request (link to the current page); Sign out (destructive/session)], dead 0
+  /buyer/orders/ord_ae9ae934e8fa: clicked 13, skipped 1 [Sign out (destructive/session)], dead 0
+  /buyer/orders/ord_196ca37f8cc1: clicked 15, skipped 1 [Sign out (destructive/session)], dead 0
+  ok 44 [chromium] › e2e\web\roles.smoke.spec.ts:208:1 › buyer (1.6m)
+SMOKE maker
+  /maker: clicked 4, skipped 3 [SANGAMA home (link to the current page); ಹೊರಗೆ ಹೋಗಿ (destructive/session); ಸಂಯೋಜಕರಿಗೆ ಕರೆ ಮಾಡಿ Channapatna coordinator desk (synthetic) (external tel:+919000000500)], dead 0
+  /maker/earnings: clicked 6, skipped 1 [ಹೊರಗೆ ಹೋಗಿ (destructive/session)], dead 0
+  ok 45 [chromium] › e2e\web\roles.smoke.spec.ts:214:1 › maker (20.5s)
+SMOKE coordinator
+  /coordinator: clicked 11, skipped 3 [SANGAMA home (link to the current page); Board (link to the current page); Sign out (destructive/session)], dead 0
+  /coordinator/orders/ord_ae9ae934e8fa: clicked 3, skipped 0 [], dead 0
+  /coordinator/orders/ord_196ca37f8cc1: clicked 3, skipped 0 [], dead 0
+  ok 46 [chromium] › e2e\web\roles.smoke.spec.ts:221:1 › coordinator (34.1s)
+SMOKE admin
+  /admin: clicked 15, skipped 3 [SANGAMA home (link to the current page); Clusters (link to the current page); Sign out (destructive/session)], dead 0
+  /admin/crafts: clicked 18, skipped 2 [Crafts (link to the current page); Sign out (destructive/session)], dead 0
+  /admin/fees: clicked 16, skipped 2 [Fees (link to the current page); Sign out (destructive/session)], dead 0
+  /admin/privacy: clicked 26, skipped 8 [Privacy (link to the current page); Sign out (destructive/session); Erase personal data for maker1 (destructive/session); Erase personal data for maker2 (destructive/session); Erase personal data for maker3 (destructive/session); Erase personal data for maker4 (destructive/session); Erase personal data for maker5 (destructive/session); Erase personal data for maker6 (destructive/session)], dead 0
+  /admin/audit: clicked 16, skipped 2 [Audit (link to the current page); Sign out (destructive/session)], dead 0
+  ok 47 [chromium] › e2e\web\roles.smoke.spec.ts:227:1 › admin (2.7m)
+SMOKE passport (public)
+  /passport/kkgsu677sm: clicked 3, skipped 0 [], dead 0
+  ok 48 [chromium] › e2e\web\roles.smoke.spec.ts:233:1 › passport (public) (6.1s)
+  ok 49 [chromium] › e2e\web\roles.smoke.spec.ts:238:1 › passport missing shows the 404 page without unhandled errors (503ms)
+SMOKE not found route
+  /definitely-not-a-page: clicked 2, skipped 0 [], dead 0
+  ok 50 [chromium] › e2e\web\roles.smoke.spec.ts:244:1 › not found route (4.5s)
+SMOKE demo
+  /demo: clicked 11, skipped 1 [Run the demo (link to the current page)], dead 1
+  x  51 [chromium] › e2e\web\roles.smoke.spec.ts:249:1 › demo (24.2s)
+  ok 52 [chromium] › e2e\web\roles.smoke.spec.ts:254:1 › role guards: signed out and wrong role are redirected (922ms)
+  ok 53 [chromium] › e2e\web\roles.smoke.spec.ts:265:1 › API role guards answer 401/403 (not handled by UI, checked directly) (18ms)
+
+
+  1) [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @360 › landing @360 ──────────────────────────────
+
+    Error: critical/serious axe violations:
+    serious label-content-name-mismatch (2 nodes): Elements must have their visible text as part of their accessible name
+        .group.min-h-11.min-w-11:nth-child(2)
+        .group.min-h-11.min-w-11:nth-child(3)
+    serious nested-interactive (1 nodes): Interactive controls must not be nested
+        .min-h-\[320px\]
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 7
+
+    - Array []
+    + Array [
+    +   "serious label-content-name-mismatch (2 nodes): Elements must have their visible text as part of their accessible name
+    +     .group.min-h-11.min-w-11:nth-child(2)
+    +     .group.min-h-11.min-w-11:nth-child(3)",
+    +   "serious nested-interactive (1 nodes): Interactive controls must not be nested
+    +     .min-h-\\[320px\\]",
+    + ]
+
+      62 |         const list = bad.map((v) => `${v.impact} ${v.id} (${v.nodes.length} nodes): ${v.help}\n    ${v.nodes.slice(0, 3).map((n) => n.target.join(" ")).join("\n    ")}`);
+      63 |         console.log(`AXE ${s.name} ${width}: critical=${bad.filter((v) => v.impact === "critical").length} serious=${bad.filter((v) => v.impact === "serious").length} total=${res.violations.length}`);
+    > 64 |         expect(list, `critical/serious axe violations:\n${list.join("\n")}`).toEqual([]);
+         |                                                                              ^
+      65 |       });
+      66 |     }
+      67 |   });
+        at D:\SANGAMA\web\e2e\web\a11y.spec.ts:64:78
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\qa\results\artifacts\a11y-axe-360-landing-360-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\qa\results\artifacts\a11y-axe-360-landing-360-chromium\error-context.md
+
+  2) [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @360 › kanban @360 ───────────────────────────────
+
+    Error: critical/serious axe violations:
+    serious label-content-name-mismatch (2 nodes): Elements must have their visible text as part of their accessible name
+        #card-ord_7e084339c01c
+        #card-ord_b7fd18bf187c
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 5
+
+    - Array []
+    + Array [
+    +   "serious label-content-name-mismatch (2 nodes): Elements must have their visible text as part of their accessible name
+    +     #card-ord_7e084339c01c
+    +     #card-ord_b7fd18bf187c",
+    + ]
+
+      62 |         const list = bad.map((v) => `${v.impact} ${v.id} (${v.nodes.length} nodes): ${v.help}\n    ${v.nodes.slice(0, 3).map((n) => n.target.join(" ")).join("\n    ")}`);
+      63 |         console.log(`AXE ${s.name} ${width}: critical=${bad.filter((v) => v.impact === "critical").length} serious=${bad.filter((v) => v.impact === "serious").length} total=${res.violations.length}`);
+    > 64 |         expect(list, `critical/serious axe violations:\n${list.join("\n")}`).toEqual([]);
+         |                                                                              ^
+      65 |       });
+      66 |     }
+      67 |   });
+        at D:\SANGAMA\web\e2e\web\a11y.spec.ts:64:78
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\qa\results\artifacts\a11y-axe-360-kanban-360-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\qa\results\artifacts\a11y-axe-360-kanban-360-chromium\error-context.md
+
+  3) [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @1440 › landing @1440 ────────────────────────────
+
+    Error: critical/serious axe violations:
+    serious label-content-name-mismatch (2 nodes): Elements must have their visible text as part of their accessible name
+        .group.min-h-11.min-w-11:nth-child(2)
+        .group.min-h-11.min-w-11:nth-child(3)
+    serious nested-interactive (1 nodes): Interactive controls must not be nested
+        .min-h-\[320px\]
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 7
+
+    - Array []
+    + Array [
+    +   "serious label-content-name-mismatch (2 nodes): Elements must have their visible text as part of their accessible name
+    +     .group.min-h-11.min-w-11:nth-child(2)
+    +     .group.min-h-11.min-w-11:nth-child(3)",
+    +   "serious nested-interactive (1 nodes): Interactive controls must not be nested
+    +     .min-h-\\[320px\\]",
+    + ]
+
+      62 |         const list = bad.map((v) => `${v.impact} ${v.id} (${v.nodes.length} nodes): ${v.help}\n    ${v.nodes.slice(0, 3).map((n) => n.target.join(" ")).join("\n    ")}`);
+      63 |         console.log(`AXE ${s.name} ${width}: critical=${bad.filter((v) => v.impact === "critical").length} serious=${bad.filter((v) => v.impact === "serious").length} total=${res.violations.length}`);
+    > 64 |         expect(list, `critical/serious axe violations:\n${list.join("\n")}`).toEqual([]);
+         |                                                                              ^
+      65 |       });
+      66 |     }
+      67 |   });
+        at D:\SANGAMA\web\e2e\web\a11y.spec.ts:64:78
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\qa\results\artifacts\a11y-axe-1440-landing-1440-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\qa\results\artifacts\a11y-axe-1440-landing-1440-chromium\error-context.md
+
+  4) [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @1440 › kanban @1440 ─────────────────────────────
+
+    Error: critical/serious axe violations:
+    serious label-content-name-mismatch (2 nodes): Elements must have their visible text as part of their accessible name
+        #card-ord_5e6bae9e4148
+        #card-ord_58560bc8f642
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 5
+
+    - Array []
+    + Array [
+    +   "serious label-content-name-mismatch (2 nodes): Elements must have their visible text as part of their accessible name
+    +     #card-ord_5e6bae9e4148
+    +     #card-ord_58560bc8f642",
+    + ]
+
+      62 |         const list = bad.map((v) => `${v.impact} ${v.id} (${v.nodes.length} nodes): ${v.help}\n    ${v.nodes.slice(0, 3).map((n) => n.target.join(" ")).join("\n    ")}`);
+      63 |         console.log(`AXE ${s.name} ${width}: critical=${bad.filter((v) => v.impact === "critical").length} serious=${bad.filter((v) => v.impact === "serious").length} total=${res.violations.length}`);
+    > 64 |         expect(list, `critical/serious axe violations:\n${list.join("\n")}`).toEqual([]);
+         |                                                                              ^
+      65 |       });
+      66 |     }
+      67 |   });
+        at D:\SANGAMA\web\e2e\web\a11y.spec.ts:64:78
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\qa\results\artifacts\a11y-axe-1440-kanban-1440-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\qa\results\artifacts\a11y-axe-1440-kanban-1440-chromium\error-context.md
+
+  5) [chromium] › e2e\web\roles.smoke.spec.ts:249:1 › demo ─────────────────────────────────────────
+
+    Error: /demo: DEAD CONTROL Steps: click failed: locator.click: Timeout 3000ms exceeded. / Call log: /   - waiting for locator('button, a[href], [role="button"], [role="tab"], [role="radio"], [role="switch"], [role="checkbox"], [role="menuitem"], summary, select, input[type="checkbox"], input[type="radio"]').nth(7) /     - locator resolved to <button type="button" aria-expanded="false" aria-controls="demo-steps-list" class="flex min-h-11 w-full items-center justify-between gap-2 text-left lg:pointer-events-none lg:min-h-0">…</button> /   - attempting click action /     2 × waiting for element to be visible, enabled and stable /       - element is visible, enabled and stable /       - scrolling into view if needed HTML: <button type="button" aria-expanded="false" aria-controls="demo-steps-list" class="flex min-h-11 w-full items-center justify-between gap-2 text-left lg:pointer-events-none lg:min-h-0"><span>Steps</spa
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "/demo: DEAD CONTROL Steps: click failed: locator.click: Timeout 3000ms exceeded. / Call log: /   - waiting for locator('button, a[href], [role=\"button\"], [role=\"tab\"], [role=\"radio\"], [role=\"switch\"], [role=\"checkbox\"], [role=\"menuitem\"], summary, select, input[type=\"checkbox\"], input[type=\"radio\"]').nth(7) /     - locator resolved to <button type=\"button\" aria-expanded=\"false\" aria-controls=\"demo-steps-list\" class=\"flex min-h-11 w-full items-center justify-between gap-2 text-left lg:pointer-events-none lg:min-h-0\">…</button> /   - attempting click action /     2 × waiting for element to be visible, enabled and stable /       - element is visible, enabled and stable /       - scrolling into view if needed HTML: <button type=\"button\" aria-expanded=\"false\" aria-controls=\"demo-steps-list\" class=\"flex min-h-11 w-full items-center justify-between gap-2 text-left lg:pointer-events-none lg:min-h-0\"><span>Steps</spa",
+    + ]
+
+      173 |   test.info().annotations.push({ type: "controls", description: report.map((r) => `${r.route} clicked=${r.clicked} skipped=${r.skipped.length} dead=${r.dead.length}`).join(" | ") });
+      174 |   console.log("SMOKE " + test.info().title + "\n" + report.map((r) => `  ${r.route}: clicked ${r.clicked}, skipped ${r.skipped.length} [${r.skipped.join("; ")}], dead ${r.dead.length}`).join("\n"));
+    > 175 |   expect(dead, dead.join("\n")).toEqual([]);
+          |                                 ^
+      176 | }
+      177 |
+      178 | async function suite(page: Page, w: Watch, routes: string[], role: Role | null) {
+        at assertReport (D:\SANGAMA\web\e2e\web\roles.smoke.spec.ts:175:33)
+        at suite (D:\SANGAMA\web\e2e\web\roles.smoke.spec.ts:182:3)
+        at D:\SANGAMA\web\e2e\web\roles.smoke.spec.ts:251:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\qa\results\artifacts\roles.smoke-demo-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\qa\results\artifacts\roles.smoke-demo-chromium\error-context.md
+
+  5 failed
+    [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @360 › landing @360 ───────────────────────────────
+    [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @360 › kanban @360 ────────────────────────────────
+    [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @1440 › landing @1440 ─────────────────────────────
+    [chromium] › e2e\web\a11y.spec.ts:52:7 › axe @1440 › kanban @1440 ──────────────────────────────
+    [chromium] › e2e\web\roles.smoke.spec.ts:249:1 › demo ──────────────────────────────────────────
+  48 passed (9.0m)

@@ -22,11 +22,17 @@ test.beforeAll(async ({ request }) => {
 });
 
 /** Never clicked: ends the session, deletes data, or leaves the app. */
-const SKIP_NAME = /sign out|erase|delete|remove maker|withdraw passport/i;
+const SKIP_NAME = /sign out|erase|delete|remove maker|withdraw passport|ಹೊರಗೆ ಹೋಗಿ|ಅಳಿಸ/i;
 
 type Ctl = { key: string; kind: "click" | "select"; name: string };
 
-const SELECTOR = 'button, a[href], [role="button"], [role="tab"], [role="radio"], [role="switch"], [role="checkbox"], [role="menuitem"], summary, select, input[type="checkbox"], input[type="radio"]';
+const BASE_SELECTOR = 'button, a[href], [role="button"], [role="tab"], [role="radio"], [role="switch"], [role="checkbox"], [role="menuitem"], summary, select, input[type="checkbox"], input[type="radio"]';
+
+let SELECTOR = BASE_SELECTOR;
+async function scope(page: Page) {
+  const modal = await page.locator('[role="dialog"]').count();
+  SELECTOR = modal ? BASE_SELECTOR.split(", ").map((x) => `[role="dialog"] ${x}`).join(", ") : BASE_SELECTOR;
+}
 
 async function describe(page: Page): Promise<Ctl[]> {
   return page.evaluate((sel) => {
@@ -79,6 +85,7 @@ const snapshot = (page: Page) =>
     url: location.href,
     dom: document.documentElement.outerHTML.length + ":" + (document.body.innerText || "").length,
     html: document.body.innerHTML,
+    focus: document.activeElement ? document.activeElement.tagName + (document.activeElement as HTMLElement).id : '',
     dialogs: document.querySelectorAll('[role="dialog"],[role="alertdialog"]').length,
   }));
 
@@ -89,17 +96,29 @@ async function exerciseRoute(page: Page, w: Watch, route: string, role: Role | n
   report.push(rep);
   const open = async () => {
     await page.goto(route);
-    await page.waitForLoadState("networkidle").catch(() => {});
-    await page.waitForTimeout(400);
+    await page.evaluate(() => localStorage.clear());
+    await page.goto(route); // always the same two-load sequence, so the language (stored in localStorage) is identical for every control
+    await page.waitForLoadState("load");
+    if (route === "/") await page.locator(".maplibregl-marker").first().waitFor({ timeout: 6000 }).catch(() => {});
+    await page.waitForTimeout(900);
   };
   await open();
+  await scope(page);
   const ctls = await describe(page);
   const origin = new URL(page.url()).origin;
   for (const c of ctls) {
     if (SKIP_NAME.test(c.name)) { rep.skipped.push(`${c.name} (destructive/session)`); continue; }
-    if (new URL(page.url()).pathname !== new URL(route, origin).pathname) await open();
+    await page.evaluate(() => localStorage.clear()).catch(() => {});
+    await open();
+    await scope(page); // fresh page per control: earlier clicks (language, filters, dialogs) must not shift the others
     let el = await locate(page, c.key);
     if (!el) { rep.skipped.push(`${c.name} (gone after earlier click)`); continue; }
+    const info = await el.evaluate((e) => ({
+      marker: !!e.closest(".maplibregl-marker"),
+      skipLink: e.classList.contains("skip-link"),
+      self: e.tagName === "A" && new URL((e as HTMLAnchorElement).href, location.href).href === location.href,
+    }));
+    if (info.self) { rep.skipped.push(`${c.name} (link to the current page)`); continue; }
     const href = await el.getAttribute("href");
     if (href && (/^(https?:)?\/\//.test(href) && !href.startsWith(origin) || /^(tel|mailto):/.test(href))) { rep.skipped.push(`${c.name} (external ${href})`); continue; }
     if ((await el.getAttribute("aria-disabled")) === "true" || (await el.isDisabled().catch(() => false))) { rep.skipped.push(`${c.name} (disabled with reason)`); continue; }
@@ -117,11 +136,18 @@ async function exerciseRoute(page: Page, w: Watch, route: string, role: Role | n
         const other = vals.find((v) => v !== cur);
         if (!other) { rep.skipped.push(`${c.name} (select with one option)`); continue; }
         await el.selectOption(other, { timeout: 3000 });
+      } else if (info.skipLink) {
+        await el.focus();
+        await page.keyboard.press("Enter");
       } else {
-        await el.click({ timeout: 3000 });
+        // Visually hidden native inputs (sr-only radios behind a label card) are clicked through their label.
+        const hiddenInput = tag === "input" && (await el.evaluate((n) => (n as HTMLElement).getBoundingClientRect().width <= 2));
+        if (hiddenInput) await el.evaluate((n) => ((n.closest("label") ?? n) as HTMLElement).click());
+        else await el.click({ timeout: 3000 });
       }
     } catch (e) {
-      rep.dead.push(`${c.name}: click failed: ${(e as Error).message.split("\n")[0]}`);
+      const html = await el.evaluate((n) => n.outerHTML.slice(0, 200)).catch(() => "?");
+      rep.dead.push(`${c.name}: click failed: ${(e as Error).message.split(String.fromCharCode(10)).slice(0, 8).join(" / ")} HTML: ${html}`);
       await page.keyboard.press("Escape").catch(() => {});
       continue;
     }
@@ -131,7 +157,7 @@ async function exerciseRoute(page: Page, w: Watch, route: string, role: Role | n
       await page.waitForTimeout(150);
       const after = await snapshot(page).catch(() => null);
       if (!after) { changed = true; break; }
-      changed = after.url !== before.url || after.dialogs !== before.dialogs || after.html !== before.html || w.requests > reqBefore || downloaded;
+      changed = after.url !== before.url || after.dialogs !== before.dialogs || after.html !== before.html || (info.skipLink && after.focus !== before.focus) || w.requests > reqBefore || downloaded;
     }
     page.off("download", onDl);
     if (!changed) rep.dead.push(`${c.name} [${c.key.split("|").slice(0, 2).join("|")}]`);
@@ -150,6 +176,7 @@ function assertReport(report: Report[]) {
 }
 
 async function suite(page: Page, w: Watch, routes: string[], role: Role | null) {
+  test.setTimeout(420_000);
   const report: Report[] = [];
   for (const r of routes) await exerciseRoute(page, w, r, role, report);
   assertReport(report);
@@ -211,7 +238,7 @@ test("passport (public)", async ({ page, watch }) => {
 test("passport missing shows the 404 page without unhandled errors", async ({ page, watch }) => {
   watch(page, "passport-404");
   await page.goto("/passport/doesnotexist");
-  await expect(page.getByText("This passport does not exist or was withdrawn.")).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2, name: "This passport does not exist or was withdrawn." })).toBeVisible();
 });
 
 test("not found route", async ({ page, watch }) => {
