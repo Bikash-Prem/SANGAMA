@@ -192,6 +192,17 @@ export default function KanbanScreen() {
   const columns = COLUMNS.filter((c) => c.id !== "lapsed" || showLapsed);
   const shown = (showLapsed ? orders : visible).filter((o) => !attentionOnly || needsAttention(o));
 
+  // On a narrow screen the board scrolls sideways; open on the first column that has a card (once).
+  const openedOnFilled = useRef(false);
+  useEffect(() => {
+    if (openedOnFilled.current || shown.length === 0 || window.innerWidth >= 1280) return;
+    openedOnFilled.current = true;
+    const first = COLUMNS.find((c) => shown.some((o) => (pending[o.order_id] ?? columnOf(o.state)) === c.id));
+    if (first && first.id !== COLUMNS[0]?.id) {
+      document.getElementById(`colwrap-${first.id}`)?.scrollIntoView({ behavior: "auto", inline: "start", block: "nearest" });
+    }
+  }, [shown, pending]);
+
   return (
     <AppShell wide nav={[{ to: "/coordinator", label: t("kanban.nav") }]} right={<LiveIndicator status={live} />}>
       <div className="w-full">
@@ -355,7 +366,7 @@ function SummaryRow({ summary }: { summary: UseQueryResult<BoardSummary> }) {
   const s = summary.data;
   return (
     <dl className="mt-8 grid grid-cols-2 gap-6 md:grid-cols-4">
-      <Stat label={t("kanban.stats.open")} value={s.open_orders} unit={t("kanban.stats.openUnit")} />
+      <Stat label={t("kanban.stats.open")} value={Object.entries(s.by_state).reduce((n, [st, c]) => (st === "SETTLED" || st === "LAPSED" ? n : n + c), 0)} unit={t("kanban.stats.openUnit")} />
       <Stat label={t("kanban.stats.toSource")} value={s.pieces_to_source} unit={t("kanban.stats.toSourceUnit")} />
       <Stat label={t("kanban.stats.approvals")} value={s.maker_approvals_pending} unit={t("kanban.stats.approvalsUnit")} />
       <Stat label={t("kanban.stats.quality")} value={s.quality_queue} unit={t("kanban.stats.qualityUnit")} />

@@ -1,0 +1,29 @@
+[
+ {
+  "name": "kanban-drawer",
+  "route": "/coordinator/orders/ord_b5d129782ece",
+  "role": "coordinator",
+  "state": "drawer, settled+passport",
+  "files": [
+   "D:\\SANGAMA\\screenshots\\kanban-drawer\\round3-360.png",
+   "D:\\SANGAMA\\screenshots\\kanban-drawer\\round3-768.png",
+   "D:\\SANGAMA\\screenshots\\kanban-drawer\\round3-1440.png"
+  ],
+  "errors": [],
+  "overflow": {
+   "360": [
+    360,
+    360
+   ],
+   "768": [
+    768,
+    768
+   ],
+   "1440": [
+    1440,
+    1440
+   ]
+  },
+  "bad": []
+ }
+]

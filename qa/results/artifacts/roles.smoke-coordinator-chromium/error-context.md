@@ -1,0 +1,161 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: roles.smoke.spec.ts >> coordinator
+- Location: e2e\web\roles.smoke.spec.ts:194:1
+
+# Error details
+
+```
+Test timeout of 180000ms exceeded.
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=f2e3]:
+  - link "Skip to content" [ref=f2e4] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=f2e5]:
+    - generic [ref=f2e6]:
+      - link "SANGAMA home" [ref=f2e7] [cursor=pointer]:
+        - /url: /coordinator
+        - generic [ref=f2e13]: SANGAMA
+      - navigation "Main" [ref=f2e14]:
+        - link "Board" [ref=f2e15] [cursor=pointer]:
+          - /url: /coordinator
+      - generic [ref=f2e16]:
+        - status [ref=f2e17]: Live
+        - radiogroup "Language / ಭಾಷೆ" [ref=f2e19]:
+          - radio "EN" [checked] [ref=f2e20]
+          - radio "ಕನ್ನಡ" [ref=f2e21]
+        - combobox "Dev role" [ref=f2e22]:
+          - generic: Coordinator
+        - button "Sign out" [ref=f2e27]
+  - main [ref=f2e31]:
+    - generic [ref=f2e32]:
+      - generic [ref=f2e34]:
+        - paragraph [ref=f2e35]: Coordinator · Channapatna cluster
+        - heading "Order board" [level=1] [ref=f2e36]
+      - generic [ref=f2e37]:
+        - generic [ref=f2e38]:
+          - term [ref=f2e39]: Open orders
+          - definition [ref=f2e40]:
+            - generic [ref=f2e41]:
+              - generic [ref=f2e42]: "1"
+              - text: "1"
+            - generic [ref=f2e43]: orders
+        - generic [ref=f2e44]:
+          - term [ref=f2e45]: Pieces to source
+          - definition [ref=f2e46]:
+            - generic [ref=f2e47]:
+              - generic [ref=f2e48]: "20"
+              - text: "20"
+            - generic [ref=f2e49]: pieces not yet signed
+        - generic [ref=f2e50]:
+          - term [ref=f2e51]: Maker approvals pending
+          - definition [ref=f2e52]:
+            - generic [ref=f2e53]:
+              - generic [ref=f2e54]: "0"
+              - text: "0"
+            - generic [ref=f2e55]: lines
+        - generic [ref=f2e56]:
+          - term [ref=f2e57]: Quality queue
+          - definition [ref=f2e58]:
+            - generic [ref=f2e59]:
+              - generic [ref=f2e60]: "0"
+              - text: "0"
+            - generic [ref=f2e61]: lots waiting
+      - group "Board filters"
+      - generic [ref=f2e63]:
+        - generic [ref=f2e65]:
+          - region "Mandate pending" [ref=f2e66]:
+            - generic [ref=f2e67]:
+              - heading "Mandate pending" [level=2] [ref=f2e68]
+              - generic [ref=f2e69]: "1"
+            - list [ref=f2e70]:
+              - listitem [ref=f2e71]:
+                - button "Order 23088DC7, Lacquered rattle (synthetic), Sourcing makers. Press Enter to open, Space to move." [ref=f2e72]:
+                  - generic [ref=f2e73]:
+                    - generic [ref=f2e74]: 23088DC7
+                    - generic [ref=f2e75]: Sourcing makers
+                  - paragraph [ref=f2e81]: Lacquered rattle (synthetic)
+                  - paragraph [ref=f2e82]: 20 pieces ordered
+                  - generic [ref=f2e83]:
+                    - img "Firm 0 of 20 pieces, 20 being sourced, 0 unsourced" [ref=f2e85]
+                    - paragraph [ref=f2e87]: Firm 0 · 20 being sourced
+                  - paragraph [ref=f2e88]:
+                    - text: Needed by
+                    - time [ref=f2e91]: 1 Mar 2027
+          - region "Confirmed" [ref=f2e92]:
+            - generic [ref=f2e93]:
+              - heading "Confirmed" [level=2] [ref=f2e94]
+              - generic [ref=f2e95]: "0"
+            - list [ref=f2e96]:
+              - listitem [ref=f2e97]: No orders here
+          - region "In production" [ref=f2e98]:
+            - generic [ref=f2e99]:
+              - heading "In production" [level=2] [ref=f2e100]
+              - generic [ref=f2e101]: "0"
+            - list [ref=f2e102]:
+              - listitem [ref=f2e103]: No orders here
+          - region "QC" [ref=f2e104]:
+            - generic [ref=f2e105]:
+              - heading "QC" [level=2] [ref=f2e106]
+              - generic [ref=f2e107]: "0"
+            - list [ref=f2e108]:
+              - listitem [ref=f2e109]: No orders here
+          - region "Dispatched" [ref=f2e110]:
+            - generic [ref=f2e111]:
+              - heading "Dispatched" [level=2] [ref=f2e112]
+              - generic [ref=f2e113]: "1"
+            - list [ref=f2e114]:
+              - listitem [ref=f2e115]:
+                - button "Order 3492492A, Lacquered rattle (synthetic), Delivered and settled. Press Enter to open, Space to move." [ref=f2e116]:
+                  - generic [ref=f2e117]:
+                    - generic [ref=f2e118]: 3492492A
+                    - generic [ref=f2e119]: Delivered and settled
+                  - paragraph [ref=f2e123]: Lacquered rattle (synthetic)
+                  - paragraph [ref=f2e124]: 300 pieces ordered
+                  - generic [ref=f2e125]:
+                    - img "Firm 300 of 300 pieces, 0 being sourced, 0 unsourced" [ref=f2e127]
+                    - paragraph [ref=f2e129]: Firm 300
+                  - paragraph [ref=f2e130]:
+                    - text: Needed by
+                    - time [ref=f2e133]: 5 Jan 2027
+        - status [ref=f2e134]
+  - contentinfo [ref=f2e135]:
+    - generic [ref=f2e137]:
+      - generic [ref=f2e138]:
+        - paragraph [ref=f2e139]: SANGAMA
+        - paragraph [ref=f2e140]: One order. Many hands. Every quote is checked against capacity makers signed for.
+      - generic [ref=f2e141]:
+        - paragraph [ref=f2e142]: Product
+        - list [ref=f2e143]:
+          - listitem [ref=f2e144]:
+            - link "How it works" [ref=f2e145] [cursor=pointer]:
+              - /url: /#how
+          - listitem [ref=f2e146]:
+            - link "Run the demo" [ref=f2e147] [cursor=pointer]:
+              - /url: /demo
+          - listitem [ref=f2e148]:
+            - link "Sign in" [ref=f2e149] [cursor=pointer]:
+              - /url: /signin
+      - generic [ref=f2e150]:
+        - paragraph [ref=f2e151]: Privacy
+        - list [ref=f2e152]:
+          - listitem [ref=f2e153]: Makers' prices stay private.
+          - listitem [ref=f2e154]: Consent recorded under the DPDP Act, 2023.
+          - listitem [ref=f2e155]: Data requests go to the cluster admin.
+      - generic [ref=f2e156]:
+        - paragraph [ref=f2e157]: Language
+        - radiogroup "Language / ಭಾಷೆ" [ref=f2e159]:
+          - radio "EN" [checked] [ref=f2e160]
+          - radio "ಕನ್ನಡ" [ref=f2e161]
+        - paragraph [ref=f2e162]: "Pilot: Channapatna. Payments run in sandbox mode."
+```

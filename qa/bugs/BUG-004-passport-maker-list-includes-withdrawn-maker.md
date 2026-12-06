@@ -2,7 +2,7 @@
 
 - Screens: passport (`/passport/ez6tvhncg8`), tracker maker avatars
 - Severity: medium (data accuracy on a public trust artefact)
-- Status: CLOSED-NOT-A-BUG
+- Status: CLOSED (not a bug, confirmed by QA round 3)
 - Steps: reset, run demo steps request_300 .. passport. maker3 withdraws at `withdrawal`; maker6 replaces her at `replan`. Final makers: maker1, maker2, maker4, maker5, maker6 (5). Open the passport and the tracker.
 - Expected: named makers drawn from {maker1, maker2, maker4, maker5, maker6}; maker3 (withdrew, no work started) absent.
 - Actual: `GET /p/ez6tvhncg8.json` stages list "Maker 1", "Maker 2", "Maker 3", "Maker 4" and the page shows "1 more maker chose not to be named". The 4 named people include the withdrawn Maker 3. The photo-check claim names "Maker 4". Tracker `GET /v1/orders/<id>/makers` returns 4 entries (3 with village, 1 without), all first name "Synthetic", for a 5-maker order. Could be a label mapping by index rather than maker id; I did not trace the API code.
@@ -19,3 +19,6 @@ Reproduced the full demo story (reset, request_300 .. passport) in-process and d
 - `GET /v1/orders/{id}/makers` returns only consented makers: maker1, maker2, maker4, maker5 = 4 entries (maker5 has no village, hence one without). maker6 is omitted by design (no consent). Privacy rule intended.
 
 Conclusion: output correct; the report confused the positional label "Maker 3" with demo id maker3. No code change. Option for the frontend: do not read label numbers as maker ids.
+
+## QA confirmation (round 3, 2026-12-06)
+Re-ran the full demo (reset, request_300 .. passport). `screenshots/passport/round3-1440.png` (opened by QA): "Who made this" lists Maker 1 to Maker 4 with "1 more maker chose not to be named" = 5 makers, "Made by 5 makers"; the kanban drawer (`screenshots/kanban-drawer/round3-1440.png`) lists lines for Synthetic maker 5, 1, 4, 2, 6 (no maker 3, who withdrew). Labels "Maker N" are positional (Nth delivering maker), not demo ids. Status set to CLOSED by QA.

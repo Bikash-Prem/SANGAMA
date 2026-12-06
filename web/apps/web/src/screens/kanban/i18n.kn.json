@@ -114,11 +114,12 @@
   },
   "quote": {
     "label": "[needs-review] Price per piece",
-    "helper": "[needs-review] In rupees. The guard checks it against what makers signed.",
+    "helper": "[needs-review] ಒಂದು ತುಣುಕಿಗೆ ರೂಪಾಯಿ. ಕಳುಹಿಸುವ ದರ = ಬೆಲೆ × ಪ್ರಮಾಣ.",
     "submit": "[needs-review] Ask the guard to quote",
     "checking": "[needs-review] Checking with the guard…",
     "invalid": "[needs-review] Enter a price per piece above 0, for example 220.",
-    "approvedBody": "[needs-review] {{qty}} pieces by {{date}}. The buyer sees this quote next."
+    "approvedBody": "[needs-review] {{qty}} pieces by {{date}}. The buyer sees this quote next.",
+    "total": "[needs-review] {{qty}} ತುಣುಕಿಗೆ ಒಟ್ಟು: {{total}}."
   },
   "qc": {
     "group": "[needs-review] Quality result for {{maker}}",

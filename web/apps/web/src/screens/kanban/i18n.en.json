@@ -114,11 +114,12 @@
   },
   "quote": {
     "label": "Price per piece",
-    "helper": "In rupees. The guard checks it against what makers signed.",
+    "helper": "In rupees per piece. The quote sent is price times the order quantity. The guard checks it against what makers signed.",
     "submit": "Ask the guard to quote",
     "checking": "Checking with the guard…",
     "invalid": "Enter a price per piece above 0, for example 220.",
-    "approvedBody": "{{qty}} pieces by {{date}}. The buyer sees this quote next."
+    "approvedBody": "{{qty}} pieces by {{date}}. The buyer sees this quote next.",
+    "total": "Total for {{qty}} pieces: {{total}}. The guard checks it against what makers signed."
   },
   "qc": {
     "group": "Quality result for {{maker}}",

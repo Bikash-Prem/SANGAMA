@@ -1,0 +1,17 @@
+import { open, api, close } from "./r3lib2.mjs";
+let p = await open("admin","admin1","/admin");
+await p.getByRole("button",{name:/edit/i}).first().click(); await p.waitForTimeout(600);
+const fee=p.locator("[role=dialog] input").nth(1);
+await fee.fill("5000"); await p.getByRole("button",{name:"Save"}).click(); await p.waitForTimeout(1200);
+console.log("invalid:",(await p.locator("[role=dialog]").innerText()).match(/Allowed[^\n]*|[^\n]*(must|Enter)[^\n]*/g), p.net);
+await fee.fill("1200"); await p.getByRole("button",{name:"Save"}).click(); await p.waitForTimeout(2000);
+console.log("save net",p.net,"errs",p.errs);
+console.log((await p.locator("main").innerText()).replace(/\n+/g," | ").slice(0,300));
+await p.screenshot({path:"D:/SANGAMA/screenshots/_i/admin-saved.png"});
+const r=await api("GET","/v1/admin/clusters","admin","admin1"); console.log(JSON.stringify(r.body).slice(0,300));
+await p.goto("http://127.0.0.1:5175/admin/audit"); await p.waitForTimeout(1500);
+await p.getByRole("button",{name:/verify chain/i}).click(); await p.waitForTimeout(2500);
+console.log("verify net",p.net,"errs",p.errs);
+console.log((await p.locator("main").innerText()).replace(/\n+/g," | ").slice(0,300));
+await p.screenshot({path:"D:/SANGAMA/screenshots/_i/admin-verify.png"});
+await p.ctx.close(); await close();

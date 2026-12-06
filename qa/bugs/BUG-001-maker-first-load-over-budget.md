@@ -2,7 +2,7 @@
 
 - Screen: maker (`/maker`)
 - Severity: high (explicit budget in the brief, section K)
-- Status: OPEN
+- Status: OPEN (re-verified round 3, 2026-12-06)
 - Found by: build and size-limit run, 2026-12-06 (`web/apps/web/.size-limit.cjs`, gzip, measured from `dist/.vite/manifest.json`)
 
 ## Measured
@@ -38,3 +38,6 @@ Composition (share of source bytes, from the source maps):
 Realistic fixes (none done yet): a dedicated lightweight maker entry that avoids the router, i18next and Tooltip; replace zod with a smaller validator for the maker endpoints; load Tooltip lazily. Expected saving is large, but reaching 150 KB needs a separate maker entry. Not attempted in this round.
 
 Status: OPEN. The budget was not changed.
+
+## Re-verification round 3 QA (2026-12-06 15:20)
+`npm run size` in `web/apps/web` against the existing `dist/` (built 15:01, same as HEAD): "Maker route first load (JS + CSS)" 190.14 kB gzipped, limit 150 kB, "exceeded by 40.14 kB". Route chunk maker 41.75 kB (limit 80). Still OPEN. I did not rebuild.

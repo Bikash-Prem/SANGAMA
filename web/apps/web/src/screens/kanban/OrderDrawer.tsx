@@ -16,7 +16,7 @@ import { Loading, Skeleton } from "../../components/Skeleton";
 import { StatusPill } from "../../components/StatusPill";
 import { Timeline } from "../../components/Timeline";
 import { cn } from "../../lib/cn";
-import { day, num } from "../../lib/format";
+import { day, num, rupees } from "../../lib/format";
 import { COLUMNS, attentionReasons, fetchMakerNames, columnOf, humanEvent, makersWaiting, shortRef, transition, type BoardOrder, type ColumnId } from "./board";
 
 const INVALIDATE = [["board"], ["board-summary"], ["board-order"]];
@@ -350,7 +350,8 @@ function QuoteForm({ o }: { o: BoardOrder }) {
       return;
     }
     setLocalError(null);
-    void action.run(Math.round(r * 100));
+    // The API takes the TOTAL order price in paise; the field is per piece, so multiply by the order quantity.
+    void action.run(Math.round(r * 100) * o.qty);
   };
   const res = action.result;
   return (
@@ -358,7 +359,11 @@ function QuoteForm({ o }: { o: BoardOrder }) {
       <form onSubmit={submit} noValidate className="space-y-3">
         <Input
           label={t("kanban.quote.label")}
-          helper={t("kanban.quote.helper")}
+          helper={
+            Number(rupeesText) > 0
+              ? t("kanban.quote.total", { qty: num(o.qty, i18n.language), total: rupees(Math.round(Number(rupeesText) * 100) * o.qty, i18n.language) })
+              : t("kanban.quote.helper")
+          }
           inputMode="decimal"
           suffix="₹"
           value={rupeesText}
