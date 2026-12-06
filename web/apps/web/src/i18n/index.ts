@@ -3,6 +3,17 @@ import { initReactI18next } from "react-i18next";
 import en from "./en.json";
 import kn from "./kn.json";
 
+// Each screen owns src/screens/<screen>/i18n.en.json and i18n.kn.json, merged here under its namespace
+// (the folder name), so builders never edit the same file.
+type Dict = Record<string, unknown>;
+const screenFiles = import.meta.glob<Dict>("../screens/*/i18n.*.json", { eager: true, import: "default" });
+for (const [path, dict] of Object.entries(screenFiles)) {
+  const m = /screens\/([^/]+)\/i18n\.(en|kn)\.json$/.exec(path);
+  if (!m) continue;
+  const target = (m[2] === "en" ? en : kn) as Dict;
+  target[m[1]] = dict;
+}
+
 export const LANGS = [
   { code: "en", label: "EN", name: "English" },
   { code: "kn", label: "ಕನ್ನಡ", name: "Kannada" },

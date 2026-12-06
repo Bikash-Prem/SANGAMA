@@ -1,0 +1,118 @@
+{
+  "metaTitle": "SANGAMA: one order, many hands",
+  "nav": {
+    "label": "Main",
+    "how": "How it works",
+    "makers": "For makers",
+    "demo": "Run the demo",
+    "signin": "Sign in",
+    "menu": "Menu",
+    "closeMenu": "Close menu"
+  },
+  "hero": {
+    "eyebrow": "Bulk orders from craft clusters",
+    "title": "One order. Many hands.",
+    "sub": "Each maker signs, by phone, how many pieces they can make, by when and at what least price, and every quote you get is checked against that signed capacity.",
+    "cta": "Request a bulk order",
+    "secondary": "Watch the demo run",
+    "note": "Payments run in sandbox mode during the pilot."
+  },
+  "capacity": {
+    "title": "Signed capacity in the pilot cluster",
+    "clusterFallback": "Pilot cluster",
+    "aggregate": "Pieces makers have signed for, added up. This is not an order.",
+    "openOrders": "Open orders",
+    "asOf": "As of",
+    "asOfInline": "as of {{time}}",
+    "loading": "Loading live capacity",
+    "unavailableTitle": "Live figures unavailable",
+    "unavailableBody": "We could not reach the capacity feed. The rest of this page still works.",
+    "emptyTitle": "Nothing signed yet",
+    "emptyBody": "Figures appear here as soon as a maker signs a mandate by phone.",
+    "region": "Live signed capacity",
+    "signedPieces_one": "piece signed",
+    "signedPieces_other": "pieces signed"
+  },
+  "how": {
+    "eyebrow": "How it works",
+    "title": "Four steps, and nothing is promised before it is signed",
+    "steps": {
+      "ask": {
+        "title": "Buyer asks",
+        "body": "Tell us the product, quantity and the date you need it by. The assistant helps you shape the request."
+      },
+      "sign": {
+        "title": "Makers sign by phone",
+        "body": "Each maker gives a capacity mandate on a call, in their own language.",
+        "terms": "Quantity|Date|Private least price|Read back|Press 1"
+      },
+      "guard": {
+        "title": "Guard checks every quote",
+        "body": "A rule-checker compares each quote with signed capacity. If the pieces, date or price are not covered, it refuses and says why."
+      },
+      "paid": {
+        "title": "Makers approve, work, get paid",
+        "body": "Each maker approves their share before work starts. Payouts settle in sandbox mode during the pilot."
+      }
+    }
+  },
+  "map": {
+    "eyebrow": "Clusters",
+    "title": "Where the makers are",
+    "body": "Dots show clusters with makers on SANGAMA. A dot pulses when a new mandate lands.",
+    "mapLabel": "Map of clusters",
+    "listTitle": "Clusters",
+    "hidden": "Fewer than 5 makers: hidden for privacy",
+    "noWebgl": "The map needs WebGL, which this browser does not offer. The list has the same information.",
+    "mapFailed": "The map could not load. The list has the same information.",
+    "loadingMap": "Loading map",
+    "loadingList": "Loading clusters",
+    "empty": "No clusters are public yet.",
+    "error": "Clusters did not load.",
+    "active_one": "active mandate",
+    "active_other": "active mandates"
+  },
+  "explainer": {
+    "eyebrow": "Who decides",
+    "title": "AI talks. A rule-checker approves.",
+    "ai": {
+      "title": "The AI assistant",
+      "lede": "Talks with buyers. Never commits anything.",
+      "items": "Answers questions about crafts, sizes and timing|Explains what the guard decided, in plain words|Drafts the request with you before it is sent"
+    },
+    "guard": {
+      "title": "The deterministic guard",
+      "lede": "Approves only what makers have signed.",
+      "items": "Checks quantity, date and price against signed mandates|Refuses anything not covered and gives the reason word for word|Never sees a promise the makers did not make"
+    },
+    "example": "Example",
+    "exampleCaption": "Example refusal. Not a live order.",
+    "exampleBody": "The buyer can wait for more makers to sign or lower the quantity. Nothing is quoted for the missing 60."
+  },
+  "makers": {
+    "eyebrow": "For makers",
+    "title": "Built for a phone call, not an app",
+    "body": "Makers never need a smartphone. A missed call gets a call back, and the whole flow works on the keypad.",
+    "points": {
+      "voice": {
+        "title": "Voice first",
+        "body": "Say the number or type it on the keypad. Every answer is read back before it is saved."
+      },
+      "kannada": {
+        "title": "Kannada first",
+        "body": "Calls start in Kannada. English is one key away."
+      },
+      "private": {
+        "title": "Prices stay private",
+        "body": "A maker's least price is never shown to buyers or other makers."
+      },
+      "penalty": {
+        "title": "No penalties",
+        "body": "Makers can decline an order or withdraw. Nobody is charged for saying no."
+      }
+    },
+    "callTitle": "Example call",
+    "callCaption": "Lines from the phone flow. Kannada first, English below.",
+    "callNote": "Kannada lines are waiting for review by speakers from the cluster."
+  }
+}

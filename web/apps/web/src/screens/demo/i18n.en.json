@@ -1,0 +1,133 @@
+{
+  "title": "Demo runner",
+  "honesty": "Runs the real API on synthetic data. Nothing here is real.",
+  "runStep": "Run step",
+  "runAll": "Run all",
+  "stop": "Stop",
+  "stopping": "Stopping after this step",
+  "stoppingReason": "Stopping after the current step finishes",
+  "reset": "Reset",
+  "resetting": "Resetting",
+  "resetFailed": "The demo did not reset",
+  "busyReason": "Wait for the current step to finish",
+  "allDoneReason": "All 10 steps are done. Reset to run again.",
+  "offlineReason": "You are offline. The demo needs the server.",
+  "offline": "You are offline. The demo runs against the server, so it is paused until you reconnect.",
+  "firstRunHint": "The first run resets the demo world, then starts at step 1.",
+  "progress": "{{done}} of {{total}} steps done",
+  "seeded": "Seeded {{makers}} makers with {{mandates}} signed mandates.",
+  "buyerLogin": "Demo buyer login:",
+  "stepsHeading": "Steps",
+  "resultsHeading": "Results",
+  "running": "Running against the API",
+  "stepN": "Step {{n}}:",
+  "order": "Demo order",
+  "state": "Order state",
+  "buyerSees": "What the buyer sees",
+  "assumed": "Assumed",
+  "yes": "Yes",
+  "no": "No",
+  "unexpected": "The API returned a result this page does not recognise. The raw result is below.",
+  "switch": "Switch to coordinator",
+  "wrongRole": "You are signed in as {{role}}. The demo runner runs as a coordinator.",
+  "signingIn": "Starting a development coordinator session.",
+  "noDev": {
+    "title": "The demo runner needs a development server",
+    "body": "Demo reset and steps only run when the server has development sign-in turned on. This server does not.",
+    "home": "Back to home"
+  },
+  "empty": {
+    "title": "No steps run yet",
+    "body": "Run step plays the scenario one step at a time. Run all plays the rest in order and stops at the first failure."
+  },
+  "status": {
+    "pending": "Pending",
+    "running": "Running",
+    "done": "Done",
+    "failed": "Failed"
+  },
+  "steps": {
+    "request_300": "Buyer asks for 300 pieces",
+    "fifth_maker_signs": "A fifth maker signs by phone",
+    "quote": "Coordinator quotes",
+    "buyer_accept": "Buyer accepts",
+    "maker_approvals": "Makers approve their lines",
+    "withdrawal": "A maker withdraws",
+    "replan": "Re-plan the order",
+    "quality": "Photo quality check",
+    "settle": "Sandbox settlement",
+    "passport": "Craft passport issued"
+  },
+  "request": {
+    "lead": "The guard checks the request against capacity makers have signed for.",
+    "options": "Options offered to the buyer",
+    "firmOf": "Firm {{firm}} of {{total}} pieces"
+  },
+  "ivr": {
+    "lead": "Phone call, {{count}} turns",
+    "maker": "Maker",
+    "system": "IVR",
+    "more": "Show all {{count}} turns",
+    "less": "Show fewer turns",
+    "note": "The IVR speaks Kannada, as the maker heard it. The maker's side is described in English."
+  },
+  "quote": {
+    "approved": "Approved quote",
+    "price": "Price",
+    "makers": "Makers on the order",
+    "onTime": "On-time chance",
+    "noHistory": "Not enough delivery history yet"
+  },
+  "accept": {
+    "lead_one": "Buyer accepted. {{n}} maker now approves their line.",
+    "lead_other": "Buyer accepted. {{n}} makers now approve their lines.",
+    "makersLabel": "Makers on the order"
+  },
+  "approvals": {
+    "lead_one": "{{count}} maker approved.",
+    "lead_other": "{{count}} makers approved."
+  },
+  "via": {
+    "app": "In the app",
+    "ivr": "By phone (IVR)"
+  },
+  "withdrawal": {
+    "lead": "Withdrew from the order:",
+    "notStarted": "Work had not started, so nothing is owed for this line.",
+    "started": "Work had started on this line."
+  },
+  "replan": {
+    "lead_one": "{{count}} maker was added to cover the gap.",
+    "lead_other": "{{count}} makers were added to cover the gap.",
+    "caption": "Order lines after re-planning",
+    "maker": "Maker",
+    "qty": "Pieces",
+    "new": "Added",
+    "total": "Total"
+  },
+  "quality": {
+    "lots": "Lots passed",
+    "check": "Photo check",
+    "explain": "ΔE2000 is the colour difference between the photo and the approved reference. Lower is closer; under 1 is usually not visible to the eye.",
+    "noFlags": "No flags raised.",
+    "flags": "Flags: {{list}}"
+  },
+  "settle": {
+    "paid": "Makers paid",
+    "onTime": "Delivered on time",
+    "sandbox": "Sandbox payments. No real money moved."
+  },
+  "passport": {
+    "open": "Open craft passport"
+  },
+  "proof": {
+    "ledger-recorded": "Ledger recorded",
+    "photo-checked": "Photo checked"
+  },
+  "fail": {
+    "refused": "The server refused this step",
+    "refusedHint": "Steps run in order. Reset, then run from step 1.",
+    "error": "This step did not finish",
+    "errorHint": "Try again. The retry uses the same request key, so the step cannot run twice."
+  }
+}

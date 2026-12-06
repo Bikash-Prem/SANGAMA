@@ -1,0 +1,133 @@
+{
+  "title": "[needs-review] ಡೆಮೊ ರನ್ನರ್",
+  "honesty": "[needs-review] ನಿಜವಾದ API ಅನ್ನು ಕೃತಕ ಡೇಟಾದ ಮೇಲೆ ನಡೆಸುತ್ತದೆ. ಇಲ್ಲಿ ಯಾವುದೂ ನಿಜವಲ್ಲ.",
+  "runStep": "[needs-review] ಹಂತ ನಡೆಸಿ",
+  "runAll": "[needs-review] ಎಲ್ಲವನ್ನೂ ನಡೆಸಿ",
+  "stop": "[needs-review] ನಿಲ್ಲಿಸಿ",
+  "stopping": "[needs-review] ಈ ಹಂತದ ನಂತರ ನಿಲ್ಲುತ್ತದೆ",
+  "stoppingReason": "[needs-review] ಈಗಿನ ಹಂತ ಮುಗಿದ ನಂತರ ನಿಲ್ಲುತ್ತದೆ",
+  "reset": "[needs-review] ಮರುಹೊಂದಿಸಿ",
+  "resetting": "[needs-review] ಮರುಹೊಂದಿಸಲಾಗುತ್ತಿದೆ",
+  "resetFailed": "[needs-review] ಡೆಮೊ ಮರುಹೊಂದಲಿಲ್ಲ",
+  "busyReason": "[needs-review] ಈಗಿನ ಹಂತ ಮುಗಿಯುವವರೆಗೆ ಕಾಯಿರಿ",
+  "allDoneReason": "[needs-review] ಎಲ್ಲಾ 10 ಹಂತಗಳು ಮುಗಿದಿವೆ. ಮತ್ತೆ ನಡೆಸಲು ಮರುಹೊಂದಿಸಿ.",
+  "offlineReason": "[needs-review] ನೀವು ಆಫ್‌ಲೈನ್ ಇದ್ದೀರಿ. ಡೆಮೊಗೆ ಸರ್ವರ್ ಬೇಕು.",
+  "offline": "[needs-review] ನೀವು ಆಫ್‌ಲೈನ್ ಇದ್ದೀರಿ. ಮತ್ತೆ ಸಂಪರ್ಕವಾಗುವವರೆಗೆ ಡೆಮೊ ನಿಂತಿದೆ.",
+  "firstRunHint": "[needs-review] ಮೊದಲ ಬಾರಿ ಡೆಮೊ ಮರುಹೊಂದಿಸಿ, ಹಂತ 1 ರಿಂದ ಆರಂಭಿಸುತ್ತದೆ.",
+  "progress": "[needs-review] {{total}} ರಲ್ಲಿ {{done}} ಹಂತಗಳು ಮುಗಿದಿವೆ",
+  "seeded": "[needs-review] {{makers}} ಕುಶಲಕರ್ಮಿಗಳು, {{mandates}} ಸಹಿ ಮಾಡಿದ ಒಪ್ಪಂದಗಳು ಸಿದ್ಧವಾಗಿವೆ.",
+  "buyerLogin": "[needs-review] ಡೆಮೊ ಖರೀದಿದಾರ ಲಾಗಿನ್:",
+  "stepsHeading": "[needs-review] ಹಂತಗಳು",
+  "resultsHeading": "[needs-review] ಫಲಿತಾಂಶಗಳು",
+  "running": "[needs-review] API ಮೇಲೆ ನಡೆಯುತ್ತಿದೆ",
+  "stepN": "[needs-review] ಹಂತ {{n}}:",
+  "order": "[needs-review] ಡೆಮೊ ಆರ್ಡರ್",
+  "state": "[needs-review] ಆರ್ಡರ್ ಸ್ಥಿತಿ",
+  "buyerSees": "[needs-review] ಖರೀದಿದಾರರಿಗೆ ಕಾಣುವುದು",
+  "assumed": "[needs-review] ಊಹಿತ",
+  "yes": "[needs-review] ಹೌದು",
+  "no": "[needs-review] ಇಲ್ಲ",
+  "unexpected": "[needs-review] API ಅಪರಿಚಿತ ಫಲಿತಾಂಶ ನೀಡಿದೆ. ಮೂಲ ಫಲಿತಾಂಶ ಕೆಳಗಿದೆ.",
+  "switch": "[needs-review] ಸಂಯೋಜಕರಾಗಿ ಬದಲಿಸಿ",
+  "wrongRole": "[needs-review] ನೀವು {{role}} ಆಗಿ ಸೈನ್ ಇನ್ ಆಗಿದ್ದೀರಿ. ಡೆಮೊ ಸಂಯೋಜಕರಾಗಿ ನಡೆಯುತ್ತದೆ.",
+  "signingIn": "[needs-review] ಅಭಿವೃದ್ಧಿ ಸಂಯೋಜಕ ಸೆಷನ್ ಆರಂಭವಾಗುತ್ತಿದೆ.",
+  "noDev": {
+    "title": "[needs-review] ಡೆಮೊಗೆ ಅಭಿವೃದ್ಧಿ ಸರ್ವರ್ ಬೇಕು",
+    "body": "[needs-review] ಅಭಿವೃದ್ಧಿ ಸೈನ್ ಇನ್ ಇರುವ ಸರ್ವರ್‌ನಲ್ಲಿ ಮಾತ್ರ ಡೆಮೊ ನಡೆಯುತ್ತದೆ. ಈ ಸರ್ವರ್‌ನಲ್ಲಿ ಇಲ್ಲ.",
+    "home": "[needs-review] ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ"
+  },
+  "empty": {
+    "title": "[needs-review] ಇನ್ನೂ ಯಾವ ಹಂತವೂ ನಡೆದಿಲ್ಲ",
+    "body": "[needs-review] ಹಂತ ನಡೆಸಿ ಒಂದೊಂದೇ ಹಂತ ತೋರಿಸುತ್ತದೆ. ಎಲ್ಲವನ್ನೂ ನಡೆಸಿ ಉಳಿದವನ್ನು ಕ್ರಮವಾಗಿ ನಡೆಸಿ, ಮೊದಲ ವೈಫಲ್ಯದಲ್ಲಿ ನಿಲ್ಲುತ್ತದೆ."
+  },
+  "status": {
+    "pending": "[needs-review] ಬಾಕಿ",
+    "running": "[needs-review] ನಡೆಯುತ್ತಿದೆ",
+    "done": "[needs-review] ಮುಗಿದಿದೆ",
+    "failed": "[needs-review] ವಿಫಲ"
+  },
+  "steps": {
+    "request_300": "[needs-review] ಖರೀದಿದಾರ 300 ತುಣುಕು ಕೇಳುತ್ತಾರೆ",
+    "fifth_maker_signs": "[needs-review] ಐದನೇ ಕುಶಲಕರ್ಮಿ ಫೋನಿನಲ್ಲಿ ಸಹಿ",
+    "quote": "[needs-review] ಸಂಯೋಜಕರ ದರಪಟ್ಟಿ",
+    "buyer_accept": "[needs-review] ಖರೀದಿದಾರ ಒಪ್ಪುತ್ತಾರೆ",
+    "maker_approvals": "[needs-review] ಕುಶಲಕರ್ಮಿಗಳ ಒಪ್ಪಿಗೆ",
+    "withdrawal": "[needs-review] ಒಬ್ಬ ಕುಶಲಕರ್ಮಿ ಹಿಂದೆ ಸರಿಯುತ್ತಾರೆ",
+    "replan": "[needs-review] ಆರ್ಡರ್ ಮರುಯೋಜನೆ",
+    "quality": "[needs-review] ಫೋಟೋ ಗುಣಮಟ್ಟ ಪರಿಶೀಲನೆ",
+    "settle": "[needs-review] ಸ್ಯಾಂಡ್‌ಬಾಕ್ಸ್ ಪಾವತಿ",
+    "passport": "[needs-review] ಕರಕುಶಲ ಪಾಸ್‌ಪೋರ್ಟ್"
+  },
+  "request": {
+    "lead": "[needs-review] ಸಹಿ ಮಾಡಿದ ಸಾಮರ್ಥ್ಯದೊಂದಿಗೆ ಗಾರ್ಡ್ ವಿನಂತಿಯನ್ನು ಹೋಲಿಸುತ್ತದೆ.",
+    "options": "[needs-review] ಖರೀದಿದಾರರಿಗೆ ನೀಡಿದ ಆಯ್ಕೆಗಳು",
+    "firmOf": "[needs-review] {{total}} ರಲ್ಲಿ ಖಚಿತ {{firm}} ತುಣುಕುಗಳು"
+  },
+  "ivr": {
+    "lead": "[needs-review] ಫೋನ್ ಕರೆ, {{count}} ಸರದಿಗಳು",
+    "maker": "[needs-review] ಕುಶಲಕರ್ಮಿ",
+    "system": "IVR",
+    "more": "[needs-review] ಎಲ್ಲಾ {{count}} ಸರದಿಗಳನ್ನು ತೋರಿಸಿ",
+    "less": "[needs-review] ಕಡಿಮೆ ತೋರಿಸಿ",
+    "note": "[needs-review] IVR ಕನ್ನಡದಲ್ಲಿ ಮಾತಾಡುತ್ತದೆ. ಕುಶಲಕರ್ಮಿಯ ಉತ್ತರ ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ವಿವರಿಸಲಾಗಿದೆ."
+  },
+  "quote": {
+    "approved": "[needs-review] ಅನುಮೋದಿತ ದರಪಟ್ಟಿ",
+    "price": "[needs-review] ಬೆಲೆ",
+    "makers": "[needs-review] ಆರ್ಡರ್‌ನಲ್ಲಿರುವ ಕುಶಲಕರ್ಮಿಗಳು",
+    "onTime": "[needs-review] ಸಮಯಕ್ಕೆ ತಲುಪುವ ಸಾಧ್ಯತೆ",
+    "noHistory": "[needs-review] ಸಾಕಷ್ಟು ವಿತರಣಾ ಇತಿಹಾಸ ಇನ್ನೂ ಇಲ್ಲ"
+  },
+  "accept": {
+    "lead_one": "[needs-review] ಖರೀದಿದಾರ ಒಪ್ಪಿದ್ದಾರೆ. {{n}} ಕುಶಲಕರ್ಮಿ ಈಗ ಒಪ್ಪಿಗೆ ನೀಡಬೇಕು.",
+    "lead_other": "[needs-review] ಖರೀದಿದಾರ ಒಪ್ಪಿದ್ದಾರೆ. {{n}} ಕುಶಲಕರ್ಮಿಗಳು ಈಗ ಒಪ್ಪಿಗೆ ನೀಡಬೇಕು.",
+    "makersLabel": "[needs-review] ಆರ್ಡರ್‌ನಲ್ಲಿರುವ ಕುಶಲಕರ್ಮಿಗಳು"
+  },
+  "approvals": {
+    "lead_one": "[needs-review] {{count}} ಕುಶಲಕರ್ಮಿ ಒಪ್ಪಿದ್ದಾರೆ.",
+    "lead_other": "[needs-review] {{count}} ಕುಶಲಕರ್ಮಿಗಳು ಒಪ್ಪಿದ್ದಾರೆ."
+  },
+  "via": {
+    "app": "[needs-review] ಆ್ಯಪ್‌ನಲ್ಲಿ",
+    "ivr": "[needs-review] ಫೋನ್ ಮೂಲಕ (IVR)"
+  },
+  "withdrawal": {
+    "lead": "[needs-review] ಆರ್ಡರ್‌ನಿಂದ ಹಿಂದೆ ಸರಿದವರು:",
+    "notStarted": "[needs-review] ಕೆಲಸ ಆರಂಭವಾಗಿರಲಿಲ್ಲ, ಈ ಸಾಲಿಗೆ ಏನೂ ಬಾಕಿ ಇಲ್ಲ.",
+    "started": "[needs-review] ಈ ಸಾಲಿನ ಕೆಲಸ ಆರಂಭವಾಗಿತ್ತು."
+  },
+  "replan": {
+    "lead_one": "[needs-review] ಕೊರತೆ ತುಂಬಲು {{count}} ಕುಶಲಕರ್ಮಿಯನ್ನು ಸೇರಿಸಲಾಗಿದೆ.",
+    "lead_other": "[needs-review] ಕೊರತೆ ತುಂಬಲು {{count}} ಕುಶಲಕರ್ಮಿಗಳನ್ನು ಸೇರಿಸಲಾಗಿದೆ.",
+    "caption": "[needs-review] ಮರುಯೋಜನೆಯ ನಂತರದ ಆರ್ಡರ್ ಸಾಲುಗಳು",
+    "maker": "[needs-review] ಕುಶಲಕರ್ಮಿ",
+    "qty": "[needs-review] ತುಣುಕುಗಳು",
+    "new": "[needs-review] ಸೇರಿಸಲಾಗಿದೆ",
+    "total": "[needs-review] ಒಟ್ಟು"
+  },
+  "quality": {
+    "lots": "[needs-review] ಉತ್ತೀರ್ಣ ಲಾಟ್‌ಗಳು",
+    "check": "[needs-review] ಫೋಟೋ ಪರಿಶೀಲನೆ",
+    "explain": "[needs-review] ΔE2000 ಫೋಟೋ ಮತ್ತು ಅನುಮೋದಿತ ಮಾದರಿಯ ಬಣ್ಣ ವ್ಯತ್ಯಾಸ. ಕಡಿಮೆ ಇದ್ದಷ್ಟು ಹತ್ತಿರ; 1 ಕ್ಕಿಂತ ಕಡಿಮೆ ಸಾಮಾನ್ಯವಾಗಿ ಕಣ್ಣಿಗೆ ಕಾಣುವುದಿಲ್ಲ.",
+    "noFlags": "[needs-review] ಯಾವುದೇ ಎಚ್ಚರಿಕೆ ಇಲ್ಲ.",
+    "flags": "[needs-review] ಎಚ್ಚರಿಕೆಗಳು: {{list}}"
+  },
+  "settle": {
+    "paid": "[needs-review] ಪಾವತಿ ಪಡೆದ ಕುಶಲಕರ್ಮಿಗಳು",
+    "onTime": "[needs-review] ಸಮಯಕ್ಕೆ ತಲುಪಿದೆ",
+    "sandbox": "[needs-review] ಸ್ಯಾಂಡ್‌ಬಾಕ್ಸ್ ಪಾವತಿ. ನಿಜವಾದ ಹಣ ಹೋಗಿಲ್ಲ."
+  },
+  "passport": {
+    "open": "[needs-review] ಕರಕುಶಲ ಪಾಸ್‌ಪೋರ್ಟ್ ತೆರೆಯಿರಿ"
+  },
+  "proof": {
+    "ledger-recorded": "[needs-review] ಲೆಡ್ಜರ್‌ನಲ್ಲಿ ದಾಖಲು",
+    "photo-checked": "[needs-review] ಫೋಟೋ ಪರಿಶೀಲಿತ"
+  },
+  "fail": {
+    "refused": "[needs-review] ಸರ್ವರ್ ಈ ಹಂತವನ್ನು ನಿರಾಕರಿಸಿದೆ",
+    "refusedHint": "[needs-review] ಹಂತಗಳು ಕ್ರಮವಾಗಿ ನಡೆಯುತ್ತವೆ. ಮರುಹೊಂದಿಸಿ, ಹಂತ 1 ರಿಂದ ನಡೆಸಿ.",
+    "error": "[needs-review] ಈ ಹಂತ ಮುಗಿಯಲಿಲ್ಲ",
+    "errorHint": "[needs-review] ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ. ಅದೇ ಕೀ ಬಳಸುವುದರಿಂದ ಹಂತ ಎರಡು ಬಾರಿ ನಡೆಯುವುದಿಲ್ಲ."
+  }
+}

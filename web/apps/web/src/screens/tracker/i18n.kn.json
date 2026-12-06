@@ -1,0 +1,107 @@
+{
+  "nav": { "orders": "[needs-review] ಆರ್ಡರ್‌ಗಳು", "new": "[needs-review] ಹೊಸ ವಿನಂತಿ" },
+  "back": "[needs-review] ಎಲ್ಲಾ ಆರ್ಡರ್‌ಗಳು",
+  "ref": "[needs-review] ಆರ್ಡರ್ {{ref}}",
+  "neededBy": "[needs-review] {{date}} ರೊಳಗೆ ಬೇಕು",
+  "steps": {
+    "label": "[needs-review] ಆರ್ಡರ್ ಪ್ರಗತಿ",
+    "mandates": "[needs-review] ಒಪ್ಪಿಗೆಗಳು",
+    "production": "[needs-review] ತಯಾರಿಕೆ",
+    "quality": "[needs-review] ಗುಣಮಟ್ಟ",
+    "dispatch": "[needs-review] ರವಾನೆ",
+    "mandatesCurrent": "[needs-review] {{qty}} ರಲ್ಲಿ {{firm}} ತುಂಡುಗಳಿಗೆ ಕುಶಲಕರ್ಮಿಗಳ ಸಹಿ",
+    "mandatesDone": "[needs-review] ಎಲ್ಲಾ ತುಂಡುಗಳಿಗೆ ಸಹಿ ಆಗಿದೆ",
+    "mandatesLapsed": "[needs-review] ಗಡುವಿನೊಳಗೆ ಸಾಕಷ್ಟು ಕುಶಲಕರ್ಮಿಗಳು ಸಹಿ ಮಾಡಲಿಲ್ಲ",
+    "productionNext": "[needs-review] ಕುಶಲಕರ್ಮಿಗಳು ಒಪ್ಪಿದ್ದಾರೆ. ಮುಂದೆ ತಯಾರಿಕೆ.",
+    "productionCurrent": "[needs-review] {{qty}} ರಲ್ಲಿ {{done}} ತುಂಡುಗಳು ಮುಗಿದಿವೆ",
+    "productionDone": "[needs-review] ಎಲ್ಲಾ {{qty}} ತುಂಡುಗಳು ತಯಾರಾಗಿವೆ",
+    "replanning": "[needs-review] ಮರುಯೋಜನೆ: ಒಬ್ಬ ಕುಶಲಕರ್ಮಿ ಹಿಂದೆ ಸರಿದರು; ಸಂಯೋಜಕರು ಸಹಿ ಮಾಡಿದ ಸಾಮರ್ಥ್ಯ ಹುಡುಕುತ್ತಿದ್ದಾರೆ",
+    "qualityCurrent": "[needs-review] ಸಂಯೋಜಕರು ತುಂಡುಗಳನ್ನು ಪರಿಶೀಲಿಸುತ್ತಿದ್ದಾರೆ",
+    "qualityDone": "[needs-review] ಪರಿಶೀಲಿಸಲಾಗಿದೆ",
+    "dispatchDone": "[needs-review] ತಲುಪಿಸಲಾಗಿದೆ, ಪಾವತಿ ಮುಗಿದಿದೆ"
+  },
+  "capacity": {
+    "title": "[needs-review] ಸಾಮರ್ಥ್ಯ",
+    "sub": "[needs-review] ನೀವು ಕೇಳಿದ {{qty}} ಕ್ಕೆ ಎದುರಾಗಿ ಸಹಿ ಮಾಡಿದ ತುಂಡುಗಳು"
+  },
+  "production": {
+    "title": "[needs-review] ಹಂತವಾರು ತಯಾರಿಕೆ",
+    "sub": "[needs-review] ಕುಶಲಕರ್ಮಿಗಳ ಚೆಕ್-ಇನ್‌ನಿಂದ ಎಣಿಕೆ",
+    "notStarted": "[needs-review] ಎಲ್ಲರೂ ಒಪ್ಪಿದ ನಂತರ ಶುರುವಾಗುತ್ತದೆ.",
+    "finished": "[needs-review] ಮುಗಿದದ್ದು",
+    "stageAria": "[needs-review] {{stage}}: {{of}} ರಲ್ಲಿ {{done}} ಮುಗಿದಿದೆ"
+  },
+  "timeline": { "title": "[needs-review] ಇತಿಹಾಸ", "label": "[needs-review] ಆರ್ಡರ್ ಇತಿಹಾಸ" },
+  "lapsed": {
+    "banner": "[needs-review] ಈ ವಿನಂತಿ ಅವಧಿ ಮೀರಿದೆ: ಗಡುವಿನೊಳಗೆ ಸಾಕಷ್ಟು ಕುಶಲಕರ್ಮಿಗಳು ಸಹಿ ಮಾಡಲಿಲ್ಲ. ಯಾವುದೇ ಶುಲ್ಕ ವಿಧಿಸಿಲ್ಲ.",
+    "cta": "[needs-review] ಹೊಸ ವಿನಂತಿ ಆರಂಭಿಸಿ"
+  },
+  "quote": {
+    "title": "[needs-review] ದರಪಟ್ಟಿ",
+    "approved": "[needs-review] ಅನುಮೋದಿತ ದರಪಟ್ಟಿ",
+    "accepted": "[needs-review] ದರಪಟ್ಟಿ ಒಪ್ಪಲಾಗಿದೆ",
+    "closed": "[needs-review] ದರಪಟ್ಟಿ ಈಗ ತೆರೆದಿಲ್ಲ",
+    "closedBody": "[needs-review] ತೆರೆದಿದ್ದಾಗ ಈ ದರಪಟ್ಟಿಯನ್ನು ಒಪ್ಪಲಿಲ್ಲ.",
+    "total": "[needs-review] ಒಟ್ಟು ಮೊತ್ತ",
+    "perPiece": "[needs-review] ತುಂಡಿಗೆ ಸುಮಾರು {{price}}",
+    "qty": "[needs-review] ಪ್ರಮಾಣ",
+    "pieces": "[needs-review] {{n}} ತುಂಡುಗಳು",
+    "makers": "[needs-review] ಕುಶಲಕರ್ಮಿಗಳು",
+    "makerCount_one": "[needs-review] {{count}} ಕುಶಲಕರ್ಮಿ",
+    "makerCount_other": "[needs-review] {{count}} ಕುಶಲಕರ್ಮಿಗಳು",
+    "validUntil": "[needs-review] ದರಪಟ್ಟಿ ಮಾನ್ಯತೆ",
+    "onTime": "[needs-review] ಸಮಯಕ್ಕೆ ತಲುಪುವ ಅಂದಾಜು",
+    "assumed": "[needs-review] ಊಹಿತ ಮಾದರಿ",
+    "noHistory_one": "[needs-review] ಇನ್ನೂ ಸಾಕಷ್ಟು ವಿತರಣಾ ಇತಿಹಾಸ ಇಲ್ಲ (ಇದುವರೆಗೆ {{count}} ವಿತರಣೆ)",
+    "noHistory_other": "[needs-review] ಇನ್ನೂ ಸಾಕಷ್ಟು ವಿತರಣಾ ಇತಿಹಾಸ ಇಲ್ಲ (ಇದುವರೆಗೆ {{count}} ವಿತರಣೆಗಳು)",
+    "accept": "[needs-review] ದರಪಟ್ಟಿ ಒಪ್ಪಿ",
+    "accepting": "[needs-review] ಒಪ್ಪಲಾಗುತ್ತಿದೆ…",
+    "acceptHint": "[needs-review] ಒಪ್ಪಿದರೆ ಪ್ರತಿ ಕುಶಲಕರ್ಮಿ ತಮ್ಮ ಪಾಲನ್ನು ಅನುಮೋದಿಸಬೇಕು. ಎಲ್ಲರೂ ಒಪ್ಪಿದ ನಂತರವೇ ಪಾವತಿ.",
+    "acceptedBody": "[needs-review] ತಯಾರಿಕೆಗೆ ಮೊದಲು ಪ್ರತಿ ಕುಶಲಕರ್ಮಿ ತಮ್ಮ ಪಾಲನ್ನು ಅನುಮೋದಿಸುತ್ತಾರೆ.",
+    "pending": "[needs-review] ಸಹಿ ಮಾಡಿದ ಸಾಮರ್ಥ್ಯ ಪರಿಶೀಲನೆಯ ನಂತರ ದರಪಟ್ಟಿ ಬರುತ್ತದೆ",
+    "pendingBody": "[needs-review] ಸಂಯೋಜಕರು ಗಾರ್ಡ್‌ನಿಂದ ದರಪಟ್ಟಿ ಕೇಳುತ್ತಾರೆ. ಸಹಿ ಮಾಡಿದಷ್ಟನ್ನು ಮಾತ್ರ ಗಾರ್ಡ್ ಅನುಮೋದಿಸುತ್ತದೆ."
+  },
+  "refused": {
+    "title": "[needs-review] ಇನ್ನೂ ದರಪಟ್ಟಿ ಇಲ್ಲ",
+    "guardSaid": "[needs-review] ಕೊನೆಯ ಗಾರ್ಡ್ ಪರಿಶೀಲನೆ",
+    "options": "[needs-review] ನೀವು ಬದಲಾಯಿಸಬಹುದಾದದ್ದು",
+    "split": "[needs-review] ವಿಭಜಿತ ವಿತರಣೆ",
+    "splitBody": "[needs-review] ಖಚಿತ {{firm}} ತುಂಡುಗಳು ಈ ಆರ್ಡರ್‌ನಲ್ಲಿ. ಉಳಿದ {{rest}} ಹೊಸ ಆರ್ಡರ್.",
+    "splitBlocked": "[needs-review] ಕೆಲವು ಖಚಿತ, ಕೆಲವು ಹುಡುಕಾಟದಲ್ಲಿ ಇರಬೇಕು",
+    "later": "[needs-review] ನಂತರದ ದಿನಾಂಕ",
+    "laterBody": "[needs-review] ಕುಶಲಕರ್ಮಿಗಳಿಗೆ ಸಹಿ ಮಾಡಲು ಹೆಚ್ಚು ಸಮಯ ನೀಡಿ.",
+    "smaller": "[needs-review] ಚಿಕ್ಕ ಆರ್ಡರ್",
+    "smallerBody": "[needs-review] ಈಗಾಗಲೇ ಖಚಿತವಾದ {{firm}} ತುಂಡುಗಳಿಗೆ ಇಳಿಸಿ.",
+    "smallerBlocked": "[needs-review] ಇನ್ನೂ ಯಾವುದೇ ತುಂಡು ಖಚಿತವಾಗಿಲ್ಲ",
+    "newDate": "[needs-review] ಹೊಸ ದಿನಾಂಕ",
+    "newDateHelp": "[needs-review] {{date}} ನಂತರ",
+    "sendDate": "[needs-review] ಈ ದಿನಾಂಕ ಕೇಳಿ",
+    "sending": "[needs-review] ಕಳುಹಿಸಲಾಗುತ್ತಿದೆ…",
+    "cancel": "[needs-review] ರದ್ದು",
+    "dateRequired": "[needs-review] ಈಗಿನ ದಿನಾಂಕಕ್ಕಿಂತ ನಂತರದ ದಿನಾಂಕ ಆರಿಸಿ.",
+    "doneSplit": "[needs-review] ವಿಭಜಿಸಲಾಗಿದೆ. {{kept}} ತುಂಡುಗಳು ಇಲ್ಲಿ; {{rest}} ಹೊಸ ಆರ್ಡರ್‌ಗೆ.",
+    "doneQty": "[needs-review] ಆರ್ಡರ್ {{qty}} ತುಂಡುಗಳಿಗೆ ಇಳಿಸಲಾಗಿದೆ.",
+    "doneDate": "[needs-review] ದಿನಾಂಕ {{date}} ಕ್ಕೆ ಬದಲಾಗಿದೆ.",
+    "doneNext": "[needs-review] ಇನ್ನೂ ದರಪಟ್ಟಿ ಇಲ್ಲ: ಸಂಯೋಜಕರು ಮತ್ತೆ ಗಾರ್ಡ್ ಕೇಳುತ್ತಾರೆ.",
+    "openChild": "[needs-review] ಹೊಸ ಆರ್ಡರ್ ತೆರೆಯಿರಿ",
+    "notRevised": "[needs-review] ಬದಲಾಗಿಲ್ಲ"
+  },
+  "makers": {
+    "title": "[needs-review] ಕುಶಲಕರ್ಮಿಗಳು",
+    "sub": "[needs-review] ಮೊದಲ ಹೆಸರು ಮತ್ತು ಊರು, ಒಪ್ಪಿಗೆಯೊಂದಿಗೆ",
+    "hidden": "[needs-review] ಒಪ್ಪಿಗೆ ನೀಡಿದ ನಂತರ ಕುಶಲಕರ್ಮಿಗಳನ್ನು ತೋರಿಸಲಾಗುತ್ತದೆ."
+  },
+  "passport": { "title": "[needs-review] ಕರಕುಶಲ ಪಾಸ್‌ಪೋರ್ಟ್", "link": "[needs-review] ಕರಕುಶಲ ಪಾಸ್‌ಪೋರ್ಟ್ ನೋಡಿ", "sub": "[needs-review] ಯಾರು, ಹೇಗೆ ಮಾಡಿದರು, ಏನು ಪರಿಶೀಲಿತ" },
+  "related": {
+    "title": "[needs-review] ಸಂಬಂಧಿತ ಆರ್ಡರ್‌ಗಳು",
+    "parent": "[needs-review] ಆರ್ಡರ್ {{ref}} ನಿಂದ ವಿಭಜಿಸಲಾಗಿದೆ",
+    "child": "[needs-review] ಆರ್ಡರ್ {{ref}}"
+  },
+  "offline": "[needs-review] ನೀವು ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿದ್ದೀರಿ. ಕೊನೆಯ ಉಳಿಸಿದ ಪ್ರತಿ ತೋರಿಸಲಾಗಿದೆ.",
+  "notFound": {
+    "title": "[needs-review] ಆರ್ಡರ್ ಸಿಗಲಿಲ್ಲ",
+    "body": "[needs-review] ಈ ವಿಳಾಸದಲ್ಲಿ ನೀವು ನೋಡಬಹುದಾದ ಆರ್ಡರ್ ಇಲ್ಲ. ಇದು ಬೇರೆ ಖಾತೆಯದ್ದಾಗಿರಬಹುದು.",
+    "cta": "[needs-review] ನಿಮ್ಮ ಆರ್ಡರ್‌ಗಳಿಗೆ ಹಿಂತಿರುಗಿ"
+  },
+  "loading": "[needs-review] ಆರ್ಡರ್ ಲೋಡ್ ಆಗುತ್ತಿದೆ"
+}

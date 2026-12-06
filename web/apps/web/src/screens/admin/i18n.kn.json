@@ -1,0 +1,23 @@
+{
+  "eyebrow": "[needs-review] ನಿರ್ವಾಹಕ",
+  "loading": "[needs-review] ಲೋಡ್ ಆಗುತ್ತಿದೆ",
+  "actions": "[needs-review] ಕ್ರಿಯೆಗಳು",
+  "edit": "[needs-review] ತಿದ್ದು",
+  "save": "[needs-review] ಉಳಿಸು",
+  "saving": "[needs-review] ಉಳಿಸಲಾಗುತ್ತಿದೆ",
+  "cancel": "[needs-review] ರದ್ದುಮಾಡು",
+  "nav": {
+    "clusters": "[needs-review] ಕ್ಲಸ್ಟರ್‌ಗಳು",
+    "crafts": "[needs-review] ಕರಕುಶಲ ಸ್ಕೀಮಾಗಳು",
+    "fees": "[needs-review] ಶುಲ್ಕಗಳು",
+    "privacy": "[needs-review] ಸಮ್ಮತಿ ಮತ್ತು ಡೇಟಾ",
+    "audit": "[needs-review] ಲೆಕ್ಕಪರಿಶೋಧನೆ"
+  },
+  "clusters": { "title": "[needs-review] ಕ್ಲಸ್ಟರ್‌ಗಳು" },
+  "pilot": { "title": "[needs-review] ಪೈಲಟ್ ನಿಲುಗಡೆ ಮಾನದಂಡಗಳು" },
+  "crafts": { "title": "[needs-review] ಕರಕುಶಲ ಸ್ಕೀಮಾಗಳು" },
+  "fees": { "title": "[needs-review] ಶುಲ್ಕಗಳು" },
+  "privacy": { "title": "[needs-review] ಸಮ್ಮತಿ ಮತ್ತು ಡೇಟಾ" },
+  "audit": { "title": "[needs-review] ಲೆಕ್ಕಪರಿಶೋಧನೆ" },
+  "flags": { "title": "[needs-review] ವೈಶಿಷ್ಟ್ಯ ಫ್ಲ್ಯಾಗ್‌ಗಳು" }
+}

@@ -23,7 +23,7 @@ Dev sign-in: `/signin` lists the four roles when `VITE_ENABLE_DEV_AUTH=true` and
 | Live updates | `useLive({ sse, ws, invalidate })` from `src/api/live.ts` plus `<LiveIndicator status>` |
 | Guard results | `<GuardResultCard view>`: pending, approved (seal) or refused (reason verbatim) |
 | Offline (maker) | `src/api/offlineQueue.ts`: check-in, approve and decline only |
-| Strings | `useTranslation()`; keys under your screen namespace in `src/i18n/en.json` and `kn.json`. Prefix Kannada values with `[needs-review] `. |
+| Strings | `useTranslation()`; see below. Prefix Kannada values with `[needs-review] `. |
 | Formatting | `src/lib/format.ts` (`rupees` takes paise, `num`, `day`) |
 | Motion | `src/lib/motion.ts` (`useCountUp`, `useReducedMotion`, `SPRING`). Spring widths go through `src/lib/spring.ts` (no Framer). |
 | Layout | `<AppShell nav=[…]>` for desktop roles. Maker and landing have their own chrome. |
@@ -31,7 +31,7 @@ Dev sign-in: `/signin` lists the four roles when `VITE_ENABLE_DEV_AUTH=true` and
 
 Shared components live in `src/components` (see `design/components.md`): Button, IconButton, Input, Textarea, Select, DateField, SegmentedControl, LanguageSwitch, WizardStepper, TrackerStepper, Card, CardHeader, Stat, CapacityBar, StatusPill, GuardResultCard, GuardSeal, Timeline, AvatarStack, Drawer, Tooltip, Toaster (`notify()`), Banner, LiveIndicator, Skeleton, Loading, CardSkeleton, EmptyState, ErrorState, PhotoPlaceholder, SyntheticBadge, AppShell, Footer, Wordmark, and the maker set (`MakerBigButton`, `MakerCard`, `SpeakNumber`, `YesNoBar`, `speech`).
 
-Do not edit shared files from a screen. Request changes in `design/shared-requests.md`.
+Strings go in `src/screens/<screen>/i18n.en.json` and `i18n.kn.json` (namespace = folder name, e.g. `t("maker.title")`). Do not edit shared files from a screen. Request changes in `design/shared-requests.md`.
 
 ## Screenshots
 

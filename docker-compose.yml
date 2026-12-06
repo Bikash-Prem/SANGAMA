@@ -1,7 +1,7 @@
 # SANGAMA local stack.
 #
 #   docker compose up                        -> DEMO: API on an in-memory DB with SYNTHETIC seeded data
-#                                                + portal (http://localhost:8380) + maker app (http://localhost:8381).
+#                                                + web app (http://localhost:8380; maker view at /maker).
 #                                                No database is created anywhere.
 #   docker compose --profile app up          -> your real setup: API + worker against DATABASE_URL from .env
 #                                                (run `docker compose run --rm migrate` once first).
@@ -31,7 +31,7 @@ services:
   web:
     build: { context: ., dockerfile: infra/docker/web.Dockerfile }
     image: sangama-web:local
-    ports: ["${PORTAL_PORT:-8380}:8080", "${MAKER_PORT:-8381}:8081"]
+    ports: ["${WEB_PORT:-8380}:8080"]
     depends_on: { api: { condition: service_healthy } }
     read_only: true
     tmpfs: [/tmp, /var/cache/nginx]

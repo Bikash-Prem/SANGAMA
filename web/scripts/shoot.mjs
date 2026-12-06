@@ -6,12 +6,14 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const [route, screen, round, role, ...flags] = process.argv.slice(2);
-if (!route || !screen || !round) {
+const [rawRoute, screen, round, role, ...flags] = process.argv.slice(2);
+// Git Bash rewrites "/x" into "C:/Program Files/Git/x"; undo that.
+const route = rawRoute && "/" + rawRoute.replace(/^[A-Za-z]:[\\/].*?[\\/]Git[\\/]/, "").replace(/^\//, "");
+if (!rawRoute || !screen || !round) {
   console.error("usage: node scripts/shoot.mjs <path> <screen> <round> [role] [--wait=sel] [--full]");
   process.exit(2);
 }
-const base = process.env.WEB_BASE ?? "http://127.0.0.1:4175";
+const base = process.env.WEB_BASE ?? "http://127.0.0.1:5175";
 const waitSel = flags.find((f) => f.startsWith("--wait="))?.slice(7);
 const full = flags.includes("--full");
 const actors = { buyer: "buyer1", maker: "maker1", coordinator: "coord1", admin: "admin1" };
