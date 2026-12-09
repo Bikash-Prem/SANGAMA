@@ -7,7 +7,6 @@ import "./styles/index.css";
 import "./i18n";
 import { queryClient } from "./api/query";
 import { App } from "./App";
-import { TooltipProvider } from "./components/Tooltip";
 import { ErrorBoundary } from "./components/ErrorBoundary";
 import { isNative } from "./native/platform";
 
@@ -23,11 +22,9 @@ createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
       <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
-        <TooltipProvider delayDuration={400}>
-          <ErrorBoundary>
-            <App />
-          </ErrorBoundary>
-        </TooltipProvider>
+        <ErrorBoundary>
+          <App />
+        </ErrorBoundary>
       </BrowserRouter>
     </QueryClientProvider>
   </StrictMode>,

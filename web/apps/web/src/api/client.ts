@@ -1,5 +1,3 @@
-import createClient, { type Middleware } from "openapi-fetch";
-import type { paths } from "./schema";
 import { ApiError, errorFromResponse } from "./errors";
 import { session } from "../auth/session";
 
@@ -14,17 +12,8 @@ export function authHeaders(): Record<string, string> {
   return session.getState().provider?.headers() ?? {};
 }
 
-const authMiddleware: Middleware = {
-  onRequest({ request }) {
-    for (const [k, v] of Object.entries(authHeaders())) request.headers.set(k, v);
-    if (!request.headers.has("X-Request-Id")) request.headers.set("X-Request-Id", requestId());
-    return request;
-  },
-};
-
-/** Typed client generated from docs/openapi.json (`npm run gen:api`). */
-export const api = createClient<paths>({ baseUrl: API_BASE });
-api.use(authMiddleware);
+// Requests go through `call` below (one place for auth, request ids, idempotency and errors).
+// The OpenAPI types in ./schema.d.ts are generated with `npm run gen:api` and checked in CI.
 
 type RawOpts = {
   body?: unknown;

@@ -1,23 +1,20 @@
-import * as T from "@radix-ui/react-tooltip";
-import type { ReactNode } from "react";
+import { lazy, Suspense, type ReactNode } from "react";
 
-export const TooltipProvider = T.Provider;
+/**
+ * Tooltip for controls that explain themselves (e.g. a disabled button's reason). Radix and
+ * floating-ui load only when a tooltip with content first renders, which keeps them out of every
+ * route's first load (the maker phone budget). Until then the child renders unchanged; the reason
+ * is already exposed to assistive tech through aria-describedby on the control.
+ */
+const TooltipImpl = lazy(() => import("./TooltipImpl"));
 
 export function Tooltip({ content, children, side = "top" }: { content: ReactNode; children: ReactNode; side?: "top" | "bottom" | "left" | "right" }) {
   if (!content) return <>{children}</>;
   return (
-    <T.Root delayDuration={400}>
-      <T.Trigger asChild>{children}</T.Trigger>
-      <T.Portal>
-        <T.Content
-          side={side}
-          sideOffset={6}
-          className="z-50 max-w-[280px] rounded-sm bg-ink px-3 py-2 text-sm text-bg shadow-md data-[state=delayed-open]:animate-in"
-        >
-          {content}
-          <T.Arrow className="fill-ink" />
-        </T.Content>
-      </T.Portal>
-    </T.Root>
+    <Suspense fallback={children}>
+      <TooltipImpl content={content} side={side}>
+        {children}
+      </TooltipImpl>
+    </Suspense>
   );
 }

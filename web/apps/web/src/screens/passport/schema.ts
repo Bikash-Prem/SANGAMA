@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "zod/mini";
 
 /**
  * Public craft passport, as served by GET /p/{pid}.json (passport/service.py).
@@ -7,36 +7,31 @@ import { z } from "zod";
  */
 
 /** A timed caption cue. The API sends subtitles as plain text today; cues are accepted if it ever sends them. */
-export const Cue = z.object({ start: z.number(), end: z.number(), text: z.string() }).passthrough();
+export const Cue = z.looseObject({ start: z.number(), end: z.number(), text: z.string() });
 export type Cue = z.infer<typeof Cue>;
 
-export const PassportMaker = z
-  .object({
+export const PassportMaker = z.looseObject({
     maker: z.string(),
-    first_name: z.string().nullish(),
-    story: z.string().nullish(),
-    story_proof: z.string().nullish(),
-    voice_clip: z.string().nullish(),
-    subtitles: z.union([z.string(), z.array(Cue)]).nullish(),
-  })
-  .passthrough();
+    first_name: z.nullish(z.string()),
+    story: z.nullish(z.string()),
+    story_proof: z.nullish(z.string()),
+    voice_clip: z.nullish(z.string()),
+    subtitles: z.nullish(z.union([z.string(), z.array(Cue)])),
+  });
 export type PassportMaker = z.infer<typeof PassportMaker>;
 
-export const Passport = z
-  .object({
+export const Passport = z.looseObject({
     passport_id: z.string(),
-    craft: z.string().nullish(),
+    craft: z.nullish(z.string()),
     state: z.string(),
     issued: z.string(),
-    claims: z.array(z.object({ claim: z.string(), proof: z.string() }).passthrough()).default([]),
-    stages: z
-      .array(z.object({ maker: z.string(), stage: z.string(), first_reported: z.string(), proof: z.string() }).passthrough())
-      .default([]),
-    makers: z.array(PassportMaker).default([]),
-    proof_levels: z.array(z.string()).default(["maker-stated", "ledger-recorded", "photo-checked", "credential-verified"]),
-    audit: z.object({ events: z.number(), chain_head: z.string().nullish() }).passthrough().nullish(),
-  })
-  .passthrough();
+    claims: z._default(z.array(z.looseObject({ claim: z.string(), proof: z.string() })), []),
+    stages: z._default(z
+      .array(z.looseObject({ maker: z.string(), stage: z.string(), first_reported: z.string(), proof: z.string() })), []),
+    makers: z._default(z.array(PassportMaker), []),
+    proof_levels: z._default(z.array(z.string()), ["maker-stated", "ledger-recorded", "photo-checked", "credential-verified"]),
+    audit: z.nullish(z.looseObject({ events: z.number(), chain_head: z.nullish(z.string()) })),
+  });
 export type Passport = z.infer<typeof Passport>;
 
 /** The voice clip index from "/p/{pid}/voice/{n}". */

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useQuery, useQueryClient, type UseQueryResult } from "@tanstack/react-query";
 import type { BoardSummary } from "../../api/schemas";
@@ -33,7 +33,9 @@ import { cn } from "../../lib/cn";
 import { COLUMNS, columnOf, fetchBoard, needsAttention, shortRef, transition, type BoardOrder, type ColumnId } from "./board";
 import { CardFace, KanbanCard } from "./KanbanCard";
 import { EmptyColumn, KanbanColumn } from "./KanbanColumn";
-import { OrderDrawer } from "./OrderDrawer";
+
+// The order drawer (forms, selects, popovers) loads on first open, not with the board.
+const OrderDrawer = lazy(() => import("./OrderDrawer").then((m) => ({ default: m.OrderDrawer })));
 
 const BOARD_KEYS = [["board"], ["board-summary"], ["board-order"]];
 
@@ -69,6 +71,11 @@ const collision: CollisionDetection = (args) => {
 export default function KanbanScreen() {
   const { t } = useTranslation();
   const { orderId } = useParams();
+  // Mount the drawer once an order was first opened, then keep it mounted so it can animate closed.
+  const [drawerWanted, setDrawerWanted] = useState(!!orderId);
+  useEffect(() => {
+    if (orderId) setDrawerWanted(true);
+  }, [orderId]);
   const navigate = useNavigate();
   const qc = useQueryClient();
 
@@ -336,7 +343,11 @@ export default function KanbanScreen() {
           )}
         </div>
       </div>
-      <OrderDrawer orderId={orderId} onClose={close} move={move} moving={!!(orderId && pending[orderId])} />
+      {drawerWanted && (
+        <Suspense fallback={null}>
+          <OrderDrawer orderId={orderId} onClose={close} move={move} moving={!!(orderId && pending[orderId])} />
+        </Suspense>
+      )}
     </AppShell>
   );
 }

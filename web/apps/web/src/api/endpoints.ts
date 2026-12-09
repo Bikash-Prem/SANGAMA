@@ -2,12 +2,12 @@
  * Every API call the UI makes, typed and validated. Screens use these through TanStack Query
  * (reads) and useAction (writes). The mapping action -> endpoint -> UI lives in docs/WIRING.md.
  */
-import { z } from "zod";
+import { z } from "zod/mini";
 import { API_BASE, call } from "./client";
 import { ApiError } from "./errors";
 import * as S from "./schemas";
 
-function parse<T extends z.ZodTypeAny>(schema: T, data: unknown, where: string): z.infer<T> {
+function parse<T extends z.ZodMiniType>(schema: T, data: unknown, where: string): z.infer<T> {
   const r = schema.safeParse(data);
   if (!r.success) {
     throw new ApiError("bad_response", 200, null, `The server sent an unexpected response for ${where}.`);
@@ -15,7 +15,7 @@ function parse<T extends z.ZodTypeAny>(schema: T, data: unknown, where: string):
   return r.data;
 }
 
-async function get<T extends z.ZodTypeAny>(path: string, schema: T, signal?: AbortSignal) {
+async function get<T extends z.ZodMiniType>(path: string, schema: T, signal?: AbortSignal) {
   const { data } = await call(`GET`, path, { signal });
   return parse(schema, data, path);
 }
@@ -68,7 +68,7 @@ export const settleOrder = (id: string, key: string) =>
   call("POST", `/v1/orders/${enc(id)}/settle`, { idempotencyKey: key }).then((r) => r.data as Record<string, unknown>);
 export const issuePassport = (id: string, key: string) =>
   call("POST", `/v1/orders/${enc(id)}/passport`, { idempotencyKey: key }).then((r) => r.data as Record<string, unknown>);
-export const getQualityQueue = (signal?: AbortSignal) => get("/v1/quality/queue", S.Page(z.record(z.unknown())), signal);
+export const getQualityQueue = (signal?: AbortSignal) => get("/v1/quality/queue", S.Page(z.record(z.string(), z.unknown())), signal);
 
 // ---------------------------------------------------------------- maker
 export const getMakerPending = (makerId: string, signal?: AbortSignal) => get(`/v1/makers/${enc(makerId)}/pending`, S.MakerPending, signal);

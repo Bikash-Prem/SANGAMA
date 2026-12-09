@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { z } from "zod";
+import { z } from "zod/mini";
 import {
   AlertTriangle,
   ArrowUpRight,
@@ -24,51 +24,37 @@ import { cn } from "../../lib/cn";
 import { num, pct, rupees } from "../../lib/format";
 
 // Local runtime shapes for each step's `result`, written from live payloads of /v1/dev/demo/step/*.
-const Guard = z.object({ decision: z.string(), reason: z.string() }).passthrough();
+const Guard = z.looseObject({ decision: z.string(), reason: z.string() });
 const R = {
-  request_300: z
-    .object({ guard: Guard, buyer_sees: z.object({ status_text: z.string(), options: z.array(z.string()).default([]) }).passthrough() })
-    .passthrough(),
-  fifth_maker_signs: z.object({ turns: z.array(z.object({ caller: z.string(), ivr: z.string() }).passthrough()) }).passthrough(),
-  quote: z
-    .object({
+  request_300: z.looseObject({ guard: Guard, buyer_sees: z.looseObject({ status_text: z.string(), options: z._default(z.array(z.string()), []) }) }),
+  fifth_maker_signs: z.looseObject({ turns: z.array(z.looseObject({ caller: z.string(), ivr: z.string() })) }),
+  quote: z.looseObject({
       guard: Guard,
-      quote: z
-        .object({
-          price_paise: z.number().nullable(),
-          maker_count: z.number().nullable(),
-          p_on_time: z.number().nullable(),
-          p_on_time_note: z.string().nullable(),
-          history_deliveries: z.number().nullable().optional(),
-        })
-        .passthrough(),
-    })
-    .passthrough(),
-  buyer_accept: z.object({ state: z.string(), makers: z.array(z.string()) }).passthrough(),
-  maker_approvals: z
-    .object({ state: z.string(), approvals: z.array(z.object({ maker_id: z.string(), via: z.string(), text: z.string() }).passthrough()) })
-    .passthrough(),
-  withdrawal: z.object({ maker_id: z.string(), work_started: z.boolean(), state: z.string(), buyer_sees: z.string() }).passthrough(),
-  replan: z
-    .object({
+      quote: z.looseObject({
+          price_paise: z.nullable(z.number()),
+          maker_count: z.nullable(z.number()),
+          p_on_time: z.nullable(z.number()),
+          p_on_time_note: z.nullable(z.string()),
+          history_deliveries: z.optional(z.nullable(z.number())),
+        }),
+    }),
+  buyer_accept: z.looseObject({ state: z.string(), makers: z.array(z.string()) }),
+  maker_approvals: z.looseObject({ state: z.string(), approvals: z.array(z.looseObject({ maker_id: z.string(), via: z.string(), text: z.string() })) }),
+  withdrawal: z.looseObject({ maker_id: z.string(), work_started: z.boolean(), state: z.string(), buyer_sees: z.string() }),
+  replan: z.looseObject({
       state: z.string(),
-      proposed: z.array(z.object({ maker_id: z.string(), qty: z.number() }).passthrough()),
-      lines: z.array(z.object({ maker_id: z.string(), qty: z.number() }).passthrough()),
-    })
-    .passthrough(),
-  quality: z
-    .object({
+      proposed: z.array(z.looseObject({ maker_id: z.string(), qty: z.number() })),
+      lines: z.array(z.looseObject({ maker_id: z.string(), qty: z.number() })),
+    }),
+  quality: z.looseObject({
       lots_passed: z.number(),
       photo_checks: z.array(
-        z.object({ check_id: z.string(), flags: z.array(z.unknown()), delta_e_2000: z.number().nullable() }).passthrough(),
+        z.looseObject({ check_id: z.string(), flags: z.array(z.unknown()), delta_e_2000: z.nullable(z.number()) }),
       ),
-    })
-    .passthrough(),
-  settle: z.object({ state: z.string(), makers_paid: z.number(), order_on_time: z.boolean().nullable().optional() }).passthrough(),
-  passport: z
-    .object({ passport_id: z.string(), url: z.string(), claims: z.array(z.object({ claim: z.string(), proof: z.string() }).passthrough()) })
-    .passthrough(),
-} satisfies Record<DemoStep, z.ZodTypeAny>;
+    }),
+  settle: z.looseObject({ state: z.string(), makers_paid: z.number(), order_on_time: z.optional(z.nullable(z.boolean())) }),
+  passport: z.looseObject({ passport_id: z.string(), url: z.string(), claims: z.array(z.looseObject({ claim: z.string(), proof: z.string() })) }),
+} satisfies Record<DemoStep, z.ZodMiniType>;
 
 const KANNADA = /[ಀ-೿]/;
 const kn = (s: string) => (KANNADA.test(s) ? "kn" : undefined);
