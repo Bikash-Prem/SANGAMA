@@ -1,0 +1,13 @@
+import { shoot, reset, step, close, api } from "./r3lib.mjs";
+const S = async (n) => { const r = await step(n); console.log("step", n, r.status, JSON.stringify(r.body).slice(0, 200)); return r; };
+console.log("reset", (await reset()).status);
+await S("request_300");
+const l = (await api("GET", "/v1/orders", "buyer", "buyer1")).body; const items = l.items ?? l;
+console.log(items.map(o=>o.order_id+":"+o.state).join(","));
+const id = items[0].order_id; console.log("ORDER", id);
+await shoot("tracker-refused", `/buyer/orders/${id}`, "buyer", { state: "SOURCING after request_300", full: true, wait: "h1" });
+await S("fifth_maker_signs"); await S("quote");
+await shoot("tracker-quoted", `/buyer/orders/${id}`, "buyer", { state: "QUOTED", full: true, wait: "h1" });
+await S("buyer_accept");
+await shoot("maker-approval", "/maker", "maker", { state: "maker1 pending approval", full: true, wait: "h1" });
+await close();

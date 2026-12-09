@@ -1,16 +1,19 @@
 # Migrations
 
-The pilot uses `Base.metadata.create_all` (see `db/session.py`). Before production on PostgreSQL:
+SANGAMA never creates a database. You provision PostgreSQL 16 and set `DATABASE_URL` in `.env`.
 
-1. Add Alembic and generate the baseline from `db/models.py`.
-2. Make the audit log append-only at the database level too, not only in the ORM:
-
-```sql
-CREATE FUNCTION refuse_event_change() RETURNS trigger AS $$
-BEGIN RAISE EXCEPTION 'events are append-only'; END; $$ LANGUAGE plpgsql;
-CREATE TRIGGER events_append_only BEFORE UPDATE OR DELETE ON events
-  FOR EACH ROW EXECUTE FUNCTION refuse_event_change();
-REVOKE UPDATE, DELETE, TRUNCATE ON events FROM sangama_app;
+```bash
+# apply the schema to your database
+alembic upgrade head
+# after changing db/models.py, generate a new revision against your DB and review it
+alembic revision --autogenerate -m "describe change"
 ```
 
-3. Keep `mandates.floor_paise` readable only by the app role. No reporting role may select it.
+- `0001_initial_schema` creates every table, CHECK constraint, foreign key and index, plus
+  (PostgreSQL only) triggers that refuse `UPDATE`, `DELETE` and `TRUNCATE` on `events`.
+- Also revoke those privileges from the application role:
+  `REVOKE UPDATE, DELETE, TRUNCATE ON events FROM sangama_app;`
+- Keep `mandates.floor_paise` readable only by the app role. It is AES-GCM ciphertext at rest,
+  but it should still not be selectable by reporting roles.
+- The test suite checks that migrations produce exactly the ORM schema, using a throwaway
+  in-memory SQLite database (nothing is written to disk).

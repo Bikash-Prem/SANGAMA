@@ -1,0 +1,139 @@
+# SANGAMA edge: serves the web app and proxies /v1 and /p to the API on the same origin.
+#
+# Rendered at container start (envsubst) from four variables; nginx's own $variables are left alone:
+#   API_UPSTREAM       API host:port (compose: api:8000; single-container Render image: 127.0.0.1:8000)
+#   LISTEN_PORT        port to listen on (compose: 8080; Render: $PORT)
+#   TRUSTED_PROXY_CIDR the load balancer whose X-Forwarded-For names the real client
+#                      (127.0.0.1/32 = nobody, i.e. use the TCP peer; Render: 0.0.0.0/0, see docs/NETWORK.md)
+#   REAL_IP_RECURSIVE  on: skip trusted hops from the right; off: take the last X-Forwarded-For entry.
+#                      Must be off when TRUSTED_PROXY_CIDR is 0.0.0.0/0, or the client-written leftmost
+#                      entry wins and anyone can dodge the per-IP limits by sending a fake header.
+#
+# TLS 1.3, HTTP/2 and HTTP/3 terminate at the CDN / load balancer in front of this container (see
+# docs/NETWORK.md). Same origin for the app and the API means no CORS preflight round trips.
+
+# ---------------------------------------------------------------- caching policy per path
+# Hashed build assets never change: cache for a year. The HTML shell and the service worker must
+# always revalidate. Proxied API responses keep the API's own Cache-Control (empty = no header added).
+map $uri $cache_policy {
+  ~^/assets/          "public, max-age=31536000, immutable";
+  ~^/(v1|p)/          "";
+  ~\.(woff2|svg|png|webp|ico)$ "public, max-age=604800";
+  default             "no-cache";
+}
+map $http_upgrade $connection_upgrade { default upgrade; "" ""; }
+# Scheme the visitor used: from the CDN / load balancer when present, else this hop.
+map $http_x_forwarded_proto $fwd_proto { default $http_x_forwarded_proto; "" $scheme; }
+
+upstream api {
+  server ${API_UPSTREAM};
+  keepalive 64;              # reuse TCP connections to the API: no handshake per request
+  keepalive_requests 10000;
+  keepalive_timeout 60s;
+}
+
+# Micro-cache for anonymous aggregates: one upstream call per 2 s however many visitors arrive.
+proxy_cache_path /var/cache/nginx/public levels=1 keys_zone=public:2m max_size=20m inactive=60s use_temp_path=off;
+
+# Per-IP limits at the edge. Generous on purpose: mobile carriers put many users behind one IP
+# (CGNAT). Per-user limits live in the API. Sign-in is strict: one-time codes are guessable.
+limit_req_zone $binary_remote_addr zone=auth:10m rate=10r/m;
+limit_req_zone $binary_remote_addr zone=api:10m rate=100r/s;
+limit_conn_zone $binary_remote_addr zone=perip:10m;
+limit_req_status 429;
+limit_conn_status 429;
+
+server {
+  listen ${LISTEN_PORT} reuseport;
+  server_tokens off;
+  root /usr/share/nginx/web;
+
+  # Client IP for rate limits and logs: taken from X-Forwarded-For only when the hop is trusted.
+  set_real_ip_from ${TRUSTED_PROXY_CIDR};
+  real_ip_header X-Forwarded-For;
+  real_ip_recursive ${REAL_IP_RECURSIVE};
+
+  sendfile on;
+  tcp_nopush on;
+  tcp_nodelay on;
+  keepalive_timeout 65s;
+  keepalive_requests 1000;
+  open_file_cache max=2000 inactive=60s;
+  open_file_cache_valid 60s;
+  client_max_body_size 12m;
+  proxy_read_timeout 30s;     # API calls; the SSE and WebSocket locations raise it to 1h
+  limit_conn perip 64;
+
+  # Text compression. *.gz siblings are written at build time (web/scripts/precompress.mjs), so
+  # static files cost no CPU per request; the CDN in front serves Brotli to browsers that accept it.
+  gzip on;
+  gzip_static on;
+  gzip_vary on;
+  gzip_proxied any;
+  gzip_comp_level 5;
+  gzip_min_length 500;
+  gzip_types text/css application/javascript application/json image/svg+xml application/manifest+json text/plain;
+
+  # Security headers. Kept at server level only: a location with its own add_header would drop them.
+  add_header Cache-Control $cache_policy always;
+  include /etc/nginx/snippets/security-headers.conf;
+
+  location ^~ /assets/ {
+    access_log off;
+    try_files $uri =404;
+  }
+
+  # ------------------------------------------------------------ API
+  # Health checks must reach the API (the SPA fallback below would answer 200 for any path).
+  location = /healthz { proxy_pass http://api; include /etc/nginx/snippets/proxy.conf; access_log off; }
+  location = /readyz { proxy_pass http://api; include /etc/nginx/snippets/proxy.conf; access_log off; }
+
+  location ^~ /v1/auth/ {
+    limit_req zone=auth burst=10 nodelay;
+    proxy_pass http://api;
+    include /etc/nginx/snippets/proxy.conf;
+  }
+
+  location ^~ /v1/public/ {
+    limit_req zone=api burst=200 nodelay;
+    proxy_cache public;
+    proxy_cache_valid 200 304 2s;
+    proxy_cache_lock on;                       # concurrent misses wait for one upstream call
+    proxy_cache_use_stale updating error timeout http_502 http_503;
+    proxy_cache_background_update on;
+    proxy_ignore_headers Set-Cookie;
+    add_header X-Cache $upstream_cache_status always;
+    include /etc/nginx/snippets/security-headers.conf;  # own add_header above drops the server-level set
+    proxy_pass http://api;
+    include /etc/nginx/snippets/proxy.conf;
+  }
+
+  location ^~ /v1/stream/ {
+    proxy_pass http://api;
+    include /etc/nginx/snippets/proxy.conf;
+    proxy_buffering off;                       # SSE: every event goes out as soon as it is written
+    proxy_cache off;
+    proxy_read_timeout 1h;
+  }
+
+  location ^~ /v1/ws/ {
+    proxy_pass http://api;
+    proxy_http_version 1.1;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection $connection_upgrade;
+    proxy_set_header X-Forwarded-For $remote_addr;
+    proxy_read_timeout 1h;
+  }
+
+  # Prefix blocks above use ^~ so this regex never shadows them (a regex beats a plain prefix).
+  location ~ ^/(v1|p)/ {
+    limit_req zone=api burst=200 nodelay;
+    proxy_pass http://api;
+    include /etc/nginx/snippets/proxy.conf;
+  }
+
+  # ------------------------------------------------------------ the app (SPA fallback)
+  location / {
+    try_files $uri /index.html;
+  }
+}

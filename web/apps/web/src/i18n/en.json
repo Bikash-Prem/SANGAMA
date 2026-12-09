@@ -1,0 +1,60 @@
+{
+  "common": {
+    "brand": "SANGAMA",
+    "skip": "Skip to content",
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "language": "Language",
+    "retry": "Try again",
+    "loading": "Loading",
+    "back": "Back",
+    "next": "Next",
+    "cancel": "Cancel",
+    "close": "Close",
+    "synthetic": "SYNTHETIC DEMO DATA",
+    "live": "Live",
+    "polling": "Updating every 10 s",
+    "offline": "Offline",
+    "connecting": "Connecting",
+    "errorTitle": "This did not load",
+    "errorBody": "{{message}} Try again, or reload the page.",
+    "serverBanner": "The server had a problem. Your last action was not saved. Try again.",
+    "offlineBanner": "You are offline. Showing the last saved copy.",
+    "notFoundTitle": "Page not found",
+    "notFoundBody": "This address does not match any page.",
+    "home": "Go to the start page",
+    "role": {
+      "buyer": "Buyer",
+      "maker": "Maker",
+      "coordinator": "Coordinator",
+      "admin": "Admin"
+    },
+    "devRole": "Dev role",
+    "devRoleHint": "Development sign-in. Not available in production."
+  },
+  "state": {
+    "REQUESTED": "Requested",
+    "SOURCING": "Sourcing makers",
+    "QUOTED": "Quote ready",
+    "APPROVED": "Approved",
+    "IN_PRODUCTION": "In production",
+    "RE_PLANNING": "Re-planning",
+    "QUALITY_CHECK": "Quality check",
+    "SETTLED": "Delivered and settled",
+    "LAPSED": "Lapsed"
+  },
+  "signin": {
+    "title": "Sign in to SANGAMA",
+    "login": "Phone or email",
+    "sendCode": "Send code",
+    "code": "6-digit code",
+    "verify": "Sign in",
+    "codeSent": "We sent a code by {{channel}}. It expires in {{minutes}} minutes.",
+    "devTitle": "Development sign-in",
+    "devBody": "Pick a role to act as a synthetic user. The server refuses this in production.",
+    "continueAs": "Continue as {{role}}",
+    "hint": "Makers sign in by phone. Buyers and coordinators use the email their organisation registered.",
+    "hintPhone": "Enter your mobile number. We will text you a 6-digit code. New numbers get a buyer account.",
+    "loginPhone": "Mobile number"
+  }
+}

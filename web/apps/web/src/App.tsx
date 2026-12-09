@@ -1,0 +1,58 @@
+import { lazy, Suspense, useEffect } from "react";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
+import { RequireRole } from "./auth/RequireRole";
+import { RouteFallback } from "./components/RouteFallback";
+import { Toaster } from "./components/Toaster";
+import { isNative } from "./native/platform";
+import { DEV_AUTH_ENABLED } from "./auth/session";
+
+const Landing = lazy(() => import("./screens/landing"));
+const SignIn = lazy(() => import("./screens/signin"));
+const BuyerHome = lazy(() => import("./screens/buyer-wizard/BuyerHome"));
+const BuyerWizard = lazy(() => import("./screens/buyer-wizard"));
+const Tracker = lazy(() => import("./screens/tracker"));
+const Maker = lazy(() => import("./screens/maker"));
+const Kanban = lazy(() => import("./screens/kanban"));
+const Passport = lazy(() => import("./screens/passport"));
+const Admin = lazy(() => import("./screens/admin"));
+const Demo = lazy(() => import("./screens/demo"));
+const NotFound = lazy(() => import("./screens/notfound"));
+const NativeStart = lazy(() => import("./native/NativeStart"));
+
+/** Move focus to the main landmark on navigation so screen readers announce the new page. */
+function FocusOnNavigate() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    const main = document.getElementById("main");
+    if (main) main.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+}
+
+export function App() {
+  return (
+    <>
+      <FocusOnNavigate />
+      <Suspense fallback={<RouteFallback />}>
+        <Routes>
+          <Route path="/" element={isNative ? <NativeStart /> : <Landing />} />
+          <Route path="/signin" element={<SignIn />} />
+          <Route path="/passport/:passportId" element={<Passport />} />
+          {/* The demo runner drives dev-only API routes; production builds do not ship it. */}
+          {DEV_AUTH_ENABLED && <Route path="/demo" element={<Demo />} />}
+          <Route path="/buyer" element={<RequireRole roles={["buyer"]}><BuyerHome /></RequireRole>} />
+          <Route path="/buyer/new" element={<RequireRole roles={["buyer"]}><BuyerWizard /></RequireRole>} />
+          <Route path="/buyer/orders/:orderId" element={<RequireRole roles={["buyer"]}><Tracker /></RequireRole>} />
+          <Route path="/maker/*" element={<RequireRole roles={["maker"]}><Maker /></RequireRole>} />
+          <Route path="/coordinator" element={<RequireRole roles={["coordinator"]}><Kanban /></RequireRole>} />
+          <Route path="/coordinator/orders/:orderId" element={<RequireRole roles={["coordinator"]}><Kanban /></RequireRole>} />
+          <Route path="/admin/*" element={<RequireRole roles={["admin"]}><Admin /></RequireRole>} />
+          <Route path="/home" element={<Navigate to="/" replace />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </Suspense>
+      <Toaster />
+    </>
+  );
+}

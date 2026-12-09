@@ -1,82 +1,160 @@
-"""Request bodies. Responses are plain dicts built by the service's view functions,
-which decide what each role may see (no floors to buyers or coordinators)."""
+"""Request bodies (Pydantic v2, strict bounds). Responses are role-scoped dicts built by
+the service views (buyers and coordinators never receive floors or maker pay)."""
 
 from __future__ import annotations
 
 from datetime import date
+from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
+
+Id = Field(min_length=1, max_length=64, pattern=r"^[A-Za-z0-9_\-]+$")
 
 
-class Consents(BaseModel):
+class Strict(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+
+class Consents(Strict):
     mandate: bool = False
+    phone: bool = False
     voice_public: bool = False
     story_public: bool = False
     photo: bool = False
 
 
-class RegisterMaker(BaseModel):
-    maker_id: str = Field(min_length=1, max_length=64)
+class RegisterMaker(Strict):
+    maker_id: str = Id
     display_name: str = Field(min_length=1, max_length=120)
-    cluster: str
-    language: str = "kn"
+    cluster: str = Field(min_length=1, max_length=64)
+    language: Literal["kn", "en", "hi", "te", "ta", "mr"] = "kn"
+    phone: str | None = Field(default=None, max_length=20)
     consents: Consents = Consents()
+    evidence: str = Field(default="", max_length=200)
+    prior_unit_income_paise: int | None = Field(default=None, ge=0, le=10**9)
+    village: str | None = Field(default=None, min_length=1, max_length=80)
 
 
-class DraftMandate(BaseModel):
-    maker_id: str
-    design_class: str
-    qty: int = Field(gt=0)
+class ConsentChange(Strict):
+    item: Literal["mandate", "phone", "voice_public", "story_public", "photo"]
+    granted: bool
+    evidence: str = Field(default="", max_length=200)
+
+
+class DraftMandate(Strict):
+    maker_id: str = Id
+    design_class: str = Field(min_length=1, max_length=80)
+    qty: int = Field(gt=0, le=100_000)
     ready_by: date
-    floor_paise: int = Field(ge=0)
+    floor_paise: int = Field(ge=0, le=10**9)
     valid_days: int = Field(default=14, ge=1, le=90)
 
 
-class ConfirmMandate(BaseModel):
-    digit: str = Field(min_length=1, max_length=1)
+class ConfirmMandate(Strict):
+    digit: str = Field(pattern=r"^[0-9*#]$")
     call_ref: str = Field(min_length=1, max_length=120)
 
 
-class Revoke(BaseModel):
-    reason: str = ""
+class Revoke(Strict):
+    reason: str = Field(default="", max_length=500)
 
 
-class RequestOrder(BaseModel):
-    design_class: str
-    qty: int = Field(gt=0)
+class RequestOrder(Strict):
+    design_class: str = Field(min_length=1, max_length=80)
+    qty: int = Field(gt=0, le=100_000)
     deadline: date
     sourcing_days: int = Field(default=7, ge=1, le=60)
 
 
-class Revise(BaseModel):
-    qty: int | None = Field(default=None, gt=0)
+class Revise(Strict):
+    qty: int | None = Field(default=None, gt=0, le=100_000)
     deadline: date | None = None
     split: bool = False
 
 
-class Quote(BaseModel):
-    price_paise: int = Field(gt=0)
+class Quote(Strict):
+    price_paise: int = Field(gt=0, le=10**12)
 
 
-class Checkin(BaseModel):
-    stages: dict[str, int]
+class Checkin(Strict):
+    stages: dict[str, int] = Field(max_length=12)
 
 
-class Quality(BaseModel):
-    result: str
-    notes: str = ""
+class Quality(Strict):
+    result: Literal["PASS", "REWORK", "REPLACE"]
+    notes: str = Field(default="", max_length=1000)
+    check_id: str | None = Field(default=None, max_length=64)
 
 
-class ProposeAdjustment(BaseModel):
-    maker_id: str
-    amount_paise: int
-    reason: str = Field(min_length=1)
+class ProposeAdjustment(Strict):
+    maker_id: str = Id
+    amount_paise: int = Field(ge=-10**9, le=10**9)
+    reason: str = Field(min_length=1, max_length=500)
 
 
-class DecideAdjustment(BaseModel):
+class DecideAdjustment(Strict):
     approve: bool
 
 
-class AdvanceClock(BaseModel):
-    days: float = 0
-    hours: float = 0
+class OtpRequest(Strict):
+    login: str = Field(min_length=5, max_length=254)
+
+
+class OtpVerify(Strict):
+    challenge_id: str = Field(min_length=1, max_length=64)
+    code: str = Field(pattern=r"^\d{6}$")
+    login: str = Field(min_length=5, max_length=254)
+
+
+class RefreshBody(Strict):
+    refresh_token: str | None = Field(default=None, max_length=200)
+
+
+class OidcBody(Strict):
+    id_token: str = Field(min_length=10, max_length=8000)
+
+
+class StaffUser(Strict):
+    role: Literal["coordinator", "admin", "system", "buyer"]
+    login: str = Field(min_length=5, max_length=254)
+    cluster: str | None = Field(default=None, max_length=64)
+    org: str = Field(default="", max_length=120)
+
+
+class Craft(Strict):
+    name: str = Field(min_length=1, max_length=120)
+    medium: str = Field(min_length=1, max_length=40)
+    stages: list[tuple[str, int]] = Field(min_length=1, max_length=12)
+    attributes: dict = {}
+    credential_types: list[str] = []
+
+
+class Cluster(Strict):
+    name: str = Field(min_length=1, max_length=120)
+    craft_id: str = Id
+    fee_bps: int = Field(default=1000, ge=0, le=5000)
+    max_share_bps: int = Field(default=4000, gt=0, le=10000)
+
+
+class Design(Strict):
+    craft_id: str = Id
+    cluster_id: str = Id
+    name: str = Field(min_length=1, max_length=120)
+    attributes: dict = {}
+
+
+class Credential(Strict):
+    subject_type: Literal["design", "maker", "cluster"]
+    subject_id: str = Field(min_length=1, max_length=80)
+    kind: str = Field(min_length=1, max_length=40)
+    registry_ref: str = Field(min_length=1, max_length=200)
+
+
+class Flag(Strict):
+    enabled: bool
+    rollout_pct: int = Field(default=100, ge=0, le=100)
+
+
+class AdvanceClock(Strict):
+    days: float = Field(default=0, ge=0, le=365)
+    hours: float = Field(default=0, ge=0, le=24 * 365)

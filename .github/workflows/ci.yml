@@ -1,0 +1,152 @@
+name: ci
+# Third-party actions are pinned to commit SHAs (supply-chain hardening); the tag is in the comment.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  SANGAMA_ENV: test
+  PYTHON_VERSION: "3.11"
+  NODE_VERSION: "22"
+
+jobs:
+  python:
+    name: python (lint, types, tests, coverage gate)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
+        with: { python-version: "${{ env.PYTHON_VERSION }}", cache: pip, cache-dependency-path: requirements-runtime.txt }
+      - run: pip install -r requirements-runtime.txt && pip install --no-deps -e . && pip install pytest pytest-cov pytest-asyncio hypothesis respx fakeredis lupa ruff mypy bandit pip-audit
+      - run: ruff check .
+      - run: mypy
+      - run: python scripts/export_openapi.py --check
+      - name: tests + coverage (domain code >= 85%)
+        run: >
+          pytest --cov=core --cov=services --cov=agents --cov=voice --cov=quality --cov=passport
+          --cov-report=xml --cov-report=term --cov-fail-under=85
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
+        with: { name: coverage, path: coverage.xml }
+
+  postgres-integration:
+    # Uses a throwaway Postgres service container in CI only; locally this suite runs against the
+    # operator's own TEST_DATABASE_URL (SANGAMA never creates a database on a developer machine).
+    name: postgres integration (concurrency, triggers)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env: { POSTGRES_PASSWORD: ci, POSTGRES_DB: sangama_test }
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgresql+psycopg://postgres:ci@localhost:5432/sangama_test
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
+        with: { python-version: "${{ env.PYTHON_VERSION }}", cache: pip, cache-dependency-path: requirements-runtime.txt }
+      - run: pip install -r requirements-runtime.txt && pip install --no-deps -e . && pip install pytest hypothesis
+      - run: pytest tests/integration -v
+
+  security:
+    name: security (SAST, dependencies)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
+        with: { python-version: "${{ env.PYTHON_VERSION }}" }
+      - run: pip install bandit pip-audit
+      - run: bandit -q -r core services api adapters agents voice quality passport workers common db -x db/migrations
+      - run: pip-audit -r requirements-runtime.txt
+      - name: semgrep
+        run: |
+          pip install semgrep
+          semgrep scan --config p/owasp-top-ten --config p/python --config p/react --error --exclude web/node_modules --exclude tests
+
+  web:
+    name: web (lint, types, unit + a11y, build, size budget, e2e)
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: web } }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4
+        with: { node-version: "${{ env.NODE_VERSION }}", cache: npm, cache-dependency-path: web/package-lock.json }
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
+        with: { python-version: "${{ env.PYTHON_VERSION }}" }
+      - run: npm ci
+      - run: npm audit --audit-level=high --omit=dev
+      - run: npx eslint . && npx prettier --check .
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build && node scripts/size.mjs
+      - run: npx storybook build -c packages/ds/.storybook -o storybook-static --quiet
+      - name: e2e (Playwright against the in-memory synthetic API)
+        run: |
+          python -m venv ../.venv && ../.venv/bin/pip install -r ../requirements-runtime.txt && ../.venv/bin/pip install --no-deps -e ..
+          npx playwright install --with-deps chromium
+          npx playwright test
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
+        if: failure()
+        with: { name: playwright-report, path: web/playwright-report }
+
+  images:
+    name: build + scan images
+    needs: [python, web]
+    runs-on: ubuntu-latest
+    permissions: { contents: read, packages: write }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f  # v3
+      - name: build api
+        run: docker build -t sangama-api:${{ github.sha }} .
+      - name: build web
+        run: docker build -f infra/docker/web.Dockerfile -t sangama-web:${{ github.sha }} .
+      - name: trivy (fail on fixable HIGH/CRITICAL)
+        uses: aquasecurity/trivy-action@915b19bbe73b92a6cf82a1bc12b087c9a19a5fe2  # 0.28.0
+        with: { image-ref: "sangama-api:${{ github.sha }}", severity: "HIGH,CRITICAL", ignore-unfixed: true, exit-code: "1" }
+      - uses: aquasecurity/trivy-action@915b19bbe73b92a6cf82a1bc12b087c9a19a5fe2  # 0.28.0
+        with: { image-ref: "sangama-web:${{ github.sha }}", severity: "HIGH,CRITICAL", ignore-unfixed: true, exit-code: "1" }
+      - name: helm lint + kubeconform
+        run: |
+          docker run --rm -v "$PWD/infra/helm:/charts" alpine/helm:3.16.3 lint /charts/sangama
+          docker run --rm -v "$PWD/infra/helm:/charts" alpine/helm:3.16.3 template t /charts/sangama --set canary.enabled=true --set canary.tag=x \
+            | docker run --rm -i ghcr.io/yannh/kubeconform:v0.6.7 -strict -summary -kubernetes-version 1.30.0 -
+      - name: terraform validate
+        run: |
+          docker run --rm -v "$PWD/infra/terraform:/tf" -w /tf hashicorp/terraform:1.10 init -backend=false -input=false
+          docker run --rm -v "$PWD/infra/terraform:/tf" -w /tf hashicorp/terraform:1.10 validate
+      - name: push to GHCR (main only)
+        if: github.ref == 'refs/heads/main'
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+          for i in api web; do
+            docker tag sangama-$i:${{ github.sha }} ghcr.io/${{ github.repository }}/$i:${{ github.sha }}
+            docker push ghcr.io/${{ github.repository }}/$i:${{ github.sha }}
+          done
+
+  deploy-preview:
+    # A tagged Cloud Run revision with NO traffic, per pull request. Needs the GCP secrets below;
+    # skipped (not failed) when they are absent, e.g. on forks.
+    name: deploy preview (Cloud Run tagged revision)
+    needs: [images]
+    if: github.event_name == 'pull_request' && vars.GCP_PROJECT != ''
+    runs-on: ubuntu-latest
+    permissions: { contents: read, id-token: write }
+    steps:
+      - uses: google-github-actions/auth@c200f3691d83b41bf9bbd8638997a462592937ed  # v2
+        with: { workload_identity_provider: "${{ vars.GCP_WIF_PROVIDER }}", service_account: "${{ vars.GCP_DEPLOY_SA }}" }
+      - uses: google-github-actions/setup-gcloud@e427ad8a34f8676edf47cf7d7925499adf3eb74f  # v2
+      - run: |
+          gcloud run deploy sangama-api --project "${{ vars.GCP_PROJECT }}" --region asia-south1 \
+            --image "asia-south1-docker.pkg.dev/${{ vars.GCP_PROJECT }}/sangama/api:${{ github.sha }}" \
+            --tag "pr-${{ github.event.number }}" --no-traffic

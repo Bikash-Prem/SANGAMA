@@ -14,7 +14,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from core.audit import GENESIS, ChainCheck, event_hash, verify_chain
-from db.models import ChainHead, EventRecord
+from db.models import ChainHead, EventRecord, OutboxRecord
 
 
 def _jsonable(obj: Any) -> Any:
@@ -59,11 +59,31 @@ def append(
     head.seq = seq
     head.hash = h
     session.flush()
+    # Transactional outbox: same transaction as the event, so publishing can never
+    # be lost or run ahead of the commit. Payload is a pointer, never personal data:
+    # consumers re-read the projection they are allowed to see.
+    session.add(OutboxRecord(
+        event_seq=seq, topic=stream.split(":", 1)[0],
+        payload={"seq": seq, "stream": stream, "type": type_, "at": at_s},
+        created_at=at,
+    ))
+    session.flush()
     return rec
 
 
 def read_stream(session: Session, stream: str) -> list[EventRecord]:
     return list(session.execute(select(EventRecord).where(EventRecord.stream == stream).order_by(EventRecord.seq)).scalars())
+
+
+def read_streams(session: Session, streams: list[str]) -> dict[str, list[EventRecord]]:
+    """Several streams in one query (list views), each in seq order."""
+    out: dict[str, list[EventRecord]] = {st: [] for st in streams}
+    if not streams:
+        return out
+    q = select(EventRecord).where(EventRecord.stream.in_(streams)).order_by(EventRecord.stream, EventRecord.seq)
+    for e in session.execute(q).scalars():
+        out[e.stream].append(e)
+    return out
 
 
 def streams_with_prefix(session: Session, prefix: str) -> list[str]:

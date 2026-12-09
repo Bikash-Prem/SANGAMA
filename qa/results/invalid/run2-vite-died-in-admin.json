@@ -1,0 +1,2655 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "D:\\SANGAMA\\web\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "-c",
+      "playwright.web.config.ts"
+    ],
+    "configFile": "D:\\SANGAMA\\web\\playwright.web.config.ts",
+    "rootDir": "D:/SANGAMA/web/e2e/web",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/SANGAMA/qa/results/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "D:/SANGAMA/web/e2e/web",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "D:\\SANGAMA\\qa\\results\\artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "D:\\SANGAMA\\web\\e2e\\web",
+        "snapshotDir": "D:\\SANGAMA\\web\\e2e\\web",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 120000,
+        "use": {
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "baseURL": "http://127.0.0.1:5177",
+          "trace": "off",
+          "screenshot": "only-on-failure"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "../qa/results/run2.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "a11y.spec.ts",
+      "file": "a11y.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "axe @360",
+          "file": "a11y.spec.ts",
+          "line": 50,
+          "column": 8,
+          "specs": [
+            {
+              "title": "landing @360",
+              "ok": false,
+              "tags": [
+                "360",
+                "360"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 3631,
+                      "error": {
+                        "message": "Error: critical/serious axe violations:\nserious label-content-name-mismatch (2 nodes): Elements must have their visible text as part of their accessible name\n    .group.min-h-11.min-w-11:nth-child(2)\n    .group.min-h-11.min-w-11:nth-child(3)\nserious nested-interactive (1 nodes): Interactive controls must not be nested\n    .min-h-\\[320px\\]\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 7\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"serious label-content-name-mismatch (2 nodes): Elements must have their visible text as part of their accessible name\u001b[39m\n\u001b[31m+     .group.min-h-11.min-w-11:nth-child(2)\u001b[39m\n\u001b[31m+     .group.min-h-11.min-w-11:nth-child(3)\",\u001b[39m\n\u001b[31m+   \"serious nested-interactive (1 nodes): Interactive controls must not be nested\u001b[39m\n\u001b[31m+     .min-h-\\\\[320px\\\\]\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                        "stack": "Error: critical/serious axe violations:\nserious label-content-name-mismatch (2 nodes): Elements must have their visible text as part of their accessible name\n    .group.min-h-11.min-w-11:nth-child(2)\n    .group.min-h-11.min-w-11:nth-child(3)\nserious nested-interactive (1 nodes): Interactive controls must not be nested\n    .min-h-\\[320px\\]\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 7\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"serious label-content-name-mismatch (2 nodes): Elements must have their visible text as part of their accessible name\u001b[39m\n\u001b[31m+     .group.min-h-11.min-w-11:nth-child(2)\u001b[39m\n\u001b[31m+     .group.min-h-11.min-w-11:nth-child(3)\",\u001b[39m\n\u001b[31m+   \"serious nested-interactive (1 nodes): Interactive controls must not be nested\u001b[39m\n\u001b[31m+     .min-h-\\\\[320px\\\\]\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at D:\\SANGAMA\\web\\e2e\\web\\a11y.spec.ts:64:78",
+                        "location": {
+                          "file": "D:\\SANGAMA\\web\\e2e\\web\\a11y.spec.ts",
+                          "column": 78,
+                          "line": 64
+                        },
+                        "snippet": " \u001b[90m 62 |\u001b[39m         \u001b[36mconst\u001b[39m list \u001b[33m=\u001b[39m bad\u001b[33m.\u001b[39mmap((v) \u001b[33m=>\u001b[39m \u001b[32m`${v.impact} ${v.id} (${v.nodes.length} nodes): ${v.help}\\n    ${v.nodes.slice(0, 3).map((n) => n.target.join(\" \")).join(\"\\n    \")}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 63 |\u001b[39m         console\u001b[33m.\u001b[39mlog(\u001b[32m`AXE ${s.name} ${width}: critical=${bad.filter((v) => v.impact === \"critical\").length} serious=${bad.filter((v) => v.impact === \"serious\").length} total=${res.violations.length}`\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 64 |\u001b[39m         expect(list\u001b[33m,\u001b[39m \u001b[32m`critical/serious axe violations:\\n${list.join(\"\\n\")}`\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 65 |\u001b[39m       })\u001b[33m;\u001b[39m\n \u001b[90m 66 |\u001b[39m     }\n \u001b[90m 67 |\u001b[39m   })\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "D:\\SANGAMA\\web\\e2e\\web\\a11y.spec.ts",
+                            "column": 78,
+                            "line": 64
+                          },
+                          "message": "Error: critical/serious axe violations:\nserious label-content-name-mismatch (2 nodes): Elements must have their visible text as part of their accessible name\n    .group.min-h-11.min-w-11:nth-child(2)\n    .group.min-h-11.min-w-11:nth-child(3)\nserious nested-interactive (1 nodes): Interactive controls must not be nested\n    .min-h-\\[320px\\]\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 7\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"serious label-content-name-mismatch (2 nodes): Elements must have their visible text as part of their accessible name\u001b[39m\n\u001b[31m+     .group.min-h-11.min-w-11:nth-child(2)\u001b[39m\n\u001b[31m+     .group.min-h-11.min-w-11:nth-child(3)\",\u001b[39m\n\u001b[31m+   \"serious nested-interactive (1 nodes): Interactive controls must not be nested\u001b[39m\n\u001b[31m+     .min-h-\\\\[320px\\\\]\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  62 |         const list = bad.map((v) => `${v.impact} ${v.id} (${v.nodes.length} nodes): ${v.help}\\n    ${v.nodes.slice(0, 3).map((n) => n.target.join(\" \")).join(\"\\n    \")}`);\n  63 |         console.log(`AXE ${s.name} ${width}: critical=${bad.filter((v) => v.impact === \"critical\").length} serious=${bad.filter((v) => v.impact === \"serious\").length} total=${res.violations.length}`);\n> 64 |         expect(list, `critical/serious axe violations:\\n${list.join(\"\\n\")}`).toEqual([]);\n     |                                                                              ^\n  65 |       });\n  66 |     }\n  67 |   });\n    at D:\\SANGAMA\\web\\e2e\\web\\a11y.spec.ts:64:78"
+                        }
+                      ],
+                      "stdout": [
+                        {
+                          "text": "AXE landing 360: critical=0 serious=2 total=2\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T19:06:14.446Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\SANGAMA\\qa\\results\\artifacts\\a11y-axe-360-landing-360-chromium\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "D:\\SANGAMA\\qa\\results\\artifacts\\a11y-axe-360-landing-360-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "D:\\SANGAMA\\web\\e2e\\web\\a11y.spec.ts",
+                        "column": 78,
+                        "line": 64
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "aa3ad05f8c0e05077efb-bc28afb5ae71496c9708",
+              "file": "a11y.spec.ts",
+              "line": 52,
+              "column": 7
+            },
+            {
+              "title": "signin @360",
+              "ok": true,
+              "tags": [
+                "360",
+                "360"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2113,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "AXE signin 360: critical=0 serious=0 total=0\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T19:06:20.860Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "aa3ad05f8c0e05077efb-f58f2aeb3e5ee2b78880",
+              "file": "a11y.spec.ts",
+              "line": 52,
+              "column": 7
+            },
+            {
+              "title": "demo @360",
+              "ok": true,
+              "tags": [
+                "360",
+                "360"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2187,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "AXE demo 360: critical=0 serious=0 total=0\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T19:06:25.236Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "aa3ad05f8c0e05077efb-431dcf5cdee983936603",
+              "file": "a11y.spec.ts",
+              "line": 52,
+              "column": 7
+            },
+            {
+              "title": "passport @360",
+              "ok": true,
+              "tags": [
+                "360",
+                "360"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2391,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "AXE passport 360: critical=0 serious=0 total=0\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T19:06:27.443Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "aa3ad05f8c0e05077efb-d1e683094faf02029453",
+              "file": "a11y.spec.ts",
+              "line": 52,
+              "column": 7
+            },
+            {
+              "title": "passport-404 @360",
+              "ok": true,
+              "tags": [
+                "360",
+                "360"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2135,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "AXE passport-404 360: critical=0 serious=0 total=0\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T19:06:29.855Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "aa3ad05f8c0e05077efb-f11c2bb0325cf99c787a",
+              "file": "a11y.spec.ts",
+              "line": 52,
+              "column": 7
+            },
+            {
+              "title": "notfound @360",
+              "ok": true,
+              "tags": [
+                "360",
+                "360"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2035,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "AXE notfound 360: critical=0 serious=0 total=1\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T19:06:32.013Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "aa3ad05f8c0e05077efb-705ce82207effaa0d840",
+              "file": "a11y.spec.ts",
+              "line": 52,
+              "column": 7
+            },
+            {
+              "title": "buyer-home @360",
+              "ok": true,
+              "tags": [
+                "360",
+                "360"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2460,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "AXE buyer-home 360: critical=0 serious=0 total=0\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T19:06:34.059Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "aa3ad05f8c0e05077efb-66e50b45370ea913a953",
+              "file": "a11y.spec.ts",
+              "line": 52,
+              "column": 7
+            },
+            {
+              "title": "buyer-new @360",
+              "ok": true,
+              "tags": [
+                "360",
+                "360"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2661,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "AXE buyer-new 360: critical=0 serious=0 total=0\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T19:06:36.533Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "aa3ad05f8c0e05077efb-0b8b6a5dc41f3013c9cd",
+              "file": "a11y.spec.ts",
+              "line": 52,
+              "column": 7
+            },
+            {
+              "title": "tracker-open @360",
+              "ok": true,
+              "tags": [
+                "360",
+                "360"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2660,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "AXE tracker-open 360: critical=0 serious=0 total=0\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T19:06:39.216Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "aa3ad05f8c0e05077efb-0da28b4611b66df877ad",
+              "file": "a11y.spec.ts",
+              "line": 52,
+              "column": 7
+            },
+            {
+              "title": "tracker-settled @360",
+              "ok": true,
+              "tags": [
+                "360",
+                "360"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2506,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "AXE tracker-settled 360: critical=0 serious=0 total=0\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T19:06:41.898Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "aa3ad05f8c0e05077efb-eaff5c242da996bbcbe4",
+              "file": "a11y.spec.ts",
+              "line": 52,
+              "column": 7
+            },
+            {
+              "title": "maker-home @360",
+              "ok": true,
+              "tags": [
+                "360",
+                "360"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2328,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "AXE maker-home 360: critical=0 serious=0 total=0\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T19:06:44.418Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "aa3ad05f8c0e05077efb-b715bc231a8fd9e70586",
+              "file": "a11y.spec.ts",
+              "line": 52,
+              "column": 7
+            },
+            {
+              "title": "maker-earnings @360",
+              "ok": true,
+              "tags": [
+                "360",
+                "360"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2402,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "AXE maker-earnings 360: critical=0 serious=0 total=0\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T19:06:46.763Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "aa3ad05f8c0e05077efb-d5277bda3a784150c680",
+              "file": "a11y.spec.ts",
+              "line": 52,
+              "column": 7
+            },
+            {
+              "title": "kanban @360",
+              "ok": false,
+              "tags": [
+                "360",
+                "360"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 2652,
+                      "error": {
+                        "message": "Error: critical/serious axe violations:\nserious label-content-name-mismatch (2 nodes): Elements must have their visible text as part of their accessible name\n    #card-ord_975a19e200df\n    #card-ord_8ab9a5afccd1\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 5\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"serious label-content-name-mismatch (2 nodes): Elements must have their visible text as part of their accessible name\u001b[39m\n\u001b[31m+     #card-ord_975a19e200df\u001b[39m\n\u001b[31m+     #card-ord_8ab9a5afccd1\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                        "stack": "Error: critical/serious axe violations:\nserious label-content-name-mismatch (2 nodes): Elements must have their visible text as part of their accessible name\n    #card-ord_975a19e200df\n    #card-ord_8ab9a5afccd1\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 5\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"serious label-content-name-mismatch (2 nodes): Elements must have their visible text as part of their accessible name\u001b[39m\n\u001b[31m+     #card-ord_975a19e200df\u001b[39m\n\u001b[31m+     #card-ord_8ab9a5afccd1\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at D:\\SANGAMA\\web\\e2e\\web\\a11y.spec.ts:64:78",
+                        "location": {
+                          "file": "D:\\SANGAMA\\web\\e2e\\web\\a11y.spec.ts",
+                          "column": 78,
+                          "line": 64
+                        },
+                        "snippet": " \u001b[90m 62 |\u001b[39m         \u001b[36mconst\u001b[39m list \u001b[33m=\u001b[39m bad\u001b[33m.\u001b[39mmap((v) \u001b[33m=>\u001b[39m \u001b[32m`${v.impact} ${v.id} (${v.nodes.length} nodes): ${v.help}\\n    ${v.nodes.slice(0, 3).map((n) => n.target.join(\" \")).join(\"\\n    \")}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 63 |\u001b[39m         console\u001b[33m.\u001b[39mlog(\u001b[32m`AXE ${s.name} ${width}: critical=${bad.filter((v) => v.impact === \"critical\").length} serious=${bad.filter((v) => v.impact === \"serious\").length} total=${res.violations.length}`\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 64 |\u001b[39m         expect(list\u001b[33m,\u001b[39m \u001b[32m`critical/serious axe violations:\\n${list.join(\"\\n\")}`\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 65 |\u001b[39m       })\u001b[33m;\u001b[39m\n \u001b[90m 66 |\u001b[39m     }\n \u001b[90m 67 |\u001b[39m   })\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "D:\\SANGAMA\\web\\e2e\\web\\a11y.spec.ts",
+                            "column": 78,
+                            "line": 64
+                          },
+                          "message": "Error: critical/serious axe violations:\nserious label-content-name-mismatch (2 nodes): Elements must have their visible text as part of their accessible name\n    #card-ord_975a19e200df\n    #card-ord_8ab9a5afccd1\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 5\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"serious label-content-name-mismatch (2 nodes): Elements must have their visible text as part of their accessible name\u001b[39m\n\u001b[31m+     #card-ord_975a19e200df\u001b[39m\n\u001b[31m+     #card-ord_8ab9a5afccd1\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  62 |         const list = bad.map((v) => `${v.impact} ${v.id} (${v.nodes.length} nodes): ${v.help}\\n    ${v.nodes.slice(0, 3).map((n) => n.target.join(\" \")).join(\"\\n    \")}`);\n  63 |         console.log(`AXE ${s.name} ${width}: critical=${bad.filter((v) => v.impact === \"critical\").length} serious=${bad.filter((v) => v.impact === \"serious\").length} total=${res.violations.length}`);\n> 64 |         expect(list, `critical/serious axe violations:\\n${list.join(\"\\n\")}`).toEqual([]);\n     |                                                                              ^\n  65 |       });\n  66 |     }\n  67 |   });\n    at D:\\SANGAMA\\web\\e2e\\web\\a11y.spec.ts:64:78"
+                        }
+                      ],
+                      "stdout": [
+                        {
+                          "text": "AXE kanban 360: critical=0 serious=1 total=1\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T19:06:49.185Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\SANGAMA\\qa\\results\\artifacts\\a11y-axe-360-kanban-360-chromium\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "D:\\SANGAMA\\qa\\results\\artifacts\\a11y-axe-360-kanban-360-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "D:\\SANGAMA\\web\\e2e\\web\\a11y.spec.ts",
+                        "column": 78,
+                        "line": 64
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "aa3ad05f8c0e05077efb-5eb3f03068a1796b0328",
+              "file": "a11y.spec.ts",
+              "line": 52,
+              "column": 7
+            },
+            {
+              "title": "kanban-drawer @360",
+              "ok": true,
+              "tags": [
+                "360",
+                "360"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2607,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "AXE kanban-drawer 360: critical=0 serious=0 total=0\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T19:06:52.373Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "aa3ad05f8c0e05077efb-ac79b7c2926a544bad19",
+              "file": "a11y.spec.ts",
+              "line": 52,
+              "column": 7
+            },
+            {
+              "title": "admin-clusters @360",
+              "ok": true,
+              "tags": [
+                "360",
+                "360"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2510,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "AXE admin-clusters 360: critical=0 serious=0 total=0\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T19:06:57.056Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "aa3ad05f8c0e05077efb-1ad6ecee1814e5cbcc4f",
+              "file": "a11y.spec.ts",
+              "line": 52,
+              "column": 7
+            },
+            {
+              "title": "admin-crafts @360",
+              "ok": true,
+              "tags": [
+                "360",
+                "360"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2712,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "AXE admin-crafts 360: critical=0 serious=0 total=0\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T19:06:59.587Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "aa3ad05f8c0e05077efb-2bfd5b71e2944fdd4d9d",
+              "file": "a11y.spec.ts",
+              "line": 52,
+              "column": 7
+            },
+            {
+              "title": "admin-fees @360",
+              "ok": true,
+              "tags": [
+                "360",
+                "360"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2443,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "AXE admin-fees 360: critical=0 serious=0 total=0\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T19:07:02.316Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "aa3ad05f8c0e05077efb-cc15291548a7a1fd23e2",
+              "file": "a11y.spec.ts",
+              "line": 52,
+              "column": 7
+            },
+            {
+              "title": "admin-privacy @360",
+              "ok": true,
+              "tags": [
+                "360",
+                "360"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2759,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "AXE admin-privacy 360: critical=0 serious=0 total=0\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T19:07:04.775Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "aa3ad05f8c0e05077efb-a2d6b43392133241ac23",
+              "file": "a11y.spec.ts",
+              "line": 52,
+              "column": 7
+            },
+            {
+              "title": "admin-audit @360",
+              "ok": true,
+              "tags": [
+                "360",
+                "360"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2522,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "AXE admin-audit 360: critical=0 serious=0 total=0\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T19:07:07.561Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "aa3ad05f8c0e05077efb-0981b7c4d7011f6cb032",
+              "file": "a11y.spec.ts",
+              "line": 52,
+              "column": 7
+            }
+          ]
+        },
+        {
+          "title": "axe @1440",
+          "file": "a11y.spec.ts",
+          "line": 50,
+          "column": 8,
+          "specs": [
+            {
+              "title": "landing @1440",
+              "ok": false,
+              "tags": [
+                "1440",
+                "1440"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 2692,
+                      "error": {
+                        "message": "Error: critical/serious axe violations:\nserious label-content-name-mismatch (2 nodes): Elements must have their visible text as part of their accessible name\n    .group.min-h-11.min-w-11:nth-child(2)\n    .group.min-h-11.min-w-11:nth-child(3)\nserious nested-interactive (1 nodes): Interactive controls must not be nested\n    .min-h-\\[320px\\]\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 7\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"serious label-content-name-mismatch (2 nodes): Elements must have their visible text as part of their accessible name\u001b[39m\n\u001b[31m+     .group.min-h-11.min-w-11:nth-child(2)\u001b[39m\n\u001b[31m+     .group.min-h-11.min-w-11:nth-child(3)\",\u001b[39m\n\u001b[31m+   \"serious nested-interactive (1 nodes): Interactive controls must not be nested\u001b[39m\n\u001b[31m+     .min-h-\\\\[320px\\\\]\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                        "stack": "Error: critical/serious axe violations:\nserious label-content-name-mismatch (2 nodes): Elements must have their visible text as part of their accessible name\n    .group.min-h-11.min-w-11:nth-child(2)\n    .group.min-h-11.min-w-11:nth-child(3)\nserious nested-interactive (1 nodes): Interactive controls must not be nested\n    .min-h-\\[320px\\]\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 7\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"serious label-content-name-mismatch (2 nodes): Elements must have their visible text as part of their accessible name\u001b[39m\n\u001b[31m+     .group.min-h-11.min-w-11:nth-child(2)\u001b[39m\n\u001b[31m+     .group.min-h-11.min-w-11:nth-child(3)\",\u001b[39m\n\u001b[31m+   \"serious nested-interactive (1 nodes): Interactive controls must not be nested\u001b[39m\n\u001b[31m+     .min-h-\\\\[320px\\\\]\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at D:\\SANGAMA\\web\\e2e\\web\\a11y.spec.ts:64:78",
+                        "location": {
+                          "file": "D:\\SANGAMA\\web\\e2e\\web\\a11y.spec.ts",
+                          "column": 78,
+                          "line": 64
+                        },
+                        "snippet": " \u001b[90m 62 |\u001b[39m         \u001b[36mconst\u001b[39m list \u001b[33m=\u001b[39m bad\u001b[33m.\u001b[39mmap((v) \u001b[33m=>\u001b[39m \u001b[32m`${v.impact} ${v.id} (${v.nodes.length} nodes): ${v.help}\\n    ${v.nodes.slice(0, 3).map((n) => n.target.join(\" \")).join(\"\\n    \")}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 63 |\u001b[39m         console\u001b[33m.\u001b[39mlog(\u001b[32m`AXE ${s.name} ${width}: critical=${bad.filter((v) => v.impact === \"critical\").length} serious=${bad.filter((v) => v.impact === \"serious\").length} total=${res.violations.length}`\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 64 |\u001b[39m         expect(list\u001b[33m,\u001b[39m \u001b[32m`critical/serious axe violations:\\n${list.join(\"\\n\")}`\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 65 |\u001b[39m       })\u001b[33m;\u001b[39m\n \u001b[90m 66 |\u001b[39m     }\n \u001b[90m 67 |\u001b[39m   })\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "D:\\SANGAMA\\web\\e2e\\web\\a11y.spec.ts",
+                            "column": 78,
+                            "line": 64
+                          },
+                          "message": "Error: critical/serious axe violations:\nserious label-content-name-mismatch (2 nodes): Elements must have their visible text as part of their accessible name\n    .group.min-h-11.min-w-11:nth-child(2)\n    .group.min-h-11.min-w-11:nth-child(3)\nserious nested-interactive (1 nodes): Interactive controls must not be nested\n    .min-h-\\[320px\\]\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 7\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"serious label-content-name-mismatch (2 nodes): Elements must have their visible text as part of their accessible name\u001b[39m\n\u001b[31m+     .group.min-h-11.min-w-11:nth-child(2)\u001b[39m\n\u001b[31m+     .group.min-h-11.min-w-11:nth-child(3)\",\u001b[39m\n\u001b[31m+   \"serious nested-interactive (1 nodes): Interactive controls must not be nested\u001b[39m\n\u001b[31m+     .min-h-\\\\[320px\\\\]\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  62 |         const list = bad.map((v) => `${v.impact} ${v.id} (${v.nodes.length} nodes): ${v.help}\\n    ${v.nodes.slice(0, 3).map((n) => n.target.join(\" \")).join(\"\\n    \")}`);\n  63 |         console.log(`AXE ${s.name} ${width}: critical=${bad.filter((v) => v.impact === \"critical\").length} serious=${bad.filter((v) => v.impact === \"serious\").length} total=${res.violations.length}`);\n> 64 |         expect(list, `critical/serious axe violations:\\n${list.join(\"\\n\")}`).toEqual([]);\n     |                                                                              ^\n  65 |       });\n  66 |     }\n  67 |   });\n    at D:\\SANGAMA\\web\\e2e\\web\\a11y.spec.ts:64:78"
+                        }
+                      ],
+                      "stdout": [
+                        {
+                          "text": "AXE landing 1440: critical=0 serious=2 total=2\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T19:07:10.109Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\SANGAMA\\qa\\results\\artifacts\\a11y-axe-1440-landing-1440-chromium\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "D:\\SANGAMA\\qa\\results\\artifacts\\a11y-axe-1440-landing-1440-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "D:\\SANGAMA\\web\\e2e\\web\\a11y.spec.ts",
+                        "column": 78,
+                        "line": 64
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "aa3ad05f8c0e05077efb-b2086ffec50fe61cfc87",
+              "file": "a11y.spec.ts",
+              "line": 52,
+              "column": 7
+            },
+            {
+              "title": "signin @1440",
+              "ok": true,
+              "tags": [
+                "1440",
+                "1440"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2096,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "AXE signin 1440: critical=0 serious=0 total=0\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T19:07:13.415Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "aa3ad05f8c0e05077efb-5eb128a8a3378c760e87",
+              "file": "a11y.spec.ts",
+              "line": 52,
+              "column": 7
+            },
+            {
+              "title": "demo @1440",
+              "ok": true,
+              "tags": [
+                "1440",
+                "1440"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2320,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "AXE demo 1440: critical=0 serious=0 total=0\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T19:07:17.940Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "aa3ad05f8c0e05077efb-59099759d6eab3a6678a",
+              "file": "a11y.spec.ts",
+              "line": 52,
+              "column": 7
+            },
+            {
+              "title": "passport @1440",
+              "ok": true,
+              "tags": [
+                "1440",
+                "1440"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2331,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "AXE passport 1440: critical=0 serious=0 total=0\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T19:07:20.278Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "aa3ad05f8c0e05077efb-7db24dc57a749df08185",
+              "file": "a11y.spec.ts",
+              "line": 52,
+              "column": 7
+            },
+            {
+              "title": "passport-404 @1440",
+              "ok": true,
+              "tags": [
+                "1440",
+                "1440"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2104,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "AXE passport-404 1440: critical=0 serious=0 total=0\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T19:07:22.621Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "aa3ad05f8c0e05077efb-a809dd33c895a69d461c",
+              "file": "a11y.spec.ts",
+              "line": 52,
+              "column": 7
+            },
+            {
+              "title": "notfound @1440",
+              "ok": true,
+              "tags": [
+                "1440",
+                "1440"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2092,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "AXE notfound 1440: critical=0 serious=0 total=1\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T19:07:24.738Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "aa3ad05f8c0e05077efb-bc91e3fe1fe0fff27025",
+              "file": "a11y.spec.ts",
+              "line": 52,
+              "column": 7
+            },
+            {
+              "title": "buyer-home @1440",
+              "ok": true,
+              "tags": [
+                "1440",
+                "1440"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2587,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "AXE buyer-home 1440: critical=0 serious=0 total=0\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T19:07:26.847Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "aa3ad05f8c0e05077efb-f06d18015019cd9b3caf",
+              "file": "a11y.spec.ts",
+              "line": 52,
+              "column": 7
+            },
+            {
+              "title": "buyer-new @1440",
+              "ok": true,
+              "tags": [
+                "1440",
+                "1440"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2629,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "AXE buyer-new 1440: critical=0 serious=0 total=0\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T19:07:29.477Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "aa3ad05f8c0e05077efb-b3033a4418d362a095b8",
+              "file": "a11y.spec.ts",
+              "line": 52,
+              "column": 7
+            },
+            {
+              "title": "tracker-open @1440",
+              "ok": true,
+              "tags": [
+                "1440",
+                "1440"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2694,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "AXE tracker-open 1440: critical=0 serious=0 total=0\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T19:07:32.130Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "aa3ad05f8c0e05077efb-8e0bcabac07243c6d770",
+              "file": "a11y.spec.ts",
+              "line": 52,
+              "column": 7
+            },
+            {
+              "title": "tracker-settled @1440",
+              "ok": true,
+              "tags": [
+                "1440",
+                "1440"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2895,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "AXE tracker-settled 1440: critical=0 serious=0 total=0\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T19:07:34.845Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "aa3ad05f8c0e05077efb-ded5dfcfc4debf09ab95",
+              "file": "a11y.spec.ts",
+              "line": 52,
+              "column": 7
+            },
+            {
+              "title": "maker-home @1440",
+              "ok": true,
+              "tags": [
+                "1440",
+                "1440"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2460,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "AXE maker-home 1440: critical=0 serious=0 total=0\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T19:07:37.759Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "aa3ad05f8c0e05077efb-a4c4af8eb797877b15e4",
+              "file": "a11y.spec.ts",
+              "line": 52,
+              "column": 7
+            },
+            {
+              "title": "maker-earnings @1440",
+              "ok": true,
+              "tags": [
+                "1440",
+                "1440"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2366,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "AXE maker-earnings 1440: critical=0 serious=0 total=0\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T19:07:40.235Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "aa3ad05f8c0e05077efb-bfeb405e01df0595fd3c",
+              "file": "a11y.spec.ts",
+              "line": 52,
+              "column": 7
+            },
+            {
+              "title": "kanban @1440",
+              "ok": false,
+              "tags": [
+                "1440",
+                "1440"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 2784,
+                      "error": {
+                        "message": "Error: critical/serious axe violations:\nserious label-content-name-mismatch (2 nodes): Elements must have their visible text as part of their accessible name\n    #card-ord_9b0c6d7c383f\n    #card-ord_3833158a43b0\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 5\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"serious label-content-name-mismatch (2 nodes): Elements must have their visible text as part of their accessible name\u001b[39m\n\u001b[31m+     #card-ord_9b0c6d7c383f\u001b[39m\n\u001b[31m+     #card-ord_3833158a43b0\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                        "stack": "Error: critical/serious axe violations:\nserious label-content-name-mismatch (2 nodes): Elements must have their visible text as part of their accessible name\n    #card-ord_9b0c6d7c383f\n    #card-ord_3833158a43b0\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 5\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"serious label-content-name-mismatch (2 nodes): Elements must have their visible text as part of their accessible name\u001b[39m\n\u001b[31m+     #card-ord_9b0c6d7c383f\u001b[39m\n\u001b[31m+     #card-ord_3833158a43b0\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at D:\\SANGAMA\\web\\e2e\\web\\a11y.spec.ts:64:78",
+                        "location": {
+                          "file": "D:\\SANGAMA\\web\\e2e\\web\\a11y.spec.ts",
+                          "column": 78,
+                          "line": 64
+                        },
+                        "snippet": " \u001b[90m 62 |\u001b[39m         \u001b[36mconst\u001b[39m list \u001b[33m=\u001b[39m bad\u001b[33m.\u001b[39mmap((v) \u001b[33m=>\u001b[39m \u001b[32m`${v.impact} ${v.id} (${v.nodes.length} nodes): ${v.help}\\n    ${v.nodes.slice(0, 3).map((n) => n.target.join(\" \")).join(\"\\n    \")}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 63 |\u001b[39m         console\u001b[33m.\u001b[39mlog(\u001b[32m`AXE ${s.name} ${width}: critical=${bad.filter((v) => v.impact === \"critical\").length} serious=${bad.filter((v) => v.impact === \"serious\").length} total=${res.violations.length}`\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 64 |\u001b[39m         expect(list\u001b[33m,\u001b[39m \u001b[32m`critical/serious axe violations:\\n${list.join(\"\\n\")}`\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 65 |\u001b[39m       })\u001b[33m;\u001b[39m\n \u001b[90m 66 |\u001b[39m     }\n \u001b[90m 67 |\u001b[39m   })\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "D:\\SANGAMA\\web\\e2e\\web\\a11y.spec.ts",
+                            "column": 78,
+                            "line": 64
+                          },
+                          "message": "Error: critical/serious axe violations:\nserious label-content-name-mismatch (2 nodes): Elements must have their visible text as part of their accessible name\n    #card-ord_9b0c6d7c383f\n    #card-ord_3833158a43b0\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 5\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"serious label-content-name-mismatch (2 nodes): Elements must have their visible text as part of their accessible name\u001b[39m\n\u001b[31m+     #card-ord_9b0c6d7c383f\u001b[39m\n\u001b[31m+     #card-ord_3833158a43b0\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  62 |         const list = bad.map((v) => `${v.impact} ${v.id} (${v.nodes.length} nodes): ${v.help}\\n    ${v.nodes.slice(0, 3).map((n) => n.target.join(\" \")).join(\"\\n    \")}`);\n  63 |         console.log(`AXE ${s.name} ${width}: critical=${bad.filter((v) => v.impact === \"critical\").length} serious=${bad.filter((v) => v.impact === \"serious\").length} total=${res.violations.length}`);\n> 64 |         expect(list, `critical/serious axe violations:\\n${list.join(\"\\n\")}`).toEqual([]);\n     |                                                                              ^\n  65 |       });\n  66 |     }\n  67 |   });\n    at D:\\SANGAMA\\web\\e2e\\web\\a11y.spec.ts:64:78"
+                        }
+                      ],
+                      "stdout": [
+                        {
+                          "text": "AXE kanban 1440: critical=0 serious=1 total=1\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T19:07:42.614Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\SANGAMA\\qa\\results\\artifacts\\a11y-axe-1440-kanban-1440-chromium\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "D:\\SANGAMA\\qa\\results\\artifacts\\a11y-axe-1440-kanban-1440-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "D:\\SANGAMA\\web\\e2e\\web\\a11y.spec.ts",
+                        "column": 78,
+                        "line": 64
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "aa3ad05f8c0e05077efb-095a212092b414d79575",
+              "file": "a11y.spec.ts",
+              "line": 52,
+              "column": 7
+            },
+            {
+              "title": "kanban-drawer @1440",
+              "ok": true,
+              "tags": [
+                "1440",
+                "1440"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2608,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "AXE kanban-drawer 1440: critical=0 serious=0 total=0\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T19:07:45.967Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "aa3ad05f8c0e05077efb-09e6d7b928ce35d4a13c",
+              "file": "a11y.spec.ts",
+              "line": 52,
+              "column": 7
+            },
+            {
+              "title": "admin-clusters @1440",
+              "ok": true,
+              "tags": [
+                "1440",
+                "1440"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2567,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "AXE admin-clusters 1440: critical=0 serious=0 total=0\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T19:07:50.686Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "aa3ad05f8c0e05077efb-a75e38a682b0f411cff2",
+              "file": "a11y.spec.ts",
+              "line": 52,
+              "column": 7
+            },
+            {
+              "title": "admin-crafts @1440",
+              "ok": true,
+              "tags": [
+                "1440",
+                "1440"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2748,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "AXE admin-crafts 1440: critical=0 serious=0 total=0\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T19:07:53.267Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "aa3ad05f8c0e05077efb-a13552f4e9f79d45f8dc",
+              "file": "a11y.spec.ts",
+              "line": 52,
+              "column": 7
+            },
+            {
+              "title": "admin-fees @1440",
+              "ok": true,
+              "tags": [
+                "1440",
+                "1440"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2492,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "AXE admin-fees 1440: critical=0 serious=0 total=0\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T19:07:56.033Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "aa3ad05f8c0e05077efb-98a8be8d203c69a0f5e5",
+              "file": "a11y.spec.ts",
+              "line": 52,
+              "column": 7
+            },
+            {
+              "title": "admin-privacy @1440",
+              "ok": true,
+              "tags": [
+                "1440",
+                "1440"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2766,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "AXE admin-privacy 1440: critical=0 serious=0 total=0\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T19:07:58.537Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "aa3ad05f8c0e05077efb-86da1165e75fe671e77d",
+              "file": "a11y.spec.ts",
+              "line": 52,
+              "column": 7
+            },
+            {
+              "title": "admin-audit @1440",
+              "ok": true,
+              "tags": [
+                "1440",
+                "1440"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2513,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "AXE admin-audit 1440: critical=0 serious=0 total=0\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T19:08:01.318Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "aa3ad05f8c0e05077efb-ef4b0e0a8109c17b26b8",
+              "file": "a11y.spec.ts",
+              "line": 52,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "demo.full.spec.ts",
+      "file": "demo.full.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "demo full story: UI + backend state, buyer / coordinator / maker UIs",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11681,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T19:08:03.861Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "397216d275fb8184bde1-ff2bf2323aa3c75eee70",
+          "file": "demo.full.spec.ts",
+          "line": 5,
+          "column": 1
+        },
+        {
+          "title": "maker approves a pending line on /maker (state built by demo API up to buyer_accept)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2031,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T19:08:15.555Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "397216d275fb8184bde1-58261379fbd0a8bac80c",
+          "file": "demo.full.spec.ts",
+          "line": 164,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "roles.smoke.spec.ts",
+      "file": "roles.smoke.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "landing (public)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 420000,
+              "annotations": [
+                {
+                  "type": "controls",
+                  "description": "/ clicked=18 skipped=1 dead=0"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 44036,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "SMOKE landing (public)\n  /: clicked 18, skipped 1 [SANGAMA home (link to the current page)], dead 0\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T19:08:17.630Z",
+                  "annotations": [
+                    {
+                      "type": "controls",
+                      "description": "/ clicked=18 skipped=1 dead=0"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "77dd95e2f4a70f187d82-61d004ba662685eaa69f",
+          "file": "roles.smoke.spec.ts",
+          "line": 187,
+          "column": 1
+        },
+        {
+          "title": "signin (public)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 420000,
+              "annotations": [
+                {
+                  "type": "controls",
+                  "description": "/signin clicked=8 skipped=1 dead=0"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 13117,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "SMOKE signin (public)\n  /signin: clicked 8, skipped 1 [Send code Enter your phone or email first (disabled with reason)], dead 0\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T19:09:03.780Z",
+                  "annotations": [
+                    {
+                      "type": "controls",
+                      "description": "/signin clicked=8 skipped=1 dead=0"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "77dd95e2f4a70f187d82-d98d4d848928be7b959b",
+          "file": "roles.smoke.spec.ts",
+          "line": 192,
+          "column": 1
+        },
+        {
+          "title": "signin form: send code, wrong code is handled",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 725,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T19:09:16.909Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "77dd95e2f4a70f187d82-8fc65bff5b550106eb8f",
+          "file": "roles.smoke.spec.ts",
+          "line": 197,
+          "column": 1
+        },
+        {
+          "title": "buyer",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 420000,
+              "annotations": [
+                {
+                  "type": "controls",
+                  "description": "/buyer clicked=13 skipped=3 dead=0 | /buyer/new clicked=14 skipped=2 dead=0 | /buyer/orders/ord_9777a8715db0 clicked=13 skipped=1 dead=0 | /buyer/orders/ord_ca37df9a97ee clicked=15 skipped=1 dead=0"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 89367,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "SMOKE buyer\n  /buyer: clicked 13, skipped 3 [SANGAMA home (link to the current page); Orders (link to the current page); Sign out (destructive/session)], dead 0\n  /buyer/new: clicked 14, skipped 2 [New request (link to the current page); Sign out (destructive/session)], dead 0\n  /buyer/orders/ord_9777a8715db0: clicked 13, skipped 1 [Sign out (destructive/session)], dead 0\n  /buyer/orders/ord_ca37df9a97ee: clicked 15, skipped 1 [Sign out (destructive/session)], dead 0\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T19:09:17.650Z",
+                  "annotations": [
+                    {
+                      "type": "controls",
+                      "description": "/buyer clicked=13 skipped=3 dead=0 | /buyer/new clicked=14 skipped=2 dead=0 | /buyer/orders/ord_9777a8715db0 clicked=13 skipped=1 dead=0 | /buyer/orders/ord_ca37df9a97ee clicked=15 skipped=1 dead=0"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "77dd95e2f4a70f187d82-6a9316392deceff584af",
+          "file": "roles.smoke.spec.ts",
+          "line": 210,
+          "column": 1
+        },
+        {
+          "title": "maker",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 420000,
+              "annotations": [
+                {
+                  "type": "controls",
+                  "description": "/maker clicked=3 skipped=4 dead=0 | /maker/earnings clicked=5 skipped=4 dead=0"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 22265,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "SMOKE maker\n  /maker: clicked 3, skipped 4 [SANGAMA home (link to the current page); ಕೇಳಿ (gone after earlier click); ನನ್ನ ಗಳಿಕೆ (gone after earlier click); ಸಂಯೋಜಕರಿಗೆ ಕರೆ ಮಾಡಿ Channapatna coordinator desk (synthetic) (gone after earlier click)], dead 0\n  /maker/earnings: clicked 5, skipped 4 [ಕೋಡ್ ಕಳುಹಿಸಿ Enter your phone or email first (disabled with reason); ಕುಶಲಕರ್ಮಿ maker1 (gone after earlier click); ಸಂಯೋಜಕ coord1 (gone after earlier click); ನಿರ್ವಾಹಕ admin1 (gone after earlier click)], dead 0\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T19:10:47.038Z",
+                  "annotations": [
+                    {
+                      "type": "controls",
+                      "description": "/maker clicked=3 skipped=4 dead=0 | /maker/earnings clicked=5 skipped=4 dead=0"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "77dd95e2f4a70f187d82-351b4ba6eb8e38803b7a",
+          "file": "roles.smoke.spec.ts",
+          "line": 216,
+          "column": 1
+        },
+        {
+          "title": "coordinator",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 420000,
+              "annotations": [
+                {
+                  "type": "controls",
+                  "description": "/coordinator clicked=11 skipped=3 dead=0 | /coordinator/orders/ord_9777a8715db0 clicked=3 skipped=0 dead=0 | /coordinator/orders/ord_ca37df9a97ee clicked=3 skipped=0 dead=0"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 32417,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "SMOKE coordinator\n  /coordinator: clicked 11, skipped 3 [SANGAMA home (link to the current page); Board (link to the current page); Sign out (destructive/session)], dead 0\n  /coordinator/orders/ord_9777a8715db0: clicked 3, skipped 0 [], dead 0\n  /coordinator/orders/ord_ca37df9a97ee: clicked 3, skipped 0 [], dead 0\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T19:11:09.317Z",
+                  "annotations": [
+                    {
+                      "type": "controls",
+                      "description": "/coordinator clicked=11 skipped=3 dead=0 | /coordinator/orders/ord_9777a8715db0 clicked=3 skipped=0 dead=0 | /coordinator/orders/ord_ca37df9a97ee clicked=3 skipped=0 dead=0"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "77dd95e2f4a70f187d82-1c5e43599ec4a99d1e7d",
+          "file": "roles.smoke.spec.ts",
+          "line": 223,
+          "column": 1
+        },
+        {
+          "title": "admin",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 420000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 107404,
+                  "error": {
+                    "message": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:5177/admin/privacy\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:5177/admin/privacy\", waiting until \"load\"\u001b[22m\n",
+                    "stack": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:5177/admin/privacy\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:5177/admin/privacy\", waiting until \"load\"\u001b[22m\n\n    at open (D:\\SANGAMA\\web\\e2e\\web\\roles.smoke.spec.ts:98:16)\n    at exerciseRoute (D:\\SANGAMA\\web\\e2e\\web\\roles.smoke.spec.ts:114:11)\n    at suite (D:\\SANGAMA\\web\\e2e\\web\\roles.smoke.spec.ts:183:27)\n    at D:\\SANGAMA\\web\\e2e\\web\\roles.smoke.spec.ts:232:3",
+                    "location": {
+                      "file": "D:\\SANGAMA\\web\\e2e\\web\\roles.smoke.spec.ts",
+                      "column": 16,
+                      "line": 98
+                    },
+                    "snippet": " \u001b[90m  96 |\u001b[39m   report\u001b[33m.\u001b[39mpush(rep)\u001b[33m;\u001b[39m\n \u001b[90m  97 |\u001b[39m   \u001b[36mconst\u001b[39m open \u001b[33m=\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m  98 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(route)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m  99 |\u001b[39m     \u001b[36mif\u001b[39m (\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mevaluate(() \u001b[33m=>\u001b[39m localStorage\u001b[33m.\u001b[39mlength \u001b[33m>\u001b[39m \u001b[35m0\u001b[39m)) {\n \u001b[90m 100 |\u001b[39m       \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mevaluate(() \u001b[33m=>\u001b[39m localStorage\u001b[33m.\u001b[39mclear())\u001b[33m;\u001b[39m\n \u001b[90m 101 |\u001b[39m       \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(route)\u001b[33m;\u001b[39m \u001b[90m// language is read at load; reload in English\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\SANGAMA\\web\\e2e\\web\\roles.smoke.spec.ts",
+                        "column": 16,
+                        "line": 98
+                      },
+                      "message": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:5177/admin/privacy\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:5177/admin/privacy\", waiting until \"load\"\u001b[22m\n\n\n   96 |   report.push(rep);\n   97 |   const open = async () => {\n>  98 |     await page.goto(route);\n      |                ^\n   99 |     if (await page.evaluate(() => localStorage.length > 0)) {\n  100 |       await page.evaluate(() => localStorage.clear());\n  101 |       await page.goto(route); // language is read at load; reload in English\n    at open (D:\\SANGAMA\\web\\e2e\\web\\roles.smoke.spec.ts:98:16)\n    at exerciseRoute (D:\\SANGAMA\\web\\e2e\\web\\roles.smoke.spec.ts:114:11)\n    at suite (D:\\SANGAMA\\web\\e2e\\web\\roles.smoke.spec.ts:183:27)\n    at D:\\SANGAMA\\web\\e2e\\web\\roles.smoke.spec.ts:232:3"
+                    },
+                    {
+                      "location": {
+                        "file": "D:\\SANGAMA\\web\\e2e\\web\\helpers.ts",
+                        "column": 88,
+                        "line": 42
+                      },
+                      "message": "Error: unexpected browser problems:\n[admin] console.error: Failed to load resource: net::ERR_CONNECTION_RESET @ http://127.0.0.1:5177/@fs/D:/SANGAMA/web/node_modules/@fontsource/inter/files/inter-latin-500-normal.woff2\n[admin] console.error: Failed to load resource: net::ERR_CONNECTION_RESET @ http://127.0.0.1:5177/v1/makers\n[admin] console.error: Failed to load resource: net::ERR_CONNECTION_RESET @ http://127.0.0.1:5177/v1/admin/data-requests\n[admin] console.error: Failed to load resource: net::ERR_CONNECTION_RESET @ http://127.0.0.1:5177/@fs/D:/SANGAMA/web/node_modules/@fontsource/noto-sans-kannada/files/noto-sans-kannada-kannada-600-normal.woff2\n[admin] console.error: Failed to load resource: net::ERR_CONNECTION_RESET @ http://127.0.0.1:5177/@fs/D:/SANGAMA/web/node_modules/@fontsource/fraunces/files/fraunces-latin-600-normal.woff2\n[admin] console.error: Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:5177/@fs/D:/SANGAMA/web/node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2\n[admin] console.error: Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:5177/v1/admin/data-requests\n[admin] console.error: Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:5177/v1/makers\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 10\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"[admin] console.error: Failed to load resource: net::ERR_CONNECTION_RESET @ http://127.0.0.1:5177/@fs/D:/SANGAMA/web/node_modules/@fontsource/inter/files/inter-latin-500-normal.woff2\",\u001b[39m\n\u001b[31m+   \"[admin] console.error: Failed to load resource: net::ERR_CONNECTION_RESET @ http://127.0.0.1:5177/v1/makers\",\u001b[39m\n\u001b[31m+   \"[admin] console.error: Failed to load resource: net::ERR_CONNECTION_RESET @ http://127.0.0.1:5177/v1/admin/data-requests\",\u001b[39m\n\u001b[31m+   \"[admin] console.error: Failed to load resource: net::ERR_CONNECTION_RESET @ http://127.0.0.1:5177/@fs/D:/SANGAMA/web/node_modules/@fontsource/noto-sans-kannada/files/noto-sans-kannada-kannada-600-normal.woff2\",\u001b[39m\n\u001b[31m+   \"[admin] console.error: Failed to load resource: net::ERR_CONNECTION_RESET @ http://127.0.0.1:5177/@fs/D:/SANGAMA/web/node_modules/@fontsource/fraunces/files/fraunces-latin-600-normal.woff2\",\u001b[39m\n\u001b[31m+   \"[admin] console.error: Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:5177/@fs/D:/SANGAMA/web/node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2\",\u001b[39m\n\u001b[31m+   \"[admin] console.error: Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:5177/v1/admin/data-requests\",\u001b[39m\n\u001b[31m+   \"[admin] console.error: Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:5177/v1/makers\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at helpers.ts:42\n\n  40 |   }\n  41 |   check() {\n> 42 |     expect(this.problems, `unexpected browser problems:\\n${this.problems.join(\"\\n\")}`).toEqual([]);\n     |                                                                                        ^\n  43 |   }\n  44 | }\n  45 |\n    at Watch.check (D:\\SANGAMA\\web\\e2e\\web\\helpers.ts:42:88)\n    at Object.watch (D:\\SANGAMA\\web\\e2e\\web\\helpers.ts:58:28)"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T19:11:41.747Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "D:\\SANGAMA\\qa\\results\\artifacts\\roles.smoke-admin-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\SANGAMA\\qa\\results\\artifacts\\roles.smoke-admin-chromium\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\SANGAMA\\web\\e2e\\web\\roles.smoke.spec.ts",
+                    "column": 16,
+                    "line": 98
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "77dd95e2f4a70f187d82-73b74d34ba5728d64ff9",
+          "file": "roles.smoke.spec.ts",
+          "line": 229,
+          "column": 1
+        },
+        {
+          "title": "passport (public)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 420000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 179,
+                  "error": {
+                    "message": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:5177/passport/q6qktbbbfy\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:5177/passport/q6qktbbbfy\", waiting until \"load\"\u001b[22m\n",
+                    "stack": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:5177/passport/q6qktbbbfy\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:5177/passport/q6qktbbbfy\", waiting until \"load\"\u001b[22m\n\n    at open (D:\\SANGAMA\\web\\e2e\\web\\roles.smoke.spec.ts:98:16)\n    at exerciseRoute (D:\\SANGAMA\\web\\e2e\\web\\roles.smoke.spec.ts:107:9)\n    at suite (D:\\SANGAMA\\web\\e2e\\web\\roles.smoke.spec.ts:183:33)\n    at D:\\SANGAMA\\web\\e2e\\web\\roles.smoke.spec.ts:237:9",
+                    "location": {
+                      "file": "D:\\SANGAMA\\web\\e2e\\web\\roles.smoke.spec.ts",
+                      "column": 16,
+                      "line": 98
+                    },
+                    "snippet": " \u001b[90m  96 |\u001b[39m   report\u001b[33m.\u001b[39mpush(rep)\u001b[33m;\u001b[39m\n \u001b[90m  97 |\u001b[39m   \u001b[36mconst\u001b[39m open \u001b[33m=\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m  98 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(route)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m  99 |\u001b[39m     \u001b[36mif\u001b[39m (\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mevaluate(() \u001b[33m=>\u001b[39m localStorage\u001b[33m.\u001b[39mlength \u001b[33m>\u001b[39m \u001b[35m0\u001b[39m)) {\n \u001b[90m 100 |\u001b[39m       \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mevaluate(() \u001b[33m=>\u001b[39m localStorage\u001b[33m.\u001b[39mclear())\u001b[33m;\u001b[39m\n \u001b[90m 101 |\u001b[39m       \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(route)\u001b[33m;\u001b[39m \u001b[90m// language is read at load; reload in English\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\SANGAMA\\web\\e2e\\web\\roles.smoke.spec.ts",
+                        "column": 16,
+                        "line": 98
+                      },
+                      "message": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:5177/passport/q6qktbbbfy\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:5177/passport/q6qktbbbfy\", waiting until \"load\"\u001b[22m\n\n\n   96 |   report.push(rep);\n   97 |   const open = async () => {\n>  98 |     await page.goto(route);\n      |                ^\n   99 |     if (await page.evaluate(() => localStorage.length > 0)) {\n  100 |       await page.evaluate(() => localStorage.clear());\n  101 |       await page.goto(route); // language is read at load; reload in English\n    at open (D:\\SANGAMA\\web\\e2e\\web\\roles.smoke.spec.ts:98:16)\n    at exerciseRoute (D:\\SANGAMA\\web\\e2e\\web\\roles.smoke.spec.ts:107:9)\n    at suite (D:\\SANGAMA\\web\\e2e\\web\\roles.smoke.spec.ts:183:33)\n    at D:\\SANGAMA\\web\\e2e\\web\\roles.smoke.spec.ts:237:9"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T19:13:29.718Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "D:\\SANGAMA\\qa\\results\\artifacts\\roles.smoke-passport-public--chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\SANGAMA\\qa\\results\\artifacts\\roles.smoke-passport-public--chromium\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\SANGAMA\\web\\e2e\\web\\roles.smoke.spec.ts",
+                    "column": 16,
+                    "line": 98
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "77dd95e2f4a70f187d82-cd6c1e5e4aab5d9ce983",
+          "file": "roles.smoke.spec.ts",
+          "line": 235,
+          "column": 1
+        },
+        {
+          "title": "passport missing shows the 404 page without unhandled errors",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 210,
+                  "error": {
+                    "message": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:5177/passport/doesnotexist\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:5177/passport/doesnotexist\", waiting until \"load\"\u001b[22m\n",
+                    "stack": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:5177/passport/doesnotexist\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:5177/passport/doesnotexist\", waiting until \"load\"\u001b[22m\n\n    at D:\\SANGAMA\\web\\e2e\\web\\roles.smoke.spec.ts:242:14",
+                    "location": {
+                      "file": "D:\\SANGAMA\\web\\e2e\\web\\roles.smoke.spec.ts",
+                      "column": 14,
+                      "line": 242
+                    },
+                    "snippet": " \u001b[90m 240 |\u001b[39m test(\u001b[32m\"passport missing shows the 404 page without unhandled errors\"\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page\u001b[33m,\u001b[39m watch }) \u001b[33m=>\u001b[39m {\n \u001b[90m 241 |\u001b[39m   watch(page\u001b[33m,\u001b[39m \u001b[32m\"passport-404\"\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 242 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m\"/passport/doesnotexist\"\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 243 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m\"heading\"\u001b[39m\u001b[33m,\u001b[39m { level\u001b[33m:\u001b[39m \u001b[35m2\u001b[39m\u001b[33m,\u001b[39m name\u001b[33m:\u001b[39m \u001b[32m\"This passport does not exist or was withdrawn.\"\u001b[39m }))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m 244 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 245 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\SANGAMA\\web\\e2e\\web\\roles.smoke.spec.ts",
+                        "column": 14,
+                        "line": 242
+                      },
+                      "message": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:5177/passport/doesnotexist\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:5177/passport/doesnotexist\", waiting until \"load\"\u001b[22m\n\n\n  240 | test(\"passport missing shows the 404 page without unhandled errors\", async ({ page, watch }) => {\n  241 |   watch(page, \"passport-404\");\n> 242 |   await page.goto(\"/passport/doesnotexist\");\n      |              ^\n  243 |   await expect(page.getByRole(\"heading\", { level: 2, name: \"This passport does not exist or was withdrawn.\" })).toBeVisible();\n  244 | });\n  245 |\n    at D:\\SANGAMA\\web\\e2e\\web\\roles.smoke.spec.ts:242:14"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T19:13:32.273Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "D:\\SANGAMA\\qa\\results\\artifacts\\roles.smoke-passport-missi-0bb43-ge-without-unhandled-errors-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\SANGAMA\\qa\\results\\artifacts\\roles.smoke-passport-missi-0bb43-ge-without-unhandled-errors-chromium\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\SANGAMA\\web\\e2e\\web\\roles.smoke.spec.ts",
+                    "column": 14,
+                    "line": 242
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "77dd95e2f4a70f187d82-b71c954e7e1768727abe",
+          "file": "roles.smoke.spec.ts",
+          "line": 240,
+          "column": 1
+        },
+        {
+          "title": "not found route",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 420000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 209,
+                  "error": {
+                    "message": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:5177/definitely-not-a-page\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:5177/definitely-not-a-page\", waiting until \"load\"\u001b[22m\n",
+                    "stack": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:5177/definitely-not-a-page\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:5177/definitely-not-a-page\", waiting until \"load\"\u001b[22m\n\n    at open (D:\\SANGAMA\\web\\e2e\\web\\roles.smoke.spec.ts:98:16)\n    at exerciseRoute (D:\\SANGAMA\\web\\e2e\\web\\roles.smoke.spec.ts:107:9)\n    at suite (D:\\SANGAMA\\web\\e2e\\web\\roles.smoke.spec.ts:183:33)\n    at D:\\SANGAMA\\web\\e2e\\web\\roles.smoke.spec.ts:248:9",
+                    "location": {
+                      "file": "D:\\SANGAMA\\web\\e2e\\web\\roles.smoke.spec.ts",
+                      "column": 16,
+                      "line": 98
+                    },
+                    "snippet": " \u001b[90m  96 |\u001b[39m   report\u001b[33m.\u001b[39mpush(rep)\u001b[33m;\u001b[39m\n \u001b[90m  97 |\u001b[39m   \u001b[36mconst\u001b[39m open \u001b[33m=\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m  98 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(route)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m  99 |\u001b[39m     \u001b[36mif\u001b[39m (\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mevaluate(() \u001b[33m=>\u001b[39m localStorage\u001b[33m.\u001b[39mlength \u001b[33m>\u001b[39m \u001b[35m0\u001b[39m)) {\n \u001b[90m 100 |\u001b[39m       \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mevaluate(() \u001b[33m=>\u001b[39m localStorage\u001b[33m.\u001b[39mclear())\u001b[33m;\u001b[39m\n \u001b[90m 101 |\u001b[39m       \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(route)\u001b[33m;\u001b[39m \u001b[90m// language is read at load; reload in English\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\SANGAMA\\web\\e2e\\web\\roles.smoke.spec.ts",
+                        "column": 16,
+                        "line": 98
+                      },
+                      "message": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:5177/definitely-not-a-page\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:5177/definitely-not-a-page\", waiting until \"load\"\u001b[22m\n\n\n   96 |   report.push(rep);\n   97 |   const open = async () => {\n>  98 |     await page.goto(route);\n      |                ^\n   99 |     if (await page.evaluate(() => localStorage.length > 0)) {\n  100 |       await page.evaluate(() => localStorage.clear());\n  101 |       await page.goto(route); // language is read at load; reload in English\n    at open (D:\\SANGAMA\\web\\e2e\\web\\roles.smoke.spec.ts:98:16)\n    at exerciseRoute (D:\\SANGAMA\\web\\e2e\\web\\roles.smoke.spec.ts:107:9)\n    at suite (D:\\SANGAMA\\web\\e2e\\web\\roles.smoke.spec.ts:183:33)\n    at D:\\SANGAMA\\web\\e2e\\web\\roles.smoke.spec.ts:248:9"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T19:13:35.159Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "D:\\SANGAMA\\qa\\results\\artifacts\\roles.smoke-not-found-route-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\SANGAMA\\qa\\results\\artifacts\\roles.smoke-not-found-route-chromium\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\SANGAMA\\web\\e2e\\web\\roles.smoke.spec.ts",
+                    "column": 16,
+                    "line": 98
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "77dd95e2f4a70f187d82-bb3c1e7a453479a677a1",
+          "file": "roles.smoke.spec.ts",
+          "line": 246,
+          "column": 1
+        },
+        {
+          "title": "demo",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 420000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 172,
+                  "error": {
+                    "message": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:5177/demo\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:5177/demo\", waiting until \"load\"\u001b[22m\n",
+                    "stack": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:5177/demo\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:5177/demo\", waiting until \"load\"\u001b[22m\n\n    at open (D:\\SANGAMA\\web\\e2e\\web\\roles.smoke.spec.ts:98:16)\n    at exerciseRoute (D:\\SANGAMA\\web\\e2e\\web\\roles.smoke.spec.ts:107:9)\n    at suite (D:\\SANGAMA\\web\\e2e\\web\\roles.smoke.spec.ts:183:33)\n    at D:\\SANGAMA\\web\\e2e\\web\\roles.smoke.spec.ts:253:9",
+                    "location": {
+                      "file": "D:\\SANGAMA\\web\\e2e\\web\\roles.smoke.spec.ts",
+                      "column": 16,
+                      "line": 98
+                    },
+                    "snippet": " \u001b[90m  96 |\u001b[39m   report\u001b[33m.\u001b[39mpush(rep)\u001b[33m;\u001b[39m\n \u001b[90m  97 |\u001b[39m   \u001b[36mconst\u001b[39m open \u001b[33m=\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m  98 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(route)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m  99 |\u001b[39m     \u001b[36mif\u001b[39m (\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mevaluate(() \u001b[33m=>\u001b[39m localStorage\u001b[33m.\u001b[39mlength \u001b[33m>\u001b[39m \u001b[35m0\u001b[39m)) {\n \u001b[90m 100 |\u001b[39m       \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mevaluate(() \u001b[33m=>\u001b[39m localStorage\u001b[33m.\u001b[39mclear())\u001b[33m;\u001b[39m\n \u001b[90m 101 |\u001b[39m       \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(route)\u001b[33m;\u001b[39m \u001b[90m// language is read at load; reload in English\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\SANGAMA\\web\\e2e\\web\\roles.smoke.spec.ts",
+                        "column": 16,
+                        "line": 98
+                      },
+                      "message": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:5177/demo\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:5177/demo\", waiting until \"load\"\u001b[22m\n\n\n   96 |   report.push(rep);\n   97 |   const open = async () => {\n>  98 |     await page.goto(route);\n      |                ^\n   99 |     if (await page.evaluate(() => localStorage.length > 0)) {\n  100 |       await page.evaluate(() => localStorage.clear());\n  101 |       await page.goto(route); // language is read at load; reload in English\n    at open (D:\\SANGAMA\\web\\e2e\\web\\roles.smoke.spec.ts:98:16)\n    at exerciseRoute (D:\\SANGAMA\\web\\e2e\\web\\roles.smoke.spec.ts:107:9)\n    at suite (D:\\SANGAMA\\web\\e2e\\web\\roles.smoke.spec.ts:183:33)\n    at D:\\SANGAMA\\web\\e2e\\web\\roles.smoke.spec.ts:253:9"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T19:13:38.320Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "D:\\SANGAMA\\qa\\results\\artifacts\\roles.smoke-demo-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\SANGAMA\\qa\\results\\artifacts\\roles.smoke-demo-chromium\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\SANGAMA\\web\\e2e\\web\\roles.smoke.spec.ts",
+                    "column": 16,
+                    "line": 98
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "77dd95e2f4a70f187d82-2c332640a212c4ab34ca",
+          "file": "roles.smoke.spec.ts",
+          "line": 251,
+          "column": 1
+        },
+        {
+          "title": "role guards: signed out and wrong role are redirected",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 188,
+                  "error": {
+                    "message": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:5177/buyer\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:5177/buyer\", waiting until \"load\"\u001b[22m\n",
+                    "stack": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:5177/buyer\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:5177/buyer\", waiting until \"load\"\u001b[22m\n\n    at D:\\SANGAMA\\web\\e2e\\web\\roles.smoke.spec.ts:258:14",
+                    "location": {
+                      "file": "D:\\SANGAMA\\web\\e2e\\web\\roles.smoke.spec.ts",
+                      "column": 14,
+                      "line": 258
+                    },
+                    "snippet": " \u001b[90m 256 |\u001b[39m test(\u001b[32m\"role guards: signed out and wrong role are redirected\"\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page\u001b[33m,\u001b[39m watch }) \u001b[33m=>\u001b[39m {\n \u001b[90m 257 |\u001b[39m   watch(page\u001b[33m,\u001b[39m \u001b[32m\"guards\"\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 258 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m\"/buyer\"\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 259 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page)\u001b[33m.\u001b[39mtoHaveURL(\u001b[35m/\\/signin\\?next=%2Fbuyer/\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 260 |\u001b[39m   \u001b[36mawait\u001b[39m signInUi(page\u001b[33m,\u001b[39m \u001b[32m\"buyer\"\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 261 |\u001b[39m   \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m p \u001b[36mof\u001b[39m [\u001b[32m\"/admin\"\u001b[39m\u001b[33m,\u001b[39m \u001b[32m\"/coordinator\"\u001b[39m\u001b[33m,\u001b[39m \u001b[32m\"/maker\"\u001b[39m]) {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\SANGAMA\\web\\e2e\\web\\roles.smoke.spec.ts",
+                        "column": 14,
+                        "line": 258
+                      },
+                      "message": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:5177/buyer\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:5177/buyer\", waiting until \"load\"\u001b[22m\n\n\n  256 | test(\"role guards: signed out and wrong role are redirected\", async ({ page, watch }) => {\n  257 |   watch(page, \"guards\");\n> 258 |   await page.goto(\"/buyer\");\n      |              ^\n  259 |   await expect(page).toHaveURL(/\\/signin\\?next=%2Fbuyer/);\n  260 |   await signInUi(page, \"buyer\");\n  261 |   for (const p of [\"/admin\", \"/coordinator\", \"/maker\"]) {\n    at D:\\SANGAMA\\web\\e2e\\web\\roles.smoke.spec.ts:258:14"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T19:13:41.015Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "D:\\SANGAMA\\qa\\results\\artifacts\\roles.smoke-role-guards-si-ba45b-d-wrong-role-are-redirected-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\SANGAMA\\qa\\results\\artifacts\\roles.smoke-role-guards-si-ba45b-d-wrong-role-are-redirected-chromium\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\SANGAMA\\web\\e2e\\web\\roles.smoke.spec.ts",
+                    "column": 14,
+                    "line": 258
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "77dd95e2f4a70f187d82-47fbe6fe9f7adf9c856b",
+          "file": "roles.smoke.spec.ts",
+          "line": 256,
+          "column": 1
+        },
+        {
+          "title": "API role guards answer 401/403 (not handled by UI, checked directly)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 10,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 15,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T19:13:43.846Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "77dd95e2f4a70f187d82-f1355d808634489e83b9",
+          "file": "roles.smoke.spec.ts",
+          "line": 267,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-06T19:06:13.968Z",
+    "duration": 451962.633,
+    "expected": 43,
+    "skipped": 0,
+    "unexpected": 10,
+    "flaky": 0
+  }
+}

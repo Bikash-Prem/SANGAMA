@@ -2,7 +2,8 @@ import pytest
 from sqlalchemy import text
 
 from core.audit import GENESIS, event_hash, verify_chain
-from core.lifecycle import TRANSITIONS, IllegalTransition, OrderState as S, check_transition
+from core.lifecycle import TRANSITIONS, IllegalTransition, check_transition
+from core.lifecycle import OrderState as S
 from db import eventstore
 from db.models import AppendOnlyViolation, EventRecord
 from tests.helpers import ADMIN, T0, World
@@ -63,10 +64,20 @@ def test_edit_detected():
 def test_delete_detected():
     w = _world_with_events()
     with w.svc.sm() as s:
+        # FK from the outbox blocks a plain delete; an attacker with DB access can turn it off.
+        s.execute(text("PRAGMA foreign_keys=OFF"))
         s.execute(text("DELETE FROM events WHERE seq = 2"))
         s.commit()
+        s.execute(text("PRAGMA foreign_keys=ON"))
     r = w.svc.verify_audit(ADMIN)
     assert not r["ok"] and r["first_bad_seq"] == 3
+
+
+def test_outbox_fk_blocks_plain_delete():
+    w = _world_with_events()
+    from sqlalchemy.exc import IntegrityError
+    with w.svc.sm() as s, pytest.raises(IntegrityError):
+        s.execute(text("DELETE FROM events WHERE seq = 2"))
 
 
 def test_orm_refuses_update_and_delete():

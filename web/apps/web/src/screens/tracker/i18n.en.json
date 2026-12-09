@@ -1,0 +1,107 @@
+{
+  "nav": { "orders": "Orders", "new": "New request" },
+  "back": "All orders",
+  "ref": "Order {{ref}}",
+  "neededBy": "Needed by {{date}}",
+  "steps": {
+    "label": "Order progress",
+    "mandates": "Mandates",
+    "production": "Production",
+    "quality": "Quality",
+    "dispatch": "Dispatch",
+    "mandatesCurrent": "Firm {{firm}} of {{qty}} pieces signed by makers",
+    "mandatesDone": "Every piece is signed for",
+    "mandatesLapsed": "Not enough makers signed before the sourcing deadline",
+    "productionNext": "Makers approved their share. Production starts next.",
+    "productionCurrent": "{{done}} of {{qty}} pieces finished",
+    "productionDone": "All {{qty}} pieces made",
+    "replanning": "Re-planning: a maker withdrew; the coordinator is finding signed capacity",
+    "qualityCurrent": "The coordinator is checking each maker's pieces",
+    "qualityDone": "Checked",
+    "dispatchDone": "Delivered and settled"
+  },
+  "capacity": {
+    "title": "Capacity",
+    "sub": "Pieces signed for by makers, against the {{qty}} you asked for"
+  },
+  "production": {
+    "title": "Production by stage",
+    "sub": "Counts come from makers' check-ins",
+    "notStarted": "Starts after every maker approves their share.",
+    "finished": "Finished",
+    "stageAria": "{{stage}}: {{done}} of {{of}} done"
+  },
+  "timeline": { "title": "History", "label": "Order history" },
+  "lapsed": {
+    "banner": "This request lapsed: not enough makers signed before the sourcing deadline. Nothing was charged.",
+    "cta": "Start a new request"
+  },
+  "quote": {
+    "title": "Quote",
+    "approved": "Approved quote",
+    "accepted": "Quote accepted",
+    "closed": "Quote no longer open",
+    "closedBody": "This quote was not accepted while it was open.",
+    "total": "Order total",
+    "perPiece": "about {{price}} a piece",
+    "qty": "Quantity",
+    "pieces": "{{n}} pieces",
+    "makers": "Makers",
+    "makerCount_one": "{{count}} maker",
+    "makerCount_other": "{{count}} makers",
+    "validUntil": "Quote valid until",
+    "onTime": "On-time estimate",
+    "assumed": "Assumed model",
+    "noHistory_one": "Not enough delivery history yet ({{count}} delivery so far)",
+    "noHistory_other": "Not enough delivery history yet ({{count}} deliveries so far)",
+    "accept": "Accept quote",
+    "accepting": "Accepting…",
+    "acceptHint": "Accepting asks each maker to approve their share. Payment is authorised only after they all approve.",
+    "acceptedBody": "Each maker approves their share before production starts.",
+    "pending": "Quote appears after the guard checks signed capacity",
+    "pendingBody": "The coordinator asks the guard for a quote. The guard approves only what makers have signed for."
+  },
+  "refused": {
+    "title": "No quote yet",
+    "guardSaid": "Latest guard check",
+    "options": "What you can change",
+    "split": "Split delivery",
+    "splitBody": "Keep the {{firm}} firm pieces in this order. The other {{rest}} become a separate order.",
+    "splitBlocked": "Needs some pieces firm and some still being sourced",
+    "later": "Later date",
+    "laterBody": "Give makers more time to sign.",
+    "smaller": "Smaller order",
+    "smallerBody": "Reduce this order to the {{firm}} pieces already firm.",
+    "smallerBlocked": "No pieces are firm yet",
+    "newDate": "New date needed by",
+    "newDateHelp": "Later than {{date}}",
+    "sendDate": "Ask for this date",
+    "sending": "Sending…",
+    "cancel": "Cancel",
+    "dateRequired": "Pick a date later than the current one.",
+    "doneSplit": "Split done. {{kept}} pieces stay in this order; {{rest}} moved to a new order.",
+    "doneQty": "Order reduced to {{qty}} pieces.",
+    "doneDate": "Date moved to {{date}}.",
+    "doneNext": "No quote yet: the coordinator asks the guard again.",
+    "openChild": "Open the new order",
+    "notRevised": "Not changed"
+  },
+  "makers": {
+    "title": "Makers",
+    "sub": "First name and village, shared with consent",
+    "hidden": "Makers are shown once they consent."
+  },
+  "passport": { "title": "Craft passport", "link": "View craft passport", "sub": "Who made it, how, and what is verified" },
+  "related": {
+    "title": "Related orders",
+    "parent": "Split from order {{ref}}",
+    "child": "Order {{ref}}"
+  },
+  "offline": "You are offline. Showing the last saved copy of this order.",
+  "notFound": {
+    "title": "Order not found",
+    "body": "There is no order at this address that you can see. It may belong to another account.",
+    "cta": "Back to your orders"
+  },
+  "loading": "Loading order"
+}

@@ -1,0 +1,70 @@
+{{- $root := . -}}
+{{- range $variant := (list "stable" (ternary "canary" "" .Values.canary.enabled)) }}
+{{- if $variant }}
+{{- $tag := ternary $root.Values.canary.tag $root.Values.image.api.tag (eq $variant "canary") }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sangama-api-{{ $variant }}
+  labels: {{- include "sangama.labels" $root | nindent 4 }}
+    app: sangama-api
+    track: {{ $variant }}
+spec:
+  replicas: {{ ternary 1 $root.Values.api.replicas (eq $variant "canary") }}
+  strategy: { type: RollingUpdate, rollingUpdate: { maxUnavailable: 0, maxSurge: 1 } }
+  selector: { matchLabels: { app: sangama-api, track: {{ $variant }} } }
+  template:
+    metadata:
+      labels: { app: sangama-api, track: {{ $variant }} }
+      annotations: { prometheus.io/scrape: "true", prometheus.io/port: "8000", prometheus.io/path: /metrics }
+    spec:
+      {{- include "sangama.podSecurity" $root | nindent 6 }}
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: api
+          image: "{{ $root.Values.image.api.repository }}:{{ $tag }}"
+          imagePullPolicy: {{ $root.Values.image.pullPolicy }}
+          ports: [{ containerPort: 8000, name: http }]
+          {{- include "sangama.apiEnv" $root | nindent 10 }}
+          {{- include "sangama.containerSecurity" $root | nindent 10 }}
+          resources: {{- toYaml $root.Values.api.resources | nindent 12 }}
+          volumeMounts: [{ name: tmp, mountPath: /tmp }]
+          readinessProbe: { httpGet: { path: /readyz, port: http }, periodSeconds: 5, failureThreshold: 3 }
+          livenessProbe: { httpGet: { path: /healthz, port: http }, periodSeconds: 10, failureThreshold: 6 }
+          startupProbe: { httpGet: { path: /healthz, port: http }, periodSeconds: 2, failureThreshold: 30 }
+          lifecycle:
+            preStop: { exec: { command: ["sleep", "5"] } }   # let the LB stop routing before draining
+      volumes: [{ name: tmp, emptyDir: {} }]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: sangama-api-{{ $variant }}
+  labels: {{- include "sangama.labels" $root | nindent 4 }}
+spec:
+  selector: { app: sangama-api, track: {{ $variant }} }
+  ports: [{ port: 8000, targetPort: http, name: http }]
+---
+{{- end }}
+{{- end }}
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: sangama-api
+  labels: {{- include "sangama.labels" . | nindent 4 }}
+spec:
+  scaleTargetRef: { apiVersion: apps/v1, kind: Deployment, name: sangama-api-stable }
+  minReplicas: {{ .Values.api.hpa.minReplicas }}
+  maxReplicas: {{ .Values.api.hpa.maxReplicas }}
+  metrics:
+    - type: Resource
+      resource: { name: cpu, target: { type: Utilization, averageUtilization: {{ .Values.api.hpa.targetCPU }} } }
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: sangama-api
+  labels: {{- include "sangama.labels" . | nindent 4 }}
+spec:
+  minAvailable: 1
+  selector: { matchLabels: { app: sangama-api, track: stable } }

@@ -1,200 +1,198 @@
-"""FastAPI routes: a thin shell over api.service.Sangama.
+"""FastAPI application factory.
 
-Run:  uvicorn api.app:app --reload
-Env:  SANGAMA_SIGNING_KEY (required outside dev), DATABASE_URL, SANGAMA_DEV_CLOCK=1
+    uvicorn api.app:app --host 0.0.0.0 --port 8000 --proxy-headers --timeout-graceful-shutdown 20
+
+Config comes from the environment / .env (common/config.py). The database must
+already exist and be migrated (``alembic upgrade head``); the app never creates it.
+TLS and HTTP/2 terminate at the load balancer / ingress (see infra/).
 """
 
 from __future__ import annotations
 
+import hmac
 import os
-import secrets
-from datetime import datetime, timezone
+from contextlib import asynccontextmanager
 
-from fastapi import Depends, FastAPI, Header, HTTPException, Request
-from fastapi.responses import JSONResponse
+from fastapi import FastAPI, Request, Response
+from fastapi.middleware.cors import CORSMiddleware
+from sqlalchemy import text
 
-from adapters.payments_sandbox import SandboxPayments
-from api import schemas as sc
-from api.auth import Actor, Forbidden, Role, actor_from_headers
-from api.observability import info, new_trace_id, trace_id_var
-from api.service import Clock, FakeClock, Sangama, ServiceError
-from db.session import make_sessionmaker
+from api import metrics_prom, problems
+from api.middleware import (
+    BodyLimitMiddleware,
+    RateLimitMiddleware,
+    SecurityHeadersMiddleware,
+    TimeoutMiddleware,
+    TraceMiddleware,
+)
+from api.ratelimit import MemoryRateLimiter, RedisRateLimiter
+from api.routes import admin, dev, hooks, identity, live, makers, orders, portal
+from api.stream import Broadcaster
+from common import crypto
+from common.config import Settings
+from common.config import settings as load_settings
+from services import Clock, FakeClock, Sangama
+
+API_VERSION = "1.0.0"
 
 
-def default_service() -> Sangama:
-    key = os.environ.get("SANGAMA_SIGNING_KEY", "").encode()
-    if not key:
-        key = secrets.token_bytes(32)
-        info("SANGAMA_SIGNING_KEY not set; using an ephemeral dev key (mandates will not verify after restart)")
-    clock: Clock = FakeClock(datetime.now(timezone.utc)) if os.environ.get("SANGAMA_DEV_CLOCK") else Clock()
-    return Sangama(make_sessionmaker(), key, SandboxPayments(), clock)
+def default_service(cfg: Settings) -> Sangama:
+    from db.session import make_sessionmaker
+
+    crypto.configure(cfg.field_key, cfg.pii_pepper)
+    from adapters.registry import build_adapters
+
+    ad = build_adapters(cfg)
+    clock: Clock = FakeClock(Clock().now()) if cfg.dev_clock else Clock()
+    from datetime import timedelta
+
+    svc = Sangama(make_sessionmaker(cfg.database_url), cfg.signing_key, ad.payments, clock, sms=ad.sms,
+                  jwt_secret=cfg.jwt_secret, access_ttl_s=cfg.access_token_ttl_s,
+                  refresh_ttl_s=cfg.refresh_token_ttl_s, quote_ttl=timedelta(seconds=cfg.quote_ttl_s))
+    svc.adapters = ad
+    return svc
 
 
-def create_app(service: Sangama | None = None) -> FastAPI:
-    svc = service or default_service()
-    app = FastAPI(title="SANGAMA", version="0.2.0",
-                  description="Signed Capacity Mandates for artisan clusters. Pilot API; sandbox payments only.")
-    app.state.svc = svc
+def create_app(service: Sangama | None = None, cfg: Settings | None = None, redis_client=None) -> FastAPI:
+    cfg = cfg or load_settings()
+    svc = service or default_service(cfg)
+    broadcaster = Broadcaster()
+    svc.notifier = broadcaster.publish
 
-    @app.middleware("http")
-    async def trace(request: Request, call_next):
-        tid = request.headers.get("X-Trace-Id") or new_trace_id()
-        token = trace_id_var.set(tid)
+    @asynccontextmanager
+    async def lifespan(app: FastAPI):
+        yield
+        # Graceful shutdown: uvicorn stops accepting, drains in-flight requests, then we close the pool.
         try:
-            response = await call_next(request)
-        finally:
-            trace_id_var.reset(token)
-        response.headers["X-Trace-Id"] = tid
-        return response
+            svc.sm.kw["bind"].dispose()
+        except Exception as exc:  # noqa: BLE001 - shutdown must not raise
+            from api.observability import info
 
-    @app.exception_handler(ServiceError)
-    async def service_error(_: Request, exc: ServiceError):
-        return JSONResponse({"error": str(exc)}, status_code=exc.status)
+            info("pool dispose failed on shutdown", error=type(exc).__name__)
 
-    @app.exception_handler(Forbidden)
-    async def forbidden(_: Request, exc: Forbidden):
-        return JSONResponse({"error": str(exc)}, status_code=403)
+    app = FastAPI(
+        title="SANGAMA API", version=API_VERSION, lifespan=lifespan,
+        description=("Signed Capacity Mandates for artisan clusters. Every offer passes a deterministic guard. "
+                     "Payments are sandbox-only in this build; SANGAMA never holds funds."),
+        servers=[{"url": cfg.public_base_url}],
+        # The API map is for developers: off in staging/prod unless SANGAMA_PUBLIC_DOCS=1.
+        **({} if _docs_public(cfg) else {"docs_url": None, "redoc_url": None, "openapi_url": None}),
+    )
+    app.state.svc, app.state.settings, app.state.broadcaster = svc, cfg, broadcaster
+    if getattr(svc, "adapters", None) is None:
+        from adapters.registry import build_adapters
 
-    def actor(x_role: str | None = Header(None), x_actor_id: str | None = Header(None)) -> Actor:
-        return actor_from_headers(x_role, x_actor_id)
+        svc.adapters = build_adapters(cfg)  # mocks unless providers are configured
+    svc.buyer_phone_signup = cfg.buyer_phone_signup
+    from workers.outbox import MemoryBus
+    from workers.queue import InProcessQueue
+    from workers.tasks import Context, build_tasks
 
-    def idem(idempotency_key: str | None = Header(None)) -> str:
-        if not idempotency_key:
-            raise HTTPException(400, "Idempotency-Key header is required on every mutating call")
-        return idempotency_key
+    # Background work never blocks a request. Arq (Redis) replaces this queue in production.
+    app.state.queue = InProcessQueue(build_tasks(Context(svc, svc.adapters, MemoryBus())), svc.sm,
+                                     sync=cfg.env == "test")
+    app.state.webhook_handlers = hooks.default_handlers()
+    app.state.oidc = None  # set to services.OidcVerifier(...) when an IdP is configured
 
-    A = Depends(actor)
-    K = Depends(idem)
+    limiter = (RedisRateLimiter(redis_client, cfg.rate_limit_per_min) if redis_client is not None
+               else MemoryRateLimiter(cfg.rate_limit_per_min))
 
-    @app.get("/health")
-    def health():
-        return {"ok": True}
+    def principal(headers) -> str | None:
+        auth = headers.get("authorization", "")
+        if auth.lower().startswith("bearer "):
+            try:
+                return svc.actor_from_token(auth[7:].strip()).actor_id
+            except Exception:  # noqa: BLE001 - invalid tokens are rejected later with 401
+                return None
+        return headers.get("x-actor-id") if cfg.dev_header_auth else None
 
-    # makers & mandates
-    @app.post("/makers")
-    def register_maker(body: sc.RegisterMaker, a: Actor = A, k: str = K):
-        return svc.register_maker(a, body.maker_id, body.display_name, body.cluster, body.language,
-                                  body.consents.model_dump(), idem_key=k)
+    # Order matters: outermost first.
+    from brotli_asgi import BrotliMiddleware
 
-    @app.post("/mandates/drafts")
-    def draft(body: sc.DraftMandate, a: Actor = A, k: str = K):
-        return svc.draft_mandate(a, body.maker_id, body.design_class, body.qty, body.ready_by,
-                                 body.floor_paise, body.valid_days, idem_key=k)
+    app.add_middleware(RateLimitMiddleware, limiter=limiter, principal=principal)
+    # Streams have their own heartbeat; dev demo steps make many in-process calls (dev/test only).
+    app.add_middleware(TimeoutMiddleware, timeout_s=cfg.request_timeout_s, exempt=("/v1/stream", "/v1/dev/"))
+    app.add_middleware(BodyLimitMiddleware)
+    app.add_middleware(SecurityHeadersMiddleware, hsts=cfg.is_hosted)
+    app.add_middleware(CORSMiddleware, allow_origins=list(cfg.cors_origins), allow_credentials=True,
+                       allow_methods=["GET", "POST", "PUT"],
+                       allow_headers=["Authorization", "Content-Type", "Idempotency-Key", "If-Match",
+                                      "If-None-Match", "X-CSRF-Token", "X-Trace-Id", "X-Request-Id"]
+                       # Dev header auth only: lets a cross-origin client (the Android app) send them.
+                       + (["X-Role", "X-Actor-Id"] if cfg.dev_header_auth else []),
+                       expose_headers=["ETag", "X-Trace-Id", "Retry-After", "X-Request-Id"], max_age=600)
+    app.add_middleware(BrotliMiddleware, minimum_size=500, gzip_fallback=True)
+    app.add_middleware(TraceMiddleware)
+    problems.install(app)
 
-    @app.post("/mandates/drafts/{draft_id}/confirm")
-    def confirm(draft_id: str, body: sc.ConfirmMandate, a: Actor = A, k: str = K):
-        return svc.confirm_mandate(a, draft_id, body.digit, body.call_ref, idem_key=k)
+    for r in (identity.router, makers.router, orders.router, admin.router, hooks.router, portal.router,
+              live.router):
+        app.include_router(r)
+    if dev.enabled(cfg):  # dev/test with dev sign-in only; the paths do not exist anywhere else
+        app.include_router(dev.router)
+    for extra in _optional_routers():
+        app.include_router(extra)
 
-    @app.post("/mandates/{mandate_id}/revoke")
-    def revoke(mandate_id: str, body: sc.Revoke, a: Actor = A, k: str = K):
-        return svc.revoke_mandate(a, mandate_id, body.reason, idem_key=k)
+    @app.get("/v1/meta", tags=["ops"], summary="Public deployment facts the web apps need")
+    def meta():
+        return {"version": API_VERSION, "env": cfg.env, "dev_sign_in": cfg.dev_header_auth,
+                "payments": "sandbox" if cfg.payments_provider == "sandbox" else "test-mode",
+                "synthetic_data": cfg.synthetic_data,
+                # How sign-in codes are delivered here: the sign-in page asks for the right thing.
+                "sign_in": ["phone", "email"] if getattr(svc.sms, "delivers_email", False) else ["phone"]}
 
-    @app.get("/makers/{maker_id}/mandates")
-    def my_mandates(maker_id: str, a: Actor = A):
-        return svc.my_mandates(a, maker_id)
+    @app.get("/healthz", tags=["ops"], summary="Liveness: the process is up")
+    def healthz():
+        return {"ok": True, "version": API_VERSION}
 
-    @app.get("/makers/{maker_id}/pending")
-    def pending(maker_id: str, a: Actor = A):
-        return svc.maker_pending(a, maker_id)
+    @app.get("/readyz", tags=["ops"], summary="Readiness: dependencies reachable")
+    def readyz(response: Response):
+        checks: dict[str, str] = {}
+        try:
+            with svc.sm() as s:
+                s.execute(text("SELECT 1"))
+            checks["database"] = "ok"
+        except Exception as exc:  # noqa: BLE001
+            checks["database"] = f"error: {type(exc).__name__}"
+        if redis_client is not None:
+            try:
+                redis_client.ping()
+                checks["redis"] = "ok"
+            except Exception as exc:  # noqa: BLE001
+                checks["redis"] = f"error: {type(exc).__name__}"
+        ok = all(v == "ok" for v in checks.values())
+        response.status_code = 200 if ok else 503
+        return {"ok": ok, "checks": checks}
 
-    # buyer
-    @app.post("/orders")
-    def request_order(body: sc.RequestOrder, a: Actor = A, k: str = K):
-        return svc.request_order(a, body.design_class, body.qty, body.deadline, body.sourcing_days, idem_key=k)
+    @app.get("/metrics", tags=["ops"], include_in_schema=False)
+    def prometheus(request: Request):
+        token = os.environ.get("SANGAMA_METRICS_TOKEN")
+        if not token and cfg.is_hosted:
+            return Response(status_code=404)  # no scrape token configured: metrics are not exposed
+        if token and not hmac.compare_digest(request.headers.get("authorization", ""), f"Bearer {token}"):
+            return Response(status_code=401)
+        metrics_prom.SSE_SUBSCRIBERS.set(broadcaster.subscribers)
+        return Response(metrics_prom.render(), media_type="text/plain; version=0.0.4")
 
-    @app.get("/orders/{order_id}")
-    def buyer_view(order_id: str, a: Actor = A):
-        return svc.buyer_view(a, order_id)
+    from api.telemetry import setup_tracing
 
-    @app.post("/orders/{order_id}/accept")
-    def accept(order_id: str, a: Actor = A, k: str = K):
-        return svc.accept_quote(a, order_id, idem_key=k)
-
-    @app.post("/orders/{order_id}/revise")
-    def revise(order_id: str, body: sc.Revise, a: Actor = A, k: str = K):
-        return svc.revise_order(a, order_id, body.qty, body.deadline, body.split, idem_key=k)
-
-    # quoting
-    @app.post("/orders/{order_id}/quote")
-    def quote(order_id: str, body: sc.Quote, a: Actor = A, k: str = K):
-        return svc.quote(a, order_id, body.price_paise, idem_key=k)
-
-    # maker actions on an order
-    @app.post("/orders/{order_id}/makers/{maker_id}/approve")
-    def approve(order_id: str, maker_id: str, a: Actor = A, k: str = K):
-        return svc.maker_approve(a, order_id, maker_id, idem_key=k)
-
-    @app.post("/orders/{order_id}/makers/{maker_id}/decline")
-    def decline(order_id: str, maker_id: str, a: Actor = A, k: str = K):
-        return svc.maker_decline(a, order_id, maker_id, idem_key=k)
-
-    @app.post("/orders/{order_id}/makers/{maker_id}/checkin")
-    def checkin(order_id: str, maker_id: str, body: sc.Checkin, a: Actor = A, k: str = K):
-        return svc.checkin(a, order_id, maker_id, body.stages, idem_key=k)
-
-    @app.post("/orders/{order_id}/makers/{maker_id}/withdraw")
-    def withdraw(order_id: str, maker_id: str, a: Actor = A, k: str = K):
-        return svc.withdraw(a, order_id, maker_id, idem_key=k)
-
-    @app.post("/orders/{order_id}/makers/{maker_id}/quality")
-    def quality(order_id: str, maker_id: str, body: sc.Quality, a: Actor = A, k: str = K):
-        return svc.qc_result(a, order_id, maker_id, body.result, body.notes, idem_key=k)
-
-    # coordinator
-    @app.post("/orders/{order_id}/start-production")
-    def start_production(order_id: str, a: Actor = A, k: str = K):
-        return svc.start_production(a, order_id, idem_key=k)
-
-    @app.post("/orders/{order_id}/replan")
-    def replan(order_id: str, a: Actor = A, k: str = K):
-        return svc.replan(a, order_id, idem_key=k)
-
-    @app.post("/orders/{order_id}/start-qc")
-    def start_qc(order_id: str, a: Actor = A, k: str = K):
-        return svc.start_qc(a, order_id, idem_key=k)
-
-    @app.post("/orders/{order_id}/adjustments")
-    def propose_adjustment(order_id: str, body: sc.ProposeAdjustment, a: Actor = A, k: str = K):
-        return svc.propose_adjustment(a, order_id, body.maker_id, body.amount_paise, body.reason, idem_key=k)
-
-    @app.post("/orders/{order_id}/adjustments/{adj_id}/decision")
-    def decide_adjustment(order_id: str, adj_id: str, body: sc.DecideAdjustment, a: Actor = A, k: str = K):
-        return svc.decide_adjustment(a, order_id, adj_id, body.approve, idem_key=k)
-
-    @app.post("/orders/{order_id}/settle")
-    def settle(order_id: str, a: Actor = A, k: str = K):
-        return svc.settle(a, order_id, idem_key=k)
-
-    @app.get("/board")
-    def board(a: Actor = A):
-        return svc.board(a)
-
-    @app.get("/board/{order_id}")
-    def board_detail(order_id: str, a: Actor = A):
-        return svc.order_detail(a, order_id)
-
-    # jobs, audit, metrics
-    @app.post("/jobs/run-due")
-    def run_due(a: Actor = A):
-        return svc.run_due_jobs(a)
-
-    @app.get("/audit/verify")
-    def audit(a: Actor = A):
-        return svc.verify_audit(a)
-
-    @app.get("/metrics")
-    def metrics(a: Actor = A):
-        return svc.metrics_snapshot(a)
-
-    # dev only: move a fake clock forward to demo lapses and check-ins
-    @app.post("/dev/clock/advance")
-    def advance(body: sc.AdvanceClock, a: Actor = A):
-        if a.role is not Role.ADMIN or not isinstance(svc.clock, FakeClock):
-            raise HTTPException(404, "not available")
-        svc.clock.advance(days=body.days, hours=body.hours)
-        return {"now": svc.clock.now().isoformat()}
-
+    setup_tracing(app, cfg)
     return app
 
 
-app = create_app() if os.environ.get("SANGAMA_NO_DEFAULT_APP") is None else None
+def _docs_public(cfg) -> bool:
+    return not cfg.is_hosted or os.environ.get("SANGAMA_PUBLIC_DOCS") == "1"
+
+
+def _optional_routers():
+    """Routers from later modules (voice, agents, quality, passport) when present."""
+    out = []
+    for mod in ("api.routes.voice", "api.routes.agents", "api.routes.quality", "api.routes.passport"):
+        try:
+            out.append(__import__(mod, fromlist=["router"]).router)
+        except ModuleNotFoundError:
+            continue
+    return out
+
+
+app = None if os.environ.get("SANGAMA_NO_DEFAULT_APP") else create_app()

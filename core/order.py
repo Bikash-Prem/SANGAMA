@@ -7,9 +7,10 @@ the service appends an event; to read it, the service replays.
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 from dataclasses import dataclass, field
 from datetime import date, datetime
-from typing import Any, Iterable
+from typing import Any, cast
 
 from core.lifecycle import OrderState
 
@@ -225,5 +226,5 @@ def replay(order_id: str, events: Iterable[Any]) -> OrderView:
     """``events``: objects with .type, .data, .at (datetime or ISO string), in order."""
     view = OrderView(order_id=order_id)
     for e in events:
-        apply(view, e.type, e.data, _dt(e.at))
+        apply(view, e.type, e.data, cast(datetime, _dt(e.at)))  # every stored event has a timestamp
     return view

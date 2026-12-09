@@ -1,0 +1,49 @@
+{
+  "name": "sangama-web",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w @sangama/portal && npm run build -w @sangama/maker",
+    "dev:portal": "npm run dev -w @sangama/portal",
+    "dev:maker": "npm run dev -w @sangama/maker",
+    "test": "node scripts/run.mjs vitest run",
+    "lint": "eslint . && prettier --check .",
+    "typecheck": "tsc -p packages/ds && tsc -p apps/portal && tsc -p apps/maker",
+    "storybook": "storybook dev -p 6006 -c packages/ds/.storybook",
+    "build-storybook": "storybook build -c packages/ds/.storybook -o storybook-static",
+    "e2e": "node scripts/run.mjs playwright test",
+    "size": "node scripts/size.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^9.39.5",
+    "@fontsource/baloo-tamma-2": "^5.3.0",
+    "@playwright/test": "^1.65.1",
+    "@storybook/react-vite": "^10.6.9",
+    "@tailwindcss/vite": "^4.3.5",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.3",
+    "@types/react": "^18.3.32",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^6.3.0",
+    "axe-core": "^4.14.1",
+    "eslint": "^9.39.5",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "jsdom": "^31.0.1",
+    "prettier": "^3.10.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.30.6",
+    "storybook": "^10.6.9",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vite": "^8.4.0",
+    "vitest": "^4.1.12"
+  },
+  "type": "module"
+}

@@ -1,0 +1,82 @@
+{
+  "docTitle": "[needs-review] ಕರಕುಶಲ ಪಾಸ್‌ಪೋರ್ಟ್",
+  "eyebrow": "[needs-review] ಕರಕುಶಲ ಪಾಸ್‌ಪೋರ್ಟ್",
+  "unnamedCraft": "[needs-review] ಕರಕುಶಲದ ಹೆಸರಿಲ್ಲ",
+  "photo": "[needs-review] ಫೋಟೋ ತೋರಿಸಲು ಪರವಾನಗಿ ಇಲ್ಲ",
+  "issued": "[needs-review] ನೀಡಿದ ದಿನಾಂಕ",
+  "loading": "[needs-review] ಪಾಸ್‌ಪೋರ್ಟ್ ಲೋಡ್ ಆಗುತ್ತಿದೆ",
+  "error": "[needs-review] ಪಾಸ್‌ಪೋರ್ಟ್ ಲೋಡ್ ಆಗಲಿಲ್ಲ",
+  "privacy": "[needs-review] ಒಪ್ಪಿದ ಕಲಾವಿದರ ಮೊದಲ ಹೆಸರು ಮಾತ್ರ ಕಾಣುತ್ತದೆ.",
+  "notFound": {
+    "title": "[needs-review] ಈ ಪಾಸ್‌ಪೋರ್ಟ್ ಇಲ್ಲ ಅಥವಾ ಹಿಂಪಡೆಯಲಾಗಿದೆ.",
+    "body": "[needs-review] ನೀವು ತೆರೆದ ಲಿಂಕ್ ಅಥವಾ QR ಕೋಡ್ ಪರಿಶೀಲಿಸಿ. ಕಲಾವಿದರು ತಮ್ಮ ಮಾಹಿತಿ ಅಳಿಸಲು ಕೇಳಿದರೆ ಪಾಸ್‌ಪೋರ್ಟ್ ಹಿಂಪಡೆಯಬಹುದು."
+  },
+  "makers": {
+    "title": "[needs-review] ಇದನ್ನು ಮಾಡಿದವರು",
+    "sub": "[needs-review] ಹೆಸರು ತೋರಿಸಲು ಒಪ್ಪಿದ ಕಲಾವಿದರು.",
+    "listLabel": "[needs-review] ಹೆಸರು ತೋರಿಸಲು ಒಪ್ಪಿದ ಕಲಾವಿದರು",
+    "noneNamed": "[needs-review] ಯಾವ ಕಲಾವಿದರೂ ಹೆಸರು ತೋರಿಸಲು ಒಪ್ಪಿಲ್ಲ.",
+    "unnamed_one": "[needs-review] ಕಲಾವಿದರು ಹೆಸರು ತೋರಿಸಲು ಬಯಸಲಿಲ್ಲ",
+    "unnamed_other": "[needs-review] ಕಲಾವಿದರು ಹೆಸರು ತೋರಿಸಲು ಬಯಸಲಿಲ್ಲ"
+  },
+  "story": {
+    "title": "[needs-review] ಕಲಾವಿದರ ಮಾತಿನಲ್ಲಿ",
+    "noneTitle": "[needs-review] ಈ ಆರ್ಡರ್‌ಗೆ ಇನ್ನೂ ಕಥೆ ದಾಖಲಾಗಿಲ್ಲ",
+    "noneBody": "[needs-review] ಕಲಾವಿದರು ಧ್ವನಿ ಕಥೆ ದಾಖಲಿಸಿ ಹಂಚಲು ಒಪ್ಪಿದರೆ, ಅದು ಕನ್ನಡ ಪಠ್ಯದೊಂದಿಗೆ ಇಲ್ಲಿ ಕೇಳಿಸುತ್ತದೆ.",
+    "play": "[needs-review] {{name}} ಅವರ ಕಥೆ ಕೇಳಿ",
+    "pause": "[needs-review] {{name}} ಅವರ ಕಥೆ ನಿಲ್ಲಿಸಿ",
+    "loadingAudio": "[needs-review] ಧ್ವನಿ ಲೋಡ್ ಆಗುತ್ತಿದೆ",
+    "audioError": "[needs-review] ಈ ಧ್ವನಿ ಪ್ಲೇ ಆಗಲಿಲ್ಲ.",
+    "transcript": "[needs-review] ಪಠ್ಯ (ಕನ್ನಡ)",
+    "notSynced": "[needs-review] ಈ ಪಠ್ಯ ಧ್ವನಿಯೊಂದಿಗೆ ಸಮಯ ಹೊಂದಾಣಿಕೆಯಾಗಿಲ್ಲ.",
+    "noTranscript": "[needs-review] ಕಲಾವಿದರು ಧ್ವನಿ ಹಂಚಿದ್ದಾರೆ, ಪಠ್ಯ ಹಂಚಿಲ್ಲ.",
+    "textOnly": "[needs-review] ಕಲಾವಿದರ ಮಾತಿನಿಂದ ಬರೆದದ್ದು. ಧ್ವನಿ ಹಂಚಿಲ್ಲ."
+  },
+  "stage": {
+    "turning": "[needs-review] ಕಡೆಯುವುದು",
+    "lacquering": "[needs-review] ಅರಗು ಹಚ್ಚುವುದು",
+    "finishing": "[needs-review] ಅಂತಿಮ ಕೆಲಸ"
+  },
+  "process": {
+    "title": "[needs-review] ವಸ್ತುಗಳು ಮತ್ತು ಪ್ರಕ್ರಿಯೆ",
+    "sub": "[needs-review] ಕಲಾವಿದರು ವರದಿ ಮಾಡಿದ ಪ್ರತಿ ಹಂತ.",
+    "empty": "[needs-review] ಈ ಆರ್ಡರ್‌ಗೆ ಯಾವ ಹಂತವೂ ವರದಿಯಾಗಿಲ್ಲ.",
+    "step": "[needs-review] ಹಂತ {{n}}:",
+    "firstReported": "[needs-review] ಮೊದಲ ವರದಿ",
+    "makersReported_one": "[needs-review] ಕಲಾವಿದರು ಈ ಹಂತ ವರದಿ ಮಾಡಿದರು",
+    "makersReported_other": "[needs-review] ಕಲಾವಿದರು ಈ ಹಂತ ವರದಿ ಮಾಡಿದರು"
+  },
+  "together": {
+    "title": "[needs-review] ಒಟ್ಟಾಗಿ ಮಾಡಿದ್ದು",
+    "makers": "[needs-review] ಕಲಾವಿದರು",
+    "stages": "[needs-review] ಹಂತಗಳು",
+    "body": "[needs-review] ಹಲವು ಮನೆ ಮತ್ತು ಕಾರ್ಯಾಗಾರಗಳಲ್ಲಿ ಕಡೆದು, ಅರಗು ಹಚ್ಚಿ, ಮುಗಿಸಿ, ಒಂದೇ ಆರ್ಡರ್ ಆಗಿ ಪರಿಶೀಲಿಸಲಾಯಿತು."
+  },
+  "claims": {
+    "title": "[needs-review] ಈ ಪಾಸ್‌ಪೋರ್ಟ್‌ನ ಹೇಳಿಕೆಗಳು",
+    "sub": "[needs-review] ಪ್ರತಿ ಹೇಳಿಕೆ ಹೇಗೆ ಸಾಬೀತಾಯಿತು ಎಂದು ತೋರಿಸುತ್ತದೆ.",
+    "empty": "[needs-review] ಈ ಪಾಸ್‌ಪೋರ್ಟ್ ಇನ್ನೂ ಯಾವ ಹೇಳಿಕೆಯನ್ನೂ ಮಾಡಿಲ್ಲ."
+  },
+  "proof": {
+    "maker-stated": "[needs-review] ಕಲಾವಿದರು ಹೇಳಿದ್ದು",
+    "ledger-recorded": "[needs-review] ಲೆಡ್ಜರ್‌ನಲ್ಲಿ ದಾಖಲು",
+    "photo-checked": "[needs-review] ಫೋಟೋ ಪರಿಶೀಲನೆ",
+    "credential-verified": "[needs-review] ಪ್ರಮಾಣಪತ್ರ ಪರಿಶೀಲಿತ"
+  },
+  "legend": {
+    "title": "[needs-review] ಹೇಳಿಕೆಗಳು ಹೇಗೆ ಸಾಬೀತಾಗುತ್ತವೆ",
+    "maker-stated": "[needs-review] ಕಲಾವಿದರು ಹೇಳಿದ್ದು. ಬೇರೆ ಯಾರೂ ಪರಿಶೀಲಿಸಿಲ್ಲ.",
+    "ledger-recorded": "[needs-review] ನಡೆದಾಗಲೇ ಆರ್ಡರ್‌ನ ತಿದ್ದಲಾಗದ ಲೆಡ್ಜರ್‌ನಲ್ಲಿ ಬರೆಯಲಾಗಿದೆ.",
+    "photo-checked": "[needs-review] ಗುಣಮಟ್ಟ ಪರಿಶೀಲನೆಯಲ್ಲಿ ಫೋಟೋಗಳನ್ನು ಅನುಮೋದಿತ ಮಾದರಿಯೊಂದಿಗೆ ಹೋಲಿಸಲಾಗಿದೆ.",
+    "credential-verified": "[needs-review] GI ನೋಂದಣಿಯಂತಹ ಪರಿಶೀಲಿತ ಹೊರಗಿನ ಪ್ರಮಾಣಪತ್ರದ ಬೆಂಬಲವಿದೆ."
+  },
+  "verify": {
+    "title": "[needs-review] ಈ ಪಾಸ್‌ಪೋರ್ಟ್ ಪರಿಶೀಲಿಸಿ",
+    "qrAlt": "[needs-review] ಪಾಸ್‌ಪೋರ್ಟ್ {{id}} ಗೆ QR ಕೋಡ್",
+    "id": "[needs-review] ಪಾಸ್‌ಪೋರ್ಟ್",
+    "events": "[needs-review] ಆಡಿಟ್ ಘಟನೆಗಳು",
+    "chainHead": "[needs-review] ಸರಪಳಿ ತುದಿ",
+    "noAudit": "[needs-review] ಆಡಿಟ್ ದಾಖಲೆ ಪ್ರಕಟಿಸಿಲ್ಲ",
+    "note": "[needs-review] ಪ್ರತಿ ಹೇಳಿಕೆ ಹೇಗೆ ಸಾಬೀತಾಯಿತು ಎಂದು ತೋರಿಸುತ್ತದೆ. ಪ್ರಮಾಣಪತ್ರ ಪರಿಶೀಲಿತವಾಗದೆ GI ಅಥವಾ ಕರಕುಶಲ ಗುರುತಿನ ಹೇಳಿಕೆ ಕಾಣುವುದಿಲ್ಲ."
+  }
+}

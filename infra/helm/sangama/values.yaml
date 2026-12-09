@@ -1,0 +1,35 @@
+# Values for one environment. Secrets are NOT here: they come from an existing Secret
+# (synced from GCP Secret Manager by External Secrets or the Secret Manager CSI driver).
+image:
+  api: { repository: asia-south1-docker.pkg.dev/PROJECT/sangama/api, tag: "1.0.0" }
+  web: { repository: asia-south1-docker.pkg.dev/PROJECT/sangama/web, tag: "1.0.0" }
+  pullPolicy: IfNotPresent
+
+env: prod
+host: sangama.example.in        # portal; maker app on m.<host>, passports on <host>/p/
+tlsSecretName: sangama-tls       # cert-manager / Google-managed certificate
+secretName: sangama-secrets      # DATABASE_URL, SANGAMA_* keys, provider keys
+corsOrigins: "https://sangama.example.in,https://m.sangama.example.in"
+
+api:
+  replicas: 2
+  resources: { requests: { cpu: 250m, memory: 512Mi }, limits: { cpu: "1", memory: 1Gi } }
+  hpa: { minReplicas: 2, maxReplicas: 10, targetCPU: 65 }
+worker:
+  replicas: 1
+  resources: { requests: { cpu: 250m, memory: 512Mi }, limits: { cpu: "1", memory: 1Gi } }
+web:
+  replicas: 2
+  resources: { requests: { cpu: 50m, memory: 64Mi }, limits: { cpu: 250m, memory: 128Mi } }
+
+redisUrl: redis://10.0.0.3:6379/0   # Memorystore private IP
+
+# Canary: a second API Deployment receives `weight`% of traffic via ingress-nginx canary
+# annotations. Promote by setting image.api.tag to the canary tag and canary.enabled=false.
+canary:
+  enabled: false
+  tag: ""
+  weight: 10
+
+migrations:
+  enabled: true   # pre-upgrade Job: alembic upgrade head against the operator's database

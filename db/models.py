@@ -1,23 +1,44 @@
-"""SQLAlchemy models. PostgreSQL in production, SQLite in tests.
+"""SQLAlchemy 2 models. PostgreSQL 16 in production, SQLite for unit tests.
 
-Order state is NOT stored here: only events are (see db/eventstore.py).
-Tables here hold signed mandates (with private floors, access-controlled),
-maker profiles with per-purpose consent flags, and idempotency records.
+Order state is NOT authoritative here: events are (see db/eventstore.py).
+``order_projections`` and ``reservations`` are projections rebuilt from events
+and kept in the same transaction as the event that changes them.
+
+Constraints live in the database, not only in code (CHECKs, FKs, uniques).
+Private values (floors, phones, emails, voice clip keys) are encrypted at the
+field level with AES-256-GCM (common/crypto.py).
 """
 
 from __future__ import annotations
 
 from datetime import datetime, timezone
 
-from sqlalchemy import JSON, Boolean, Date, Integer, String, Text, event
+from sqlalchemy import (
+    JSON,
+    Boolean,
+    CheckConstraint,
+    Date,
+    ForeignKey,
+    Index,
+    Integer,
+    String,
+    Text,
+    event,
+)
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 from sqlalchemy.types import TypeDecorator
 
+from common import crypto
+
 
 class UTCDateTime(TypeDecorator):
-    """Stores timezone-aware datetimes as ISO-8601 UTC strings (portable, exact)."""
+    """Timezone-aware datetimes stored as fixed-width ISO-8601 UTC strings.
 
-    impl = String(40)
+    Fixed width (microseconds always present) keeps string order == time order,
+    so range queries and indexes work on both PostgreSQL and SQLite.
+    """
+
+    impl = String(32)
     cache_ok = True
 
     def process_bind_param(self, value, dialect):
@@ -25,106 +46,436 @@ class UTCDateTime(TypeDecorator):
             return None
         if value.tzinfo is None:
             raise ValueError("naive datetime refused; use timezone-aware UTC")
-        return value.astimezone(timezone.utc).isoformat()
+        return value.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%f+00:00")
 
     def process_result_value(self, value, dialect):
         return None if value is None else datetime.fromisoformat(value)
+
+
+class EncryptedInt(TypeDecorator):
+    impl = Text
+    cache_ok = True
+
+    def process_bind_param(self, value, dialect):
+        return None if value is None else crypto.encrypt_str(str(int(value)))
+
+    def process_result_value(self, value, dialect):
+        return None if value is None else int(crypto.decrypt_str(value))
+
+
+class EncryptedStr(TypeDecorator):
+    impl = Text
+    cache_ok = True
+
+    def process_bind_param(self, value, dialect):
+        return None if value is None else crypto.encrypt_str(value)
+
+    def process_result_value(self, value, dialect):
+        return None if value is None else crypto.decrypt_str(value)
 
 
 class Base(DeclarativeBase):
     pass
 
 
+# --------------------------------------------------------------------------- audit log
 class EventRecord(Base):
     """Append-only, hash-chained audit log. One global chain across all streams."""
 
     __tablename__ = "events"
     seq: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=False)
-    stream: Mapped[str] = mapped_column(String(80), index=True)
+    stream: Mapped[str] = mapped_column(String(80))
     type: Mapped[str] = mapped_column(String(40))
     data: Mapped[dict] = mapped_column(JSON)
     actor: Mapped[str] = mapped_column(String(80))
-    at: Mapped[str] = mapped_column(String(40))  # ISO string, hashed exactly as stored
+    at: Mapped[str] = mapped_column(String(40))
     trace_id: Mapped[str] = mapped_column(String(64))
     prev_hash: Mapped[str] = mapped_column(String(64))
     hash: Mapped[str] = mapped_column(String(64), unique=True)
+    __table_args__ = (
+        CheckConstraint("seq > 0", name="ck_events_seq_positive"),
+        Index("ix_events_stream_seq", "stream", "seq"),
+        Index("ix_events_type", "type"),
+    )
 
 
 class ChainHead(Base):
-    """Single row locked (SELECT ... FOR UPDATE) to serialise appends on PostgreSQL."""
+    """Single row locked FOR UPDATE to serialise appends on PostgreSQL."""
 
     __tablename__ = "chain_head"
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     seq: Mapped[int] = mapped_column(Integer, default=0)
     hash: Mapped[str] = mapped_column(String(64))
+    __table_args__ = (CheckConstraint("id = 1", name="ck_chain_head_singleton"),)
 
 
+class OutboxRecord(Base):
+    """Transactional outbox: written in the same transaction as the event."""
+
+    __tablename__ = "outbox"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    event_seq: Mapped[int] = mapped_column(ForeignKey("events.seq"), unique=True)
+    topic: Mapped[str] = mapped_column(String(80))
+    payload: Mapped[dict] = mapped_column(JSON)
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime)
+    published_at: Mapped[datetime | None] = mapped_column(UTCDateTime, nullable=True)
+    attempts: Mapped[int] = mapped_column(Integer, default=0)
+    last_error: Mapped[str] = mapped_column(Text, default="")
+    __table_args__ = (Index("ix_outbox_unpublished", "published_at", "id"),)
+
+
+# --------------------------------------------------------------------------- reference data
+class CraftRecord(Base):
+    """Craft-specific schema: production stages, design attributes, credential types."""
+
+    __tablename__ = "crafts"
+    craft_id: Mapped[str] = mapped_column(String(40), primary_key=True)  # e.g. "channapatna"
+    name: Mapped[str] = mapped_column(String(120))
+    medium: Mapped[str] = mapped_column(String(40))  # wood | weave | clay | metal | ...
+    stages: Mapped[list] = mapped_column(JSON)  # [[name, weight_bps], ...] summing to 10000
+    attributes: Mapped[dict] = mapped_column(JSON, default=dict)  # JSON-schema-like spec per design
+    credential_types: Mapped[list] = mapped_column(JSON, default=list)  # e.g. ["GI", "HANDLOOM_MARK"]
+
+
+class ClusterRecord(Base):
+    __tablename__ = "clusters"
+    cluster_id: Mapped[str] = mapped_column(String(40), primary_key=True)
+    name: Mapped[str] = mapped_column(String(120))
+    craft_id: Mapped[str] = mapped_column(ForeignKey("crafts.craft_id"))
+    fee_bps: Mapped[int] = mapped_column(Integer, default=1000)
+    max_share_bps: Mapped[int] = mapped_column(Integer, default=4000)
+    __table_args__ = (
+        CheckConstraint("fee_bps >= 0 AND fee_bps <= 5000", name="ck_cluster_fee"),
+        CheckConstraint("max_share_bps > 0 AND max_share_bps <= 10000", name="ck_cluster_share"),
+    )
+
+
+class DesignRecord(Base):
+    __tablename__ = "designs"
+    design_class: Mapped[str] = mapped_column(String(80), primary_key=True)
+    craft_id: Mapped[str] = mapped_column(ForeignKey("crafts.craft_id"), index=True)
+    cluster_id: Mapped[str] = mapped_column(ForeignKey("clusters.cluster_id"), index=True)
+    name: Mapped[str] = mapped_column(String(120))
+    attributes: Mapped[dict] = mapped_column(JSON, default=dict)
+    reference_media_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    active: Mapped[bool] = mapped_column(Boolean, default=True)
+
+
+class CredentialRecord(Base):
+    """Evidence that allows a label (GI, handloom mark). No credential -> no label."""
+
+    __tablename__ = "credentials"
+    credential_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    subject_type: Mapped[str] = mapped_column(String(16))  # design | maker | cluster
+    subject_id: Mapped[str] = mapped_column(String(80))
+    kind: Mapped[str] = mapped_column(String(40))  # GI | HANDLOOM_MARK | CRAFT_MARK | ...
+    registry_ref: Mapped[str] = mapped_column(String(200))  # registration number / certificate id
+    verified_by: Mapped[str] = mapped_column(String(80))
+    verified_at: Mapped[datetime] = mapped_column(UTCDateTime)
+    expires_at: Mapped[datetime | None] = mapped_column(UTCDateTime, nullable=True)
+    __table_args__ = (
+        Index("ix_credentials_subject", "subject_type", "subject_id"),
+        CheckConstraint("subject_type IN ('design','maker','cluster')", name="ck_credential_subject"),
+    )
+
+
+# --------------------------------------------------------------------------- people
 class MakerRecord(Base):
     __tablename__ = "makers"
     maker_id: Mapped[str] = mapped_column(String(64), primary_key=True)
-    display_name: Mapped[str] = mapped_column(String(120))
-    cluster: Mapped[str] = mapped_column(String(64))
+    display_name: Mapped[str | None] = mapped_column(EncryptedStr, nullable=True)
+    phone_enc: Mapped[str | None] = mapped_column(EncryptedStr, nullable=True)
+    phone_hash: Mapped[str | None] = mapped_column(String(64), unique=True, nullable=True)
+    cluster: Mapped[str] = mapped_column(String(64), index=True)
     language: Mapped[str] = mapped_column(String(16), default="kn")
-    # DPDP Act 2023: purpose-limited, explicit consent per data use. Default False.
-    consent_mandate: Mapped[bool] = mapped_column(Boolean, default=False)
-    consent_voice_public: Mapped[bool] = mapped_column(Boolean, default=False)
-    consent_story_public: Mapped[bool] = mapped_column(Boolean, default=False)
-    consent_photo: Mapped[bool] = mapped_column(Boolean, default=False)
     on_time: Mapped[int] = mapped_column(Integer, default=0)
     late: Mapped[int] = mapped_column(Integer, default=0)
+    # Self-reported income per piece before SANGAMA (ASSUMED baseline, unverified), for the
+    # "maker earnings vs prior" pilot metric. Encrypted: it is her personal financial data.
+    prior_unit_income_paise: Mapped[int | None] = mapped_column(EncryptedInt, nullable=True)
     created_at: Mapped[datetime] = mapped_column(UTCDateTime)
+    erased_at: Mapped[datetime | None] = mapped_column(UTCDateTime, nullable=True)  # DPDP erasure tombstone
+    # Village name (migration 0002). Shown publicly only as a k-anonymous aggregate, or next to her
+    # first name on a buyer's order when she consented to story_public. Cleared on erasure.
+    village: Mapped[str | None] = mapped_column(String(80), nullable=True)
+    __table_args__ = (
+        CheckConstraint("on_time >= 0 AND late >= 0", name="ck_maker_history"),
+        CheckConstraint("language IN ('kn','en','hi','te','ta','mr')", name="ck_maker_language"),
+    )
 
 
+CONSENT_ITEMS = ("mandate", "phone", "voice_public", "story_public", "photo")
+
+
+class ConsentRecord(Base):
+    """One row per (maker, item). Purpose-specific; withdrawal keeps history."""
+
+    __tablename__ = "consents"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    maker_id: Mapped[str] = mapped_column(ForeignKey("makers.maker_id"))
+    item: Mapped[str] = mapped_column(String(24))
+    purpose: Mapped[str] = mapped_column(Text)
+    granted: Mapped[bool] = mapped_column(Boolean)
+    at: Mapped[datetime] = mapped_column(UTCDateTime)
+    evidence: Mapped[str] = mapped_column(String(200))  # call ref / IVR recording id / form id
+    __table_args__ = (
+        Index("ix_consents_maker_item", "maker_id", "item", "id"),
+        CheckConstraint("item IN ('mandate','phone','voice_public','story_public','photo')", name="ck_consent_item"),
+    )
+
+
+class UserRecord(Base):
+    __tablename__ = "users"
+    user_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    role: Mapped[str] = mapped_column(String(16))
+    login_hash: Mapped[str] = mapped_column(String(64), unique=True)  # peppered hash of phone/email
+    login_enc: Mapped[str] = mapped_column(EncryptedStr)
+    maker_id: Mapped[str | None] = mapped_column(ForeignKey("makers.maker_id"), nullable=True)
+    org: Mapped[str] = mapped_column(String(120), default="")
+    cluster: Mapped[str | None] = mapped_column(String(64), nullable=True)  # coordinator scope
+    active: Mapped[bool] = mapped_column(Boolean, default=True)
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime)
+    __table_args__ = (
+        CheckConstraint("role IN ('maker','buyer','coordinator','admin','system')", name="ck_user_role"),
+    )
+
+
+class OtpChallenge(Base):
+    __tablename__ = "otp_challenges"
+    challenge_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    login_hash: Mapped[str] = mapped_column(String(64), index=True)
+    code_hash: Mapped[str] = mapped_column(String(64))
+    expires_at: Mapped[datetime] = mapped_column(UTCDateTime)
+    attempts: Mapped[int] = mapped_column(Integer, default=0)
+    used: Mapped[bool] = mapped_column(Boolean, default=False)
+    __table_args__ = (CheckConstraint("attempts >= 0", name="ck_otp_attempts"),)
+
+
+class RefreshToken(Base):
+    """Rotating refresh tokens. Reuse of a rotated token revokes the whole family."""
+
+    __tablename__ = "refresh_tokens"
+    token_hash: Mapped[str] = mapped_column(String(64), primary_key=True)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.user_id"), index=True)
+    family_id: Mapped[str] = mapped_column(String(64), index=True)
+    expires_at: Mapped[datetime] = mapped_column(UTCDateTime)
+    rotated: Mapped[bool] = mapped_column(Boolean, default=False)
+    revoked: Mapped[bool] = mapped_column(Boolean, default=False)
+
+
+# --------------------------------------------------------------------------- mandates & capacity
 class MandateRecord(Base):
     __tablename__ = "mandates"
     mandate_id: Mapped[str] = mapped_column(String(64), primary_key=True)
-    maker_id: Mapped[str] = mapped_column(String(64), index=True)
-    design_class: Mapped[str] = mapped_column(String(80), index=True)
+    maker_id: Mapped[str] = mapped_column(ForeignKey("makers.maker_id"))
+    design_class: Mapped[str] = mapped_column(String(80))
     qty: Mapped[int] = mapped_column(Integer)
     ready_by = mapped_column(Date)
-    floor_paise: Mapped[int] = mapped_column(Integer)  # PRIVATE
+    floor_paise: Mapped[int] = mapped_column(EncryptedInt)  # PRIVATE, AES-GCM at rest
     expires_at: Mapped[datetime] = mapped_column(UTCDateTime)
     signed_at: Mapped[datetime] = mapped_column(UTCDateTime)
     confirmation_ref: Mapped[str] = mapped_column(String(120))
     signature: Mapped[str] = mapped_column(String(64))
     revoked: Mapped[bool] = mapped_column(Boolean, default=False)
     revoked_reason: Mapped[str] = mapped_column(Text, default="")
+    __table_args__ = (
+        CheckConstraint("qty > 0", name="ck_mandate_qty"),
+        CheckConstraint("expires_at > signed_at", name="ck_mandate_window"),
+        Index("ix_mandates_design_active", "design_class", "revoked", "ready_by"),
+        Index("ix_mandates_maker", "maker_id"),
+    )
 
 
 class MandateDraft(Base):
-    """Terms captured on the call, waiting for read-back and keypad 1."""
-
     __tablename__ = "mandate_drafts"
     draft_id: Mapped[str] = mapped_column(String(64), primary_key=True)
-    maker_id: Mapped[str] = mapped_column(String(64), index=True)
+    maker_id: Mapped[str] = mapped_column(ForeignKey("makers.maker_id"), index=True)
     design_class: Mapped[str] = mapped_column(String(80))
     qty: Mapped[int] = mapped_column(Integer)
     ready_by = mapped_column(Date)
-    floor_paise: Mapped[int] = mapped_column(Integer)  # PRIVATE
+    floor_paise: Mapped[int] = mapped_column(EncryptedInt)
     mandate_expires_at: Mapped[datetime] = mapped_column(UTCDateTime)
     created_at: Mapped[datetime] = mapped_column(UTCDateTime)
     draft_expires_at: Mapped[datetime] = mapped_column(UTCDateTime)
     status: Mapped[str] = mapped_column(String(16), default="PENDING")
     mandate_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    __table_args__ = (
+        CheckConstraint("qty > 0", name="ck_draft_qty"),
+        CheckConstraint("status IN ('PENDING','CONFIRMED','CANCELLED','EXPIRED')", name="ck_draft_status"),
+    )
+
+
+class ReservationRecord(Base):
+    """Capacity held (QUOTED, TTL) or committed (approved) on a mandate for an order line."""
+
+    __tablename__ = "reservations"
+    line_id: Mapped[str] = mapped_column(String(120), primary_key=True)
+    order_id: Mapped[str] = mapped_column(String(64), index=True)
+    mandate_id: Mapped[str] = mapped_column(ForeignKey("mandates.mandate_id"))
+    qty: Mapped[int] = mapped_column(Integer)
+    status: Mapped[str] = mapped_column(String(12))  # HELD | COMMITTED | RELEASED | CONSUMED
+    expires_at: Mapped[datetime | None] = mapped_column(UTCDateTime, nullable=True)
+    __table_args__ = (
+        CheckConstraint("qty > 0", name="ck_reservation_qty"),
+        CheckConstraint("status IN ('HELD','COMMITTED','RELEASED','CONSUMED')", name="ck_reservation_status"),
+        Index("ix_reservations_mandate_status", "mandate_id", "status"),
+    )
+
+
+class OrderProjection(Base):
+    """Read model for lists, boards and pagination. Rebuildable from events."""
+
+    __tablename__ = "order_projections"
+    order_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    buyer_id: Mapped[str] = mapped_column(String(64))
+    design_class: Mapped[str] = mapped_column(String(80))
+    cluster: Mapped[str] = mapped_column(String(64), default="")
+    state: Mapped[str] = mapped_column(String(16))
+    qty: Mapped[int] = mapped_column(Integer)
+    firm_qty: Mapped[int] = mapped_column(Integer, default=0)
+    deadline = mapped_column(Date)
+    sourcing_deadline: Mapped[datetime | None] = mapped_column(UTCDateTime, nullable=True)
+    quote_expires_at: Mapped[datetime | None] = mapped_column(UTCDateTime, nullable=True)
+    version: Mapped[int] = mapped_column(Integer)
+    updated_at: Mapped[datetime] = mapped_column(UTCDateTime)
+    __table_args__ = (
+        CheckConstraint("qty > 0", name="ck_projection_qty"),
+        Index("ix_proj_buyer", "buyer_id", "updated_at"),
+        Index("ix_proj_state", "state", "updated_at"),
+        Index("ix_proj_cluster_state", "cluster", "state"),
+    )
 
 
 class IdempotencyRecord(Base):
     __tablename__ = "idempotency"
-    key: Mapped[str] = mapped_column(String(200), primary_key=True)  # "<scope>:<client key>"
+    key: Mapped[str] = mapped_column(String(240), primary_key=True)
     request_hash: Mapped[str] = mapped_column(String(64))
     response: Mapped[dict] = mapped_column(JSON)
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime, index=True)
+
+
+# --------------------------------------------------------------------------- media, passport, privacy
+class MediaRecord(Base):
+    __tablename__ = "media"
+    media_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    owner_maker_id: Mapped[str | None] = mapped_column(ForeignKey("makers.maker_id"), nullable=True, index=True)
+    kind: Mapped[str] = mapped_column(String(16))  # photo | voice | reference
+    storage_key: Mapped[str] = mapped_column(EncryptedStr)
+    consent_item: Mapped[str | None] = mapped_column(String(24), nullable=True)
+    transcript: Mapped[str | None] = mapped_column(EncryptedStr, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime)
+    deleted_at: Mapped[datetime | None] = mapped_column(UTCDateTime, nullable=True)
+    __table_args__ = (CheckConstraint("kind IN ('photo','voice','reference')", name="ck_media_kind"),)
+
+
+class QualityCheckRecord(Base):
+    __tablename__ = "quality_checks"
+    check_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    order_id: Mapped[str] = mapped_column(String(64), index=True)
+    maker_id: Mapped[str] = mapped_column(String(64))
+    media_id: Mapped[str] = mapped_column(ForeignKey("media.media_id"))
+    metrics: Mapped[dict] = mapped_column(JSON)
+    flags: Mapped[list] = mapped_column(JSON)
+    status: Mapped[str] = mapped_column(String(16), default="PENDING_REVIEW")
     created_at: Mapped[datetime] = mapped_column(UTCDateTime)
 
 
+class PassportRecord(Base):
+    __tablename__ = "passports"
+    passport_id: Mapped[str] = mapped_column(String(32), primary_key=True)
+    order_id: Mapped[str] = mapped_column(String(64), index=True)
+    design_class: Mapped[str] = mapped_column(String(80))
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime)
+
+
+class DataAccessLog(Base):
+    """Every read of personal data: who, whose, which fields, why."""
+
+    __tablename__ = "data_access_log"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    actor: Mapped[str] = mapped_column(String(80))
+    subject_maker_id: Mapped[str] = mapped_column(String(64), index=True)
+    fields: Mapped[list] = mapped_column(JSON)
+    purpose: Mapped[str] = mapped_column(String(80))
+    at: Mapped[datetime] = mapped_column(UTCDateTime)
+
+
+class DataRequest(Base):
+    __tablename__ = "data_requests"
+    request_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    maker_id: Mapped[str] = mapped_column(String(64), index=True)
+    kind: Mapped[str] = mapped_column(String(12))
+    status: Mapped[str] = mapped_column(String(12))
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime)
+    completed_at: Mapped[datetime | None] = mapped_column(UTCDateTime, nullable=True)
+    __table_args__ = (
+        CheckConstraint("kind IN ('EXPORT','ERASE','CORRECT')", name="ck_dr_kind"),
+        CheckConstraint("status IN ('OPEN','DONE','REFUSED')", name="ck_dr_status"),
+    )
+
+
+# --------------------------------------------------------------------------- ops
+class DeadLetter(Base):
+    __tablename__ = "dead_letters"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    task: Mapped[str] = mapped_column(String(80), index=True)
+    payload: Mapped[dict] = mapped_column(JSON)
+    error: Mapped[str] = mapped_column(Text)
+    attempts: Mapped[int] = mapped_column(Integer)
+    at: Mapped[datetime] = mapped_column(UTCDateTime)
+    replayed: Mapped[bool] = mapped_column(Boolean, default=False)
+
+
+class WebhookNonce(Base):
+    __tablename__ = "webhook_nonces"
+    source: Mapped[str] = mapped_column(String(24), primary_key=True)
+    nonce: Mapped[str] = mapped_column(String(120), primary_key=True)
+    at: Mapped[datetime] = mapped_column(UTCDateTime, index=True)
+
+
+class FeatureFlag(Base):
+    __tablename__ = "feature_flags"
+    key: Mapped[str] = mapped_column(String(64), primary_key=True)
+    enabled: Mapped[bool] = mapped_column(Boolean, default=False)
+    rollout_pct: Mapped[int] = mapped_column(Integer, default=100)
+    __table_args__ = (CheckConstraint("rollout_pct BETWEEN 0 AND 100", name="ck_flag_pct"),)
+
+
+class AnalyticsEvent(Base):
+    """Privacy-safe product analytics: no names, phones, floors or free text."""
+
+    __tablename__ = "analytics_events"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    name: Mapped[str] = mapped_column(String(48), index=True)
+    props: Mapped[dict] = mapped_column(JSON)
+    at: Mapped[datetime] = mapped_column(UTCDateTime, index=True)
+
+
+class VoiceSession(Base):
+    """IVR dialogue state so a dropped 2G call can resume where it left off."""
+
+    __tablename__ = "voice_sessions"
+    session_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    maker_id: Mapped[str | None] = mapped_column(String(64), nullable=True, index=True)
+    call_ref: Mapped[str] = mapped_column(String(120), unique=True)
+    state: Mapped[str] = mapped_column(String(24))
+    slots: Mapped[dict] = mapped_column(JSON, default=dict)  # qty, date, design: never the floor
+    floor_slot: Mapped[int | None] = mapped_column(EncryptedInt, nullable=True)  # floor, encrypted
+    language: Mapped[str] = mapped_column(String(8), default="kn")
+    retries: Mapped[int] = mapped_column(Integer, default=0)
+    updated_at: Mapped[datetime] = mapped_column(UTCDateTime)
+
+
+# --------------------------------------------------------------------------- append-only guard
 class AppendOnlyViolation(RuntimeError):
     pass
 
 
 @event.listens_for(EventRecord, "before_update")
-def _no_update(mapper, connection, target):  # pragma: no cover - exercised in tests
+def _no_update(mapper, connection, target):
     raise AppendOnlyViolation("events are append-only; updates are refused")
 
 
 @event.listens_for(EventRecord, "before_delete")
-def _no_delete(mapper, connection, target):  # pragma: no cover - exercised in tests
+def _no_delete(mapper, connection, target):
     raise AppendOnlyViolation("events are append-only; deletes are refused")

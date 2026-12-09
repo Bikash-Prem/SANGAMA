@@ -1,0 +1,94 @@
+# SANGAMA local stack.
+#
+#   docker compose up                        -> DEMO: API on an in-memory DB with SYNTHETIC seeded data
+#                                                + web app (http://localhost:8380; maker view at /maker).
+#                                                No database is created anywhere.
+#   docker compose --profile app up          -> your real setup: API + worker against DATABASE_URL from .env
+#                                                (run `docker compose run --rm migrate` once first).
+#   docker compose --profile observability up -> + Prometheus (9090), Grafana (3000), OTel collector.
+#
+# SANGAMA never creates a database: bring your own PostgreSQL 16 and put its URL in .env.
+
+x-api: &api
+  build: { context: ., dockerfile: Dockerfile }
+  image: sangama-api:local
+  read_only: true
+  tmpfs: [/tmp]
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: [ALL]
+
+services:
+  api:
+    <<: *api
+    command: ["python", "scripts/dev_server.py", "--port", "8000", "--makers", "4"]
+    environment: { SANGAMA_ENV: dev, HOST: 0.0.0.0 }
+    ports: ["8000:8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=2)"]
+      interval: 10s
+      retries: 10
+
+  web:
+    build: { context: ., dockerfile: infra/docker/web.Dockerfile }
+    image: sangama-web:local
+    ports: ["${WEB_PORT:-8380}:8080"]
+    depends_on: { api: { condition: service_healthy } }
+    read_only: true
+    tmpfs: [/tmp, /var/cache/nginx, /etc/nginx/conf.d]
+    security_opt: ["no-new-privileges:true"]
+
+  # ---------------------------------------------------------------- your own database (profile: app)
+  migrate:
+    <<: *api
+    profiles: [app]
+    env_file: [.env]
+    command: ["alembic", "upgrade", "head"]
+    restart: "no"
+
+  api-app:
+    <<: *api
+    profiles: [app]
+    env_file: [.env]
+    environment: { SANGAMA_ENV: staging, REDIS_URL: "redis://redis:6379/0" }
+    ports: ["8001:8000"]
+    depends_on: [redis]
+
+  worker:
+    <<: *api
+    profiles: [app]
+    env_file: [.env]
+    environment: { SANGAMA_ENV: staging, REDIS_URL: "redis://redis:6379/0" }
+    command: ["arq", "workers.arq_worker.WorkerSettings"]
+    depends_on: [redis]
+    stop_grace_period: 60s
+
+  redis:
+    # Cache, rate limits, locks and the job queue (not the system of record).
+    image: redis:7.4-alpine
+    profiles: [app]
+    command: ["redis-server", "--appendonly", "yes", "--save", "60", "100"]
+
+  # ---------------------------------------------------------------- observability (profile: observability)
+  prometheus:
+    image: prom/prometheus:v3.1.0
+    profiles: [observability]
+    volumes:
+      - ./infra/observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./infra/observability/alerts.yml:/etc/prometheus/alerts.yml:ro
+    ports: ["9090:9090"]
+
+  grafana:
+    image: grafana/grafana:11.4.0
+    profiles: [observability]
+    environment: { GF_AUTH_ANONYMOUS_ENABLED: "true", GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer }
+    volumes:
+      - ./infra/observability/grafana/provisioning/datasources.yml:/etc/grafana/provisioning/datasources/ds.yml:ro
+      - ./infra/observability/grafana/provisioning/dashboards.yml:/etc/grafana/provisioning/dashboards/db.yml:ro
+      - ./infra/observability/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports: ["3000:3000"]
+
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.116.0
+    profiles: [observability]
+    command: ["--config=/etc/otel.yml"]
+    volumes: ["./infra/observability/otel-collector.yml:/etc/otel.yml:ro"]

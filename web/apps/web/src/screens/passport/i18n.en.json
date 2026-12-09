@@ -1,0 +1,82 @@
+{
+  "docTitle": "Craft passport",
+  "eyebrow": "Craft passport",
+  "unnamedCraft": "Craft not named",
+  "photo": "Photo not licensed for display",
+  "issued": "Issued",
+  "loading": "Loading the craft passport",
+  "error": "The passport did not load",
+  "privacy": "Makers appear by first name only, and only when they agreed to be named.",
+  "notFound": {
+    "title": "This passport does not exist or was withdrawn.",
+    "body": "Check the link or QR code you followed. A passport can be withdrawn if a maker asks for their data to be removed."
+  },
+  "makers": {
+    "title": "Who made this",
+    "sub": "First names of makers who agreed to be named.",
+    "listLabel": "Makers who agreed to be named",
+    "noneNamed": "None of the makers on this order chose to be named.",
+    "unnamed_one": "more maker chose not to be named",
+    "unnamed_other": "more makers chose not to be named"
+  },
+  "story": {
+    "title": "In the maker's words",
+    "noneTitle": "No story recorded for this order yet",
+    "noneBody": "When a maker records a voice story and agrees to share it, it plays here with a Kannada transcript.",
+    "play": "Play {{name}}'s story",
+    "pause": "Pause {{name}}'s story",
+    "loadingAudio": "Loading the recording",
+    "audioError": "Could not play this recording.",
+    "transcript": "Transcript (Kannada)",
+    "notSynced": "This transcript is not time-synced with the recording.",
+    "noTranscript": "The maker shared the recording but not a transcript.",
+    "textOnly": "Written from the maker's words. No recording is shared."
+  },
+  "stage": {
+    "turning": "Turning",
+    "lacquering": "Lacquering",
+    "finishing": "Finishing"
+  },
+  "process": {
+    "title": "Materials and process",
+    "sub": "Each stage as the makers reported it.",
+    "empty": "No stages have been reported for this order.",
+    "step": "Stage {{n}}:",
+    "firstReported": "First reported",
+    "makersReported_one": "maker reported this stage",
+    "makersReported_other": "makers reported this stage"
+  },
+  "together": {
+    "title": "Made together",
+    "makers": "Makers",
+    "stages": "Stages",
+    "body": "Pieces were turned, lacquered and finished across several homes and workshops, then checked as one order."
+  },
+  "claims": {
+    "title": "What this passport claims",
+    "sub": "Each claim shows how it was proven.",
+    "empty": "This passport makes no claims yet."
+  },
+  "proof": {
+    "maker-stated": "Maker-stated",
+    "ledger-recorded": "Ledger-recorded",
+    "photo-checked": "Photo-checked",
+    "credential-verified": "Credential-verified"
+  },
+  "legend": {
+    "title": "How claims are proven",
+    "maker-stated": "The maker said so. Nobody else checked it.",
+    "ledger-recorded": "Written to the order's tamper-evident ledger when it happened.",
+    "photo-checked": "A quality check compared photos of the pieces with the approved reference.",
+    "credential-verified": "Backed by a verified external credential, such as a GI registration."
+  },
+  "verify": {
+    "title": "Verify this passport",
+    "qrAlt": "QR code linking to passport {{id}}",
+    "id": "Passport",
+    "events": "Audit events",
+    "chainHead": "Chain head",
+    "noAudit": "No audit trail published",
+    "note": "Each claim shows how it was proven. No GI or craft-mark claim appears unless a credential is verified."
+  }
+}

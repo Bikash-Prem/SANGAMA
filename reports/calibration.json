@@ -1,0 +1,164 @@
+{
+  "label": "SYNTHETIC SIMULATION, NOT FIELD DATA",
+  "assumptions": {
+    "true_reliability": "Beta(8,2)",
+    "history_len": "0-20",
+    "plan_size": "2-6 makers",
+    "shock_probability": 0.15,
+    "orders": 2000,
+    "model_prior": "Beta(1,1) as built; empirical = method-of-moments pseudo-counts",
+    "empirical_prior_fit": {
+      "alpha": 3.94,
+      "beta": 0.97
+    },
+    "seed": 11
+  },
+  "scenarios": {
+    "independent": {
+      "prior": "flat",
+      "brier": 0.2299,
+      "mean_predicted": 0.3,
+      "observed_rate": 0.401,
+      "bins": [
+        {
+          "bin_from": 0.0,
+          "mean_predicted": 0.126,
+          "observed": 0.247,
+          "n": 724
+        },
+        {
+          "bin_from": 0.2,
+          "mean_predicted": 0.287,
+          "observed": 0.414,
+          "n": 744
+        },
+        {
+          "bin_from": 0.4,
+          "mean_predicted": 0.487,
+          "observed": 0.547,
+          "n": 353
+        },
+        {
+          "bin_from": 0.6000000000000001,
+          "mean_predicted": 0.68,
+          "observed": 0.673,
+          "n": 162
+        },
+        {
+          "bin_from": 0.8,
+          "mean_predicted": 0.83,
+          "observed": 0.706,
+          "n": 17
+        }
+      ]
+    },
+    "independent_empirical_prior": {
+      "prior": "empirical",
+      "brier": 0.2219,
+      "mean_predicted": 0.433,
+      "observed_rate": 0.418,
+      "bins": [
+        {
+          "bin_from": 0.0,
+          "mean_predicted": 0.167,
+          "observed": 0.179,
+          "n": 123
+        },
+        {
+          "bin_from": 0.2,
+          "mean_predicted": 0.305,
+          "observed": 0.308,
+          "n": 842
+        },
+        {
+          "bin_from": 0.4,
+          "mean_predicted": 0.493,
+          "observed": 0.481,
+          "n": 661
+        },
+        {
+          "bin_from": 0.6000000000000001,
+          "mean_predicted": 0.686,
+          "observed": 0.613,
+          "n": 331
+        },
+        {
+          "bin_from": 0.8,
+          "mean_predicted": 0.836,
+          "observed": 0.791,
+          "n": 43
+        }
+      ]
+    },
+    "shock_ignored": {
+      "prior": "empirical",
+      "brier": 0.2157,
+      "mean_predicted": 0.433,
+      "observed_rate": 0.356,
+      "bins": [
+        {
+          "bin_from": 0.0,
+          "mean_predicted": 0.167,
+          "observed": 0.114,
+          "n": 123
+        },
+        {
+          "bin_from": 0.2,
+          "mean_predicted": 0.305,
+          "observed": 0.254,
+          "n": 842
+        },
+        {
+          "bin_from": 0.4,
+          "mean_predicted": 0.493,
+          "observed": 0.413,
+          "n": 661
+        },
+        {
+          "bin_from": 0.6000000000000001,
+          "mean_predicted": 0.686,
+          "observed": 0.547,
+          "n": 331
+        },
+        {
+          "bin_from": 0.8,
+          "mean_predicted": 0.836,
+          "observed": 0.721,
+          "n": 43
+        }
+      ]
+    },
+    "shock_modelled": {
+      "prior": "empirical",
+      "brier": 0.2049,
+      "mean_predicted": 0.368,
+      "observed_rate": 0.338,
+      "bins": [
+        {
+          "bin_from": 0.0,
+          "mean_predicted": 0.164,
+          "observed": 0.123,
+          "n": 244
+        },
+        {
+          "bin_from": 0.2,
+          "mean_predicted": 0.298,
+          "observed": 0.278,
+          "n": 979
+        },
+        {
+          "bin_from": 0.4,
+          "mean_predicted": 0.486,
+          "observed": 0.446,
+          "n": 614
+        },
+        {
+          "bin_from": 0.6000000000000001,
+          "mean_predicted": 0.657,
+          "observed": 0.607,
+          "n": 163
+        }
+      ]
+    }
+  }
+}

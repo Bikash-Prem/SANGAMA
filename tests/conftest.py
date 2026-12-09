@@ -5,6 +5,7 @@ from __future__ import annotations
 import os
 
 os.environ.setdefault("SANGAMA_NO_DEFAULT_APP", "1")  # tests build their own app and in-memory DB
+os.environ.setdefault("SANGAMA_ENV", "test")
 
 from datetime import date, datetime, timedelta, timezone
 

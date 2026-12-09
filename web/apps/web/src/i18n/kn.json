@@ -1,0 +1,60 @@
+{
+  "common": {
+    "brand": "ಸಂಗಮ",
+    "skip": "[needs-review] ಮುಖ್ಯ ವಿಷಯಕ್ಕೆ ಹೋಗಿ",
+    "signIn": "[needs-review] ಒಳಗೆ ಬನ್ನಿ",
+    "signOut": "[needs-review] ಹೊರಗೆ ಹೋಗಿ",
+    "language": "[needs-review] ಭಾಷೆ",
+    "retry": "[needs-review] ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ",
+    "loading": "[needs-review] ಬರುತ್ತಿದೆ",
+    "back": "[needs-review] ಹಿಂದೆ",
+    "next": "[needs-review] ಮುಂದೆ",
+    "cancel": "[needs-review] ರದ್ದು",
+    "close": "[needs-review] ಮುಚ್ಚಿ",
+    "synthetic": "SYNTHETIC DEMO DATA",
+    "live": "[needs-review] ನೇರ",
+    "polling": "[needs-review] ಪ್ರತಿ 10 ಸೆಕೆಂಡ್ ನವೀಕರಣ",
+    "offline": "[needs-review] ಆಫ್‌ಲೈನ್",
+    "connecting": "[needs-review] ಸಂಪರ್ಕಿಸುತ್ತಿದೆ",
+    "errorTitle": "[needs-review] ಇದು ಬರಲಿಲ್ಲ",
+    "errorBody": "[needs-review] {{message}} ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+    "serverBanner": "[needs-review] ಸರ್ವರ್ ತೊಂದರೆ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+    "offlineBanner": "[needs-review] ಆಫ್‌ಲೈನ್. ಹಳೆಯ ಪ್ರತಿ ತೋರಿಸುತ್ತಿದೆ.",
+    "notFoundTitle": "[needs-review] ಪುಟ ಸಿಗಲಿಲ್ಲ",
+    "notFoundBody": "[needs-review] ಈ ವಿಳಾಸದಲ್ಲಿ ಪುಟ ಇಲ್ಲ.",
+    "home": "[needs-review] ಮೊದಲ ಪುಟಕ್ಕೆ ಹೋಗಿ",
+    "role": {
+      "buyer": "[needs-review] ಖರೀದಿದಾರ",
+      "maker": "[needs-review] ಕುಶಲಕರ್ಮಿ",
+      "coordinator": "[needs-review] ಸಂಯೋಜಕ",
+      "admin": "[needs-review] ನಿರ್ವಾಹಕ"
+    },
+    "devRole": "[needs-review] ಡೆವ್ ಪಾತ್ರ",
+    "devRoleHint": "[needs-review] ಅಭಿವೃದ್ಧಿ ಮಾತ್ರ."
+  },
+  "state": {
+    "REQUESTED": "[needs-review] ವಿನಂತಿಸಲಾಗಿದೆ",
+    "SOURCING": "[needs-review] ಕುಶಲಕರ್ಮಿಗಳ ಹುಡುಕಾಟ",
+    "QUOTED": "[needs-review] ದರ ಸಿದ್ಧ",
+    "APPROVED": "[needs-review] ಒಪ್ಪಲಾಗಿದೆ",
+    "IN_PRODUCTION": "[needs-review] ತಯಾರಿಕೆಯಲ್ಲಿ",
+    "RE_PLANNING": "[needs-review] ಮರು ಯೋಜನೆ",
+    "QUALITY_CHECK": "[needs-review] ಗುಣಮಟ್ಟ ಪರಿಶೀಲನೆ",
+    "SETTLED": "[needs-review] ತಲುಪಿದೆ, ಹಣ ಪಾವತಿ",
+    "LAPSED": "[needs-review] ಅವಧಿ ಮೀರಿದೆ"
+  },
+  "signin": {
+    "title": "[needs-review] ಸಂಗಮಕ್ಕೆ ಒಳಗೆ ಬನ್ನಿ",
+    "login": "[needs-review] ಫೋನ್ ಅಥವಾ ಇಮೇಲ್",
+    "sendCode": "[needs-review] ಕೋಡ್ ಕಳುಹಿಸಿ",
+    "code": "[needs-review] 6 ಅಂಕಿ ಕೋಡ್",
+    "verify": "[needs-review] ಒಳಗೆ ಬನ್ನಿ",
+    "codeSent": "[needs-review] {{channel}} ಮೂಲಕ ಕೋಡ್ ಕಳುಹಿಸಿದೆ. {{minutes}} ನಿಮಿಷದಲ್ಲಿ ಮುಗಿಯುತ್ತದೆ.",
+    "devTitle": "[needs-review] ಅಭಿವೃದ್ಧಿ ಪ್ರವೇಶ",
+    "devBody": "[needs-review] ಪಾತ್ರ ಆಯ್ಕೆ ಮಾಡಿ.",
+    "continueAs": "[needs-review] {{role}} ಆಗಿ ಮುಂದುವರಿಸಿ",
+    "hint": "[needs-review] ಕುಶಲಕರ್ಮಿಗಳು ಫೋನ್ ಮೂಲಕ ಒಳಗೆ ಬರುತ್ತಾರೆ. ಖರೀದಿದಾರರು ಮತ್ತು ಸಂಯೋಜಕರು ನೋಂದಾಯಿತ ಇಮೇಲ್ ಬಳಸುತ್ತಾರೆ.",
+    "hintPhone": "[needs-review] ನಿಮ್ಮ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ. ನಾವು 6 ಅಂಕಿಯ ಕೋಡ್ ಕಳುಹಿಸುತ್ತೇವೆ.",
+    "loginPhone": "[needs-review] ಮೊಬೈಲ್ ಸಂಖ್ಯೆ"
+  }
+}

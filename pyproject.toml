@@ -1,17 +1,75 @@
 [project]
 name = "sangama"
-version = "0.1.0"
+version = "0.3.0"
 description = "Voice-first virtual workshop: many artisans fulfil one bulk order under signed capacity mandates."
 requires-python = ">=3.11"
 dependencies = [
-    "numpy>=1.26",
-    "scipy>=1.11",
+    "numpy>=2.0", "scipy>=1.13",
+    "fastapi>=0.115", "uvicorn[standard]>=0.30", "pydantic>=2.7", "httpx>=0.27",
+    "sqlalchemy>=2.0", "alembic>=1.13", "psycopg[binary]>=3.2",
+    "redis>=5.0", "arq>=0.26",
+    "cryptography>=43", "pyjwt>=2.9", "python-dotenv>=1.0",
+    "langgraph>=0.2", "anthropic>=0.40",
+    "opencv-python-headless>=4.10", "segno>=1.6",
+    "prometheus-client>=0.20", "opentelemetry-sdk>=1.27",
+    "opentelemetry-instrumentation-fastapi>=0.48b0", "opentelemetry-exporter-otlp-proto-http>=1.27",
+    "brotli-asgi>=1.4", "orjson>=3.10",
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8"]
+dev = [
+    "pytest>=8", "pytest-cov>=5", "pytest-asyncio>=0.24", "hypothesis>=6.100", "respx>=0.21",
+    "fakeredis>=2.24", "locust>=2.31", "ruff>=0.6", "mypy>=1.11", "bandit>=1.7", "pip-audit>=2.7",
+]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["core*", "services*", "api*", "adapters*", "agents*", "voice*", "quality*", "passport*", "workers*",
+           "common*", "db*"]
+
+[tool.setuptools.package-data]
+db = ["migrations/*.py", "migrations/*.mako", "migrations/versions/*.py"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
-addopts = "-q"
+addopts = "-q -p no:warnings"
+markers = ["chaos: fault-injection tests", "slow: long-running tests"]
+
+[tool.coverage.run]
+source = ["core", "services", "api", "adapters", "agents", "voice", "quality", "passport", "workers", "common", "db"]
+omit = ["db/migrations/*", "*/__init__.py"]
+
+[tool.coverage.report]
+show_missing = false
+skip_covered = true
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["db/migrations/versions", "web"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "BLE"]
+# E741: "l" is the established name for a plan line across core/ and services/.
+# UP042: str-Enums are part of frozen core/ (ADR-002). E702: core's MILP matrix assembly.
+ignore = ["E501", "B008", "S101", "UP017", "B904", "E741", "UP042"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S", "B", "E731", "E702"]
+"core/**" = ["E702"]
+"scripts/**" = ["S"]
+"sim/**" = ["S"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+warn_unused_ignores = false
+check_untyped_defs = false
+files = ["core"]
+
+[tool.bandit]
+exclude_dirs = ["tests", ".venv", "web", "db/migrations"]

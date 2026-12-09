@@ -1,6 +1,6 @@
 """Order lifecycle through the service layer. Synthetic data, fake clock."""
 
-from datetime import date, timedelta
+from datetime import date
 
 import pytest
 
@@ -363,7 +363,7 @@ def test_repeated_order_request_creates_one_order(w):
     a = w.svc.request_order(BUYER, DESIGN, 300, date(2026, 12, 31), idem_key="same")
     b = w.svc.request_order(BUYER, DESIGN, 300, date(2026, 12, 31), idem_key="same")
     assert a["order_id"] == b["order_id"]
-    assert len(w.svc.board(COORD)) == 1
+    assert len(w.svc.board(COORD)["items"]) == 1
 
 
 def test_idempotency_key_with_different_payload_refused(w):
@@ -386,3 +386,37 @@ def test_maker_cannot_act_for_another(w):
         w.svc.maker_approve(maker("maker1"), oid, "maker2", idem_key="x")
     with pytest.raises(Forbidden):
         w.svc.my_mandates(maker("maker1"), "maker2")
+
+
+def test_price_refusal_is_not_described_as_a_sourcing_gap(w):
+    w.makers(5)
+    oid = w.order()
+    q = w.svc.quote(COORD, oid, 1_000, idem_key="q")
+    assert q["decision"] == "PRICE_TOO_LOW"
+    view = w.svc.buyer_view(BUYER, oid)
+    assert view["status_text"] == "all 300 pieces can be made; waiting for a price the makers accept"
+    assert view["options"] == [] and "200" not in view["status_text"]  # no floor leaks
+
+
+def test_buyer_timeline_and_progress_are_safe_and_useful(w):
+    import json as _json
+
+    w.makers(5, floor=31_337)
+    oid = w.order()
+    w.quoted_and_approved(oid, price=300 * 31_337 * 11 // 10 + 1000)
+    w.svc.start_production(COORD, oid, idem_key="sp")
+    w.svc.checkin(maker("maker1"), oid, "maker1", {"turning": 60, "lacquering": 30}, idem_key="ci")
+    v = w.svc.buyer_view(BUYER, oid)
+    texts = [t["text"] for t in v["timeline"]]
+    assert texts[0] == "Request received" and "Production started" in texts
+    assert v["progress"]["stages"][0] == {"stage": "turning", "done": 60, "of": 300}
+    blob = _json.dumps(v)
+    assert "maker1" not in blob and "31337" not in blob and "mnd_" not in blob
+
+
+def test_board_summary_counts(w):
+    w.makers(4)
+    a = w.order()
+    w.svc.quote(COORD, a, PRICE_300, idem_key="q")  # SHORT: 240/300
+    s = w.svc.board_summary(COORD)
+    assert s["open_orders"] == 1 and s["pieces_to_source"] == 60 and s["by_state"] == {"SOURCING": 1}

@@ -1,0 +1,75 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sangama-worker
+  labels: {{- include "sangama.labels" . | nindent 4 }}
+    app: sangama-worker
+spec:
+  replicas: {{ .Values.worker.replicas }}
+  selector: { matchLabels: { app: sangama-worker } }
+  template:
+    metadata: { labels: { app: sangama-worker } }
+    spec:
+      {{- include "sangama.podSecurity" . | nindent 6 }}
+      terminationGracePeriodSeconds: 150   # Arq finishes running jobs (job_timeout 120 s) on SIGTERM
+      containers:
+        - name: worker
+          image: "{{ .Values.image.api.repository }}:{{ .Values.image.api.tag }}"
+          command: ["arq", "workers.arq_worker.WorkerSettings"]
+          {{- include "sangama.apiEnv" . | nindent 10 }}
+          {{- include "sangama.containerSecurity" . | nindent 10 }}
+          resources: {{- toYaml .Values.worker.resources | nindent 12 }}
+          volumeMounts: [{ name: tmp, mountPath: /tmp }]
+      volumes: [{ name: tmp, emptyDir: {} }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sangama-web
+  labels: {{- include "sangama.labels" . | nindent 4 }}
+    app: sangama-web
+spec:
+  replicas: {{ .Values.web.replicas }}
+  selector: { matchLabels: { app: sangama-web } }
+  template:
+    metadata: { labels: { app: sangama-web } }
+    spec:
+      securityContext: { runAsNonRoot: true, runAsUser: 101, seccompProfile: { type: RuntimeDefault } }
+      containers:
+        - name: web
+          image: "{{ .Values.image.web.repository }}:{{ .Values.image.web.tag }}"
+          ports: [{ containerPort: 8080, name: portal }, { containerPort: 8081, name: maker }]
+          {{- include "sangama.containerSecurity" . | nindent 10 }}
+          resources: {{- toYaml .Values.web.resources | nindent 12 }}
+          volumeMounts: [{ name: tmp, mountPath: /tmp }, { name: cache, mountPath: /var/cache/nginx }]
+          readinessProbe: { httpGet: { path: /, port: portal }, periodSeconds: 10 }
+      volumes: [{ name: tmp, emptyDir: {} }, { name: cache, emptyDir: {} }]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: sangama-web
+  labels: {{- include "sangama.labels" . | nindent 4 }}
+spec:
+  selector: { app: sangama-web }
+  ports: [{ port: 8080, targetPort: portal, name: portal }, { port: 8081, targetPort: maker, name: maker }]
+{{- if .Values.migrations.enabled }}
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: sangama-migrate-{{ .Release.Revision }}
+  annotations: { "helm.sh/hook": pre-install,pre-upgrade, "helm.sh/hook-delete-policy": before-hook-creation }
+spec:
+  backoffLimit: 1
+  template:
+    spec:
+      restartPolicy: Never
+      {{- include "sangama.podSecurity" . | nindent 6 }}
+      containers:
+        - name: migrate
+          image: "{{ .Values.image.api.repository }}:{{ .Values.image.api.tag }}"
+          command: ["alembic", "upgrade", "head"]
+          envFrom: [{ secretRef: { name: {{ .Values.secretName }} } }]
+          {{- include "sangama.containerSecurity" . | nindent 10 }}
+{{- end }}

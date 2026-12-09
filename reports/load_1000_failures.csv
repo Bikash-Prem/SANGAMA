@@ -1,0 +1,5 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+GET,GET /v1/signals/{design},"ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None)",1,2026-12-01T11:59:38Z,2026-12-01T11:59:38Z
+POST,POST /v1/orders/{id}/quote (guard),HTTPError('504 Server Error: Gateway Timeout for url: POST /v1/orders/{id}/quote (guard)'),32,2026-12-01T11:59:12Z,2026-12-01T11:59:51Z
+GET,GET /v1/board,RemoteDisconnected('Remote end closed connection without response'),2,2026-12-01T11:59:18Z,2026-12-01T11:59:59Z
+GET,GET /v1/makers/{id}/pending,RemoteDisconnected('Remote end closed connection without response'),2,2026-12-01T11:59:08Z,2026-12-01T11:59:45Z

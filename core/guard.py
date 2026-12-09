@@ -15,10 +15,10 @@ contain a floor, a sum of floors, or a maker's identity.
 
 from __future__ import annotations
 
+from collections.abc import Iterable, Iterator, Mapping
 from dataclasses import dataclass, field
 from datetime import date, datetime
 from enum import Enum
-from typing import Iterable, Iterator, Mapping
 
 from core import allocator
 from core.allocator import Plan

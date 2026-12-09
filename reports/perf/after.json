@@ -1,0 +1,109 @@
+{
+  "concurrency": 32,
+  "seconds": 8.0,
+  "orders": 200,
+  "results": [
+    {
+      "scenario": "public_capacity",
+      "requests": 3350,
+      "rps": 415.2,
+      "p50_ms": 49.97,
+      "p95_ms": 232.48,
+      "p99_ms": 344.61,
+      "mean_ms": 76.72,
+      "errors": {}
+    },
+    {
+      "scenario": "meta",
+      "requests": 3426,
+      "rps": 426.0,
+      "p50_ms": 51.18,
+      "p95_ms": 220.27,
+      "p99_ms": 336.18,
+      "mean_ms": 74.84,
+      "errors": {}
+    },
+    {
+      "scenario": "buyer_order_list",
+      "requests": 1836,
+      "rps": 226.9,
+      "p50_ms": 136.59,
+      "p95_ms": 185.2,
+      "p99_ms": 207.79,
+      "mean_ms": 140.1,
+      "errors": {}
+    },
+    {
+      "scenario": "buyer_order_detail",
+      "requests": 1685,
+      "rps": 208.4,
+      "p50_ms": 126.27,
+      "p95_ms": 434.34,
+      "p99_ms": 684.76,
+      "mean_ms": 152.5,
+      "errors": {}
+    },
+    {
+      "scenario": "board_list",
+      "requests": 1539,
+      "rps": 189.7,
+      "p50_ms": 116.26,
+      "p95_ms": 484.38,
+      "p99_ms": 780.81,
+      "mean_ms": 167.23,
+      "errors": {}
+    },
+    {
+      "scenario": "board_summary",
+      "requests": 1473,
+      "rps": 181.5,
+      "p50_ms": 163.02,
+      "p95_ms": 239.17,
+      "p99_ms": 430.92,
+      "mean_ms": 174.62,
+      "errors": {}
+    },
+    {
+      "scenario": "board_detail",
+      "requests": 1936,
+      "rps": 240.4,
+      "p50_ms": 96.73,
+      "p95_ms": 381.16,
+      "p99_ms": 656.01,
+      "mean_ms": 132.43,
+      "errors": {
+        "0": 1
+      }
+    },
+    {
+      "scenario": "maker_pending",
+      "requests": 1581,
+      "rps": 194.9,
+      "p50_ms": 113.29,
+      "p95_ms": 475.5,
+      "p99_ms": 696.22,
+      "mean_ms": 162.73,
+      "errors": {}
+    },
+    {
+      "scenario": "catalog",
+      "requests": 2261,
+      "rps": 279.1,
+      "p50_ms": 105.58,
+      "p95_ms": 156.17,
+      "p99_ms": 350.06,
+      "mean_ms": 113.49,
+      "errors": {}
+    },
+    {
+      "scenario": "create_order",
+      "requests": 767,
+      "rps": 93.0,
+      "p50_ms": 335.33,
+      "p95_ms": 422.94,
+      "p99_ms": 480.91,
+      "mean_ms": 338.47,
+      "errors": {}
+    }
+  ]
+}

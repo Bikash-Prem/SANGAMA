@@ -1,0 +1,17 @@
+@import "tailwindcss";
+@import "../../../packages/ds/src/tokens.css";
+@source "../../../packages/ds/src/components";
+@source "./";
+
+/* Maker app: no web fonts (bandwidth); Android ships Noto Sans Kannada. One step up the type scale. */
+@layer base {
+  :root {
+    font-family: "Noto Sans Kannada", "Noto Sans", system-ui, sans-serif;
+    font-size: 18px;
+  }
+  h1,
+  h2 {
+    margin: 0;
+    line-height: 1.2;
+  }
+}
