@@ -13,7 +13,7 @@
   "orientationAngle": 0,
   "orientationType": "landscape-primary"
  },
- "timestamp": "2026-12-06T19:51:19.059Z",
+ "timestamp": "2026-12-09T18:45:47.730Z",
  "url": "http://127.0.0.1:5177/coordinator",
  "toolOptions": {
   "runOnly": {
@@ -1029,6 +1029,46 @@
       }
      ],
      "impact": null,
+     "html": "<div role=\"region\" aria-label=\"Order board columns, scroll sideways\" tabindex=\"0\" class=\"-mx-4 snap-x snap-mandatory scroll-px-4 overflow-x-auto px-4 pb-4 sm:-mx-6 sm:px-6 xl:snap-none\">",
+     "target": [
+      ".snap-x"
+     ]
+    },
+    {
+     "any": [],
+     "all": [
+      {
+       "id": "aria-allowed-attr",
+       "data": null,
+       "relatedNodes": [],
+       "impact": "critical",
+       "message": "ARIA attributes are used correctly for the defined role"
+      },
+      {
+       "id": "aria-allowed-attr-elm",
+       "data": null,
+       "relatedNodes": [],
+       "message": "ARIA attributes are allowed for this element",
+       "impact": "critical"
+      },
+      {
+       "id": "aria-no-deprecated-attr",
+       "data": null,
+       "relatedNodes": [],
+       "impact": "critical",
+       "message": "No deprecated ARIA attributes are used"
+      }
+     ],
+     "none": [
+      {
+       "id": "aria-unsupported-attr",
+       "data": null,
+       "relatedNodes": [],
+       "impact": "critical",
+       "message": "ARIA attribute is supported"
+      }
+     ],
+     "impact": null,
      "html": "<section id=\"colwrap-pending\" aria-labelledby=\"col-pending\" class=\"flex w-[280px] shrink-0 snap-start flex-col rounded-lg bg-surface-sunken p-3 xl:w-auto xl:min-w-[248px] xl:flex-1 xl:shrink transition-[background-color,outline-color] duration-150\">",
      "target": [
       "#colwrap-pending"
@@ -1069,9 +1109,9 @@
       }
      ],
      "impact": null,
-     "html": "<div class=\"group relative round...\" id=\"card-ord_dac68dd05d3...\" role=\"button\" tabindex=\"0\" aria-disabled=\"false\" aria-roledescription=\"draggable\" aria-describedby=\"DndDescribedBy-1\" aria-label=\"Order DAC68DD0, Lacq...\">",
+     "html": "<div class=\"group relative round...\" id=\"card-ord_2aa15d155d0...\" role=\"button\" tabindex=\"0\" aria-disabled=\"false\" aria-roledescription=\"draggable\" aria-describedby=\"DndDescribedBy-1 hin...\">",
      "target": [
-      "#card-ord_dac68dd05d39"
+      "#card-ord_2aa15d155d02"
      ]
     },
     {
@@ -1109,9 +1149,9 @@
       }
      ],
      "impact": null,
-     "html": "<div role=\"img\" aria-label=\"Firm 0 of 20 pieces, 20 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"stripes h-full rounded-full bg-cap-sourcing\" style=\"width: 100%;\"></div></div>",
+     "html": "<div role=\"img\" aria-label=\"Firm 0 of 20 pieces, 20 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"stripes h-full rounded-full bg-cap-sourcing\" style=\"width: 100.001%;\"></div></div>",
      "target": [
-      "#card-ord_dac68dd05d39 > .mt-3 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
+      "#card-ord_2aa15d155d02 > .mt-3 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
      ]
     },
     {
@@ -1309,9 +1349,9 @@
       }
      ],
      "impact": null,
-     "html": "<div class=\"group relative round...\" id=\"card-ord_75c6950a7e5...\" role=\"button\" tabindex=\"0\" aria-disabled=\"false\" aria-roledescription=\"draggable\" aria-describedby=\"DndDescribedBy-1\" aria-label=\"Order 75C6950A, Lacq...\">",
+     "html": "<div class=\"group relative round...\" id=\"card-ord_8012c9f9fea...\" role=\"button\" tabindex=\"0\" aria-disabled=\"false\" aria-roledescription=\"draggable\" aria-describedby=\"DndDescribedBy-1 hin...\">",
      "target": [
-      "#card-ord_75c6950a7e56"
+      "#card-ord_8012c9f9feac"
      ]
     },
     {
@@ -1349,9 +1389,9 @@
       }
      ],
      "impact": null,
-     "html": "<div role=\"img\" aria-label=\"Firm 300 of 300 pieces, 0 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"h-full rounded-full bg-cap-firm\" style=\"width: 100%;\"></div></div>",
+     "html": "<div role=\"img\" aria-label=\"Firm 300 of 300 pieces, 0 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"h-full rounded-full bg-cap-firm\" style=\"width: 100.001%;\"></div></div>",
      "target": [
-      "#card-ord_75c6950a7e56 > .mt-3 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
+      "#card-ord_8012c9f9feac > .mt-3 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
      ]
     },
     {
@@ -1648,9 +1688,9 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<div class=\"group relative round...\" id=\"card-ord_dac68dd05d3...\" role=\"button\" tabindex=\"0\" aria-disabled=\"false\" aria-roledescription=\"draggable\" aria-describedby=\"DndDescribedBy-1\" aria-label=\"Order DAC68DD0, Lacq...\">",
+     "html": "<div role=\"region\" aria-label=\"Order board columns, scroll sideways\" tabindex=\"0\" class=\"-mx-4 snap-x snap-mandatory scroll-px-4 overflow-x-auto px-4 pb-4 sm:-mx-6 sm:px-6 xl:snap-none\">",
      "target": [
-      "#card-ord_dac68dd05d39"
+      ".snap-x"
      ]
     },
     {
@@ -1666,9 +1706,9 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<div role=\"img\" aria-label=\"Firm 0 of 20 pieces, 20 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"stripes h-full rounded-full bg-cap-sourcing\" style=\"width: 100%;\"></div></div>",
+     "html": "<div class=\"group relative round...\" id=\"card-ord_2aa15d155d0...\" role=\"button\" tabindex=\"0\" aria-disabled=\"false\" aria-roledescription=\"draggable\" aria-describedby=\"DndDescribedBy-1 hin...\">",
      "target": [
-      "#card-ord_dac68dd05d39 > .mt-3 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
+      "#card-ord_2aa15d155d02"
      ]
     },
     {
@@ -1684,9 +1724,9 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<div class=\"group relative round...\" id=\"card-ord_75c6950a7e5...\" role=\"button\" tabindex=\"0\" aria-disabled=\"false\" aria-roledescription=\"draggable\" aria-describedby=\"DndDescribedBy-1\" aria-label=\"Order 75C6950A, Lacq...\">",
+     "html": "<div role=\"img\" aria-label=\"Firm 0 of 20 pieces, 20 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"stripes h-full rounded-full bg-cap-sourcing\" style=\"width: 100.001%;\"></div></div>",
      "target": [
-      "#card-ord_75c6950a7e56"
+      "#card-ord_2aa15d155d02 > .mt-3 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
      ]
     },
     {
@@ -1702,9 +1742,27 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<div role=\"img\" aria-label=\"Firm 300 of 300 pieces, 0 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"h-full rounded-full bg-cap-firm\" style=\"width: 100%;\"></div></div>",
+     "html": "<div class=\"group relative round...\" id=\"card-ord_8012c9f9fea...\" role=\"button\" tabindex=\"0\" aria-disabled=\"false\" aria-roledescription=\"draggable\" aria-describedby=\"DndDescribedBy-1 hin...\">",
      "target": [
-      "#card-ord_75c6950a7e56 > .mt-3 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
+      "#card-ord_8012c9f9feac"
+     ]
+    },
+    {
+     "any": [
+      {
+       "id": "aria-allowed-role",
+       "data": null,
+       "relatedNodes": [],
+       "impact": "minor",
+       "message": "ARIA role is allowed for given element"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": null,
+     "html": "<div role=\"img\" aria-label=\"Firm 300 of 300 pieces, 0 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"h-full rounded-full bg-cap-firm\" style=\"width: 100.001%;\"></div></div>",
+     "target": [
+      "#card-ord_8012c9f9feac > .mt-3 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
      ]
     },
     {
@@ -1808,21 +1866,14 @@
        "relatedNodes": [],
        "impact": "serious",
        "message": "Element has text that is visible to screen readers"
-      },
-      {
-       "id": "aria-label",
-       "data": null,
-       "relatedNodes": [],
-       "impact": "serious",
-       "message": "aria-label attribute exists and is not empty"
       }
      ],
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<div class=\"group relative round...\" id=\"card-ord_dac68dd05d3...\" role=\"button\" tabindex=\"0\" aria-disabled=\"false\" aria-roledescription=\"draggable\" aria-describedby=\"DndDescribedBy-1\" aria-label=\"Order DAC68DD0, Lacq...\">",
+     "html": "<div class=\"group relative round...\" id=\"card-ord_2aa15d155d0...\" role=\"button\" tabindex=\"0\" aria-disabled=\"false\" aria-roledescription=\"draggable\" aria-describedby=\"DndDescribedBy-1 hin...\">",
      "target": [
-      "#card-ord_dac68dd05d39"
+      "#card-ord_2aa15d155d02"
      ]
     },
     {
@@ -1833,21 +1884,14 @@
        "relatedNodes": [],
        "impact": "serious",
        "message": "Element has text that is visible to screen readers"
-      },
-      {
-       "id": "aria-label",
-       "data": null,
-       "relatedNodes": [],
-       "impact": "serious",
-       "message": "aria-label attribute exists and is not empty"
       }
      ],
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<div class=\"group relative round...\" id=\"card-ord_75c6950a7e5...\" role=\"button\" tabindex=\"0\" aria-disabled=\"false\" aria-roledescription=\"draggable\" aria-describedby=\"DndDescribedBy-1\" aria-label=\"Order 75C6950A, Lacq...\">",
+     "html": "<div class=\"group relative round...\" id=\"card-ord_8012c9f9fea...\" role=\"button\" tabindex=\"0\" aria-disabled=\"false\" aria-roledescription=\"draggable\" aria-describedby=\"DndDescribedBy-1 hin...\">",
      "target": [
-      "#card-ord_75c6950a7e56"
+      "#card-ord_8012c9f9feac"
      ]
     }
    ]
@@ -1953,6 +1997,24 @@
      ],
      "none": [],
      "impact": null,
+     "html": "<div role=\"region\" aria-label=\"Order board columns, scroll sideways\" tabindex=\"0\" class=\"-mx-4 snap-x snap-mandatory scroll-px-4 overflow-x-auto px-4 pb-4 sm:-mx-6 sm:px-6 xl:snap-none\">",
+     "target": [
+      ".snap-x"
+     ]
+    },
+    {
+     "any": [],
+     "all": [
+      {
+       "id": "aria-conditional-attr",
+       "data": null,
+       "relatedNodes": [],
+       "impact": "serious",
+       "message": "ARIA attribute is allowed"
+      }
+     ],
+     "none": [],
+     "impact": null,
      "html": "<section id=\"colwrap-pending\" aria-labelledby=\"col-pending\" class=\"flex w-[280px] shrink-0 snap-start flex-col rounded-lg bg-surface-sunken p-3 xl:w-auto xl:min-w-[248px] xl:flex-1 xl:shrink transition-[background-color,outline-color] duration-150\">",
      "target": [
       "#colwrap-pending"
@@ -1971,9 +2033,9 @@
      ],
      "none": [],
      "impact": null,
-     "html": "<div class=\"group relative round...\" id=\"card-ord_dac68dd05d3...\" role=\"button\" tabindex=\"0\" aria-disabled=\"false\" aria-roledescription=\"draggable\" aria-describedby=\"DndDescribedBy-1\" aria-label=\"Order DAC68DD0, Lacq...\">",
+     "html": "<div class=\"group relative round...\" id=\"card-ord_2aa15d155d0...\" role=\"button\" tabindex=\"0\" aria-disabled=\"false\" aria-roledescription=\"draggable\" aria-describedby=\"DndDescribedBy-1 hin...\">",
      "target": [
-      "#card-ord_dac68dd05d39"
+      "#card-ord_2aa15d155d02"
      ]
     },
     {
@@ -1989,9 +2051,9 @@
      ],
      "none": [],
      "impact": null,
-     "html": "<div role=\"img\" aria-label=\"Firm 0 of 20 pieces, 20 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"stripes h-full rounded-full bg-cap-sourcing\" style=\"width: 100%;\"></div></div>",
+     "html": "<div role=\"img\" aria-label=\"Firm 0 of 20 pieces, 20 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"stripes h-full rounded-full bg-cap-sourcing\" style=\"width: 100.001%;\"></div></div>",
      "target": [
-      "#card-ord_dac68dd05d39 > .mt-3 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
+      "#card-ord_2aa15d155d02 > .mt-3 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
      ]
     },
     {
@@ -2079,9 +2141,9 @@
      ],
      "none": [],
      "impact": null,
-     "html": "<div class=\"group relative round...\" id=\"card-ord_75c6950a7e5...\" role=\"button\" tabindex=\"0\" aria-disabled=\"false\" aria-roledescription=\"draggable\" aria-describedby=\"DndDescribedBy-1\" aria-label=\"Order 75C6950A, Lacq...\">",
+     "html": "<div class=\"group relative round...\" id=\"card-ord_8012c9f9fea...\" role=\"button\" tabindex=\"0\" aria-disabled=\"false\" aria-roledescription=\"draggable\" aria-describedby=\"DndDescribedBy-1 hin...\">",
      "target": [
-      "#card-ord_75c6950a7e56"
+      "#card-ord_8012c9f9feac"
      ]
     },
     {
@@ -2097,9 +2159,9 @@
      ],
      "none": [],
      "impact": null,
-     "html": "<div role=\"img\" aria-label=\"Firm 300 of 300 pieces, 0 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"h-full rounded-full bg-cap-firm\" style=\"width: 100%;\"></div></div>",
+     "html": "<div role=\"img\" aria-label=\"Firm 300 of 300 pieces, 0 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"h-full rounded-full bg-cap-firm\" style=\"width: 100.001%;\"></div></div>",
      "target": [
-      "#card-ord_75c6950a7e56 > .mt-3 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
+      "#card-ord_8012c9f9feac > .mt-3 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
      ]
     },
     {
@@ -2223,9 +2285,9 @@
       }
      ],
      "impact": null,
-     "html": "<div class=\"group relative round...\" id=\"card-ord_dac68dd05d3...\" role=\"button\" tabindex=\"0\" aria-disabled=\"false\" aria-roledescription=\"draggable\" aria-describedby=\"DndDescribedBy-1\" aria-label=\"Order DAC68DD0, Lacq...\">",
+     "html": "<div role=\"region\" aria-label=\"Order board columns, scroll sideways\" tabindex=\"0\" class=\"-mx-4 snap-x snap-mandatory scroll-px-4 overflow-x-auto px-4 pb-4 sm:-mx-6 sm:px-6 xl:snap-none\">",
      "target": [
-      "#card-ord_dac68dd05d39"
+      ".snap-x"
      ]
     },
     {
@@ -2241,9 +2303,9 @@
       }
      ],
      "impact": null,
-     "html": "<div role=\"img\" aria-label=\"Firm 0 of 20 pieces, 20 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"stripes h-full rounded-full bg-cap-sourcing\" style=\"width: 100%;\"></div></div>",
+     "html": "<div class=\"group relative round...\" id=\"card-ord_2aa15d155d0...\" role=\"button\" tabindex=\"0\" aria-disabled=\"false\" aria-roledescription=\"draggable\" aria-describedby=\"DndDescribedBy-1 hin...\">",
      "target": [
-      "#card-ord_dac68dd05d39 > .mt-3 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
+      "#card-ord_2aa15d155d02"
      ]
     },
     {
@@ -2259,9 +2321,9 @@
       }
      ],
      "impact": null,
-     "html": "<div class=\"group relative round...\" id=\"card-ord_75c6950a7e5...\" role=\"button\" tabindex=\"0\" aria-disabled=\"false\" aria-roledescription=\"draggable\" aria-describedby=\"DndDescribedBy-1\" aria-label=\"Order 75C6950A, Lacq...\">",
+     "html": "<div role=\"img\" aria-label=\"Firm 0 of 20 pieces, 20 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"stripes h-full rounded-full bg-cap-sourcing\" style=\"width: 100.001%;\"></div></div>",
      "target": [
-      "#card-ord_75c6950a7e56"
+      "#card-ord_2aa15d155d02 > .mt-3 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
      ]
     },
     {
@@ -2277,9 +2339,27 @@
       }
      ],
      "impact": null,
-     "html": "<div role=\"img\" aria-label=\"Firm 300 of 300 pieces, 0 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"h-full rounded-full bg-cap-firm\" style=\"width: 100%;\"></div></div>",
+     "html": "<div class=\"group relative round...\" id=\"card-ord_8012c9f9fea...\" role=\"button\" tabindex=\"0\" aria-disabled=\"false\" aria-roledescription=\"draggable\" aria-describedby=\"DndDescribedBy-1 hin...\">",
      "target": [
-      "#card-ord_75c6950a7e56 > .mt-3 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
+      "#card-ord_8012c9f9feac"
+     ]
+    },
+    {
+     "any": [],
+     "all": [],
+     "none": [
+      {
+       "id": "deprecatedrole",
+       "data": null,
+       "relatedNodes": [],
+       "impact": "minor",
+       "message": "ARIA role is not deprecated"
+      }
+     ],
+     "impact": null,
+     "html": "<div role=\"img\" aria-label=\"Firm 300 of 300 pieces, 0 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"h-full rounded-full bg-cap-firm\" style=\"width: 100.001%;\"></div></div>",
+     "target": [
+      "#card-ord_8012c9f9feac > .mt-3 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
      ]
     },
     {
@@ -2793,7 +2873,7 @@
      "impact": null,
      "html": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-calendar-days size-3.5\" aria-hidden=\"true\">",
      "target": [
-      "#card-ord_dac68dd05d39 > .gap-1\\.5.mt-2 > .lucide-calendar-days.size-3\\.5.lucide"
+      "#card-ord_2aa15d155d02 > .gap-1\\.5.mt-2 > .lucide-calendar-days.size-3\\.5.lucide"
      ]
     },
     {
@@ -2857,7 +2937,7 @@
      "impact": null,
      "html": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-calendar-days size-3.5\" aria-hidden=\"true\">",
      "target": [
-      "#card-ord_75c6950a7e56 > .gap-1\\.5.mt-2 > .lucide-calendar-days.size-3\\.5.lucide"
+      "#card-ord_8012c9f9feac > .gap-1\\.5.mt-2 > .lucide-calendar-days.size-3\\.5.lucide"
      ]
     },
     {
@@ -2995,6 +3075,24 @@
       }
      ],
      "impact": null,
+     "html": "<div role=\"region\" aria-label=\"Order board columns, scroll sideways\" tabindex=\"0\" class=\"-mx-4 snap-x snap-mandatory scroll-px-4 overflow-x-auto px-4 pb-4 sm:-mx-6 sm:px-6 xl:snap-none\">",
+     "target": [
+      ".snap-x"
+     ]
+    },
+    {
+     "any": [],
+     "all": [],
+     "none": [
+      {
+       "id": "aria-prohibited-attr",
+       "data": null,
+       "relatedNodes": [],
+       "impact": "serious",
+       "message": "ARIA attribute is allowed"
+      }
+     ],
+     "impact": null,
      "html": "<section id=\"colwrap-pending\" aria-labelledby=\"col-pending\" class=\"flex w-[280px] shrink-0 snap-start flex-col rounded-lg bg-surface-sunken p-3 xl:w-auto xl:min-w-[248px] xl:flex-1 xl:shrink transition-[background-color,outline-color] duration-150\">",
      "target": [
       "#colwrap-pending"
@@ -3013,9 +3111,9 @@
       }
      ],
      "impact": null,
-     "html": "<div class=\"group relative round...\" id=\"card-ord_dac68dd05d3...\" role=\"button\" tabindex=\"0\" aria-disabled=\"false\" aria-roledescription=\"draggable\" aria-describedby=\"DndDescribedBy-1\" aria-label=\"Order DAC68DD0, Lacq...\">",
+     "html": "<div class=\"group relative round...\" id=\"card-ord_2aa15d155d0...\" role=\"button\" tabindex=\"0\" aria-disabled=\"false\" aria-roledescription=\"draggable\" aria-describedby=\"DndDescribedBy-1 hin...\">",
      "target": [
-      "#card-ord_dac68dd05d39"
+      "#card-ord_2aa15d155d02"
      ]
     },
     {
@@ -3031,9 +3129,9 @@
       }
      ],
      "impact": null,
-     "html": "<div role=\"img\" aria-label=\"Firm 0 of 20 pieces, 20 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"stripes h-full rounded-full bg-cap-sourcing\" style=\"width: 100%;\"></div></div>",
+     "html": "<div role=\"img\" aria-label=\"Firm 0 of 20 pieces, 20 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"stripes h-full rounded-full bg-cap-sourcing\" style=\"width: 100.001%;\"></div></div>",
      "target": [
-      "#card-ord_dac68dd05d39 > .mt-3 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
+      "#card-ord_2aa15d155d02 > .mt-3 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
      ]
     },
     {
@@ -3121,9 +3219,9 @@
       }
      ],
      "impact": null,
-     "html": "<div class=\"group relative round...\" id=\"card-ord_75c6950a7e5...\" role=\"button\" tabindex=\"0\" aria-disabled=\"false\" aria-roledescription=\"draggable\" aria-describedby=\"DndDescribedBy-1\" aria-label=\"Order 75C6950A, Lacq...\">",
+     "html": "<div class=\"group relative round...\" id=\"card-ord_8012c9f9fea...\" role=\"button\" tabindex=\"0\" aria-disabled=\"false\" aria-roledescription=\"draggable\" aria-describedby=\"DndDescribedBy-1 hin...\">",
      "target": [
-      "#card-ord_75c6950a7e56"
+      "#card-ord_8012c9f9feac"
      ]
     },
     {
@@ -3139,9 +3237,9 @@
       }
      ],
      "impact": null,
-     "html": "<div role=\"img\" aria-label=\"Firm 300 of 300 pieces, 0 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"h-full rounded-full bg-cap-firm\" style=\"width: 100%;\"></div></div>",
+     "html": "<div role=\"img\" aria-label=\"Firm 300 of 300 pieces, 0 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"h-full rounded-full bg-cap-firm\" style=\"width: 100.001%;\"></div></div>",
      "target": [
-      "#card-ord_75c6950a7e56 > .mt-3 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
+      "#card-ord_8012c9f9feac > .mt-3 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
      ]
     },
     {
@@ -3265,9 +3363,9 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<div class=\"group relative round...\" id=\"card-ord_dac68dd05d3...\" role=\"button\" tabindex=\"0\" aria-disabled=\"false\" aria-roledescription=\"draggable\" aria-describedby=\"DndDescribedBy-1\" aria-label=\"Order DAC68DD0, Lacq...\">",
+     "html": "<div role=\"region\" aria-label=\"Order board columns, scroll sideways\" tabindex=\"0\" class=\"-mx-4 snap-x snap-mandatory scroll-px-4 overflow-x-auto px-4 pb-4 sm:-mx-6 sm:px-6 xl:snap-none\">",
      "target": [
-      "#card-ord_dac68dd05d39"
+      ".snap-x"
      ]
     },
     {
@@ -3283,9 +3381,9 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<div role=\"img\" aria-label=\"Firm 0 of 20 pieces, 20 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"stripes h-full rounded-full bg-cap-sourcing\" style=\"width: 100%;\"></div></div>",
+     "html": "<div class=\"group relative round...\" id=\"card-ord_2aa15d155d0...\" role=\"button\" tabindex=\"0\" aria-disabled=\"false\" aria-roledescription=\"draggable\" aria-describedby=\"DndDescribedBy-1 hin...\">",
      "target": [
-      "#card-ord_dac68dd05d39 > .mt-3 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
+      "#card-ord_2aa15d155d02"
      ]
     },
     {
@@ -3301,9 +3399,9 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<div class=\"group relative round...\" id=\"card-ord_75c6950a7e5...\" role=\"button\" tabindex=\"0\" aria-disabled=\"false\" aria-roledescription=\"draggable\" aria-describedby=\"DndDescribedBy-1\" aria-label=\"Order 75C6950A, Lacq...\">",
+     "html": "<div role=\"img\" aria-label=\"Firm 0 of 20 pieces, 20 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"stripes h-full rounded-full bg-cap-sourcing\" style=\"width: 100.001%;\"></div></div>",
      "target": [
-      "#card-ord_75c6950a7e56"
+      "#card-ord_2aa15d155d02 > .mt-3 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
      ]
     },
     {
@@ -3319,9 +3417,27 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<div role=\"img\" aria-label=\"Firm 300 of 300 pieces, 0 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"h-full rounded-full bg-cap-firm\" style=\"width: 100%;\"></div></div>",
+     "html": "<div class=\"group relative round...\" id=\"card-ord_8012c9f9fea...\" role=\"button\" tabindex=\"0\" aria-disabled=\"false\" aria-roledescription=\"draggable\" aria-describedby=\"DndDescribedBy-1 hin...\">",
      "target": [
-      "#card-ord_75c6950a7e56 > .mt-3 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
+      "#card-ord_8012c9f9feac"
+     ]
+    },
+    {
+     "any": [
+      {
+       "id": "aria-required-attr",
+       "data": null,
+       "relatedNodes": [],
+       "impact": "critical",
+       "message": "All required ARIA attributes are present"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": null,
+     "html": "<div role=\"img\" aria-label=\"Firm 300 of 300 pieces, 0 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"h-full rounded-full bg-cap-firm\" style=\"width: 100.001%;\"></div></div>",
+     "target": [
+      "#card-ord_8012c9f9feac > .mt-3 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
      ]
     },
     {
@@ -3473,9 +3589,9 @@
       }
      ],
      "impact": null,
-     "html": "<div class=\"group relative round...\" id=\"card-ord_dac68dd05d3...\" role=\"button\" tabindex=\"0\" aria-disabled=\"false\" aria-roledescription=\"draggable\" aria-describedby=\"DndDescribedBy-1\" aria-label=\"Order DAC68DD0, Lacq...\">",
+     "html": "<div role=\"region\" aria-label=\"Order board columns, scroll sideways\" tabindex=\"0\" class=\"-mx-4 snap-x snap-mandatory scroll-px-4 overflow-x-auto px-4 pb-4 sm:-mx-6 sm:px-6 xl:snap-none\">",
      "target": [
-      "#card-ord_dac68dd05d39"
+      ".snap-x"
      ]
     },
     {
@@ -3505,9 +3621,9 @@
       }
      ],
      "impact": null,
-     "html": "<div role=\"img\" aria-label=\"Firm 0 of 20 pieces, 20 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"stripes h-full rounded-full bg-cap-sourcing\" style=\"width: 100%;\"></div></div>",
+     "html": "<div class=\"group relative round...\" id=\"card-ord_2aa15d155d0...\" role=\"button\" tabindex=\"0\" aria-disabled=\"false\" aria-roledescription=\"draggable\" aria-describedby=\"DndDescribedBy-1 hin...\">",
      "target": [
-      "#card-ord_dac68dd05d39 > .mt-3 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
+      "#card-ord_2aa15d155d02"
      ]
     },
     {
@@ -3537,9 +3653,9 @@
       }
      ],
      "impact": null,
-     "html": "<div class=\"group relative round...\" id=\"card-ord_75c6950a7e5...\" role=\"button\" tabindex=\"0\" aria-disabled=\"false\" aria-roledescription=\"draggable\" aria-describedby=\"DndDescribedBy-1\" aria-label=\"Order 75C6950A, Lacq...\">",
+     "html": "<div role=\"img\" aria-label=\"Firm 0 of 20 pieces, 20 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"stripes h-full rounded-full bg-cap-sourcing\" style=\"width: 100.001%;\"></div></div>",
      "target": [
-      "#card-ord_75c6950a7e56"
+      "#card-ord_2aa15d155d02 > .mt-3 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
      ]
     },
     {
@@ -3569,9 +3685,41 @@
       }
      ],
      "impact": null,
-     "html": "<div role=\"img\" aria-label=\"Firm 300 of 300 pieces, 0 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"h-full rounded-full bg-cap-firm\" style=\"width: 100%;\"></div></div>",
+     "html": "<div class=\"group relative round...\" id=\"card-ord_8012c9f9fea...\" role=\"button\" tabindex=\"0\" aria-disabled=\"false\" aria-roledescription=\"draggable\" aria-describedby=\"DndDescribedBy-1 hin...\">",
      "target": [
-      "#card-ord_75c6950a7e56 > .mt-3 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
+      "#card-ord_8012c9f9feac"
+     ]
+    },
+    {
+     "any": [],
+     "all": [],
+     "none": [
+      {
+       "id": "invalidrole",
+       "data": null,
+       "relatedNodes": [],
+       "impact": "critical",
+       "message": "ARIA role is valid"
+      },
+      {
+       "id": "abstractrole",
+       "data": null,
+       "relatedNodes": [],
+       "impact": "critical",
+       "message": "Abstract roles are not used"
+      },
+      {
+       "id": "unsupportedrole",
+       "data": null,
+       "relatedNodes": [],
+       "impact": "critical",
+       "message": "ARIA role is supported"
+      }
+     ],
+     "impact": null,
+     "html": "<div role=\"img\" aria-label=\"Firm 300 of 300 pieces, 0 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"h-full rounded-full bg-cap-firm\" style=\"width: 100.001%;\"></div></div>",
+     "target": [
+      "#card-ord_8012c9f9feac > .mt-3 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
      ]
     },
     {
@@ -3875,6 +4023,38 @@
      ],
      "none": [],
      "impact": null,
+     "html": "<div role=\"region\" aria-label=\"Order board columns, scroll sideways\" tabindex=\"0\" class=\"-mx-4 snap-x snap-mandatory scroll-px-4 overflow-x-auto px-4 pb-4 sm:-mx-6 sm:px-6 xl:snap-none\">",
+     "target": [
+      ".snap-x"
+     ]
+    },
+    {
+     "any": [],
+     "all": [
+      {
+       "id": "aria-valid-attr-value",
+       "data": null,
+       "relatedNodes": [],
+       "impact": "critical",
+       "message": "ARIA attribute values are valid"
+      },
+      {
+       "id": "aria-errormessage",
+       "data": null,
+       "relatedNodes": [],
+       "impact": "critical",
+       "message": "aria-errormessage exists and references elements visible to screen readers that use a supported aria-errormessage technique"
+      },
+      {
+       "id": "aria-level",
+       "data": null,
+       "relatedNodes": [],
+       "impact": "critical",
+       "message": "aria-level values are valid"
+      }
+     ],
+     "none": [],
+     "impact": null,
      "html": "<section id=\"colwrap-pending\" aria-labelledby=\"col-pending\" class=\"flex w-[280px] shrink-0 snap-start flex-col rounded-lg bg-surface-sunken p-3 xl:w-auto xl:min-w-[248px] xl:flex-1 xl:shrink transition-[background-color,outline-color] duration-150\">",
      "target": [
       "#colwrap-pending"
@@ -3907,9 +4087,9 @@
      ],
      "none": [],
      "impact": null,
-     "html": "<div class=\"group relative round...\" id=\"card-ord_dac68dd05d3...\" role=\"button\" tabindex=\"0\" aria-disabled=\"false\" aria-roledescription=\"draggable\" aria-describedby=\"DndDescribedBy-1\" aria-label=\"Order DAC68DD0, Lacq...\">",
+     "html": "<div class=\"group relative round...\" id=\"card-ord_2aa15d155d0...\" role=\"button\" tabindex=\"0\" aria-disabled=\"false\" aria-roledescription=\"draggable\" aria-describedby=\"DndDescribedBy-1 hin...\">",
      "target": [
-      "#card-ord_dac68dd05d39"
+      "#card-ord_2aa15d155d02"
      ]
     },
     {
@@ -3939,9 +4119,9 @@
      ],
      "none": [],
      "impact": null,
-     "html": "<div role=\"img\" aria-label=\"Firm 0 of 20 pieces, 20 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"stripes h-full rounded-full bg-cap-sourcing\" style=\"width: 100%;\"></div></div>",
+     "html": "<div role=\"img\" aria-label=\"Firm 0 of 20 pieces, 20 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"stripes h-full rounded-full bg-cap-sourcing\" style=\"width: 100.001%;\"></div></div>",
      "target": [
-      "#card-ord_dac68dd05d39 > .mt-3 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
+      "#card-ord_2aa15d155d02 > .mt-3 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
      ]
     },
     {
@@ -4099,9 +4279,9 @@
      ],
      "none": [],
      "impact": null,
-     "html": "<div class=\"group relative round...\" id=\"card-ord_75c6950a7e5...\" role=\"button\" tabindex=\"0\" aria-disabled=\"false\" aria-roledescription=\"draggable\" aria-describedby=\"DndDescribedBy-1\" aria-label=\"Order 75C6950A, Lacq...\">",
+     "html": "<div class=\"group relative round...\" id=\"card-ord_8012c9f9fea...\" role=\"button\" tabindex=\"0\" aria-disabled=\"false\" aria-roledescription=\"draggable\" aria-describedby=\"DndDescribedBy-1 hin...\">",
      "target": [
-      "#card-ord_75c6950a7e56"
+      "#card-ord_8012c9f9feac"
      ]
     },
     {
@@ -4131,9 +4311,9 @@
      ],
      "none": [],
      "impact": null,
-     "html": "<div role=\"img\" aria-label=\"Firm 300 of 300 pieces, 0 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"h-full rounded-full bg-cap-firm\" style=\"width: 100%;\"></div></div>",
+     "html": "<div role=\"img\" aria-label=\"Firm 300 of 300 pieces, 0 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"h-full rounded-full bg-cap-firm\" style=\"width: 100.001%;\"></div></div>",
      "target": [
-      "#card-ord_75c6950a7e56 > .mt-3 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
+      "#card-ord_8012c9f9feac > .mt-3 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
      ]
     },
     {
@@ -4367,6 +4547,24 @@
      "all": [],
      "none": [],
      "impact": null,
+     "html": "<div role=\"region\" aria-label=\"Order board columns, scroll sideways\" tabindex=\"0\" class=\"-mx-4 snap-x snap-mandatory scroll-px-4 overflow-x-auto px-4 pb-4 sm:-mx-6 sm:px-6 xl:snap-none\">",
+     "target": [
+      ".snap-x"
+     ]
+    },
+    {
+     "any": [
+      {
+       "id": "aria-valid-attr",
+       "data": null,
+       "relatedNodes": [],
+       "impact": "critical",
+       "message": "ARIA attribute name is valid"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": null,
      "html": "<section id=\"colwrap-pending\" aria-labelledby=\"col-pending\" class=\"flex w-[280px] shrink-0 snap-start flex-col rounded-lg bg-surface-sunken p-3 xl:w-auto xl:min-w-[248px] xl:flex-1 xl:shrink transition-[background-color,outline-color] duration-150\">",
      "target": [
       "#colwrap-pending"
@@ -4385,9 +4583,9 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<div class=\"group relative round...\" id=\"card-ord_dac68dd05d3...\" role=\"button\" tabindex=\"0\" aria-disabled=\"false\" aria-roledescription=\"draggable\" aria-describedby=\"DndDescribedBy-1\" aria-label=\"Order DAC68DD0, Lacq...\">",
+     "html": "<div class=\"group relative round...\" id=\"card-ord_2aa15d155d0...\" role=\"button\" tabindex=\"0\" aria-disabled=\"false\" aria-roledescription=\"draggable\" aria-describedby=\"DndDescribedBy-1 hin...\">",
      "target": [
-      "#card-ord_dac68dd05d39"
+      "#card-ord_2aa15d155d02"
      ]
     },
     {
@@ -4403,9 +4601,9 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<div role=\"img\" aria-label=\"Firm 0 of 20 pieces, 20 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"stripes h-full rounded-full bg-cap-sourcing\" style=\"width: 100%;\"></div></div>",
+     "html": "<div role=\"img\" aria-label=\"Firm 0 of 20 pieces, 20 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"stripes h-full rounded-full bg-cap-sourcing\" style=\"width: 100.001%;\"></div></div>",
      "target": [
-      "#card-ord_dac68dd05d39 > .mt-3 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
+      "#card-ord_2aa15d155d02 > .mt-3 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
      ]
     },
     {
@@ -4493,9 +4691,9 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<div class=\"group relative round...\" id=\"card-ord_75c6950a7e5...\" role=\"button\" tabindex=\"0\" aria-disabled=\"false\" aria-roledescription=\"draggable\" aria-describedby=\"DndDescribedBy-1\" aria-label=\"Order 75C6950A, Lacq...\">",
+     "html": "<div class=\"group relative round...\" id=\"card-ord_8012c9f9fea...\" role=\"button\" tabindex=\"0\" aria-disabled=\"false\" aria-roledescription=\"draggable\" aria-describedby=\"DndDescribedBy-1 hin...\">",
      "target": [
-      "#card-ord_75c6950a7e56"
+      "#card-ord_8012c9f9feac"
      ]
     },
     {
@@ -4511,9 +4709,9 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<div role=\"img\" aria-label=\"Firm 300 of 300 pieces, 0 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"h-full rounded-full bg-cap-firm\" style=\"width: 100%;\"></div></div>",
+     "html": "<div role=\"img\" aria-label=\"Firm 300 of 300 pieces, 0 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"h-full rounded-full bg-cap-firm\" style=\"width: 100.001%;\"></div></div>",
      "target": [
-      "#card-ord_75c6950a7e56 > .mt-3 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
+      "#card-ord_8012c9f9feac > .mt-3 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
      ]
     },
     {
@@ -5618,9 +5816,9 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<span class=\"font-mono text-xs text-ink-muted\">DAC68DD0</span>",
+     "html": "<span class=\"font-mono text-xs text-ink-muted\">2AA15D15</span>",
      "target": [
-      "#card-ord_dac68dd05d39 > .justify-between.items-center.gap-2 > .font-mono.text-xs"
+      "#card-ord_2aa15d155d02 > .justify-between.items-center.gap-2 > .font-mono.text-xs"
      ]
     },
     {
@@ -5670,7 +5868,7 @@
      "impact": null,
      "html": "<p class=\"mt-2 text-sm font-semibold text-ink\">Lacquered rattle (synthetic)</p>",
      "target": [
-      "#card-ord_dac68dd05d39 > .mt-2:nth-child(2)"
+      "#card-ord_2aa15d155d02 > .mt-2:nth-child(2)"
      ]
     },
     {
@@ -5695,7 +5893,7 @@
      "impact": null,
      "html": "<p class=\"mt-0.5 text-xs text-ink-muted\"><data value=\"20\" class=\"tabular-nums text-data\">20</data> pieces ordered</p>",
      "target": [
-      "#card-ord_dac68dd05d39 > .mt-0\\.5"
+      "#card-ord_2aa15d155d02 > .mt-0\\.5"
      ]
     },
     {
@@ -5745,7 +5943,7 @@
      "impact": null,
      "html": "<p class=\"mt-1.5 text-xs text-ink-muted tabular-nums\">Firm <span class=\"text-data\">0</span> · <span class=\"text-data\">20</span> being sourced</p>",
      "target": [
-      "#card-ord_dac68dd05d39 > .mt-3 > .mt-1\\.5"
+      "#card-ord_2aa15d155d02 > .mt-3 > .mt-1\\.5"
      ]
     },
     {
@@ -5770,7 +5968,7 @@
      "impact": null,
      "html": "<span class=\"text-data\">0</span>",
      "target": [
-      "#card-ord_dac68dd05d39 > .mt-3 > .mt-1\\.5 > .text-data:nth-child(1)"
+      "#card-ord_2aa15d155d02 > .mt-3 > .mt-1\\.5 > .text-data:nth-child(1)"
      ]
     },
     {
@@ -5820,7 +6018,7 @@
      "impact": null,
      "html": "<p class=\"mt-2 flex items-center gap-1.5 text-xs text-ink-muted\">",
      "target": [
-      "#card-ord_dac68dd05d39 > .gap-1\\.5.mt-2"
+      "#card-ord_2aa15d155d02 > .gap-1\\.5.mt-2"
      ]
     },
     {
@@ -6143,9 +6341,9 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<span class=\"font-mono text-xs text-ink-muted\">75C6950A</span>",
+     "html": "<span class=\"font-mono text-xs text-ink-muted\">8012C9F9</span>",
      "target": [
-      "#card-ord_75c6950a7e56 > .justify-between.items-center.gap-2 > .font-mono.text-xs"
+      "#card-ord_8012c9f9feac > .justify-between.items-center.gap-2 > .font-mono.text-xs"
      ]
     },
     {
@@ -6195,7 +6393,7 @@
      "impact": null,
      "html": "<p class=\"mt-2 text-sm font-semibold text-ink\">Lacquered rattle (synthetic)</p>",
      "target": [
-      "#card-ord_75c6950a7e56 > .mt-2:nth-child(2)"
+      "#card-ord_8012c9f9feac > .mt-2:nth-child(2)"
      ]
     },
     {
@@ -6220,7 +6418,7 @@
      "impact": null,
      "html": "<p class=\"mt-0.5 text-xs text-ink-muted\"><data value=\"300\" class=\"tabular-nums text-data\">300</data> pieces ordered</p>",
      "target": [
-      "#card-ord_75c6950a7e56 > .mt-0\\.5"
+      "#card-ord_8012c9f9feac > .mt-0\\.5"
      ]
     },
     {
@@ -6270,7 +6468,7 @@
      "impact": null,
      "html": "<p class=\"mt-1.5 text-xs text-ink-muted tabular-nums\">Firm <span class=\"text-data\">300</span></p>",
      "target": [
-      "#card-ord_75c6950a7e56 > .mt-3 > .mt-1\\.5"
+      "#card-ord_8012c9f9feac > .mt-3 > .mt-1\\.5"
      ]
     },
     {
@@ -6295,7 +6493,7 @@
      "impact": null,
      "html": "<span class=\"text-data\">300</span>",
      "target": [
-      "#card-ord_75c6950a7e56 > .mt-3 > .mt-1\\.5 > .text-data"
+      "#card-ord_8012c9f9feac > .mt-3 > .mt-1\\.5 > .text-data"
      ]
     },
     {
@@ -6320,7 +6518,7 @@
      "impact": null,
      "html": "<p class=\"mt-2 flex items-center gap-1.5 text-xs text-ink-muted\">",
      "target": [
-      "#card-ord_75c6950a7e56 > .gap-1\\.5.mt-2"
+      "#card-ord_8012c9f9feac > .gap-1\\.5.mt-2"
      ]
     },
     {
@@ -6343,9 +6541,9 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<time datetime=\"2027-01-06\" class=\"tabular-nums text-data\">6 Jan 2027</time>",
+     "html": "<time datetime=\"2027-01-09\" class=\"tabular-nums text-data\">9 Jan 2027</time>",
      "target": [
-      "time[datetime=\"2027-01-06\"]"
+      "time[datetime=\"2027-01-09\"]"
      ]
     },
     {
@@ -6395,7 +6593,7 @@
      "impact": null,
      "html": "<p class=\"mt-2\">One order. Many hands. Every quote is checked against capacity makers signed for.</p>",
      "target": [
-      ".max-w-6xl > div:nth-child(1) > .mt-2"
+      "div:nth-child(1) > .mt-2"
      ]
     },
     {
@@ -6420,7 +6618,7 @@
      "impact": null,
      "html": "<p class=\"font-semibold text-ink\">Product</p>",
      "target": [
-      "div:nth-child(2) > p"
+      ".max-w-6xl > div:nth-child(2) > p"
      ]
     },
     {
@@ -6982,6 +7180,24 @@
      "any": [
       {
        "id": "duplicate-id-aria",
+       "data": "hint-ord_2aa15d155d02",
+       "relatedNodes": [],
+       "impact": "critical",
+       "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": null,
+     "html": "<span id=\"hint-ord_2aa15d155d02\" class=\"sr-only\">Press Enter to open, Space to move.</span>",
+     "target": [
+      "#hint-ord_2aa15d155d02"
+     ]
+    },
+    {
+     "any": [
+      {
+       "id": "duplicate-id-aria",
        "data": "col-confirmed",
        "relatedNodes": [],
        "impact": "critical",
@@ -7048,6 +7264,24 @@
      "html": "<h2 id=\"col-dispatched\" class=\"text-sm font-semibold text-ink\">Dispatched</h2>",
      "target": [
       "#col-dispatched"
+     ]
+    },
+    {
+     "any": [
+      {
+       "id": "duplicate-id-aria",
+       "data": "hint-ord_8012c9f9feac",
+       "relatedNodes": [],
+       "impact": "critical",
+       "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": null,
+     "html": "<span id=\"hint-ord_8012c9f9feac\" class=\"sr-only\">Press Enter to open, Space to move.</span>",
+     "target": [
+      "#hint-ord_8012c9f9feac"
      ]
     },
     {
@@ -7431,7 +7665,7 @@
   },
   {
    "id": "label-content-name-mismatch",
-   "impact": "serious",
+   "impact": null,
    "tags": [
     "cat.semantics",
     "wcag21a",
@@ -7767,6 +8001,27 @@
      "html": "<nav aria-label=\"Jump to column\" class=\"-mx-4 mb-3 flex gap-2 overflow-x-auto px-4 sm:-mx-6 sm:px-6 xl:hidden\">",
      "target": [
       ".mb-3"
+     ]
+    },
+    {
+     "any": [
+      {
+       "id": "landmark-is-unique",
+       "data": {
+        "role": "region",
+        "accessibleText": "order board columns, scroll sideways"
+       },
+       "relatedNodes": [],
+       "impact": "moderate",
+       "message": "Landmarks must have a unique role or role/label/title (i.e. accessible name) combination"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": null,
+     "html": "<div role=\"region\" aria-label=\"Order board columns, scroll sideways\" tabindex=\"0\" class=\"-mx-4 snap-x snap-mandatory scroll-px-4 overflow-x-auto px-4 pb-4 sm:-mx-6 sm:px-6 xl:snap-none\">",
+     "target": [
+      ".snap-x"
      ]
     },
     {
@@ -8626,9 +8881,9 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<div class=\"group relative round...\" id=\"card-ord_dac68dd05d3...\" role=\"button\" tabindex=\"0\" aria-disabled=\"false\" aria-roledescription=\"draggable\" aria-describedby=\"DndDescribedBy-1\" aria-label=\"Order DAC68DD0, Lacq...\">",
+     "html": "<div class=\"group relative round...\" id=\"card-ord_2aa15d155d0...\" role=\"button\" tabindex=\"0\" aria-disabled=\"false\" aria-roledescription=\"draggable\" aria-describedby=\"DndDescribedBy-1 hin...\">",
      "target": [
-      "#card-ord_dac68dd05d39"
+      "#card-ord_2aa15d155d02"
      ]
     },
     {
@@ -8644,9 +8899,9 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<div role=\"img\" aria-label=\"Firm 0 of 20 pieces, 20 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"stripes h-full rounded-full bg-cap-sourcing\" style=\"width: 100%;\"></div></div>",
+     "html": "<div role=\"img\" aria-label=\"Firm 0 of 20 pieces, 20 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"stripes h-full rounded-full bg-cap-sourcing\" style=\"width: 100.001%;\"></div></div>",
      "target": [
-      "#card-ord_dac68dd05d39 > .mt-3 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
+      "#card-ord_2aa15d155d02 > .mt-3 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
      ]
     },
     {
@@ -8662,9 +8917,9 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<div class=\"group relative round...\" id=\"card-ord_75c6950a7e5...\" role=\"button\" tabindex=\"0\" aria-disabled=\"false\" aria-roledescription=\"draggable\" aria-describedby=\"DndDescribedBy-1\" aria-label=\"Order 75C6950A, Lacq...\">",
+     "html": "<div class=\"group relative round...\" id=\"card-ord_8012c9f9fea...\" role=\"button\" tabindex=\"0\" aria-disabled=\"false\" aria-roledescription=\"draggable\" aria-describedby=\"DndDescribedBy-1 hin...\">",
      "target": [
-      "#card-ord_75c6950a7e56"
+      "#card-ord_8012c9f9feac"
      ]
     },
     {
@@ -8680,9 +8935,9 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<div role=\"img\" aria-label=\"Firm 300 of 300 pieces, 0 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"h-full rounded-full bg-cap-firm\" style=\"width: 100%;\"></div></div>",
+     "html": "<div role=\"img\" aria-label=\"Firm 300 of 300 pieces, 0 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"h-full rounded-full bg-cap-firm\" style=\"width: 100.001%;\"></div></div>",
      "target": [
-      "#card-ord_75c6950a7e56 > .mt-3 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
+      "#card-ord_8012c9f9feac > .mt-3 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
      ]
     },
     {
@@ -9829,7 +10084,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<div class=\"-mx-4 snap-x snap-mandatory scroll-px-4 overflow-x-auto px-4 pb-4 sm:-mx-6 sm:px-6 xl:snap-none\">",
+     "html": "<div role=\"region\" aria-label=\"Order board columns, scroll sideways\" tabindex=\"0\" class=\"-mx-4 snap-x snap-mandatory scroll-px-4 overflow-x-auto px-4 pb-4 sm:-mx-6 sm:px-6 xl:snap-none\">",
      "target": [
       ".snap-x"
      ]
@@ -9989,9 +10244,29 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<div class=\"group relative round...\" id=\"card-ord_dac68dd05d3...\" role=\"button\" tabindex=\"0\" aria-disabled=\"false\" aria-roledescription=\"draggable\" aria-describedby=\"DndDescribedBy-1\" aria-label=\"Order DAC68DD0, Lacq...\">",
+     "html": "<span id=\"hint-ord_2aa15d155d02\" class=\"sr-only\">Press Enter to open, Space to move.</span>",
      "target": [
-      "#card-ord_dac68dd05d39"
+      "#hint-ord_2aa15d155d02"
+     ]
+    },
+    {
+     "any": [
+      {
+       "id": "region",
+       "data": {
+        "isIframe": false
+       },
+       "relatedNodes": [],
+       "impact": "moderate",
+       "message": "All page content is contained by landmarks"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": null,
+     "html": "<div class=\"group relative round...\" id=\"card-ord_2aa15d155d0...\" role=\"button\" tabindex=\"0\" aria-disabled=\"false\" aria-roledescription=\"draggable\" aria-describedby=\"DndDescribedBy-1 hin...\">",
+     "target": [
+      "#card-ord_2aa15d155d02"
      ]
     },
     {
@@ -10011,7 +10286,7 @@
      "impact": null,
      "html": "<div class=\"flex items-center justify-between gap-2\">",
      "target": [
-      "#card-ord_dac68dd05d39 > .justify-between.items-center.gap-2"
+      "#card-ord_2aa15d155d02 > .justify-between.items-center.gap-2"
      ]
     },
     {
@@ -10029,9 +10304,9 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<span class=\"font-mono text-xs text-ink-muted\">DAC68DD0</span>",
+     "html": "<span class=\"font-mono text-xs text-ink-muted\">2AA15D15</span>",
      "target": [
-      "#card-ord_dac68dd05d39 > .justify-between.items-center.gap-2 > .font-mono.text-xs"
+      "#card-ord_2aa15d155d02 > .justify-between.items-center.gap-2 > .font-mono.text-xs"
      ]
     },
     {
@@ -10071,7 +10346,7 @@
      "impact": null,
      "html": "<p class=\"mt-2 text-sm font-semibold text-ink\">Lacquered rattle (synthetic)</p>",
      "target": [
-      "#card-ord_dac68dd05d39 > .mt-2:nth-child(2)"
+      "#card-ord_2aa15d155d02 > .mt-2:nth-child(2)"
      ]
     },
     {
@@ -10091,7 +10366,7 @@
      "impact": null,
      "html": "<p class=\"mt-0.5 text-xs text-ink-muted\"><data value=\"20\" class=\"tabular-nums text-data\">20</data> pieces ordered</p>",
      "target": [
-      "#card-ord_dac68dd05d39 > .mt-0\\.5"
+      "#card-ord_2aa15d155d02 > .mt-0\\.5"
      ]
     },
     {
@@ -10131,7 +10406,7 @@
      "impact": null,
      "html": "<div class=\"mt-3\">",
      "target": [
-      "#card-ord_dac68dd05d39 > .mt-3"
+      "#card-ord_2aa15d155d02 > .mt-3"
      ]
     },
     {
@@ -10151,7 +10426,7 @@
      "impact": null,
      "html": "<div class=\"w-full\">",
      "target": [
-      "#card-ord_dac68dd05d39 > .mt-3 > .w-full"
+      "#card-ord_2aa15d155d02 > .mt-3 > .w-full"
      ]
     },
     {
@@ -10169,9 +10444,9 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<div role=\"img\" aria-label=\"Firm 0 of 20 pieces, 20 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"stripes h-full rounded-full bg-cap-sourcing\" style=\"width: 100%;\"></div></div>",
+     "html": "<div role=\"img\" aria-label=\"Firm 0 of 20 pieces, 20 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"stripes h-full rounded-full bg-cap-sourcing\" style=\"width: 100.001%;\"></div></div>",
      "target": [
-      "#card-ord_dac68dd05d39 > .mt-3 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
+      "#card-ord_2aa15d155d02 > .mt-3 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
      ]
     },
     {
@@ -10189,7 +10464,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<div class=\"stripes h-full rounded-full bg-cap-sourcing\" style=\"width: 100%;\"></div>",
+     "html": "<div class=\"stripes h-full rounded-full bg-cap-sourcing\" style=\"width: 100.001%;\"></div>",
      "target": [
       ".stripes"
      ]
@@ -10211,7 +10486,7 @@
      "impact": null,
      "html": "<p class=\"mt-1.5 text-xs text-ink-muted tabular-nums\">Firm <span class=\"text-data\">0</span> · <span class=\"text-data\">20</span> being sourced</p>",
      "target": [
-      "#card-ord_dac68dd05d39 > .mt-3 > .mt-1\\.5"
+      "#card-ord_2aa15d155d02 > .mt-3 > .mt-1\\.5"
      ]
     },
     {
@@ -10231,7 +10506,7 @@
      "impact": null,
      "html": "<span class=\"text-data\">0</span>",
      "target": [
-      "#card-ord_dac68dd05d39 > .mt-3 > .mt-1\\.5 > .text-data:nth-child(1)"
+      "#card-ord_2aa15d155d02 > .mt-3 > .mt-1\\.5 > .text-data:nth-child(1)"
      ]
     },
     {
@@ -10271,7 +10546,7 @@
      "impact": null,
      "html": "<p class=\"mt-2 flex items-center gap-1.5 text-xs text-ink-muted\">",
      "target": [
-      "#card-ord_dac68dd05d39 > .gap-1\\.5.mt-2"
+      "#card-ord_2aa15d155d02 > .gap-1\\.5.mt-2"
      ]
     },
     {
@@ -10789,9 +11064,29 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<div class=\"group relative round...\" id=\"card-ord_75c6950a7e5...\" role=\"button\" tabindex=\"0\" aria-disabled=\"false\" aria-roledescription=\"draggable\" aria-describedby=\"DndDescribedBy-1\" aria-label=\"Order 75C6950A, Lacq...\">",
+     "html": "<span id=\"hint-ord_8012c9f9feac\" class=\"sr-only\">Press Enter to open, Space to move.</span>",
      "target": [
-      "#card-ord_75c6950a7e56"
+      "#hint-ord_8012c9f9feac"
+     ]
+    },
+    {
+     "any": [
+      {
+       "id": "region",
+       "data": {
+        "isIframe": false
+       },
+       "relatedNodes": [],
+       "impact": "moderate",
+       "message": "All page content is contained by landmarks"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": null,
+     "html": "<div class=\"group relative round...\" id=\"card-ord_8012c9f9fea...\" role=\"button\" tabindex=\"0\" aria-disabled=\"false\" aria-roledescription=\"draggable\" aria-describedby=\"DndDescribedBy-1 hin...\">",
+     "target": [
+      "#card-ord_8012c9f9feac"
      ]
     },
     {
@@ -10811,7 +11106,7 @@
      "impact": null,
      "html": "<div class=\"flex items-center justify-between gap-2\">",
      "target": [
-      "#card-ord_75c6950a7e56 > .justify-between.items-center.gap-2"
+      "#card-ord_8012c9f9feac > .justify-between.items-center.gap-2"
      ]
     },
     {
@@ -10829,9 +11124,9 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<span class=\"font-mono text-xs text-ink-muted\">75C6950A</span>",
+     "html": "<span class=\"font-mono text-xs text-ink-muted\">8012C9F9</span>",
      "target": [
-      "#card-ord_75c6950a7e56 > .justify-between.items-center.gap-2 > .font-mono.text-xs"
+      "#card-ord_8012c9f9feac > .justify-between.items-center.gap-2 > .font-mono.text-xs"
      ]
     },
     {
@@ -10871,7 +11166,7 @@
      "impact": null,
      "html": "<p class=\"mt-2 text-sm font-semibold text-ink\">Lacquered rattle (synthetic)</p>",
      "target": [
-      "#card-ord_75c6950a7e56 > .mt-2:nth-child(2)"
+      "#card-ord_8012c9f9feac > .mt-2:nth-child(2)"
      ]
     },
     {
@@ -10891,7 +11186,7 @@
      "impact": null,
      "html": "<p class=\"mt-0.5 text-xs text-ink-muted\"><data value=\"300\" class=\"tabular-nums text-data\">300</data> pieces ordered</p>",
      "target": [
-      "#card-ord_75c6950a7e56 > .mt-0\\.5"
+      "#card-ord_8012c9f9feac > .mt-0\\.5"
      ]
     },
     {
@@ -10931,7 +11226,7 @@
      "impact": null,
      "html": "<div class=\"mt-3\">",
      "target": [
-      "#card-ord_75c6950a7e56 > .mt-3"
+      "#card-ord_8012c9f9feac > .mt-3"
      ]
     },
     {
@@ -10949,9 +11244,9 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<div class=\"w-full\"><div role=\"img\" aria-label=\"Firm 300 of 300 pieces, 0 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"h-full rounded-full bg-cap-firm\" style=\"width: 100%;\"></div></div></div>",
+     "html": "<div class=\"w-full\">",
      "target": [
-      "#card-ord_75c6950a7e56 > .mt-3 > .w-full"
+      "#card-ord_8012c9f9feac > .mt-3 > .w-full"
      ]
     },
     {
@@ -10969,9 +11264,9 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<div role=\"img\" aria-label=\"Firm 300 of 300 pieces, 0 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"h-full rounded-full bg-cap-firm\" style=\"width: 100%;\"></div></div>",
+     "html": "<div role=\"img\" aria-label=\"Firm 300 of 300 pieces, 0 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"h-full rounded-full bg-cap-firm\" style=\"width: 100.001%;\"></div></div>",
      "target": [
-      "#card-ord_75c6950a7e56 > .mt-3 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
+      "#card-ord_8012c9f9feac > .mt-3 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
      ]
     },
     {
@@ -10989,7 +11284,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<div class=\"h-full rounded-full bg-cap-firm\" style=\"width: 100%;\"></div>",
+     "html": "<div class=\"h-full rounded-full bg-cap-firm\" style=\"width: 100.001%;\"></div>",
      "target": [
       ".bg-cap-firm"
      ]
@@ -11011,7 +11306,7 @@
      "impact": null,
      "html": "<p class=\"mt-1.5 text-xs text-ink-muted tabular-nums\">Firm <span class=\"text-data\">300</span></p>",
      "target": [
-      "#card-ord_75c6950a7e56 > .mt-3 > .mt-1\\.5"
+      "#card-ord_8012c9f9feac > .mt-3 > .mt-1\\.5"
      ]
     },
     {
@@ -11031,7 +11326,7 @@
      "impact": null,
      "html": "<span class=\"text-data\">300</span>",
      "target": [
-      "#card-ord_75c6950a7e56 > .mt-3 > .mt-1\\.5 > .text-data"
+      "#card-ord_8012c9f9feac > .mt-3 > .mt-1\\.5 > .text-data"
      ]
     },
     {
@@ -11051,7 +11346,7 @@
      "impact": null,
      "html": "<p class=\"mt-2 flex items-center gap-1.5 text-xs text-ink-muted\">",
      "target": [
-      "#card-ord_75c6950a7e56 > .gap-1\\.5.mt-2"
+      "#card-ord_8012c9f9feac > .gap-1\\.5.mt-2"
      ]
     },
     {
@@ -11069,9 +11364,9 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<time datetime=\"2027-01-06\" class=\"tabular-nums text-data\">6 Jan 2027</time>",
+     "html": "<time datetime=\"2027-01-09\" class=\"tabular-nums text-data\">9 Jan 2027</time>",
      "target": [
-      "time[datetime=\"2027-01-06\"]"
+      "time[datetime=\"2027-01-09\"]"
      ]
     },
     {
@@ -11191,7 +11486,7 @@
      "impact": null,
      "html": "<p class=\"mt-2\">One order. Many hands. Every quote is checked against capacity makers signed for.</p>",
      "target": [
-      ".max-w-6xl > div:nth-child(1) > .mt-2"
+      "div:nth-child(1) > .mt-2"
      ]
     },
     {
@@ -11231,7 +11526,7 @@
      "impact": null,
      "html": "<p class=\"font-semibold text-ink\">Product</p>",
      "target": [
-      "div:nth-child(2) > p"
+      ".max-w-6xl > div:nth-child(2) > p"
      ]
     },
     {
@@ -11649,7 +11944,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<div class=\"pointer-events-none fixed inset-x-4 bottom-4 z-50 flex flex-col items-end gap-2 sm:left-auto sm:w-[380px]\"></div>",
+     "html": "<div data-native-safe=\"bottom\" class=\"pointer-events-none fixed inset-x-4 bottom-4 z-50 flex flex-col items-end gap-2 sm:left-auto sm:w-[380px]\"></div>",
      "target": [
       ".pointer-events-none"
      ]
@@ -11690,9 +11985,9 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<div role=\"img\" aria-label=\"Firm 0 of 20 pieces, 20 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"stripes h-full rounded-full bg-cap-sourcing\" style=\"width: 100%;\"></div></div>",
+     "html": "<div role=\"img\" aria-label=\"Firm 0 of 20 pieces, 20 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"stripes h-full rounded-full bg-cap-sourcing\" style=\"width: 100.001%;\"></div></div>",
      "target": [
-      "#card-ord_dac68dd05d39 > .mt-3 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
+      "#card-ord_2aa15d155d02 > .mt-3 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
      ]
     },
     {
@@ -11708,9 +12003,9 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<div role=\"img\" aria-label=\"Firm 300 of 300 pieces, 0 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"h-full rounded-full bg-cap-firm\" style=\"width: 100%;\"></div></div>",
+     "html": "<div role=\"img\" aria-label=\"Firm 300 of 300 pieces, 0 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"h-full rounded-full bg-cap-firm\" style=\"width: 100.001%;\"></div></div>",
      "target": [
-      "#card-ord_75c6950a7e56 > .mt-3 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
+      "#card-ord_8012c9f9feac > .mt-3 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
      ]
     }
    ]
@@ -11761,12 +12056,19 @@
        "relatedNodes": [],
        "impact": "serious",
        "message": "Element contains focusable elements"
+      },
+      {
+       "id": "focusable-element",
+       "data": null,
+       "relatedNodes": [],
+       "impact": "serious",
+       "message": "Element is focusable"
       }
      ],
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<div class=\"-mx-4 snap-x snap-mandatory scroll-px-4 overflow-x-auto px-4 pb-4 sm:-mx-6 sm:px-6 xl:snap-none\">",
+     "html": "<div role=\"region\" aria-label=\"Order board columns, scroll sideways\" tabindex=\"0\" class=\"-mx-4 snap-x snap-mandatory scroll-px-4 overflow-x-auto px-4 pb-4 sm:-mx-6 sm:px-6 xl:snap-none\">",
      "target": [
       ".snap-x"
      ]
@@ -11848,9 +12150,9 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<div class=\"group relative round...\" id=\"card-ord_dac68dd05d3...\" role=\"button\" tabindex=\"0\" aria-disabled=\"false\" aria-roledescription=\"draggable\" aria-describedby=\"DndDescribedBy-1\" aria-label=\"Order DAC68DD0, Lacq...\">",
+     "html": "<div role=\"region\" aria-label=\"Order board columns, scroll sideways\" tabindex=\"0\" class=\"-mx-4 snap-x snap-mandatory scroll-px-4 overflow-x-auto px-4 pb-4 sm:-mx-6 sm:px-6 xl:snap-none\">",
      "target": [
-      "#card-ord_dac68dd05d39"
+      ".snap-x"
      ]
     },
     {
@@ -11866,9 +12168,27 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<div class=\"group relative round...\" id=\"card-ord_75c6950a7e5...\" role=\"button\" tabindex=\"0\" aria-disabled=\"false\" aria-roledescription=\"draggable\" aria-describedby=\"DndDescribedBy-1\" aria-label=\"Order 75C6950A, Lacq...\">",
+     "html": "<div class=\"group relative round...\" id=\"card-ord_2aa15d155d0...\" role=\"button\" tabindex=\"0\" aria-disabled=\"false\" aria-roledescription=\"draggable\" aria-describedby=\"DndDescribedBy-1 hin...\">",
      "target": [
-      "#card-ord_75c6950a7e56"
+      "#card-ord_2aa15d155d02"
+     ]
+    },
+    {
+     "any": [
+      {
+       "id": "tabindex",
+       "data": null,
+       "relatedNodes": [],
+       "impact": "serious",
+       "message": "Element does not have a tabindex greater than 0"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": null,
+     "html": "<div class=\"group relative round...\" id=\"card-ord_8012c9f9fea...\" role=\"button\" tabindex=\"0\" aria-disabled=\"false\" aria-roledescription=\"draggable\" aria-describedby=\"DndDescribedBy-1 hin...\">",
+     "target": [
+      "#card-ord_8012c9f9feac"
      ]
     },
     {
@@ -11986,62 +12306,5 @@
   }
  ],
  "incomplete": [],
- "violations": [
-  {
-   "id": "label-content-name-mismatch",
-   "impact": "serious",
-   "tags": [
-    "cat.semantics",
-    "wcag21a",
-    "wcag253",
-    "EN-301-549",
-    "EN-9.2.5.3",
-    "RGAAv4",
-    "RGAA-6.1.5"
-   ],
-   "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
-   "help": "Elements must have their visible text as part of their accessible name",
-   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
-   "nodes": [
-    {
-     "any": [
-      {
-       "id": "label-content-name-mismatch",
-       "data": null,
-       "relatedNodes": [],
-       "impact": "serious",
-       "message": "Text inside the element is not included in the accessible name"
-      }
-     ],
-     "all": [],
-     "none": [],
-     "impact": "serious",
-     "html": "<div class=\"group relative round...\" id=\"card-ord_dac68dd05d3...\" role=\"button\" tabindex=\"0\" aria-disabled=\"false\" aria-roledescription=\"draggable\" aria-describedby=\"DndDescribedBy-1\" aria-label=\"Order DAC68DD0, Lacq...\">",
-     "target": [
-      "#card-ord_dac68dd05d39"
-     ],
-     "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
-    },
-    {
-     "any": [
-      {
-       "id": "label-content-name-mismatch",
-       "data": null,
-       "relatedNodes": [],
-       "impact": "serious",
-       "message": "Text inside the element is not included in the accessible name"
-      }
-     ],
-     "all": [],
-     "none": [],
-     "impact": "serious",
-     "html": "<div class=\"group relative round...\" id=\"card-ord_75c6950a7e5...\" role=\"button\" tabindex=\"0\" aria-disabled=\"false\" aria-roledescription=\"draggable\" aria-describedby=\"DndDescribedBy-1\" aria-label=\"Order 75C6950A, Lacq...\">",
-     "target": [
-      "#card-ord_75c6950a7e56"
-     ],
-     "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
-    }
-   ]
-  }
- ]
+ "violations": []
 }

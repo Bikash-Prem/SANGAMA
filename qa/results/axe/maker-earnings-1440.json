@@ -13,7 +13,7 @@
   "orientationAngle": 0,
   "orientationType": "landscape-primary"
  },
- "timestamp": "2026-12-06T19:52:09.758Z",
+ "timestamp": "2026-12-09T18:46:28.551Z",
  "url": "http://127.0.0.1:5177/maker/earnings",
  "toolOptions": {
   "runOnly": {
@@ -3386,7 +3386,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<p class=\"mt-2 font-mono text-xs text-ink-muted\">ord_328da20d2f28</p>",
+     "html": "<p class=\"mt-2 font-mono text-xs text-ink-muted\">ord_8012c9f9feac</p>",
      "target": [
       ".font-mono"
      ]
@@ -5528,7 +5528,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<p class=\"mt-2 font-mono text-xs text-ink-muted\">ord_328da20d2f28</p>",
+     "html": "<p class=\"mt-2 font-mono text-xs text-ink-muted\">ord_8012c9f9feac</p>",
      "target": [
       ".font-mono"
      ]
@@ -5548,7 +5548,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<div class=\"pointer-events-none fixed inset-x-4 bottom-4 z-50 flex flex-col items-end gap-2 sm:left-auto sm:w-[380px]\"></div>",
+     "html": "<div data-native-safe=\"bottom\" class=\"pointer-events-none fixed inset-x-4 bottom-4 z-50 flex flex-col items-end gap-2 sm:left-auto sm:w-[380px]\"></div>",
      "target": [
       ".pointer-events-none"
      ]

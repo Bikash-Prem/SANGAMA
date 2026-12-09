@@ -13,7 +13,7 @@
   "orientationAngle": 0,
   "orientationType": "landscape-primary"
  },
- "timestamp": "2026-12-06T19:51:47.156Z",
+ "timestamp": "2026-12-09T18:46:08.404Z",
  "url": "http://127.0.0.1:5177/demo",
  "toolOptions": {
   "runOnly": {
@@ -1206,46 +1206,6 @@
       }
      ],
      "impact": null,
-     "html": "<button type=\"button\" aria-expanded=\"false\" aria-controls=\"demo-steps-list\" class=\"flex min-h-11 w-full items-center justify-between gap-2 text-left lg:pointer-events-none lg:min-h-0\">",
-     "target": [
-      ".text-left"
-     ]
-    },
-    {
-     "any": [],
-     "all": [
-      {
-       "id": "aria-allowed-attr",
-       "data": null,
-       "relatedNodes": [],
-       "impact": "critical",
-       "message": "ARIA attributes are used correctly for the defined role"
-      },
-      {
-       "id": "aria-allowed-attr-elm",
-       "data": null,
-       "relatedNodes": [],
-       "message": "ARIA attributes are allowed for this element",
-       "impact": "critical"
-      },
-      {
-       "id": "aria-no-deprecated-attr",
-       "data": null,
-       "relatedNodes": [],
-       "impact": "critical",
-       "message": "No deprecated ARIA attributes are used"
-      }
-     ],
-     "none": [
-      {
-       "id": "aria-unsupported-attr",
-       "data": null,
-       "relatedNodes": [],
-       "impact": "critical",
-       "message": "ARIA attribute is supported"
-      }
-     ],
-     "impact": null,
      "html": "<section aria-labelledby=\"demo-results-h\" class=\"min-w-0\">",
      "target": [
       "section"
@@ -1634,24 +1594,6 @@
      "html": "<nav aria-labelledby=\"demo-steps-h\" class=\"lg:sticky lg:top-24 lg:self-start\">",
      "target": [
       "nav"
-     ]
-    },
-    {
-     "any": [],
-     "all": [
-      {
-       "id": "aria-conditional-attr",
-       "data": null,
-       "relatedNodes": [],
-       "impact": "serious",
-       "message": "ARIA attribute is allowed"
-      }
-     ],
-     "none": [],
-     "impact": null,
-     "html": "<button type=\"button\" aria-expanded=\"false\" aria-controls=\"demo-steps-list\" class=\"flex min-h-11 w-full items-center justify-between gap-2 text-left lg:pointer-events-none lg:min-h-0\">",
-     "target": [
-      ".text-left"
      ]
     },
     {
@@ -2995,24 +2937,6 @@
       }
      ],
      "impact": null,
-     "html": "<button type=\"button\" aria-expanded=\"false\" aria-controls=\"demo-steps-list\" class=\"flex min-h-11 w-full items-center justify-between gap-2 text-left lg:pointer-events-none lg:min-h-0\">",
-     "target": [
-      ".text-left"
-     ]
-    },
-    {
-     "any": [],
-     "all": [],
-     "none": [
-      {
-       "id": "aria-prohibited-attr",
-       "data": null,
-       "relatedNodes": [],
-       "impact": "serious",
-       "message": "ARIA attribute is allowed"
-      }
-     ],
-     "impact": null,
      "html": "<section aria-labelledby=\"demo-results-h\" class=\"min-w-0\">",
      "target": [
       "section"
@@ -3695,38 +3619,6 @@
      ],
      "none": [],
      "impact": null,
-     "html": "<button type=\"button\" aria-expanded=\"false\" aria-controls=\"demo-steps-list\" class=\"flex min-h-11 w-full items-center justify-between gap-2 text-left lg:pointer-events-none lg:min-h-0\">",
-     "target": [
-      ".text-left"
-     ]
-    },
-    {
-     "any": [],
-     "all": [
-      {
-       "id": "aria-valid-attr-value",
-       "data": null,
-       "relatedNodes": [],
-       "impact": "critical",
-       "message": "ARIA attribute values are valid"
-      },
-      {
-       "id": "aria-errormessage",
-       "data": null,
-       "relatedNodes": [],
-       "impact": "critical",
-       "message": "aria-errormessage exists and references elements visible to screen readers that use a supported aria-errormessage technique"
-      },
-      {
-       "id": "aria-level",
-       "data": null,
-       "relatedNodes": [],
-       "impact": "critical",
-       "message": "aria-level values are valid"
-      }
-     ],
-     "none": [],
-     "impact": null,
      "html": "<section aria-labelledby=\"demo-results-h\" class=\"min-w-0\">",
      "target": [
       "section"
@@ -3952,24 +3844,6 @@
      "html": "<nav aria-labelledby=\"demo-steps-h\" class=\"lg:sticky lg:top-24 lg:self-start\">",
      "target": [
       "nav"
-     ]
-    },
-    {
-     "any": [
-      {
-       "id": "aria-valid-attr",
-       "data": null,
-       "relatedNodes": [],
-       "impact": "critical",
-       "message": "ARIA attribute name is valid"
-      }
-     ],
-     "all": [],
-     "none": [],
-     "impact": null,
-     "html": "<button type=\"button\" aria-expanded=\"false\" aria-controls=\"demo-steps-list\" class=\"flex min-h-11 w-full items-center justify-between gap-2 text-left lg:pointer-events-none lg:min-h-0\">",
-     "target": [
-      ".text-left"
      ]
     },
     {
@@ -4236,24 +4110,6 @@
      "html": "<button type=\"button\" class=\"inline-flex select-n...\">",
      "target": [
       ".bg-transparent"
-     ]
-    },
-    {
-     "any": [
-      {
-       "id": "button-has-visible-text",
-       "data": null,
-       "relatedNodes": [],
-       "impact": "critical",
-       "message": "Element has inner text that is visible to screen readers"
-      }
-     ],
-     "all": [],
-     "none": [],
-     "impact": null,
-     "html": "<button type=\"button\" aria-expanded=\"false\" aria-controls=\"demo-steps-list\" class=\"flex min-h-11 w-full items-center justify-between gap-2 text-left lg:pointer-events-none lg:min-h-0\">",
-     "target": [
-      ".text-left"
      ]
     },
     {
@@ -4669,9 +4525,9 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<span>Steps</span>",
+     "html": "<span class=\"hidden lg:block\">Steps</span>",
      "target": [
-      ".text-left > span:nth-child(1)"
+      "#demo-steps-h > .hidden.lg\\:block"
      ]
     },
     {
@@ -7350,24 +7206,6 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<button type=\"button\" aria-expanded=\"false\" aria-controls=\"demo-steps-list\" class=\"flex min-h-11 w-full items-center justify-between gap-2 text-left lg:pointer-events-none lg:min-h-0\">",
-     "target": [
-      ".text-left"
-     ]
-    },
-    {
-     "any": [
-      {
-       "id": "no-focusable-content",
-       "data": null,
-       "relatedNodes": [],
-       "impact": "serious",
-       "message": "Element does not have focusable descendants"
-      }
-     ],
-     "all": [],
-     "none": [],
-     "impact": null,
      "html": "<button type=\"button\" data-state=\"on\" role=\"radio\" aria-checked=\"true\" lang=\"en\" class=\"h-full rounded-sm px...\" tabindex=\"-1\" data-radix-collectio...=\"\">",
      "target": [
       ".mt-2 > .p-1[dir=\"ltr\"][role=\"radiogroup\"] > .h-full[data-state=\"on\"][lang=\"en\"]"
@@ -8019,29 +7857,9 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<button type=\"button\" aria-expanded=\"false\" aria-controls=\"demo-steps-list\" class=\"flex min-h-11 w-full items-center justify-between gap-2 text-left lg:pointer-events-none lg:min-h-0\">",
+     "html": "<span class=\"hidden lg:block\">Steps</span>",
      "target": [
-      ".text-left"
-     ]
-    },
-    {
-     "any": [
-      {
-       "id": "region",
-       "data": {
-        "isIframe": false
-       },
-       "relatedNodes": [],
-       "impact": "moderate",
-       "message": "All page content is contained by landmarks"
-      }
-     ],
-     "all": [],
-     "none": [],
-     "impact": null,
-     "html": "<span>Steps</span>",
-     "target": [
-      ".text-left > span:nth-child(1)"
+      "#demo-steps-h > .hidden.lg\\:block"
      ]
     },
     {
@@ -9359,7 +9177,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<div class=\"pointer-events-none fixed inset-x-4 bottom-4 z-50 flex flex-col items-end gap-2 sm:left-auto sm:w-[380px]\"></div>",
+     "html": "<div data-native-safe=\"bottom\" class=\"pointer-events-none fixed inset-x-4 bottom-4 z-50 flex flex-col items-end gap-2 sm:left-auto sm:w-[380px]\"></div>",
      "target": [
       ".pointer-events-none"
      ]

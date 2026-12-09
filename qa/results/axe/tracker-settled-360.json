@@ -13,8 +13,8 @@
   "orientationAngle": 0,
   "orientationType": "landscape-primary"
  },
- "timestamp": "2026-12-06T19:51:11.753Z",
- "url": "http://127.0.0.1:5177/buyer/orders/ord_75c6950a7e56",
+ "timestamp": "2026-12-09T18:45:40.922Z",
+ "url": "http://127.0.0.1:5177/buyer/orders/ord_8012c9f9feac",
  "toolOptions": {
   "runOnly": {
    "type": "tag",
@@ -5221,7 +5221,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<p class=\"font-mono text-xs text-ink-muted\">Order ord_75c6950a7e56</p>",
+     "html": "<p class=\"font-mono text-xs text-ink-muted\">Order ord_8012c9f9feac</p>",
      "target": [
       ".font-mono"
      ]
@@ -5296,7 +5296,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<span class=\"text-ink-muted tabular-nums\">Needed by 6 Jan 2027 · <span class=\"text-data\">300 pieces</span></span>",
+     "html": "<span class=\"text-ink-muted tabular-nums\">Needed by 9 Jan 2027 · <span class=\"text-data\">300 pieces</span></span>",
      "target": [
       ".gap-x-4 > .tabular-nums.text-ink-muted"
      ]
@@ -6346,7 +6346,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<time datetime=\"2026-12-06T09:35:58+00:00\" class=\"block text-xs tabular-nums text-ink-muted\">6 Dec 2026 · 15:05</time>",
+     "html": "<time datetime=\"2026-12-09T18:34:52+00:00\" class=\"block text-xs tabular-nums text-ink-muted\">10 Dec 2026 · 00:04</time>",
      "target": [
       ".relative:nth-child(1) > time"
      ]
@@ -6396,7 +6396,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<time datetime=\"2026-12-06T09:35:58+00:00\" class=\"block text-xs tabular-nums text-ink-muted\">6 Dec 2026 · 15:05</time>",
+     "html": "<time datetime=\"2026-12-09T18:34:52+00:00\" class=\"block text-xs tabular-nums text-ink-muted\">10 Dec 2026 · 00:04</time>",
      "target": [
       ".relative:nth-child(2) > time"
      ]
@@ -6446,7 +6446,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<time datetime=\"2026-12-06T09:35:58+00:00\" class=\"block text-xs tabular-nums text-ink-muted\">6 Dec 2026 · 15:05</time>",
+     "html": "<time datetime=\"2026-12-09T18:34:52+00:00\" class=\"block text-xs tabular-nums text-ink-muted\">10 Dec 2026 · 00:04</time>",
      "target": [
       ".relative:nth-child(3) > time"
      ]
@@ -6496,7 +6496,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<time datetime=\"2026-12-06T09:35:58+00:00\" class=\"block text-xs tabular-nums text-ink-muted\">6 Dec 2026 · 15:05</time>",
+     "html": "<time datetime=\"2026-12-09T18:34:52+00:00\" class=\"block text-xs tabular-nums text-ink-muted\">10 Dec 2026 · 00:04</time>",
      "target": [
       ".relative:nth-child(4) > time"
      ]
@@ -6546,7 +6546,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<time datetime=\"2026-12-06T09:35:58+00:00\" class=\"block text-xs tabular-nums text-ink-muted\">6 Dec 2026 · 15:05</time>",
+     "html": "<time datetime=\"2026-12-09T18:34:52+00:00\" class=\"block text-xs tabular-nums text-ink-muted\">10 Dec 2026 · 00:04</time>",
      "target": [
       ".relative:nth-child(5) > time"
      ]
@@ -6596,7 +6596,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<time datetime=\"2026-12-06T09:35:58+00:00\" class=\"block text-xs tabular-nums text-ink-muted\">6 Dec 2026 · 15:05</time>",
+     "html": "<time datetime=\"2026-12-09T18:34:52+00:00\" class=\"block text-xs tabular-nums text-ink-muted\">10 Dec 2026 · 00:04</time>",
      "target": [
       ".relative:nth-child(6) > time"
      ]
@@ -6646,7 +6646,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<time datetime=\"2026-12-06T09:35:58+00:00\" class=\"block text-xs tabular-nums text-ink-muted\">6 Dec 2026 · 15:05</time>",
+     "html": "<time datetime=\"2026-12-09T18:34:52+00:00\" class=\"block text-xs tabular-nums text-ink-muted\">10 Dec 2026 · 00:04</time>",
      "target": [
       ".relative:nth-child(7) > time"
      ]
@@ -6696,7 +6696,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<time datetime=\"2026-12-06T09:35:58+00:00\" class=\"block text-xs tabular-nums text-ink-muted\">6 Dec 2026 · 15:05</time>",
+     "html": "<time datetime=\"2026-12-09T18:34:52+00:00\" class=\"block text-xs tabular-nums text-ink-muted\">10 Dec 2026 · 00:04</time>",
      "target": [
       ".relative:nth-child(8) > time"
      ]
@@ -6746,7 +6746,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<time datetime=\"2026-12-06T09:35:58+00:00\" class=\"block text-xs tabular-nums text-ink-muted\">6 Dec 2026 · 15:05</time>",
+     "html": "<time datetime=\"2026-12-09T18:34:52+00:00\" class=\"block text-xs tabular-nums text-ink-muted\">10 Dec 2026 · 00:04</time>",
      "target": [
       ".relative:nth-child(9) > time"
      ]
@@ -6796,7 +6796,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<time datetime=\"2026-12-06T09:35:58+00:00\" class=\"block text-xs tabular-nums text-ink-muted\">6 Dec 2026 · 15:05</time>",
+     "html": "<time datetime=\"2026-12-09T18:34:52+00:00\" class=\"block text-xs tabular-nums text-ink-muted\">10 Dec 2026 · 00:04</time>",
      "target": [
       ".relative:nth-child(10) > time"
      ]
@@ -6846,7 +6846,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<time datetime=\"2026-12-06T09:35:58+00:00\" class=\"block text-xs tabular-nums text-ink-muted\">6 Dec 2026 · 15:05</time>",
+     "html": "<time datetime=\"2026-12-09T18:34:52+00:00\" class=\"block text-xs tabular-nums text-ink-muted\">10 Dec 2026 · 00:04</time>",
      "target": [
       ".relative:nth-child(11) > time"
      ]
@@ -7121,9 +7121,9 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<a class=\"inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand underline-offset-4 hover:underline\" href=\"/passport/eqy4stxk9v\">",
+     "html": "<a class=\"inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand underline-offset-4 hover:underline\" href=\"/passport/fkmpzmv6p7\">",
      "target": [
-      "a[href$=\"eqy4stxk9v\"]"
+      "a[href$=\"fkmpzmv6p7\"]"
      ]
     },
     {
@@ -8648,9 +8648,9 @@
       }
      ],
      "impact": null,
-     "html": "<a class=\"inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand underline-offset-4 hover:underline\" href=\"/passport/eqy4stxk9v\">",
+     "html": "<a class=\"inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand underline-offset-4 hover:underline\" href=\"/passport/fkmpzmv6p7\">",
      "target": [
-      "a[href$=\"eqy4stxk9v\"]"
+      "a[href$=\"fkmpzmv6p7\"]"
      ]
     },
     {
@@ -9989,7 +9989,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<p class=\"font-mono text-xs text-ink-muted\">Order ord_75c6950a7e56</p>",
+     "html": "<p class=\"font-mono text-xs text-ink-muted\">Order ord_8012c9f9feac</p>",
      "target": [
       ".font-mono"
      ]
@@ -10069,7 +10069,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<span class=\"text-ink-muted tabular-nums\">Needed by 6 Jan 2027 · <span class=\"text-data\">300 pieces</span></span>",
+     "html": "<span class=\"text-ink-muted tabular-nums\">Needed by 9 Jan 2027 · <span class=\"text-data\">300 pieces</span></span>",
      "target": [
       ".gap-x-4 > .tabular-nums.text-ink-muted"
      ]
@@ -12229,7 +12229,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<time datetime=\"2026-12-06T09:35:58+00:00\" class=\"block text-xs tabular-nums text-ink-muted\">6 Dec 2026 · 15:05</time>",
+     "html": "<time datetime=\"2026-12-09T18:34:52+00:00\" class=\"block text-xs tabular-nums text-ink-muted\">10 Dec 2026 · 00:04</time>",
      "target": [
       ".relative:nth-child(1) > time"
      ]
@@ -12289,7 +12289,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<time datetime=\"2026-12-06T09:35:58+00:00\" class=\"block text-xs tabular-nums text-ink-muted\">6 Dec 2026 · 15:05</time>",
+     "html": "<time datetime=\"2026-12-09T18:34:52+00:00\" class=\"block text-xs tabular-nums text-ink-muted\">10 Dec 2026 · 00:04</time>",
      "target": [
       ".relative:nth-child(2) > time"
      ]
@@ -12349,7 +12349,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<time datetime=\"2026-12-06T09:35:58+00:00\" class=\"block text-xs tabular-nums text-ink-muted\">6 Dec 2026 · 15:05</time>",
+     "html": "<time datetime=\"2026-12-09T18:34:52+00:00\" class=\"block text-xs tabular-nums text-ink-muted\">10 Dec 2026 · 00:04</time>",
      "target": [
       ".relative:nth-child(3) > time"
      ]
@@ -12409,7 +12409,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<time datetime=\"2026-12-06T09:35:58+00:00\" class=\"block text-xs tabular-nums text-ink-muted\">6 Dec 2026 · 15:05</time>",
+     "html": "<time datetime=\"2026-12-09T18:34:52+00:00\" class=\"block text-xs tabular-nums text-ink-muted\">10 Dec 2026 · 00:04</time>",
      "target": [
       ".relative:nth-child(4) > time"
      ]
@@ -12469,7 +12469,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<time datetime=\"2026-12-06T09:35:58+00:00\" class=\"block text-xs tabular-nums text-ink-muted\">6 Dec 2026 · 15:05</time>",
+     "html": "<time datetime=\"2026-12-09T18:34:52+00:00\" class=\"block text-xs tabular-nums text-ink-muted\">10 Dec 2026 · 00:04</time>",
      "target": [
       ".relative:nth-child(5) > time"
      ]
@@ -12529,7 +12529,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<time datetime=\"2026-12-06T09:35:58+00:00\" class=\"block text-xs tabular-nums text-ink-muted\">6 Dec 2026 · 15:05</time>",
+     "html": "<time datetime=\"2026-12-09T18:34:52+00:00\" class=\"block text-xs tabular-nums text-ink-muted\">10 Dec 2026 · 00:04</time>",
      "target": [
       ".relative:nth-child(6) > time"
      ]
@@ -12589,7 +12589,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<time datetime=\"2026-12-06T09:35:58+00:00\" class=\"block text-xs tabular-nums text-ink-muted\">6 Dec 2026 · 15:05</time>",
+     "html": "<time datetime=\"2026-12-09T18:34:52+00:00\" class=\"block text-xs tabular-nums text-ink-muted\">10 Dec 2026 · 00:04</time>",
      "target": [
       ".relative:nth-child(7) > time"
      ]
@@ -12649,7 +12649,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<time datetime=\"2026-12-06T09:35:58+00:00\" class=\"block text-xs tabular-nums text-ink-muted\">6 Dec 2026 · 15:05</time>",
+     "html": "<time datetime=\"2026-12-09T18:34:52+00:00\" class=\"block text-xs tabular-nums text-ink-muted\">10 Dec 2026 · 00:04</time>",
      "target": [
       ".relative:nth-child(8) > time"
      ]
@@ -12709,7 +12709,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<time datetime=\"2026-12-06T09:35:58+00:00\" class=\"block text-xs tabular-nums text-ink-muted\">6 Dec 2026 · 15:05</time>",
+     "html": "<time datetime=\"2026-12-09T18:34:52+00:00\" class=\"block text-xs tabular-nums text-ink-muted\">10 Dec 2026 · 00:04</time>",
      "target": [
       ".relative:nth-child(9) > time"
      ]
@@ -12769,7 +12769,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<time datetime=\"2026-12-06T09:35:58+00:00\" class=\"block text-xs tabular-nums text-ink-muted\">6 Dec 2026 · 15:05</time>",
+     "html": "<time datetime=\"2026-12-09T18:34:52+00:00\" class=\"block text-xs tabular-nums text-ink-muted\">10 Dec 2026 · 00:04</time>",
      "target": [
       ".relative:nth-child(10) > time"
      ]
@@ -12829,7 +12829,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<time datetime=\"2026-12-06T09:35:58+00:00\" class=\"block text-xs tabular-nums text-ink-muted\">6 Dec 2026 · 15:05</time>",
+     "html": "<time datetime=\"2026-12-09T18:34:52+00:00\" class=\"block text-xs tabular-nums text-ink-muted\">10 Dec 2026 · 00:04</time>",
      "target": [
       ".relative:nth-child(11) > time"
      ]
@@ -13229,9 +13229,9 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<a class=\"inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand underline-offset-4 hover:underline\" href=\"/passport/eqy4stxk9v\">",
+     "html": "<a class=\"inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand underline-offset-4 hover:underline\" href=\"/passport/fkmpzmv6p7\">",
      "target": [
-      "a[href$=\"eqy4stxk9v\"]"
+      "a[href$=\"fkmpzmv6p7\"]"
      ]
     },
     {
@@ -13789,7 +13789,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<div class=\"pointer-events-none fixed inset-x-4 bottom-4 z-50 flex flex-col items-end gap-2 sm:left-auto sm:w-[380px]\"></div>",
+     "html": "<div data-native-safe=\"bottom\" class=\"pointer-events-none fixed inset-x-4 bottom-4 z-50 flex flex-col items-end gap-2 sm:left-auto sm:w-[380px]\"></div>",
      "target": [
       ".pointer-events-none"
      ]

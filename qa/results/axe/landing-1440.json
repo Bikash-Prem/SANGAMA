@@ -13,7 +13,7 @@
   "orientationAngle": 0,
   "orientationType": "landscape-primary"
  },
- "timestamp": "2026-12-06T19:51:39.753Z",
+ "timestamp": "2026-12-09T18:46:04.167Z",
  "url": "http://127.0.0.1:5177/",
  "toolOptions": {
   "runOnly": {
@@ -1310,9 +1310,9 @@
       }
      ],
      "impact": null,
-     "html": "<div role=\"img\" aria-label=\"Map of clusters\" class=\"h-full min-h-[320px] w-full overflow-hidden rounded-lg maplibregl-map\">",
+     "html": "<div role=\"group\" aria-label=\"Map of clusters\" class=\"h-full min-h-[320px] w-full\">",
      "target": [
-      ".min-h-\\[320px\\]"
+      "div[role=\"group\"]"
      ]
     },
     {
@@ -1353,86 +1353,6 @@
      "html": "<canvas class=\"maplibregl-canvas\" tabindex=\"0\" aria-label=\"Map\" role=\"region\" width=\"663\" height=\"398\" style=\"width: 663px; height: 398px;\"></canvas>",
      "target": [
       "canvas"
-     ]
-    },
-    {
-     "any": [],
-     "all": [
-      {
-       "id": "aria-allowed-attr",
-       "data": null,
-       "relatedNodes": [],
-       "impact": "critical",
-       "message": "ARIA attributes are used correctly for the defined role"
-      },
-      {
-       "id": "aria-allowed-attr-elm",
-       "data": null,
-       "relatedNodes": [],
-       "message": "ARIA attributes are allowed for this element",
-       "impact": "critical"
-      },
-      {
-       "id": "aria-no-deprecated-attr",
-       "data": null,
-       "relatedNodes": [],
-       "impact": "critical",
-       "message": "No deprecated ARIA attributes are used"
-      }
-     ],
-     "none": [
-      {
-       "id": "aria-unsupported-attr",
-       "data": null,
-       "relatedNodes": [],
-       "impact": "critical",
-       "message": "ARIA attribute is supported"
-      }
-     ],
-     "impact": null,
-     "html": "<button type=\"button\" class=\"group flex min-h-11 ...\" aria-label=\"Map marker\" style=\"transform: translate...\">",
-     "target": [
-      ".group.min-h-11.min-w-11:nth-child(2)"
-     ]
-    },
-    {
-     "any": [],
-     "all": [
-      {
-       "id": "aria-allowed-attr",
-       "data": null,
-       "relatedNodes": [],
-       "impact": "critical",
-       "message": "ARIA attributes are used correctly for the defined role"
-      },
-      {
-       "id": "aria-allowed-attr-elm",
-       "data": null,
-       "relatedNodes": [],
-       "message": "ARIA attributes are allowed for this element",
-       "impact": "critical"
-      },
-      {
-       "id": "aria-no-deprecated-attr",
-       "data": null,
-       "relatedNodes": [],
-       "impact": "critical",
-       "message": "No deprecated ARIA attributes are used"
-      }
-     ],
-     "none": [
-      {
-       "id": "aria-unsupported-attr",
-       "data": null,
-       "relatedNodes": [],
-       "impact": "critical",
-       "message": "ARIA attribute is supported"
-      }
-     ],
-     "impact": null,
-     "html": "<button type=\"button\" class=\"group flex min-h-11 ...\" aria-label=\"Map marker\" style=\"transform: translate...\">",
-     "target": [
-      ".group.min-h-11.min-w-11:nth-child(3)"
      ]
     },
     {
@@ -1871,9 +1791,9 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<div role=\"img\" aria-label=\"Map of clusters\" class=\"h-full min-h-[320px] w-full overflow-hidden rounded-lg maplibregl-map\">",
+     "html": "<div role=\"group\" aria-label=\"Map of clusters\" class=\"h-full min-h-[320px] w-full\">",
      "target": [
-      ".min-h-\\[320px\\]"
+      "div[role=\"group\"]"
      ]
     },
     {
@@ -2177,9 +2097,9 @@
      ],
      "none": [],
      "impact": null,
-     "html": "<div role=\"img\" aria-label=\"Map of clusters\" class=\"h-full min-h-[320px] w-full overflow-hidden rounded-lg maplibregl-map\">",
+     "html": "<div role=\"group\" aria-label=\"Map of clusters\" class=\"h-full min-h-[320px] w-full\">",
      "target": [
-      ".min-h-\\[320px\\]"
+      "div[role=\"group\"]"
      ]
     },
     {
@@ -2198,42 +2118,6 @@
      "html": "<canvas class=\"maplibregl-canvas\" tabindex=\"0\" aria-label=\"Map\" role=\"region\" width=\"663\" height=\"398\" style=\"width: 663px; height: 398px;\"></canvas>",
      "target": [
       "canvas"
-     ]
-    },
-    {
-     "any": [],
-     "all": [
-      {
-       "id": "aria-conditional-attr",
-       "data": null,
-       "relatedNodes": [],
-       "impact": "serious",
-       "message": "ARIA attribute is allowed"
-      }
-     ],
-     "none": [],
-     "impact": null,
-     "html": "<button type=\"button\" class=\"group flex min-h-11 ...\" aria-label=\"Map marker\" style=\"transform: translate...\">",
-     "target": [
-      ".group.min-h-11.min-w-11:nth-child(2)"
-     ]
-    },
-    {
-     "any": [],
-     "all": [
-      {
-       "id": "aria-conditional-attr",
-       "data": null,
-       "relatedNodes": [],
-       "impact": "serious",
-       "message": "ARIA attribute is allowed"
-      }
-     ],
-     "none": [],
-     "impact": null,
-     "html": "<button type=\"button\" class=\"group flex min-h-11 ...\" aria-label=\"Map marker\" style=\"transform: translate...\">",
-     "target": [
-      ".group.min-h-11.min-w-11:nth-child(3)"
      ]
     },
     {
@@ -2501,9 +2385,9 @@
       }
      ],
      "impact": null,
-     "html": "<div role=\"img\" aria-label=\"Map of clusters\" class=\"h-full min-h-[320px] w-full overflow-hidden rounded-lg maplibregl-map\">",
+     "html": "<div role=\"group\" aria-label=\"Map of clusters\" class=\"h-full min-h-[320px] w-full\">",
      "target": [
-      ".min-h-\\[320px\\]"
+      "div[role=\"group\"]"
      ]
     },
     {
@@ -4241,9 +4125,9 @@
       }
      ],
      "impact": null,
-     "html": "<div role=\"img\" aria-label=\"Map of clusters\" class=\"h-full min-h-[320px] w-full overflow-hidden rounded-lg maplibregl-map\">",
+     "html": "<div role=\"group\" aria-label=\"Map of clusters\" class=\"h-full min-h-[320px] w-full\">",
      "target": [
-      ".min-h-\\[320px\\]"
+      "div[role=\"group\"]"
      ]
     },
     {
@@ -4262,42 +4146,6 @@
      "html": "<canvas class=\"maplibregl-canvas\" tabindex=\"0\" aria-label=\"Map\" role=\"region\" width=\"663\" height=\"398\" style=\"width: 663px; height: 398px;\"></canvas>",
      "target": [
       "canvas"
-     ]
-    },
-    {
-     "any": [],
-     "all": [],
-     "none": [
-      {
-       "id": "aria-prohibited-attr",
-       "data": null,
-       "relatedNodes": [],
-       "impact": "serious",
-       "message": "ARIA attribute is allowed"
-      }
-     ],
-     "impact": null,
-     "html": "<button type=\"button\" class=\"group flex min-h-11 ...\" aria-label=\"Map marker\" style=\"transform: translate...\">",
-     "target": [
-      ".group.min-h-11.min-w-11:nth-child(2)"
-     ]
-    },
-    {
-     "any": [],
-     "all": [],
-     "none": [
-      {
-       "id": "aria-prohibited-attr",
-       "data": null,
-       "relatedNodes": [],
-       "impact": "serious",
-       "message": "ARIA attribute is allowed"
-      }
-     ],
-     "impact": null,
-     "html": "<button type=\"button\" class=\"group flex min-h-11 ...\" aria-label=\"Map marker\" style=\"transform: translate...\">",
-     "target": [
-      ".group.min-h-11.min-w-11:nth-child(3)"
      ]
     },
     {
@@ -4565,9 +4413,9 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<div role=\"img\" aria-label=\"Map of clusters\" class=\"h-full min-h-[320px] w-full overflow-hidden rounded-lg maplibregl-map\">",
+     "html": "<div role=\"group\" aria-label=\"Map of clusters\" class=\"h-full min-h-[320px] w-full\">",
      "target": [
-      ".min-h-\\[320px\\]"
+      "div[role=\"group\"]"
      ]
     },
     {
@@ -4865,9 +4713,9 @@
       }
      ],
      "impact": null,
-     "html": "<div role=\"img\" aria-label=\"Map of clusters\" class=\"h-full min-h-[320px] w-full overflow-hidden rounded-lg maplibregl-map\">",
+     "html": "<div role=\"group\" aria-label=\"Map of clusters\" class=\"h-full min-h-[320px] w-full\">",
      "target": [
-      ".min-h-\\[320px\\]"
+      "div[role=\"group\"]"
      ]
     },
     {
@@ -5395,9 +5243,9 @@
      ],
      "none": [],
      "impact": null,
-     "html": "<div role=\"img\" aria-label=\"Map of clusters\" class=\"h-full min-h-[320px] w-full overflow-hidden rounded-lg maplibregl-map\">",
+     "html": "<div role=\"group\" aria-label=\"Map of clusters\" class=\"h-full min-h-[320px] w-full\">",
      "target": [
-      ".min-h-\\[320px\\]"
+      "div[role=\"group\"]"
      ]
     },
     {
@@ -5430,70 +5278,6 @@
      "html": "<canvas class=\"maplibregl-canvas\" tabindex=\"0\" aria-label=\"Map\" role=\"region\" width=\"663\" height=\"398\" style=\"width: 663px; height: 398px;\"></canvas>",
      "target": [
       "canvas"
-     ]
-    },
-    {
-     "any": [],
-     "all": [
-      {
-       "id": "aria-valid-attr-value",
-       "data": null,
-       "relatedNodes": [],
-       "impact": "critical",
-       "message": "ARIA attribute values are valid"
-      },
-      {
-       "id": "aria-errormessage",
-       "data": null,
-       "relatedNodes": [],
-       "impact": "critical",
-       "message": "aria-errormessage exists and references elements visible to screen readers that use a supported aria-errormessage technique"
-      },
-      {
-       "id": "aria-level",
-       "data": null,
-       "relatedNodes": [],
-       "impact": "critical",
-       "message": "aria-level values are valid"
-      }
-     ],
-     "none": [],
-     "impact": null,
-     "html": "<button type=\"button\" class=\"group flex min-h-11 ...\" aria-label=\"Map marker\" style=\"transform: translate...\">",
-     "target": [
-      ".group.min-h-11.min-w-11:nth-child(2)"
-     ]
-    },
-    {
-     "any": [],
-     "all": [
-      {
-       "id": "aria-valid-attr-value",
-       "data": null,
-       "relatedNodes": [],
-       "impact": "critical",
-       "message": "ARIA attribute values are valid"
-      },
-      {
-       "id": "aria-errormessage",
-       "data": null,
-       "relatedNodes": [],
-       "impact": "critical",
-       "message": "aria-errormessage exists and references elements visible to screen readers that use a supported aria-errormessage technique"
-      },
-      {
-       "id": "aria-level",
-       "data": null,
-       "relatedNodes": [],
-       "impact": "critical",
-       "message": "aria-level values are valid"
-      }
-     ],
-     "none": [],
-     "impact": null,
-     "html": "<button type=\"button\" class=\"group flex min-h-11 ...\" aria-label=\"Map marker\" style=\"transform: translate...\">",
-     "target": [
-      ".group.min-h-11.min-w-11:nth-child(3)"
      ]
     },
     {
@@ -5963,9 +5747,9 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<div role=\"img\" aria-label=\"Map of clusters\" class=\"h-full min-h-[320px] w-full overflow-hidden rounded-lg maplibregl-map\">",
+     "html": "<div role=\"group\" aria-label=\"Map of clusters\" class=\"h-full min-h-[320px] w-full\">",
      "target": [
-      ".min-h-\\[320px\\]"
+      "div[role=\"group\"]"
      ]
     },
     {
@@ -5984,42 +5768,6 @@
      "html": "<canvas class=\"maplibregl-canvas\" tabindex=\"0\" aria-label=\"Map\" role=\"region\" width=\"663\" height=\"398\" style=\"width: 663px; height: 398px;\"></canvas>",
      "target": [
       "canvas"
-     ]
-    },
-    {
-     "any": [
-      {
-       "id": "aria-valid-attr",
-       "data": null,
-       "relatedNodes": [],
-       "impact": "critical",
-       "message": "ARIA attribute name is valid"
-      }
-     ],
-     "all": [],
-     "none": [],
-     "impact": null,
-     "html": "<button type=\"button\" class=\"group flex min-h-11 ...\" aria-label=\"Map marker\" style=\"transform: translate...\">",
-     "target": [
-      ".group.min-h-11.min-w-11:nth-child(2)"
-     ]
-    },
-    {
-     "any": [
-      {
-       "id": "aria-valid-attr",
-       "data": null,
-       "relatedNodes": [],
-       "impact": "critical",
-       "message": "ARIA attribute name is valid"
-      }
-     ],
-     "all": [],
-     "none": [],
-     "impact": null,
-     "html": "<button type=\"button\" class=\"group flex min-h-11 ...\" aria-label=\"Map marker\" style=\"transform: translate...\">",
-     "target": [
-      ".group.min-h-11.min-w-11:nth-child(3)"
      ]
     },
     {
@@ -6242,7 +5990,7 @@
      ],
      "none": [],
      "impact": null,
-     "html": "<button type=\"button\" class=\"group flex min-h-11 ...\" aria-label=\"Map marker\" style=\"transform: translate...\">",
+     "html": "<button type=\"button\" class=\"group flex min-h-11 min-w-11 cursor-pointer flex-col items-center justify-start bg-transparent pt-8 maplibregl-marker maplibregl-marker-anchor-top\" style=\"transform: translate(-50%, 0px) translate(372px, 304px) rotateX(0deg) rotateZ(0deg); opacity: 1;\">",
      "target": [
       ".group.min-h-11.min-w-11:nth-child(2)"
      ]
@@ -6274,7 +6022,7 @@
      ],
      "none": [],
      "impact": null,
-     "html": "<button type=\"button\" class=\"group flex min-h-11 ...\" aria-label=\"Map marker\" style=\"transform: translate...\">",
+     "html": "<button type=\"button\" class=\"group flex min-h-11 min-w-11 cursor-pointer flex-col items-center justify-start bg-transparent pt-8 maplibregl-marker maplibregl-marker-anchor-top\" style=\"transform: translate(-50%, 0px) translate(291px, 50px) rotateX(0deg) rotateZ(0deg); opacity: 1;\">",
      "target": [
       ".group.min-h-11.min-w-11:nth-child(3)"
      ]
@@ -6378,19 +6126,12 @@
        "relatedNodes": [],
        "impact": "critical",
        "message": "Element has inner text that is visible to screen readers"
-      },
-      {
-       "id": "aria-label",
-       "data": null,
-       "relatedNodes": [],
-       "impact": "critical",
-       "message": "aria-label attribute exists and is not empty"
       }
      ],
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<button type=\"button\" class=\"group flex min-h-11 ...\" aria-label=\"Map marker\" style=\"transform: translate...\">",
+     "html": "<button type=\"button\" class=\"group flex min-h-11 min-w-11 cursor-pointer flex-col items-center justify-start bg-transparent pt-8 maplibregl-marker maplibregl-marker-anchor-top\" style=\"transform: translate(-50%, 0px) translate(372px, 304px) rotateX(0deg) rotateZ(0deg); opacity: 1;\">",
      "target": [
       ".group.min-h-11.min-w-11:nth-child(2)"
      ]
@@ -6403,19 +6144,12 @@
        "relatedNodes": [],
        "impact": "critical",
        "message": "Element has inner text that is visible to screen readers"
-      },
-      {
-       "id": "aria-label",
-       "data": null,
-       "relatedNodes": [],
-       "impact": "critical",
-       "message": "aria-label attribute exists and is not empty"
       }
      ],
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<button type=\"button\" class=\"group flex min-h-11 ...\" aria-label=\"Map marker\" style=\"transform: translate...\">",
+     "html": "<button type=\"button\" class=\"group flex min-h-11 min-w-11 cursor-pointer flex-col items-center justify-start bg-transparent pt-8 maplibregl-marker maplibregl-marker-anchor-top\" style=\"transform: translate(-50%, 0px) translate(291px, 50px) rotateX(0deg) rotateZ(0deg); opacity: 1;\">",
      "target": [
       ".group.min-h-11.min-w-11:nth-child(3)"
      ]
@@ -7417,7 +7151,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<time datetime=\"2026-12-06T09:35:58+00:00\">15:05</time>",
+     "html": "<time datetime=\"2026-12-09T18:34:52+00:00\">00:04</time>",
      "target": [
       "time"
      ]
@@ -9650,7 +9384,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<dd class=\"mt-1 text-h3 font-semibold text-data\"><time datetime=\"2026-12-06T09:35:58+00:00\">15:05</time></dd>",
+     "html": "<dd class=\"mt-1 text-h3 font-semibold text-data\"><time datetime=\"2026-12-09T18:34:52+00:00\">00:04</time></dd>",
      "target": [
       "div:nth-child(2) > dd"
      ]
@@ -10687,7 +10421,7 @@
   },
   {
    "id": "label-content-name-mismatch",
-   "impact": "serious",
+   "impact": null,
    "tags": [
     "cat.semantics",
     "wcag21a",
@@ -12393,7 +12127,7 @@
   },
   {
    "id": "nested-interactive",
-   "impact": "serious",
+   "impact": null,
    "tags": [
     "cat.keyboard",
     "wcag2a",
@@ -12476,7 +12210,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<button type=\"button\" class=\"group flex min-h-11 ...\" aria-label=\"Map marker\" style=\"transform: translate...\">",
+     "html": "<button type=\"button\" class=\"group flex min-h-11 min-w-11 cursor-pointer flex-col items-center justify-start bg-transparent pt-8 maplibregl-marker maplibregl-marker-anchor-top\" style=\"transform: translate(-50%, 0px) translate(372px, 304px) rotateX(0deg) rotateZ(0deg); opacity: 1;\">",
      "target": [
       ".group.min-h-11.min-w-11:nth-child(2)"
      ]
@@ -12494,7 +12228,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<button type=\"button\" class=\"group flex min-h-11 ...\" aria-label=\"Map marker\" style=\"transform: translate...\">",
+     "html": "<button type=\"button\" class=\"group flex min-h-11 min-w-11 cursor-pointer flex-col items-center justify-start bg-transparent pt-8 maplibregl-marker maplibregl-marker-anchor-top\" style=\"transform: translate(-50%, 0px) translate(291px, 50px) rotateX(0deg) rotateZ(0deg); opacity: 1;\">",
      "target": [
       ".group.min-h-11.min-w-11:nth-child(3)"
      ]
@@ -13439,7 +13173,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<div class=\"h-full rounded-full bg-cap-firm\" style=\"width: 50.0054%;\"></div>",
+     "html": "<div class=\"h-full rounded-full bg-cap-firm\" style=\"width: 50.0019%;\"></div>",
      "target": [
       ".bg-cap-firm.h-full.rounded-full"
      ]
@@ -13459,7 +13193,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<div class=\"stripes h-full rounded-full bg-cap-sourcing\" style=\"width: 50.0054%;\"></div>",
+     "html": "<div class=\"stripes h-full rounded-full bg-cap-sourcing\" style=\"width: 50.0019%;\"></div>",
      "target": [
       ".stripes.bg-cap-sourcing.h-full"
      ]
@@ -13719,7 +13453,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<div><dt class=\"text-xs text-ink-muted\">As of</dt><dd class=\"mt-1 text-h3 font-semibold text-data\"><time datetime=\"2026-12-06T09:35:58+00:00\">15:05</time></dd></div>",
+     "html": "<div><dt class=\"text-xs text-ink-muted\">As of</dt><dd class=\"mt-1 text-h3 font-semibold text-data\"><time datetime=\"2026-12-09T18:34:52+00:00\">00:04</time></dd></div>",
      "target": [
       "dl > div:nth-child(2)"
      ]
@@ -13759,7 +13493,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<dd class=\"mt-1 text-h3 font-semibold text-data\"><time datetime=\"2026-12-06T09:35:58+00:00\">15:05</time></dd>",
+     "html": "<dd class=\"mt-1 text-h3 font-semibold text-data\"><time datetime=\"2026-12-09T18:34:52+00:00\">00:04</time></dd>",
      "target": [
       "div:nth-child(2) > dd"
      ]
@@ -13779,7 +13513,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<time datetime=\"2026-12-06T09:35:58+00:00\">15:05</time>",
+     "html": "<time datetime=\"2026-12-09T18:34:52+00:00\">00:04</time>",
      "target": [
       "time"
      ]
@@ -14699,9 +14433,29 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<div role=\"img\" aria-label=\"Map of clusters\" class=\"h-full min-h-[320px] w-full overflow-hidden rounded-lg maplibregl-map\">",
+     "html": "<div role=\"group\" aria-label=\"Map of clusters\" class=\"h-full min-h-[320px] w-full\">",
      "target": [
-      ".min-h-\\[320px\\]"
+      "div[role=\"group\"]"
+     ]
+    },
+    {
+     "any": [
+      {
+       "id": "region",
+       "data": {
+        "isIframe": false
+       },
+       "relatedNodes": [],
+       "impact": "moderate",
+       "message": "All page content is contained by landmarks"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": null,
+     "html": "<div class=\"h-full min-h-[320px] w-full overflow-hidden rounded-lg maplibregl-map\">",
+     "target": [
+      ".maplibregl-map"
      ]
     },
     {
@@ -14759,7 +14513,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<button type=\"button\" class=\"group flex min-h-11 ...\" aria-label=\"Map marker\" style=\"transform: translate...\">",
+     "html": "<button type=\"button\" class=\"group flex min-h-11 min-w-11 cursor-pointer flex-col items-center justify-start bg-transparent pt-8 maplibregl-marker maplibregl-marker-anchor-top\" style=\"transform: translate(-50%, 0px) translate(372px, 304px) rotateX(0deg) rotateZ(0deg); opacity: 1;\">",
      "target": [
       ".group.min-h-11.min-w-11:nth-child(2)"
      ]
@@ -14799,7 +14553,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<button type=\"button\" class=\"group flex min-h-11 ...\" aria-label=\"Map marker\" style=\"transform: translate...\">",
+     "html": "<button type=\"button\" class=\"group flex min-h-11 min-w-11 cursor-pointer flex-col items-center justify-start bg-transparent pt-8 maplibregl-marker maplibregl-marker-anchor-top\" style=\"transform: translate(-50%, 0px) translate(291px, 50px) rotateX(0deg) rotateZ(0deg); opacity: 1;\">",
      "target": [
       ".group.min-h-11.min-w-11:nth-child(3)"
      ]
@@ -17279,7 +17033,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<div class=\"pointer-events-none fixed inset-x-4 bottom-4 z-50 flex flex-col items-end gap-2 sm:left-auto sm:w-[380px]\"></div>",
+     "html": "<div data-native-safe=\"bottom\" class=\"pointer-events-none fixed inset-x-4 bottom-4 z-50 flex flex-col items-end gap-2 sm:left-auto sm:w-[380px]\"></div>",
      "target": [
       ".fixed"
      ]
@@ -17323,24 +17077,6 @@
      "html": "<div role=\"img\" aria-label=\"Firm 20 of 40 pieces, 20 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-4\">",
      "target": [
       ".gap-0\\.5"
-     ]
-    },
-    {
-     "any": [
-      {
-       "id": "aria-label",
-       "data": null,
-       "relatedNodes": [],
-       "impact": "serious",
-       "message": "aria-label attribute exists and is not empty"
-      }
-     ],
-     "all": [],
-     "none": [],
-     "impact": null,
-     "html": "<div role=\"img\" aria-label=\"Map of clusters\" class=\"h-full min-h-[320px] w-full overflow-hidden rounded-lg maplibregl-map\">",
-     "target": [
-      ".min-h-\\[320px\\]"
      ]
     }
    ]
@@ -17836,126 +17572,5 @@
    ]
   }
  ],
- "violations": [
-  {
-   "id": "label-content-name-mismatch",
-   "impact": "serious",
-   "tags": [
-    "cat.semantics",
-    "wcag21a",
-    "wcag253",
-    "EN-301-549",
-    "EN-9.2.5.3",
-    "RGAAv4",
-    "RGAA-6.1.5"
-   ],
-   "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
-   "help": "Elements must have their visible text as part of their accessible name",
-   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
-   "nodes": [
-    {
-     "any": [
-      {
-       "id": "label-content-name-mismatch",
-       "data": null,
-       "relatedNodes": [],
-       "impact": "serious",
-       "message": "Text inside the element is not included in the accessible name"
-      }
-     ],
-     "all": [],
-     "none": [],
-     "impact": "serious",
-     "html": "<button type=\"button\" class=\"group flex min-h-11 ...\" aria-label=\"Map marker\" style=\"transform: translate...\">",
-     "target": [
-      ".group.min-h-11.min-w-11:nth-child(2)"
-     ],
-     "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
-    },
-    {
-     "any": [
-      {
-       "id": "label-content-name-mismatch",
-       "data": null,
-       "relatedNodes": [],
-       "impact": "serious",
-       "message": "Text inside the element is not included in the accessible name"
-      }
-     ],
-     "all": [],
-     "none": [],
-     "impact": "serious",
-     "html": "<button type=\"button\" class=\"group flex min-h-11 ...\" aria-label=\"Map marker\" style=\"transform: translate...\">",
-     "target": [
-      ".group.min-h-11.min-w-11:nth-child(3)"
-     ],
-     "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
-    }
-   ]
-  },
-  {
-   "id": "nested-interactive",
-   "impact": "serious",
-   "tags": [
-    "cat.keyboard",
-    "wcag2a",
-    "wcag412",
-    "TTv5",
-    "TT6.a",
-    "EN-301-549",
-    "EN-9.4.1.2",
-    "RGAAv4",
-    "RGAA-7.1.1"
-   ],
-   "description": "Ensure interactive controls are not nested as they are not always announced by screen readers or can cause focus problems for assistive technologies",
-   "help": "Interactive controls must not be nested",
-   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/nested-interactive?application=playwright",
-   "nodes": [
-    {
-     "any": [
-      {
-       "id": "no-focusable-content",
-       "data": null,
-       "relatedNodes": [
-        {
-         "html": "<button type=\"button\" class=\"group flex min-h-11 ...\" aria-label=\"Map marker\" style=\"transform: translate...\">",
-         "target": [
-          ".group.min-h-11.min-w-11:nth-child(2)"
-         ]
-        },
-        {
-         "html": "<button type=\"button\" class=\"group flex min-h-11 ...\" aria-label=\"Map marker\" style=\"transform: translate...\">",
-         "target": [
-          ".group.min-h-11.min-w-11:nth-child(3)"
-         ]
-        },
-        {
-         "html": "<button class=\"maplibregl-ctrl-zoom-in\" type=\"button\" title=\"Zoom in\" aria-label=\"Zoom in\" aria-disabled=\"false\"><span class=\"maplibregl-ctrl-icon\" aria-hidden=\"true\"></span></button>",
-         "target": [
-          ".maplibregl-ctrl-zoom-in"
-         ]
-        },
-        {
-         "html": "<button class=\"maplibregl-ctrl-zoom-out\" type=\"button\" title=\"Zoom out\" aria-label=\"Zoom out\" aria-disabled=\"false\"><span class=\"maplibregl-ctrl-icon\" aria-hidden=\"true\"></span></button>",
-         "target": [
-          ".maplibregl-ctrl-zoom-out"
-         ]
-        }
-       ],
-       "impact": "serious",
-       "message": "Element has focusable descendants. Move them outside of the element, or remove them."
-      }
-     ],
-     "all": [],
-     "none": [],
-     "impact": "serious",
-     "html": "<div role=\"img\" aria-label=\"Map of clusters\" class=\"h-full min-h-[320px] w-full overflow-hidden rounded-lg maplibregl-map\">",
-     "target": [
-      ".min-h-\\[320px\\]"
-     ],
-     "failureSummary": "Fix any of the following:\n  Element has focusable descendants. Move them outside of the element, or remove them."
-    }
-   ]
-  }
- ]
+ "violations": []
 }

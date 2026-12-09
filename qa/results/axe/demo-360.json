@@ -13,7 +13,7 @@
   "orientationAngle": 0,
   "orientationType": "landscape-primary"
  },
- "timestamp": "2026-12-06T19:50:54.968Z",
+ "timestamp": "2026-12-09T18:45:25.597Z",
  "url": "http://127.0.0.1:5177/demo",
  "toolOptions": {
   "runOnly": {
@@ -1206,7 +1206,7 @@
       }
      ],
      "impact": null,
-     "html": "<button type=\"button\" aria-expanded=\"false\" aria-controls=\"demo-steps-list\" class=\"flex min-h-11 w-full items-center justify-between gap-2 text-left lg:pointer-events-none lg:min-h-0\">",
+     "html": "<button type=\"button\" aria-expanded=\"false\" aria-controls=\"demo-steps-list\" class=\"flex min-h-11 w-full items-center justify-between gap-2 text-left lg:hidden\">",
      "target": [
       ".text-left"
      ]
@@ -1649,7 +1649,7 @@
      ],
      "none": [],
      "impact": null,
-     "html": "<button type=\"button\" aria-expanded=\"false\" aria-controls=\"demo-steps-list\" class=\"flex min-h-11 w-full items-center justify-between gap-2 text-left lg:pointer-events-none lg:min-h-0\">",
+     "html": "<button type=\"button\" aria-expanded=\"false\" aria-controls=\"demo-steps-list\" class=\"flex min-h-11 w-full items-center justify-between gap-2 text-left lg:hidden\">",
      "target": [
       ".text-left"
      ]
@@ -2995,7 +2995,7 @@
       }
      ],
      "impact": null,
-     "html": "<button type=\"button\" aria-expanded=\"false\" aria-controls=\"demo-steps-list\" class=\"flex min-h-11 w-full items-center justify-between gap-2 text-left lg:pointer-events-none lg:min-h-0\">",
+     "html": "<button type=\"button\" aria-expanded=\"false\" aria-controls=\"demo-steps-list\" class=\"flex min-h-11 w-full items-center justify-between gap-2 text-left lg:hidden\">",
      "target": [
       ".text-left"
      ]
@@ -3695,7 +3695,7 @@
      ],
      "none": [],
      "impact": null,
-     "html": "<button type=\"button\" aria-expanded=\"false\" aria-controls=\"demo-steps-list\" class=\"flex min-h-11 w-full items-center justify-between gap-2 text-left lg:pointer-events-none lg:min-h-0\">",
+     "html": "<button type=\"button\" aria-expanded=\"false\" aria-controls=\"demo-steps-list\" class=\"flex min-h-11 w-full items-center justify-between gap-2 text-left lg:hidden\">",
      "target": [
       ".text-left"
      ]
@@ -3967,7 +3967,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<button type=\"button\" aria-expanded=\"false\" aria-controls=\"demo-steps-list\" class=\"flex min-h-11 w-full items-center justify-between gap-2 text-left lg:pointer-events-none lg:min-h-0\">",
+     "html": "<button type=\"button\" aria-expanded=\"false\" aria-controls=\"demo-steps-list\" class=\"flex min-h-11 w-full items-center justify-between gap-2 text-left lg:hidden\">",
      "target": [
       ".text-left"
      ]
@@ -4251,7 +4251,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<button type=\"button\" aria-expanded=\"false\" aria-controls=\"demo-steps-list\" class=\"flex min-h-11 w-full items-center justify-between gap-2 text-left lg:pointer-events-none lg:min-h-0\">",
+     "html": "<button type=\"button\" aria-expanded=\"false\" aria-controls=\"demo-steps-list\" class=\"flex min-h-11 w-full items-center justify-between gap-2 text-left lg:hidden\">",
      "target": [
       ".text-left"
      ]
@@ -4694,7 +4694,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<span class=\"flex items-center gap-2 text-sm font-normal text-ink-muted lg:hidden\">",
+     "html": "<span class=\"flex items-center gap-2 text-sm font-normal text-ink-muted\">",
      "target": [
       ".font-normal"
      ]
@@ -6427,7 +6427,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<button type=\"button\" aria-expanded=\"false\" aria-controls=\"demo-steps-list\" class=\"flex min-h-11 w-full items-center justify-between gap-2 text-left lg:pointer-events-none lg:min-h-0\">",
+     "html": "<button type=\"button\" aria-expanded=\"false\" aria-controls=\"demo-steps-list\" class=\"flex min-h-11 w-full items-center justify-between gap-2 text-left lg:hidden\">",
      "target": [
       ".text-left"
      ]
@@ -7096,7 +7096,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<button type=\"button\" aria-expanded=\"false\" aria-controls=\"demo-steps-list\" class=\"flex min-h-11 w-full items-center justify-between gap-2 text-left lg:pointer-events-none lg:min-h-0\">",
+     "html": "<button type=\"button\" aria-expanded=\"false\" aria-controls=\"demo-steps-list\" class=\"flex min-h-11 w-full items-center justify-between gap-2 text-left lg:hidden\">",
      "target": [
       ".text-left"
      ]
@@ -7136,7 +7136,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<span class=\"flex items-center gap-2 text-sm font-normal text-ink-muted lg:hidden\">",
+     "html": "<span class=\"flex items-center gap-2 text-sm font-normal text-ink-muted\">",
      "target": [
       ".font-normal"
      ]
@@ -7836,7 +7836,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<div class=\"pointer-events-none fixed inset-x-4 bottom-4 z-50 flex flex-col items-end gap-2 sm:left-auto sm:w-[380px]\"></div>",
+     "html": "<div data-native-safe=\"bottom\" class=\"pointer-events-none fixed inset-x-4 bottom-4 z-50 flex flex-col items-end gap-2 sm:left-auto sm:w-[380px]\"></div>",
      "target": [
       ".pointer-events-none"
      ]

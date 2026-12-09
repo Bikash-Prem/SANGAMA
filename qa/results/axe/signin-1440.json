@@ -13,7 +13,7 @@
   "orientationAngle": 0,
   "orientationType": "landscape-primary"
  },
- "timestamp": "2026-12-06T19:51:45.060Z",
+ "timestamp": "2026-12-09T18:46:06.479Z",
  "url": "http://127.0.0.1:5177/signin",
  "toolOptions": {
   "runOnly": {
@@ -1079,9 +1079,9 @@
       }
      ],
      "impact": null,
-     "html": "<input id=\":r5:\" aria-required=\"true\" class=\"h-11 w-full rounded-...\" autocomplete=\"username\" value=\"\">",
+     "html": "<input id=\":rd:\" aria-required=\"true\" class=\"h-11 w-full rounded-...\" autocomplete=\"username\" value=\"\">",
      "target": [
-      "#\\:r5\\:"
+      "#\\:rd\\:"
      ]
     },
     {
@@ -1119,7 +1119,7 @@
       }
      ],
      "impact": null,
-     "html": "<button type=\"submit\" aria-disabled=\"true\" aria-describedby=\":r7:\" class=\"inline-flex select-n...\" data-state=\"closed\">",
+     "html": "<button type=\"submit\" aria-disabled=\"true\" aria-describedby=\":rf:\" class=\"inline-flex select-n...\" data-state=\"closed\">",
      "target": [
       ".select-none"
      ]
@@ -1352,9 +1352,9 @@
      ],
      "none": [],
      "impact": null,
-     "html": "<input id=\":r5:\" aria-required=\"true\" class=\"h-11 w-full rounded-...\" autocomplete=\"username\" value=\"\">",
+     "html": "<input id=\":rd:\" aria-required=\"true\" class=\"h-11 w-full rounded-...\" autocomplete=\"username\" value=\"\">",
      "target": [
-      "#\\:r5\\:"
+      "#\\:rd\\:"
      ]
     },
     {
@@ -1370,7 +1370,7 @@
      ],
      "none": [],
      "impact": null,
-     "html": "<button type=\"submit\" aria-disabled=\"true\" aria-describedby=\":r7:\" class=\"inline-flex select-n...\" data-state=\"closed\">",
+     "html": "<button type=\"submit\" aria-disabled=\"true\" aria-describedby=\":rf:\" class=\"inline-flex select-n...\" data-state=\"closed\">",
      "target": [
       ".select-none"
      ]
@@ -1996,9 +1996,9 @@
       }
      ],
      "impact": null,
-     "html": "<input id=\":r5:\" aria-required=\"true\" class=\"h-11 w-full rounded-...\" autocomplete=\"username\" value=\"\">",
+     "html": "<input id=\":rd:\" aria-required=\"true\" class=\"h-11 w-full rounded-...\" autocomplete=\"username\" value=\"\">",
      "target": [
-      "#\\:r5\\:"
+      "#\\:rd\\:"
      ]
     },
     {
@@ -2014,7 +2014,7 @@
       }
      ],
      "impact": null,
-     "html": "<button type=\"submit\" aria-disabled=\"true\" aria-describedby=\":r7:\" class=\"inline-flex select-n...\" data-state=\"closed\">",
+     "html": "<button type=\"submit\" aria-disabled=\"true\" aria-describedby=\":rf:\" class=\"inline-flex select-n...\" data-state=\"closed\">",
      "target": [
       ".select-none"
      ]
@@ -2446,9 +2446,9 @@
      ],
      "none": [],
      "impact": null,
-     "html": "<input id=\":r5:\" aria-required=\"true\" class=\"h-11 w-full rounded-...\" autocomplete=\"username\" value=\"\">",
+     "html": "<input id=\":rd:\" aria-required=\"true\" class=\"h-11 w-full rounded-...\" autocomplete=\"username\" value=\"\">",
      "target": [
-      "#\\:r5\\:"
+      "#\\:rd\\:"
      ]
     },
     {
@@ -2478,7 +2478,7 @@
      ],
      "none": [],
      "impact": null,
-     "html": "<button type=\"submit\" aria-disabled=\"true\" aria-describedby=\":r7:\" class=\"inline-flex select-n...\" data-state=\"closed\">",
+     "html": "<button type=\"submit\" aria-disabled=\"true\" aria-describedby=\":rf:\" class=\"inline-flex select-n...\" data-state=\"closed\">",
      "target": [
       ".select-none"
      ]
@@ -2618,9 +2618,9 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<input id=\":r5:\" aria-required=\"true\" class=\"h-11 w-full rounded-...\" autocomplete=\"username\" value=\"\">",
+     "html": "<input id=\":rd:\" aria-required=\"true\" class=\"h-11 w-full rounded-...\" autocomplete=\"username\" value=\"\">",
      "target": [
-      "#\\:r5\\:"
+      "#\\:rd\\:"
      ]
     },
     {
@@ -2636,7 +2636,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<button type=\"submit\" aria-disabled=\"true\" aria-describedby=\":r7:\" class=\"inline-flex select-n...\" data-state=\"closed\">",
+     "html": "<button type=\"submit\" aria-disabled=\"true\" aria-describedby=\":rf:\" class=\"inline-flex select-n...\" data-state=\"closed\">",
      "target": [
       ".select-none"
      ]
@@ -2691,9 +2691,9 @@
      ],
      "none": [],
      "impact": null,
-     "html": "<input id=\":r5:\" aria-required=\"true\" class=\"h-11 w-full rounded-...\" autocomplete=\"username\" value=\"\">",
+     "html": "<input id=\":rd:\" aria-required=\"true\" class=\"h-11 w-full rounded-...\" autocomplete=\"username\" value=\"\">",
      "target": [
-      "#\\:r5\\:"
+      "#\\:rd\\:"
      ]
     }
    ]
@@ -2817,7 +2817,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<button type=\"submit\" aria-disabled=\"true\" aria-describedby=\":r7:\" class=\"inline-flex select-n...\" data-state=\"closed\">",
+     "html": "<button type=\"submit\" aria-disabled=\"true\" aria-describedby=\":rf:\" class=\"inline-flex select-n...\" data-state=\"closed\">",
      "target": [
       ".select-none"
      ]
@@ -3134,7 +3134,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<label for=\":r5:\" class=\"text-sm font-semibold text-ink\">Phone or email<span class=\"font-normal text-ink-muted\"> (required)</span></label>",
+     "html": "<label for=\":rd:\" class=\"text-sm font-semibold text-ink\">Phone or email<span class=\"font-normal text-ink-muted\"> (required)</span></label>",
      "target": [
       "label"
      ]
@@ -3184,9 +3184,9 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<input id=\":r5:\" aria-required=\"true\" class=\"h-11 w-full rounded-...\" autocomplete=\"username\" value=\"\">",
+     "html": "<input id=\":rd:\" aria-required=\"true\" class=\"h-11 w-full rounded-...\" autocomplete=\"username\" value=\"\">",
      "target": [
-      "#\\:r5\\:"
+      "#\\:rd\\:"
      ]
     },
     {
@@ -3525,7 +3525,7 @@
      "any": [
       {
        "id": "duplicate-id-aria",
-       "data": ":r5:",
+       "data": ":rd:",
        "relatedNodes": [],
        "impact": "critical",
        "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
@@ -3534,16 +3534,16 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<input id=\":r5:\" aria-required=\"true\" class=\"h-11 w-full rounded-...\" autocomplete=\"username\" value=\"\">",
+     "html": "<input id=\":rd:\" aria-required=\"true\" class=\"h-11 w-full rounded-...\" autocomplete=\"username\" value=\"\">",
      "target": [
-      "#\\:r5\\:"
+      "#\\:rd\\:"
      ]
     },
     {
      "any": [
       {
        "id": "duplicate-id-aria",
-       "data": ":r7:",
+       "data": ":rf:",
        "relatedNodes": [],
        "impact": "critical",
        "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
@@ -3552,9 +3552,9 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<span id=\":r7:\" class=\"sr-only\">Enter your phone or email first</span>",
+     "html": "<span id=\":rf:\" class=\"sr-only\">Enter your phone or email first</span>",
      "target": [
-      "#\\:r7\\:"
+      "#\\:rf\\:"
      ]
     },
     {
@@ -3653,7 +3653,7 @@
        "data": null,
        "relatedNodes": [
         {
-         "html": "<label for=\":r5:\" class=\"text-sm font-semibold text-ink\">Phone or email<span class=\"font-normal text-ink-muted\"> (required)</span></label>",
+         "html": "<label for=\":rd:\" class=\"text-sm font-semibold text-ink\">Phone or email<span class=\"font-normal text-ink-muted\"> (required)</span></label>",
          "target": [
           "label"
          ]
@@ -3664,9 +3664,9 @@
       }
      ],
      "impact": null,
-     "html": "<input id=\":r5:\" aria-required=\"true\" class=\"h-11 w-full rounded-...\" autocomplete=\"username\" value=\"\">",
+     "html": "<input id=\":rd:\" aria-required=\"true\" class=\"h-11 w-full rounded-...\" autocomplete=\"username\" value=\"\">",
      "target": [
-      "#\\:r5\\:"
+      "#\\:rd\\:"
      ]
     }
    ]
@@ -3873,9 +3873,9 @@
       }
      ],
      "impact": null,
-     "html": "<input id=\":r5:\" aria-required=\"true\" class=\"h-11 w-full rounded-...\" autocomplete=\"username\" value=\"\">",
+     "html": "<input id=\":rd:\" aria-required=\"true\" class=\"h-11 w-full rounded-...\" autocomplete=\"username\" value=\"\">",
      "target": [
-      "#\\:r5\\:"
+      "#\\:rd\\:"
      ]
     }
    ]
@@ -3910,7 +3910,7 @@
        },
        "relatedNodes": [
         {
-         "html": "<label for=\":r5:\" class=\"text-sm font-semibold text-ink\">Phone or email<span class=\"font-normal text-ink-muted\"> (required)</span></label>",
+         "html": "<label for=\":rd:\" class=\"text-sm font-semibold text-ink\">Phone or email<span class=\"font-normal text-ink-muted\"> (required)</span></label>",
          "target": [
           "label"
          ]
@@ -3931,9 +3931,9 @@
       }
      ],
      "impact": null,
-     "html": "<input id=\":r5:\" aria-required=\"true\" class=\"h-11 w-full rounded-...\" autocomplete=\"username\" value=\"\">",
+     "html": "<input id=\":rd:\" aria-required=\"true\" class=\"h-11 w-full rounded-...\" autocomplete=\"username\" value=\"\">",
      "target": [
-      "#\\:r5\\:"
+      "#\\:rd\\:"
      ]
     }
    ]
@@ -4525,7 +4525,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<button type=\"submit\" aria-disabled=\"true\" aria-describedby=\":r7:\" class=\"inline-flex select-n...\" data-state=\"closed\">",
+     "html": "<button type=\"submit\" aria-disabled=\"true\" aria-describedby=\":rf:\" class=\"inline-flex select-n...\" data-state=\"closed\">",
      "target": [
       ".select-none"
      ]
@@ -4990,7 +4990,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<label for=\":r5:\" class=\"text-sm font-semibold text-ink\">Phone or email<span class=\"font-normal text-ink-muted\"> (required)</span></label>",
+     "html": "<label for=\":rd:\" class=\"text-sm font-semibold text-ink\">Phone or email<span class=\"font-normal text-ink-muted\"> (required)</span></label>",
      "target": [
       "label"
      ]
@@ -5050,9 +5050,9 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<input id=\":r5:\" aria-required=\"true\" class=\"h-11 w-full rounded-...\" autocomplete=\"username\" value=\"\">",
+     "html": "<input id=\":rd:\" aria-required=\"true\" class=\"h-11 w-full rounded-...\" autocomplete=\"username\" value=\"\">",
      "target": [
-      "#\\:r5\\:"
+      "#\\:rd\\:"
      ]
     },
     {
@@ -5070,7 +5070,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<button type=\"submit\" aria-disabled=\"true\" aria-describedby=\":r7:\" class=\"inline-flex select-n...\" data-state=\"closed\">",
+     "html": "<button type=\"submit\" aria-disabled=\"true\" aria-describedby=\":rf:\" class=\"inline-flex select-n...\" data-state=\"closed\">",
      "target": [
       ".select-none"
      ]
@@ -5110,9 +5110,9 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<span id=\":r7:\" class=\"sr-only\">Enter your phone or email first</span>",
+     "html": "<span id=\":rf:\" class=\"sr-only\">Enter your phone or email first</span>",
      "target": [
-      "#\\:r7\\:"
+      "#\\:rf\\:"
      ]
     },
     {
@@ -5650,7 +5650,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<div class=\"pointer-events-none fixed inset-x-4 bottom-4 z-50 flex flex-col items-end gap-2 sm:left-auto sm:w-[380px]\"></div>",
+     "html": "<div data-native-safe=\"bottom\" class=\"pointer-events-none fixed inset-x-4 bottom-4 z-50 flex flex-col items-end gap-2 sm:left-auto sm:w-[380px]\"></div>",
      "target": [
       ".pointer-events-none"
      ]

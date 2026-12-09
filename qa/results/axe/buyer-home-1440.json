@@ -13,7 +13,7 @@
   "orientationAngle": 0,
   "orientationType": "landscape-primary"
  },
- "timestamp": "2026-12-06T19:51:56.261Z",
+ "timestamp": "2026-12-09T18:46:16.432Z",
  "url": "http://127.0.0.1:5177/buyer",
  "toolOptions": {
   "runOnly": {
@@ -1281,7 +1281,7 @@
       }
      ],
      "impact": null,
-     "html": "<div role=\"img\" aria-label=\"Firm 0 of 20 pieces, 20 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"stripes h-full rounded-full bg-cap-sourcing\" style=\"width: 99.9999%;\"></div></div>",
+     "html": "<div role=\"img\" aria-label=\"Firm 300 of 300 pieces, 0 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"h-full rounded-full bg-cap-firm\" style=\"width: 100%;\"></div></div>",
      "target": [
       ".group.rounded-lg.border-line:nth-child(1) > .md\\:grid-cols-\\[minmax\\(0\\,1\\.4fr\\)_minmax\\(0\\,1fr\\)_auto\\].md\\:items-center.md\\:gap-8 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
      ]
@@ -1321,7 +1321,7 @@
       }
      ],
      "impact": null,
-     "html": "<div role=\"img\" aria-label=\"Firm 300 of 300 pieces, 0 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"h-full rounded-full bg-cap-firm\" style=\"width: 99.9999%;\"></div></div>",
+     "html": "<div role=\"img\" aria-label=\"Firm 0 of 20 pieces, 20 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"stripes h-full rounded-full bg-cap-sourcing\" style=\"width: 100%;\"></div></div>",
      "target": [
       ".group.rounded-lg.border-line:nth-child(2) > .md\\:grid-cols-\\[minmax\\(0\\,1\\.4fr\\)_minmax\\(0\\,1fr\\)_auto\\].md\\:items-center.md\\:gap-8 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
      ]
@@ -1544,7 +1544,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<div role=\"img\" aria-label=\"Firm 0 of 20 pieces, 20 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"stripes h-full rounded-full bg-cap-sourcing\" style=\"width: 99.9999%;\"></div></div>",
+     "html": "<div role=\"img\" aria-label=\"Firm 300 of 300 pieces, 0 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"h-full rounded-full bg-cap-firm\" style=\"width: 100%;\"></div></div>",
      "target": [
       ".group.rounded-lg.border-line:nth-child(1) > .md\\:grid-cols-\\[minmax\\(0\\,1\\.4fr\\)_minmax\\(0\\,1fr\\)_auto\\].md\\:items-center.md\\:gap-8 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
      ]
@@ -1562,7 +1562,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<div role=\"img\" aria-label=\"Firm 300 of 300 pieces, 0 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"h-full rounded-full bg-cap-firm\" style=\"width: 99.9999%;\"></div></div>",
+     "html": "<div role=\"img\" aria-label=\"Firm 0 of 20 pieces, 20 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"stripes h-full rounded-full bg-cap-sourcing\" style=\"width: 100%;\"></div></div>",
      "target": [
       ".group.rounded-lg.border-line:nth-child(2) > .md\\:grid-cols-\\[minmax\\(0\\,1\\.4fr\\)_minmax\\(0\\,1fr\\)_auto\\].md\\:items-center.md\\:gap-8 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
      ]
@@ -1796,7 +1796,7 @@
      ],
      "none": [],
      "impact": null,
-     "html": "<div role=\"img\" aria-label=\"Firm 0 of 20 pieces, 20 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"stripes h-full rounded-full bg-cap-sourcing\" style=\"width: 99.9999%;\"></div></div>",
+     "html": "<div role=\"img\" aria-label=\"Firm 300 of 300 pieces, 0 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"h-full rounded-full bg-cap-firm\" style=\"width: 100%;\"></div></div>",
      "target": [
       ".group.rounded-lg.border-line:nth-child(1) > .md\\:grid-cols-\\[minmax\\(0\\,1\\.4fr\\)_minmax\\(0\\,1fr\\)_auto\\].md\\:items-center.md\\:gap-8 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
      ]
@@ -1814,7 +1814,7 @@
      ],
      "none": [],
      "impact": null,
-     "html": "<div role=\"img\" aria-label=\"Firm 300 of 300 pieces, 0 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"h-full rounded-full bg-cap-firm\" style=\"width: 99.9999%;\"></div></div>",
+     "html": "<div role=\"img\" aria-label=\"Firm 0 of 20 pieces, 20 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"stripes h-full rounded-full bg-cap-sourcing\" style=\"width: 100%;\"></div></div>",
      "target": [
       ".group.rounded-lg.border-line:nth-child(2) > .md\\:grid-cols-\\[minmax\\(0\\,1\\.4fr\\)_minmax\\(0\\,1fr\\)_auto\\].md\\:items-center.md\\:gap-8 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
      ]
@@ -1976,7 +1976,7 @@
       }
      ],
      "impact": null,
-     "html": "<div role=\"img\" aria-label=\"Firm 0 of 20 pieces, 20 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"stripes h-full rounded-full bg-cap-sourcing\" style=\"width: 99.9999%;\"></div></div>",
+     "html": "<div role=\"img\" aria-label=\"Firm 300 of 300 pieces, 0 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"h-full rounded-full bg-cap-firm\" style=\"width: 100%;\"></div></div>",
      "target": [
       ".group.rounded-lg.border-line:nth-child(1) > .md\\:grid-cols-\\[minmax\\(0\\,1\\.4fr\\)_minmax\\(0\\,1fr\\)_auto\\].md\\:items-center.md\\:gap-8 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
      ]
@@ -1994,7 +1994,7 @@
       }
      ],
      "impact": null,
-     "html": "<div role=\"img\" aria-label=\"Firm 300 of 300 pieces, 0 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"h-full rounded-full bg-cap-firm\" style=\"width: 99.9999%;\"></div></div>",
+     "html": "<div role=\"img\" aria-label=\"Firm 0 of 20 pieces, 20 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"stripes h-full rounded-full bg-cap-sourcing\" style=\"width: 100%;\"></div></div>",
      "target": [
       ".group.rounded-lg.border-line:nth-child(2) > .md\\:grid-cols-\\[minmax\\(0\\,1\\.4fr\\)_minmax\\(0\\,1fr\\)_auto\\].md\\:items-center.md\\:gap-8 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
      ]
@@ -2330,9 +2330,9 @@
      ],
      "none": [],
      "impact": null,
-     "html": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-users size-3.5\" aria-hidden=\"true\">",
+     "html": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-circle-check size-3.5\" aria-hidden=\"true\">",
      "target": [
-      ".lucide-users"
+      ".lucide-circle-check"
      ]
     },
     {
@@ -2394,7 +2394,7 @@
      ],
      "none": [],
      "impact": null,
-     "html": "<p class=\"mb-2 tabular-nums text-ink text-sm\" aria-hidden=\"true\"><span class=\"text-data\">Firm 0</span><span class=\"text-ink-muted\"> · </span><span class=\"text-data\">20</span> still being sourced</p>",
+     "html": "<p class=\"mb-2 tabular-nums text-ink text-sm\" aria-hidden=\"true\"><span class=\"text-data\">Firm 300</span></p>",
      "target": [
       ".group.rounded-lg.border-line:nth-child(1) > .md\\:grid-cols-\\[minmax\\(0\\,1\\.4fr\\)_minmax\\(0\\,1fr\\)_auto\\].md\\:items-center.md\\:gap-8 > .w-full > .mb-2.tabular-nums"
      ]
@@ -2458,9 +2458,9 @@
      ],
      "none": [],
      "impact": null,
-     "html": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-circle-check size-3.5\" aria-hidden=\"true\">",
+     "html": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-users size-3.5\" aria-hidden=\"true\">",
      "target": [
-      ".lucide-circle-check"
+      ".lucide-users"
      ]
     },
     {
@@ -2522,7 +2522,7 @@
      ],
      "none": [],
      "impact": null,
-     "html": "<p class=\"mb-2 tabular-nums text-ink text-sm\" aria-hidden=\"true\"><span class=\"text-data\">Firm 300</span></p>",
+     "html": "<p class=\"mb-2 tabular-nums text-ink text-sm\" aria-hidden=\"true\"><span class=\"text-data\">Firm 0</span><span class=\"text-ink-muted\"> · </span><span class=\"text-data\">20</span> still being sourced</p>",
      "target": [
       ".group.rounded-lg.border-line:nth-child(2) > .md\\:grid-cols-\\[minmax\\(0\\,1\\.4fr\\)_minmax\\(0\\,1fr\\)_auto\\].md\\:items-center.md\\:gap-8 > .w-full > .mb-2.tabular-nums"
      ]
@@ -2766,7 +2766,7 @@
       }
      ],
      "impact": null,
-     "html": "<div role=\"img\" aria-label=\"Firm 0 of 20 pieces, 20 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"stripes h-full rounded-full bg-cap-sourcing\" style=\"width: 99.9999%;\"></div></div>",
+     "html": "<div role=\"img\" aria-label=\"Firm 300 of 300 pieces, 0 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"h-full rounded-full bg-cap-firm\" style=\"width: 100%;\"></div></div>",
      "target": [
       ".group.rounded-lg.border-line:nth-child(1) > .md\\:grid-cols-\\[minmax\\(0\\,1\\.4fr\\)_minmax\\(0\\,1fr\\)_auto\\].md\\:items-center.md\\:gap-8 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
      ]
@@ -2784,7 +2784,7 @@
       }
      ],
      "impact": null,
-     "html": "<div role=\"img\" aria-label=\"Firm 300 of 300 pieces, 0 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"h-full rounded-full bg-cap-firm\" style=\"width: 99.9999%;\"></div></div>",
+     "html": "<div role=\"img\" aria-label=\"Firm 0 of 20 pieces, 20 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"stripes h-full rounded-full bg-cap-sourcing\" style=\"width: 100%;\"></div></div>",
      "target": [
       ".group.rounded-lg.border-line:nth-child(2) > .md\\:grid-cols-\\[minmax\\(0\\,1\\.4fr\\)_minmax\\(0\\,1fr\\)_auto\\].md\\:items-center.md\\:gap-8 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
      ]
@@ -2946,7 +2946,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<div role=\"img\" aria-label=\"Firm 0 of 20 pieces, 20 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"stripes h-full rounded-full bg-cap-sourcing\" style=\"width: 99.9999%;\"></div></div>",
+     "html": "<div role=\"img\" aria-label=\"Firm 300 of 300 pieces, 0 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"h-full rounded-full bg-cap-firm\" style=\"width: 100%;\"></div></div>",
      "target": [
       ".group.rounded-lg.border-line:nth-child(1) > .md\\:grid-cols-\\[minmax\\(0\\,1\\.4fr\\)_minmax\\(0\\,1fr\\)_auto\\].md\\:items-center.md\\:gap-8 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
      ]
@@ -2964,7 +2964,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<div role=\"img\" aria-label=\"Firm 300 of 300 pieces, 0 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"h-full rounded-full bg-cap-firm\" style=\"width: 99.9999%;\"></div></div>",
+     "html": "<div role=\"img\" aria-label=\"Firm 0 of 20 pieces, 20 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"stripes h-full rounded-full bg-cap-sourcing\" style=\"width: 100%;\"></div></div>",
      "target": [
       ".group.rounded-lg.border-line:nth-child(2) > .md\\:grid-cols-\\[minmax\\(0\\,1\\.4fr\\)_minmax\\(0\\,1fr\\)_auto\\].md\\:items-center.md\\:gap-8 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
      ]
@@ -3196,7 +3196,7 @@
       }
      ],
      "impact": null,
-     "html": "<div role=\"img\" aria-label=\"Firm 0 of 20 pieces, 20 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"stripes h-full rounded-full bg-cap-sourcing\" style=\"width: 99.9999%;\"></div></div>",
+     "html": "<div role=\"img\" aria-label=\"Firm 300 of 300 pieces, 0 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"h-full rounded-full bg-cap-firm\" style=\"width: 100%;\"></div></div>",
      "target": [
       ".group.rounded-lg.border-line:nth-child(1) > .md\\:grid-cols-\\[minmax\\(0\\,1\\.4fr\\)_minmax\\(0\\,1fr\\)_auto\\].md\\:items-center.md\\:gap-8 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
      ]
@@ -3228,7 +3228,7 @@
       }
      ],
      "impact": null,
-     "html": "<div role=\"img\" aria-label=\"Firm 300 of 300 pieces, 0 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"h-full rounded-full bg-cap-firm\" style=\"width: 99.9999%;\"></div></div>",
+     "html": "<div role=\"img\" aria-label=\"Firm 0 of 20 pieces, 20 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"stripes h-full rounded-full bg-cap-sourcing\" style=\"width: 100%;\"></div></div>",
      "target": [
       ".group.rounded-lg.border-line:nth-child(2) > .md\\:grid-cols-\\[minmax\\(0\\,1\\.4fr\\)_minmax\\(0\\,1fr\\)_auto\\].md\\:items-center.md\\:gap-8 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
      ]
@@ -3630,7 +3630,7 @@
      ],
      "none": [],
      "impact": null,
-     "html": "<div role=\"img\" aria-label=\"Firm 0 of 20 pieces, 20 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"stripes h-full rounded-full bg-cap-sourcing\" style=\"width: 99.9999%;\"></div></div>",
+     "html": "<div role=\"img\" aria-label=\"Firm 300 of 300 pieces, 0 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"h-full rounded-full bg-cap-firm\" style=\"width: 100%;\"></div></div>",
      "target": [
       ".group.rounded-lg.border-line:nth-child(1) > .md\\:grid-cols-\\[minmax\\(0\\,1\\.4fr\\)_minmax\\(0\\,1fr\\)_auto\\].md\\:items-center.md\\:gap-8 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
      ]
@@ -3662,7 +3662,7 @@
      ],
      "none": [],
      "impact": null,
-     "html": "<div role=\"img\" aria-label=\"Firm 300 of 300 pieces, 0 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"h-full rounded-full bg-cap-firm\" style=\"width: 99.9999%;\"></div></div>",
+     "html": "<div role=\"img\" aria-label=\"Firm 0 of 20 pieces, 20 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"stripes h-full rounded-full bg-cap-sourcing\" style=\"width: 100%;\"></div></div>",
      "target": [
       ".group.rounded-lg.border-line:nth-child(2) > .md\\:grid-cols-\\[minmax\\(0\\,1\\.4fr\\)_minmax\\(0\\,1fr\\)_auto\\].md\\:items-center.md\\:gap-8 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
      ]
@@ -3938,7 +3938,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<div role=\"img\" aria-label=\"Firm 0 of 20 pieces, 20 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"stripes h-full rounded-full bg-cap-sourcing\" style=\"width: 99.9999%;\"></div></div>",
+     "html": "<div role=\"img\" aria-label=\"Firm 300 of 300 pieces, 0 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"h-full rounded-full bg-cap-firm\" style=\"width: 100%;\"></div></div>",
      "target": [
       ".group.rounded-lg.border-line:nth-child(1) > .md\\:grid-cols-\\[minmax\\(0\\,1\\.4fr\\)_minmax\\(0\\,1fr\\)_auto\\].md\\:items-center.md\\:gap-8 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
      ]
@@ -3956,7 +3956,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<div role=\"img\" aria-label=\"Firm 300 of 300 pieces, 0 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"h-full rounded-full bg-cap-firm\" style=\"width: 99.9999%;\"></div></div>",
+     "html": "<div role=\"img\" aria-label=\"Firm 0 of 20 pieces, 20 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"stripes h-full rounded-full bg-cap-sourcing\" style=\"width: 100%;\"></div></div>",
      "target": [
       ".group.rounded-lg.border-line:nth-child(2) > .md\\:grid-cols-\\[minmax\\(0\\,1\\.4fr\\)_minmax\\(0\\,1fr\\)_auto\\].md\\:items-center.md\\:gap-8 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
      ]
@@ -4301,13 +4301,13 @@
          ]
         },
         {
-         "html": "<h2 class=\"mt-2 text-h3 font-semibold text-ink\"><a class=\"after:absolute after:inset-0 after:rounded-lg after:content-[''] hover:text-brand\" href=\"/buyer/orders/ord_71531962e6cb\">Lacquered rattle (synthetic)</a></h2>",
+         "html": "<h2 class=\"mt-2 text-h3 font-semibold text-ink\"><a class=\"after:absolute after:inset-0 after:rounded-lg after:content-[''] hover:text-brand\" href=\"/buyer/orders/ord_8012c9f9feac\">Lacquered rattle (synthetic)</a></h2>",
          "target": [
           ".group.rounded-lg.border-line:nth-child(1) > .md\\:grid-cols-\\[minmax\\(0\\,1\\.4fr\\)_minmax\\(0\\,1fr\\)_auto\\].md\\:items-center.md\\:gap-8 > .min-w-0 > h2"
          ]
         },
         {
-         "html": "<h2 class=\"mt-2 text-h3 font-semibold text-ink\"><a class=\"after:absolute after:inset-0 after:rounded-lg after:content-[''] hover:text-brand\" href=\"/buyer/orders/ord_328da20d2f28\">Lacquered rattle (synthetic)</a></h2>",
+         "html": "<h2 class=\"mt-2 text-h3 font-semibold text-ink\"><a class=\"after:absolute after:inset-0 after:rounded-lg after:content-[''] hover:text-brand\" href=\"/buyer/orders/ord_2aa15d155d02\">Lacquered rattle (synthetic)</a></h2>",
          "target": [
           ".group.rounded-lg.border-line:nth-child(2) > .md\\:grid-cols-\\[minmax\\(0\\,1\\.4fr\\)_minmax\\(0\\,1fr\\)_auto\\].md\\:items-center.md\\:gap-8 > .min-w-0 > h2"
          ]
@@ -4666,6 +4666,206 @@
        "id": "color-contrast",
        "data": {
         "fgColor": "#1e1b2e",
+        "bgColor": "#47ffaa",
+        "contrastRatio": 12.9,
+        "fontSize": "9.0pt (12px)",
+        "fontWeight": "normal",
+        "expectedContrastRatio": "4.5:1"
+       },
+       "relatedNodes": [],
+       "impact": "serious",
+       "message": "Element has sufficient color contrast of 12.9"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": null,
+     "html": "<span class=\"inline-flex items-center gap-1 rounded-full px-2 font-semibold whitespace-nowrap transition-colors duration-200 h-6 text-xs bg-live text-on-live\">",
+     "target": [
+      ".bg-live"
+     ]
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "fgColor": "#1e1b2e",
+        "bgColor": "#ffffff",
+        "contrastRatio": 16.78,
+        "fontSize": "15.0pt (20px)",
+        "fontWeight": "normal",
+        "expectedContrastRatio": "4.5:1"
+       },
+       "relatedNodes": [],
+       "impact": "serious",
+       "message": "Element has sufficient color contrast of 16.78"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": null,
+     "html": "<a class=\"after:absolute after:inset-0 after:rounded-lg after:content-[''] hover:text-brand\" href=\"/buyer/orders/ord_8012c9f9feac\">Lacquered rattle (synthetic)</a>",
+     "target": [
+      "a[href$=\"ord_8012c9f9feac\"]"
+     ]
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "fgColor": "#5f5668",
+        "bgColor": "#ffffff",
+        "contrastRatio": 6.95,
+        "fontSize": "10.5pt (14px)",
+        "fontWeight": "normal",
+        "expectedContrastRatio": "4.5:1"
+       },
+       "relatedNodes": [],
+       "impact": "serious",
+       "message": "Element has sufficient color contrast of 6.95"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": null,
+     "html": "<p class=\"mt-1 text-sm text-ink-muted\"><data value=\"300\" class=\"text-data\">300</data> pcs<span aria-hidden=\"true\"> · </span>Delivered</p>",
+     "target": [
+      ".group.rounded-lg.border-line:nth-child(1) > .md\\:grid-cols-\\[minmax\\(0\\,1\\.4fr\\)_minmax\\(0\\,1fr\\)_auto\\].md\\:items-center.md\\:gap-8 > .min-w-0 > .mt-1"
+     ]
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "fgColor": "#2b2a7e",
+        "bgColor": "#ffffff",
+        "contrastRatio": 12.1,
+        "fontSize": "10.5pt (14px)",
+        "fontWeight": "normal",
+        "expectedContrastRatio": "4.5:1"
+       },
+       "relatedNodes": [],
+       "impact": "serious",
+       "message": "Element has sufficient color contrast of 12.1"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": null,
+     "html": "<data value=\"300\" class=\"text-data\">300</data>",
+     "target": [
+      "data[value=\"300\"]"
+     ]
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "fgColor": "#5f5668",
+        "bgColor": "#ffffff",
+        "contrastRatio": 6.95,
+        "fontSize": "10.5pt (14px)",
+        "fontWeight": "normal",
+        "expectedContrastRatio": "4.5:1"
+       },
+       "relatedNodes": [],
+       "impact": "serious",
+       "message": "Element has sufficient color contrast of 6.95"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": null,
+     "html": "<span aria-hidden=\"true\"> · </span>",
+     "target": [
+      ".group.rounded-lg.border-line:nth-child(1) > .md\\:grid-cols-\\[minmax\\(0\\,1\\.4fr\\)_minmax\\(0\\,1fr\\)_auto\\].md\\:items-center.md\\:gap-8 > .min-w-0 > .mt-1 > span"
+     ]
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "fgColor": "#2b2a7e",
+        "bgColor": "#ffffff",
+        "contrastRatio": 12.1,
+        "fontSize": "10.5pt (14px)",
+        "fontWeight": "normal",
+        "expectedContrastRatio": "4.5:1"
+       },
+       "relatedNodes": [],
+       "impact": "serious",
+       "message": "Element has sufficient color contrast of 12.1"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": null,
+     "html": "<span class=\"text-data\">Firm 300</span>",
+     "target": [
+      ".group.rounded-lg.border-line:nth-child(1) > .md\\:grid-cols-\\[minmax\\(0\\,1\\.4fr\\)_minmax\\(0\\,1fr\\)_auto\\].md\\:items-center.md\\:gap-8 > .w-full > .mb-2.tabular-nums > .text-data"
+     ]
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "fgColor": "#5f5668",
+        "bgColor": "#ffffff",
+        "contrastRatio": 6.95,
+        "fontSize": "10.5pt (14px)",
+        "fontWeight": "normal",
+        "expectedContrastRatio": "4.5:1"
+       },
+       "relatedNodes": [],
+       "impact": "serious",
+       "message": "Element has sufficient color contrast of 6.95"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": null,
+     "html": "<p class=\"text-sm text-ink-muted\">Needed by <time datetime=\"2027-01-09\" class=\"text-data\">9 Jan 2027</time></p>",
+     "target": [
+      ".group.rounded-lg.border-line:nth-child(1) > .md\\:grid-cols-\\[minmax\\(0\\,1\\.4fr\\)_minmax\\(0\\,1fr\\)_auto\\].md\\:items-center.md\\:gap-8 > .md\\:justify-end.justify-between.gap-4 > p"
+     ]
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "fgColor": "#2b2a7e",
+        "bgColor": "#ffffff",
+        "contrastRatio": 12.1,
+        "fontSize": "10.5pt (14px)",
+        "fontWeight": "normal",
+        "expectedContrastRatio": "4.5:1"
+       },
+       "relatedNodes": [],
+       "impact": "serious",
+       "message": "Element has sufficient color contrast of 12.1"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": null,
+     "html": "<time datetime=\"2027-01-09\" class=\"text-data\">9 Jan 2027</time>",
+     "target": [
+      "time[datetime=\"2027-01-09\"]"
+     ]
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "fgColor": "#1e1b2e",
         "bgColor": "#ffe3d1",
         "contrastRatio": 13.71,
         "fontSize": "9.0pt (12px)",
@@ -4705,9 +4905,9 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<a class=\"after:absolute after:inset-0 after:rounded-lg after:content-[''] hover:text-brand\" href=\"/buyer/orders/ord_71531962e6cb\">Lacquered rattle (synthetic)</a>",
+     "html": "<a class=\"after:absolute after:inset-0 after:rounded-lg after:content-[''] hover:text-brand\" href=\"/buyer/orders/ord_2aa15d155d02\">Lacquered rattle (synthetic)</a>",
      "target": [
-      "a[href=\"/buyer/orders/ord_71531962e6cb\"]"
+      "a[href=\"/buyer/orders/ord_2aa15d155d02\"]"
      ]
     },
     {
@@ -4732,7 +4932,7 @@
      "impact": null,
      "html": "<p class=\"mt-1 text-sm text-ink-muted\"><data value=\"20\" class=\"text-data\">20</data> pcs<span aria-hidden=\"true\"> · </span>Sourcing makers</p>",
      "target": [
-      ".group.rounded-lg.border-line:nth-child(1) > .md\\:grid-cols-\\[minmax\\(0\\,1\\.4fr\\)_minmax\\(0\\,1fr\\)_auto\\].md\\:items-center.md\\:gap-8 > .min-w-0 > .mt-1"
+      ".group.rounded-lg.border-line:nth-child(2) > .md\\:grid-cols-\\[minmax\\(0\\,1\\.4fr\\)_minmax\\(0\\,1fr\\)_auto\\].md\\:items-center.md\\:gap-8 > .min-w-0 > .mt-1"
      ]
     },
     {
@@ -4782,7 +4982,7 @@
      "impact": null,
      "html": "<span aria-hidden=\"true\"> · </span>",
      "target": [
-      ".group.rounded-lg.border-line:nth-child(1) > .md\\:grid-cols-\\[minmax\\(0\\,1\\.4fr\\)_minmax\\(0\\,1fr\\)_auto\\].md\\:items-center.md\\:gap-8 > .min-w-0 > .mt-1 > span"
+      ".group.rounded-lg.border-line:nth-child(2) > .md\\:grid-cols-\\[minmax\\(0\\,1\\.4fr\\)_minmax\\(0\\,1fr\\)_auto\\].md\\:items-center.md\\:gap-8 > .min-w-0 > .mt-1 > span"
      ]
     },
     {
@@ -4807,7 +5007,7 @@
      "impact": null,
      "html": "<p class=\"mb-2 tabular-nums text-ink text-sm\" aria-hidden=\"true\"><span class=\"text-data\">Firm 0</span><span class=\"text-ink-muted\"> · </span><span class=\"text-data\">20</span> still being sourced</p>",
      "target": [
-      ".group.rounded-lg.border-line:nth-child(1) > .md\\:grid-cols-\\[minmax\\(0\\,1\\.4fr\\)_minmax\\(0\\,1fr\\)_auto\\].md\\:items-center.md\\:gap-8 > .w-full > .mb-2.tabular-nums"
+      ".group.rounded-lg.border-line:nth-child(2) > .md\\:grid-cols-\\[minmax\\(0\\,1\\.4fr\\)_minmax\\(0\\,1fr\\)_auto\\].md\\:items-center.md\\:gap-8 > .w-full > .mb-2.tabular-nums"
      ]
     },
     {
@@ -4832,7 +5032,7 @@
      "impact": null,
      "html": "<span class=\"text-data\">Firm 0</span>",
      "target": [
-      ".group.rounded-lg.border-line:nth-child(1) > .md\\:grid-cols-\\[minmax\\(0\\,1\\.4fr\\)_minmax\\(0\\,1fr\\)_auto\\].md\\:items-center.md\\:gap-8 > .w-full > .mb-2.tabular-nums > .text-data:nth-child(1)"
+      ".group.rounded-lg.border-line:nth-child(2) > .md\\:grid-cols-\\[minmax\\(0\\,1\\.4fr\\)_minmax\\(0\\,1fr\\)_auto\\].md\\:items-center.md\\:gap-8 > .w-full > .mb-2.tabular-nums > .text-data:nth-child(1)"
      ]
     },
     {
@@ -4907,7 +5107,7 @@
      "impact": null,
      "html": "<p class=\"text-sm text-ink-muted\">Needed by <time datetime=\"2027-03-01\" class=\"text-data\">1 Mar 2027</time></p>",
      "target": [
-      ".group.rounded-lg.border-line:nth-child(1) > .md\\:grid-cols-\\[minmax\\(0\\,1\\.4fr\\)_minmax\\(0\\,1fr\\)_auto\\].md\\:items-center.md\\:gap-8 > .md\\:justify-end.justify-between.gap-4 > p"
+      ".group.rounded-lg.border-line:nth-child(2) > .md\\:grid-cols-\\[minmax\\(0\\,1\\.4fr\\)_minmax\\(0\\,1fr\\)_auto\\].md\\:items-center.md\\:gap-8 > .md\\:justify-end.justify-between.gap-4 > p"
      ]
     },
     {
@@ -4933,206 +5133,6 @@
      "html": "<time datetime=\"2027-03-01\" class=\"text-data\">1 Mar 2027</time>",
      "target": [
       "time[datetime=\"2027-03-01\"]"
-     ]
-    },
-    {
-     "any": [
-      {
-       "id": "color-contrast",
-       "data": {
-        "fgColor": "#1e1b2e",
-        "bgColor": "#47ffaa",
-        "contrastRatio": 12.9,
-        "fontSize": "9.0pt (12px)",
-        "fontWeight": "normal",
-        "expectedContrastRatio": "4.5:1"
-       },
-       "relatedNodes": [],
-       "impact": "serious",
-       "message": "Element has sufficient color contrast of 12.9"
-      }
-     ],
-     "all": [],
-     "none": [],
-     "impact": null,
-     "html": "<span class=\"inline-flex items-center gap-1 rounded-full px-2 font-semibold whitespace-nowrap transition-colors duration-200 h-6 text-xs bg-live text-on-live\">",
-     "target": [
-      ".bg-live"
-     ]
-    },
-    {
-     "any": [
-      {
-       "id": "color-contrast",
-       "data": {
-        "fgColor": "#1e1b2e",
-        "bgColor": "#ffffff",
-        "contrastRatio": 16.78,
-        "fontSize": "15.0pt (20px)",
-        "fontWeight": "normal",
-        "expectedContrastRatio": "4.5:1"
-       },
-       "relatedNodes": [],
-       "impact": "serious",
-       "message": "Element has sufficient color contrast of 16.78"
-      }
-     ],
-     "all": [],
-     "none": [],
-     "impact": null,
-     "html": "<a class=\"after:absolute after:inset-0 after:rounded-lg after:content-[''] hover:text-brand\" href=\"/buyer/orders/ord_328da20d2f28\">Lacquered rattle (synthetic)</a>",
-     "target": [
-      "a[href=\"/buyer/orders/ord_328da20d2f28\"]"
-     ]
-    },
-    {
-     "any": [
-      {
-       "id": "color-contrast",
-       "data": {
-        "fgColor": "#5f5668",
-        "bgColor": "#ffffff",
-        "contrastRatio": 6.95,
-        "fontSize": "10.5pt (14px)",
-        "fontWeight": "normal",
-        "expectedContrastRatio": "4.5:1"
-       },
-       "relatedNodes": [],
-       "impact": "serious",
-       "message": "Element has sufficient color contrast of 6.95"
-      }
-     ],
-     "all": [],
-     "none": [],
-     "impact": null,
-     "html": "<p class=\"mt-1 text-sm text-ink-muted\"><data value=\"300\" class=\"text-data\">300</data> pcs<span aria-hidden=\"true\"> · </span>Delivered</p>",
-     "target": [
-      ".group.rounded-lg.border-line:nth-child(2) > .md\\:grid-cols-\\[minmax\\(0\\,1\\.4fr\\)_minmax\\(0\\,1fr\\)_auto\\].md\\:items-center.md\\:gap-8 > .min-w-0 > .mt-1"
-     ]
-    },
-    {
-     "any": [
-      {
-       "id": "color-contrast",
-       "data": {
-        "fgColor": "#2b2a7e",
-        "bgColor": "#ffffff",
-        "contrastRatio": 12.1,
-        "fontSize": "10.5pt (14px)",
-        "fontWeight": "normal",
-        "expectedContrastRatio": "4.5:1"
-       },
-       "relatedNodes": [],
-       "impact": "serious",
-       "message": "Element has sufficient color contrast of 12.1"
-      }
-     ],
-     "all": [],
-     "none": [],
-     "impact": null,
-     "html": "<data value=\"300\" class=\"text-data\">300</data>",
-     "target": [
-      "data[value=\"300\"]"
-     ]
-    },
-    {
-     "any": [
-      {
-       "id": "color-contrast",
-       "data": {
-        "fgColor": "#5f5668",
-        "bgColor": "#ffffff",
-        "contrastRatio": 6.95,
-        "fontSize": "10.5pt (14px)",
-        "fontWeight": "normal",
-        "expectedContrastRatio": "4.5:1"
-       },
-       "relatedNodes": [],
-       "impact": "serious",
-       "message": "Element has sufficient color contrast of 6.95"
-      }
-     ],
-     "all": [],
-     "none": [],
-     "impact": null,
-     "html": "<span aria-hidden=\"true\"> · </span>",
-     "target": [
-      ".group.rounded-lg.border-line:nth-child(2) > .md\\:grid-cols-\\[minmax\\(0\\,1\\.4fr\\)_minmax\\(0\\,1fr\\)_auto\\].md\\:items-center.md\\:gap-8 > .min-w-0 > .mt-1 > span"
-     ]
-    },
-    {
-     "any": [
-      {
-       "id": "color-contrast",
-       "data": {
-        "fgColor": "#2b2a7e",
-        "bgColor": "#ffffff",
-        "contrastRatio": 12.1,
-        "fontSize": "10.5pt (14px)",
-        "fontWeight": "normal",
-        "expectedContrastRatio": "4.5:1"
-       },
-       "relatedNodes": [],
-       "impact": "serious",
-       "message": "Element has sufficient color contrast of 12.1"
-      }
-     ],
-     "all": [],
-     "none": [],
-     "impact": null,
-     "html": "<span class=\"text-data\">Firm 300</span>",
-     "target": [
-      ".group.rounded-lg.border-line:nth-child(2) > .md\\:grid-cols-\\[minmax\\(0\\,1\\.4fr\\)_minmax\\(0\\,1fr\\)_auto\\].md\\:items-center.md\\:gap-8 > .w-full > .mb-2.tabular-nums > .text-data"
-     ]
-    },
-    {
-     "any": [
-      {
-       "id": "color-contrast",
-       "data": {
-        "fgColor": "#5f5668",
-        "bgColor": "#ffffff",
-        "contrastRatio": 6.95,
-        "fontSize": "10.5pt (14px)",
-        "fontWeight": "normal",
-        "expectedContrastRatio": "4.5:1"
-       },
-       "relatedNodes": [],
-       "impact": "serious",
-       "message": "Element has sufficient color contrast of 6.95"
-      }
-     ],
-     "all": [],
-     "none": [],
-     "impact": null,
-     "html": "<p class=\"text-sm text-ink-muted\">Needed by <time datetime=\"2027-01-06\" class=\"text-data\">6 Jan 2027</time></p>",
-     "target": [
-      ".group.rounded-lg.border-line:nth-child(2) > .md\\:grid-cols-\\[minmax\\(0\\,1\\.4fr\\)_minmax\\(0\\,1fr\\)_auto\\].md\\:items-center.md\\:gap-8 > .md\\:justify-end.justify-between.gap-4 > p"
-     ]
-    },
-    {
-     "any": [
-      {
-       "id": "color-contrast",
-       "data": {
-        "fgColor": "#2b2a7e",
-        "bgColor": "#ffffff",
-        "contrastRatio": 12.1,
-        "fontSize": "10.5pt (14px)",
-        "fontWeight": "normal",
-        "expectedContrastRatio": "4.5:1"
-       },
-       "relatedNodes": [],
-       "impact": "serious",
-       "message": "Element has sufficient color contrast of 12.1"
-      }
-     ],
-     "all": [],
-     "none": [],
-     "impact": null,
-     "html": "<time datetime=\"2027-01-06\" class=\"text-data\">6 Jan 2027</time>",
-     "target": [
-      "time[datetime=\"2027-01-06\"]"
      ]
     },
     {
@@ -5568,7 +5568,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<h2 class=\"mt-2 text-h3 font-semibold text-ink\"><a class=\"after:absolute after:inset-0 after:rounded-lg after:content-[''] hover:text-brand\" href=\"/buyer/orders/ord_71531962e6cb\">Lacquered rattle (synthetic)</a></h2>",
+     "html": "<h2 class=\"mt-2 text-h3 font-semibold text-ink\"><a class=\"after:absolute after:inset-0 after:rounded-lg after:content-[''] hover:text-brand\" href=\"/buyer/orders/ord_8012c9f9feac\">Lacquered rattle (synthetic)</a></h2>",
      "target": [
       ".group.rounded-lg.border-line:nth-child(1) > .md\\:grid-cols-\\[minmax\\(0\\,1\\.4fr\\)_minmax\\(0\\,1fr\\)_auto\\].md\\:items-center.md\\:gap-8 > .min-w-0 > h2"
      ]
@@ -5586,7 +5586,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<h2 class=\"mt-2 text-h3 font-semibold text-ink\"><a class=\"after:absolute after:inset-0 after:rounded-lg after:content-[''] hover:text-brand\" href=\"/buyer/orders/ord_328da20d2f28\">Lacquered rattle (synthetic)</a></h2>",
+     "html": "<h2 class=\"mt-2 text-h3 font-semibold text-ink\"><a class=\"after:absolute after:inset-0 after:rounded-lg after:content-[''] hover:text-brand\" href=\"/buyer/orders/ord_2aa15d155d02\">Lacquered rattle (synthetic)</a></h2>",
      "target": [
       ".group.rounded-lg.border-line:nth-child(2) > .md\\:grid-cols-\\[minmax\\(0\\,1\\.4fr\\)_minmax\\(0\\,1fr\\)_auto\\].md\\:items-center.md\\:gap-8 > .min-w-0 > h2"
      ]
@@ -5656,7 +5656,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<h2 class=\"mt-2 text-h3 font-semibold text-ink\"><a class=\"after:absolute after:inset-0 after:rounded-lg after:content-[''] hover:text-brand\" href=\"/buyer/orders/ord_71531962e6cb\">Lacquered rattle (synthetic)</a></h2>",
+     "html": "<h2 class=\"mt-2 text-h3 font-semibold text-ink\"><a class=\"after:absolute after:inset-0 after:rounded-lg after:content-[''] hover:text-brand\" href=\"/buyer/orders/ord_8012c9f9feac\">Lacquered rattle (synthetic)</a></h2>",
      "target": [
       ".group.rounded-lg.border-line:nth-child(1) > .md\\:grid-cols-\\[minmax\\(0\\,1\\.4fr\\)_minmax\\(0\\,1fr\\)_auto\\].md\\:items-center.md\\:gap-8 > .min-w-0 > h2"
      ]
@@ -5674,7 +5674,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<h2 class=\"mt-2 text-h3 font-semibold text-ink\"><a class=\"after:absolute after:inset-0 after:rounded-lg after:content-[''] hover:text-brand\" href=\"/buyer/orders/ord_328da20d2f28\">Lacquered rattle (synthetic)</a></h2>",
+     "html": "<h2 class=\"mt-2 text-h3 font-semibold text-ink\"><a class=\"after:absolute after:inset-0 after:rounded-lg after:content-[''] hover:text-brand\" href=\"/buyer/orders/ord_2aa15d155d02\">Lacquered rattle (synthetic)</a></h2>",
      "target": [
       ".group.rounded-lg.border-line:nth-child(2) > .md\\:grid-cols-\\[minmax\\(0\\,1\\.4fr\\)_minmax\\(0\\,1fr\\)_auto\\].md\\:items-center.md\\:gap-8 > .min-w-0 > h2"
      ]
@@ -6303,9 +6303,9 @@
       }
      ],
      "impact": null,
-     "html": "<a class=\"after:absolute after:inset-0 after:rounded-lg after:content-[''] hover:text-brand\" href=\"/buyer/orders/ord_71531962e6cb\">Lacquered rattle (synthetic)</a>",
+     "html": "<a class=\"after:absolute after:inset-0 after:rounded-lg after:content-[''] hover:text-brand\" href=\"/buyer/orders/ord_8012c9f9feac\">Lacquered rattle (synthetic)</a>",
      "target": [
-      "a[href=\"/buyer/orders/ord_71531962e6cb\"]"
+      "a[href$=\"ord_8012c9f9feac\"]"
      ]
     },
     {
@@ -6329,9 +6329,9 @@
       }
      ],
      "impact": null,
-     "html": "<a class=\"after:absolute after:inset-0 after:rounded-lg after:content-[''] hover:text-brand\" href=\"/buyer/orders/ord_328da20d2f28\">Lacquered rattle (synthetic)</a>",
+     "html": "<a class=\"after:absolute after:inset-0 after:rounded-lg after:content-[''] hover:text-brand\" href=\"/buyer/orders/ord_2aa15d155d02\">Lacquered rattle (synthetic)</a>",
      "target": [
-      "a[href=\"/buyer/orders/ord_328da20d2f28\"]"
+      "a[href=\"/buyer/orders/ord_2aa15d155d02\"]"
      ]
     },
     {
@@ -6801,7 +6801,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<div role=\"img\" aria-label=\"Firm 0 of 20 pieces, 20 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"stripes h-full rounded-full bg-cap-sourcing\" style=\"width: 99.9999%;\"></div></div>",
+     "html": "<div role=\"img\" aria-label=\"Firm 300 of 300 pieces, 0 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"h-full rounded-full bg-cap-firm\" style=\"width: 100%;\"></div></div>",
      "target": [
       ".group.rounded-lg.border-line:nth-child(1) > .md\\:grid-cols-\\[minmax\\(0\\,1\\.4fr\\)_minmax\\(0\\,1fr\\)_auto\\].md\\:items-center.md\\:gap-8 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
      ]
@@ -6819,7 +6819,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<div role=\"img\" aria-label=\"Firm 300 of 300 pieces, 0 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"h-full rounded-full bg-cap-firm\" style=\"width: 99.9999%;\"></div></div>",
+     "html": "<div role=\"img\" aria-label=\"Firm 0 of 20 pieces, 20 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"stripes h-full rounded-full bg-cap-sourcing\" style=\"width: 100%;\"></div></div>",
      "target": [
       ".group.rounded-lg.border-line:nth-child(2) > .md\\:grid-cols-\\[minmax\\(0\\,1\\.4fr\\)_minmax\\(0\\,1fr\\)_auto\\].md\\:items-center.md\\:gap-8 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
      ]
@@ -7548,9 +7548,9 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<span class=\"inline-flex items-center gap-1 rounded-full px-2 font-semibold whitespace-nowrap transition-colors duration-200 h-6 text-xs bg-accent-soft text-ink\">",
+     "html": "<span class=\"inline-flex items-center gap-1 rounded-full px-2 font-semibold whitespace-nowrap transition-colors duration-200 h-6 text-xs bg-live text-on-live\">",
      "target": [
-      ".bg-accent-soft"
+      ".bg-live"
      ]
     },
     {
@@ -7568,7 +7568,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<h2 class=\"mt-2 text-h3 font-semibold text-ink\"><a class=\"after:absolute after:inset-0 after:rounded-lg after:content-[''] hover:text-brand\" href=\"/buyer/orders/ord_71531962e6cb\">Lacquered rattle (synthetic)</a></h2>",
+     "html": "<h2 class=\"mt-2 text-h3 font-semibold text-ink\"><a class=\"after:absolute after:inset-0 after:rounded-lg after:content-[''] hover:text-brand\" href=\"/buyer/orders/ord_8012c9f9feac\">Lacquered rattle (synthetic)</a></h2>",
      "target": [
       ".group.rounded-lg.border-line:nth-child(1) > .md\\:grid-cols-\\[minmax\\(0\\,1\\.4fr\\)_minmax\\(0\\,1fr\\)_auto\\].md\\:items-center.md\\:gap-8 > .min-w-0 > h2"
      ]
@@ -7588,9 +7588,9 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<a class=\"after:absolute after:inset-0 after:rounded-lg after:content-[''] hover:text-brand\" href=\"/buyer/orders/ord_71531962e6cb\">Lacquered rattle (synthetic)</a>",
+     "html": "<a class=\"after:absolute after:inset-0 after:rounded-lg after:content-[''] hover:text-brand\" href=\"/buyer/orders/ord_8012c9f9feac\">Lacquered rattle (synthetic)</a>",
      "target": [
-      "a[href=\"/buyer/orders/ord_71531962e6cb\"]"
+      "a[href$=\"ord_8012c9f9feac\"]"
      ]
     },
     {
@@ -7608,7 +7608,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<p class=\"mt-1 text-sm text-ink-muted\"><data value=\"20\" class=\"text-data\">20</data> pcs<span aria-hidden=\"true\"> · </span>Sourcing makers</p>",
+     "html": "<p class=\"mt-1 text-sm text-ink-muted\"><data value=\"300\" class=\"text-data\">300</data> pcs<span aria-hidden=\"true\"> · </span>Delivered</p>",
      "target": [
       ".group.rounded-lg.border-line:nth-child(1) > .md\\:grid-cols-\\[minmax\\(0\\,1\\.4fr\\)_minmax\\(0\\,1fr\\)_auto\\].md\\:items-center.md\\:gap-8 > .min-w-0 > .mt-1"
      ]
@@ -7628,9 +7628,9 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<data value=\"20\" class=\"text-data\">20</data>",
+     "html": "<data value=\"300\" class=\"text-data\">300</data>",
      "target": [
-      "data[value=\"20\"]"
+      "data[value=\"300\"]"
      ]
     },
     {
@@ -7668,7 +7668,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<div role=\"img\" aria-label=\"Firm 0 of 20 pieces, 20 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"stripes h-full rounded-full bg-cap-sourcing\" style=\"width: 99.9999%;\"></div></div>",
+     "html": "<div role=\"img\" aria-label=\"Firm 300 of 300 pieces, 0 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"h-full rounded-full bg-cap-firm\" style=\"width: 100%;\"></div></div>",
      "target": [
       ".group.rounded-lg.border-line:nth-child(1) > .md\\:grid-cols-\\[minmax\\(0\\,1\\.4fr\\)_minmax\\(0\\,1fr\\)_auto\\].md\\:items-center.md\\:gap-8 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
      ]
@@ -7688,9 +7688,9 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<div class=\"stripes h-full rounded-full bg-cap-sourcing\" style=\"width: 99.9999%;\"></div>",
+     "html": "<div class=\"h-full rounded-full bg-cap-firm\" style=\"width: 100%;\"></div>",
      "target": [
-      ".stripes"
+      ".bg-cap-firm"
      ]
     },
     {
@@ -7728,7 +7728,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<p class=\"text-sm text-ink-muted\">Needed by <time datetime=\"2027-03-01\" class=\"text-data\">1 Mar 2027</time></p>",
+     "html": "<p class=\"text-sm text-ink-muted\">Needed by <time datetime=\"2027-01-09\" class=\"text-data\">9 Jan 2027</time></p>",
      "target": [
       ".group.rounded-lg.border-line:nth-child(1) > .md\\:grid-cols-\\[minmax\\(0\\,1\\.4fr\\)_minmax\\(0\\,1fr\\)_auto\\].md\\:items-center.md\\:gap-8 > .md\\:justify-end.justify-between.gap-4 > p"
      ]
@@ -7748,9 +7748,9 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<time datetime=\"2027-03-01\" class=\"text-data\">1 Mar 2027</time>",
+     "html": "<time datetime=\"2027-01-09\" class=\"text-data\">9 Jan 2027</time>",
      "target": [
-      "time[datetime=\"2027-03-01\"]"
+      "time[datetime=\"2027-01-09\"]"
      ]
     },
     {
@@ -7848,9 +7848,9 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<span class=\"inline-flex items-center gap-1 rounded-full px-2 font-semibold whitespace-nowrap transition-colors duration-200 h-6 text-xs bg-live text-on-live\">",
+     "html": "<span class=\"inline-flex items-center gap-1 rounded-full px-2 font-semibold whitespace-nowrap transition-colors duration-200 h-6 text-xs bg-accent-soft text-ink\">",
      "target": [
-      ".bg-live"
+      ".bg-accent-soft"
      ]
     },
     {
@@ -7868,7 +7868,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<h2 class=\"mt-2 text-h3 font-semibold text-ink\"><a class=\"after:absolute after:inset-0 after:rounded-lg after:content-[''] hover:text-brand\" href=\"/buyer/orders/ord_328da20d2f28\">Lacquered rattle (synthetic)</a></h2>",
+     "html": "<h2 class=\"mt-2 text-h3 font-semibold text-ink\"><a class=\"after:absolute after:inset-0 after:rounded-lg after:content-[''] hover:text-brand\" href=\"/buyer/orders/ord_2aa15d155d02\">Lacquered rattle (synthetic)</a></h2>",
      "target": [
       ".group.rounded-lg.border-line:nth-child(2) > .md\\:grid-cols-\\[minmax\\(0\\,1\\.4fr\\)_minmax\\(0\\,1fr\\)_auto\\].md\\:items-center.md\\:gap-8 > .min-w-0 > h2"
      ]
@@ -7888,9 +7888,9 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<a class=\"after:absolute after:inset-0 after:rounded-lg after:content-[''] hover:text-brand\" href=\"/buyer/orders/ord_328da20d2f28\">Lacquered rattle (synthetic)</a>",
+     "html": "<a class=\"after:absolute after:inset-0 after:rounded-lg after:content-[''] hover:text-brand\" href=\"/buyer/orders/ord_2aa15d155d02\">Lacquered rattle (synthetic)</a>",
      "target": [
-      "a[href=\"/buyer/orders/ord_328da20d2f28\"]"
+      "a[href=\"/buyer/orders/ord_2aa15d155d02\"]"
      ]
     },
     {
@@ -7908,7 +7908,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<p class=\"mt-1 text-sm text-ink-muted\"><data value=\"300\" class=\"text-data\">300</data> pcs<span aria-hidden=\"true\"> · </span>Delivered</p>",
+     "html": "<p class=\"mt-1 text-sm text-ink-muted\"><data value=\"20\" class=\"text-data\">20</data> pcs<span aria-hidden=\"true\"> · </span>Sourcing makers</p>",
      "target": [
       ".group.rounded-lg.border-line:nth-child(2) > .md\\:grid-cols-\\[minmax\\(0\\,1\\.4fr\\)_minmax\\(0\\,1fr\\)_auto\\].md\\:items-center.md\\:gap-8 > .min-w-0 > .mt-1"
      ]
@@ -7928,9 +7928,9 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<data value=\"300\" class=\"text-data\">300</data>",
+     "html": "<data value=\"20\" class=\"text-data\">20</data>",
      "target": [
-      "data[value=\"300\"]"
+      "data[value=\"20\"]"
      ]
     },
     {
@@ -7968,7 +7968,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<div role=\"img\" aria-label=\"Firm 300 of 300 pieces, 0 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"h-full rounded-full bg-cap-firm\" style=\"width: 99.9999%;\"></div></div>",
+     "html": "<div role=\"img\" aria-label=\"Firm 0 of 20 pieces, 20 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"stripes h-full rounded-full bg-cap-sourcing\" style=\"width: 100%;\"></div></div>",
      "target": [
       ".group.rounded-lg.border-line:nth-child(2) > .md\\:grid-cols-\\[minmax\\(0\\,1\\.4fr\\)_minmax\\(0\\,1fr\\)_auto\\].md\\:items-center.md\\:gap-8 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
      ]
@@ -7988,9 +7988,9 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<div class=\"h-full rounded-full bg-cap-firm\" style=\"width: 99.9999%;\"></div>",
+     "html": "<div class=\"stripes h-full rounded-full bg-cap-sourcing\" style=\"width: 100%;\"></div>",
      "target": [
-      ".bg-cap-firm"
+      ".stripes"
      ]
     },
     {
@@ -8028,7 +8028,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<p class=\"text-sm text-ink-muted\">Needed by <time datetime=\"2027-01-06\" class=\"text-data\">6 Jan 2027</time></p>",
+     "html": "<p class=\"text-sm text-ink-muted\">Needed by <time datetime=\"2027-03-01\" class=\"text-data\">1 Mar 2027</time></p>",
      "target": [
       ".group.rounded-lg.border-line:nth-child(2) > .md\\:grid-cols-\\[minmax\\(0\\,1\\.4fr\\)_minmax\\(0\\,1fr\\)_auto\\].md\\:items-center.md\\:gap-8 > .md\\:justify-end.justify-between.gap-4 > p"
      ]
@@ -8048,9 +8048,9 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<time datetime=\"2027-01-06\" class=\"text-data\">6 Jan 2027</time>",
+     "html": "<time datetime=\"2027-03-01\" class=\"text-data\">1 Mar 2027</time>",
      "target": [
-      "time[datetime=\"2027-01-06\"]"
+      "time[datetime=\"2027-03-01\"]"
      ]
     },
     {
@@ -8608,7 +8608,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<div class=\"pointer-events-none fixed inset-x-4 bottom-4 z-50 flex flex-col items-end gap-2 sm:left-auto sm:w-[380px]\"></div>",
+     "html": "<div data-native-safe=\"bottom\" class=\"pointer-events-none fixed inset-x-4 bottom-4 z-50 flex flex-col items-end gap-2 sm:left-auto sm:w-[380px]\"></div>",
      "target": [
       ".pointer-events-none"
      ]
@@ -8649,7 +8649,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<div role=\"img\" aria-label=\"Firm 0 of 20 pieces, 20 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"stripes h-full rounded-full bg-cap-sourcing\" style=\"width: 99.9999%;\"></div></div>",
+     "html": "<div role=\"img\" aria-label=\"Firm 300 of 300 pieces, 0 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"h-full rounded-full bg-cap-firm\" style=\"width: 100%;\"></div></div>",
      "target": [
       ".group.rounded-lg.border-line:nth-child(1) > .md\\:grid-cols-\\[minmax\\(0\\,1\\.4fr\\)_minmax\\(0\\,1fr\\)_auto\\].md\\:items-center.md\\:gap-8 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
      ]
@@ -8667,7 +8667,7 @@
      "all": [],
      "none": [],
      "impact": null,
-     "html": "<div role=\"img\" aria-label=\"Firm 300 of 300 pieces, 0 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"h-full rounded-full bg-cap-firm\" style=\"width: 99.9999%;\"></div></div>",
+     "html": "<div role=\"img\" aria-label=\"Firm 0 of 20 pieces, 20 being sourced, 0 unsourced\" class=\"relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced h-3\"><div class=\"stripes h-full rounded-full bg-cap-sourcing\" style=\"width: 100%;\"></div></div>",
      "target": [
       ".group.rounded-lg.border-line:nth-child(2) > .md\\:grid-cols-\\[minmax\\(0\\,1\\.4fr\\)_minmax\\(0\\,1fr\\)_auto\\].md\\:items-center.md\\:gap-8 > .w-full > .gap-0\\.5.overflow-hidden.bg-cap-unsourced"
      ]
