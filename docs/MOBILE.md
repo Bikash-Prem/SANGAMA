@@ -26,6 +26,32 @@ loaded with dynamic `import()` only inside the app.
 - Android Studio (it provides the JDK 21 runtime and the Android SDK). `web/scripts/android-gradle.mjs`
   finds both, so `JAVA_HOME` and `ANDROID_HOME` do not need to be set.
 
+## Install on your phone over USB (easiest)
+
+Phone, once: open **Settings > About phone** and tap **Build number** 7 times. Then open
+**Settings > Developer options** and turn on **USB debugging**. On Xiaomi, Oppo and Vivo phones,
+also turn on **Install via USB**.
+
+```bash
+# Terminal 1: API
+python scripts/dev_server.py --port 8000
+
+# Terminal 2: plug in the phone, accept "Allow USB debugging?", then
+cd web/apps/web
+npm run android:usb
+```
+
+`android:usb` (`web/scripts/android-usb.mjs`) does the following:
+1. Finds the phone.
+2. Checks that the API is up.
+3. Builds the APK with `VITE_API_BASE=http://localhost:8000`.
+4. Runs `adb reverse tcp:8000 tcp:8000`, so the phone's `localhost:8000` is the PC's API through
+   the cable.
+5. Installs the APK and opens the app.
+
+No Wi-Fi or LAN IP is needed. Keep the cable connected while you use the app. After you reconnect
+the phone, run `npm run android:usb -- --skip-build` to set up the port forward again.
+
 ## Build the debug APK
 
 ```bash

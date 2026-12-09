@@ -13,7 +13,8 @@
     "build:mobile": "tsc -p tsconfig.json --noEmit && vite build --mode mobile",
     "android:sync": "npm run build:mobile && cap sync android",
     "android:open": "cap open android",
-    "android:apk": "npm run android:sync && node ../../scripts/android-gradle.mjs assembleDebug"
+    "android:apk": "npm run android:sync && node ../../scripts/android-gradle.mjs assembleDebug",
+    "android:usb": "node ../../scripts/android-usb.mjs"
   },
   "dependencies": {
     "@capacitor-community/text-to-speech": "^8.0.2",
