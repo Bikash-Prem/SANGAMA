@@ -8,11 +8,12 @@ from pydantic import Field
 
 from api.auth import Actor
 from api.deps import actor, svc
+from api.fastjson import FastJSONRoute
 from api.schemas import Strict
 from passport.service import create_passport, passport, qr_svg, render_html, set_story, voice_clip
 from services import Sangama
 
-router = APIRouter(tags=["passport"])
+router = APIRouter(tags=["passport"], route_class=FastJSONRoute)
 
 
 class StoryIn(Strict):

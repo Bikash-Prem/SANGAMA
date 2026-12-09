@@ -15,9 +15,10 @@ from starlette.concurrency import run_in_threadpool
 
 from api.auth import Actor, require
 from api.deps import actor, idem, svc
+from api.fastjson import FastJSONRoute
 from services import NotFound, Sangama
 
-router = APIRouter(prefix="/v1/dev", tags=["dev"])
+router = APIRouter(prefix="/v1/dev", tags=["dev"], route_class=FastJSONRoute)
 _lock = threading.Lock()  # one demo action at a time
 
 

@@ -12,12 +12,13 @@ from collections.abc import Callable
 from fastapi import APIRouter, Request
 from sqlalchemy.orm import Session
 
+from api.fastjson import FastJSONRoute
 from api.observability import current_trace_id
 from api.problems import problem
 from api.webhooks import WebhookRejected, claim_nonce, verify
 from db import eventstore
 
-router = APIRouter(prefix="/v1/webhooks", tags=["webhooks"])
+router = APIRouter(prefix="/v1/webhooks", tags=["webhooks"], route_class=FastJSONRoute)
 SOURCES = ("telephony", "whatsapp", "payments")
 
 

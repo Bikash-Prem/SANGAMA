@@ -8,10 +8,11 @@ from fastapi.responses import StreamingResponse
 from api import schemas as sc
 from api.auth import Actor, Role, require
 from api.deps import actor, etag_response, idem, svc
+from api.fastjson import FastJSONRoute
 from api.stream import in_scope
 from services import PreconditionFailed, Sangama
 
-router = APIRouter(prefix="/v1", tags=["orders"])
+router = APIRouter(prefix="/v1", tags=["orders"], route_class=FastJSONRoute)
 
 
 def _check_if_match(s: Sangama, order_id: str, if_match: str | None) -> None:

@@ -6,10 +6,11 @@ from fastapi import APIRouter, Depends, Request
 
 from api.auth import Actor
 from api.deps import actor, svc
+from api.fastjson import FastJSONRoute
 from quality.service import review_queue, submit_photo
 from services import Sangama
 
-router = APIRouter(prefix="/v1", tags=["quality"])
+router = APIRouter(prefix="/v1", tags=["quality"], route_class=FastJSONRoute)
 
 
 @router.post("/orders/{order_id}/makers/{maker_id}/photos", status_code=202,

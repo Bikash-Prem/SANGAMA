@@ -8,10 +8,11 @@ from sqlalchemy import select
 from api import schemas as sc
 from api.auth import Actor, Role, require
 from api.deps import actor, svc
+from api.fastjson import FastJSONRoute
 from db.models import DataRequest, DeadLetter
 from services import FakeClock, Sangama
 
-router = APIRouter(prefix="/v1/admin", tags=["admin"])
+router = APIRouter(prefix="/v1/admin", tags=["admin"], route_class=FastJSONRoute)
 
 
 @router.put("/crafts/{craft_id}")

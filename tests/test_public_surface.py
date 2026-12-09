@@ -43,3 +43,21 @@ def test_prod_has_no_dev_routes():
     c = client(World(), **PROD)
     assert c.post("/v1/dev/demo/reset", headers={"Idempotency-Key": "k"}).status_code == 404
     assert c.get("/v1/dev/otp-outbox", params={"login": "x"}).status_code == 404
+
+
+def test_public_capacity_is_cdn_cacheable_and_revalidates():
+    c = client(World())
+    r = c.get("/v1/public/capacity")
+    assert r.status_code == 200
+    assert "s-maxage" in r.headers["cache-control"] and "public" in r.headers["cache-control"]
+    tag = r.headers["etag"]
+    r2 = c.get("/v1/public/capacity", headers={"If-None-Match": tag})
+    assert r2.status_code == 304 and r2.headers["etag"] == tag and not r2.content
+
+
+def test_private_responses_are_never_shared_caches():
+    w = World()
+    c = client(w)
+    r = c.get("/v1/orders", headers={"X-Role": "buyer", "X-Actor-Id": "buyer1"})
+    cc = r.headers.get("cache-control", "")
+    assert "public" not in cc and ("private" in cc or "no-store" in cc)

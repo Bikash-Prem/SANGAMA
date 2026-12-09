@@ -6,9 +6,10 @@ from fastapi import APIRouter, Depends, Request
 
 from api.auth import Actor
 from api.deps import actor, svc
+from api.fastjson import FastJSONRoute
 from services import Sangama
 
-router = APIRouter(prefix="/v1", tags=["portal"])
+router = APIRouter(prefix="/v1", tags=["portal"], route_class=FastJSONRoute)
 
 
 @router.get("/makers/{maker_id}/earnings", summary="Her pay: settled (paid) and approved-not-settled (pending), paise")

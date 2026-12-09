@@ -160,6 +160,9 @@ class PortalMixin(ServiceBase):
     def public_clusters(self, k: int = K_ANON) -> list[dict]:
         """Clusters with village pins. A village appears only when at least k makers live there;
         smaller villages are rolled up into the cluster total. Counts are aggregates only."""
+        return self.cached(("public_clusters", k), lambda: self._public_clusters(k), max_age_s=30.0)
+
+    def _public_clusters(self, k: int) -> list[dict]:
         with self.tx() as s:
             makers = list(s.execute(select(MakerRecord).where(MakerRecord.erased_at.is_(None))).scalars())
             active = self._active_mandates(s)
@@ -185,7 +188,11 @@ class PortalMixin(ServiceBase):
             return out
 
     def public_capacity(self, cluster: str) -> dict:
-        """Live aggregate for the landing card: signed pieces still free, open demand, open orders."""
+        """Live aggregate for the landing card: signed pieces still free, open demand, open orders.
+        Every anonymous visitor asks for the same numbers, so they are computed once per write."""
+        return self.cached(("public_capacity", cluster), lambda: self._public_capacity(cluster))
+
+    def _public_capacity(self, cluster: str) -> dict:
         now = self.clock.now()
         with self.tx() as s:
             designs = {d.design_class for d in s.execute(

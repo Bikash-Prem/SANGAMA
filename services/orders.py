@@ -84,7 +84,7 @@ class OrdersMixin(ServiceBase):
         require(actor, "order.read_buyer")
         with self.tx() as s:
             rows = self._page(s, [OrderProjection.buyer_id == actor.actor_id], cursor, limit)
-            items = [self.buyer_dict(s, self.order(s, r.order_id, actor)) for r in rows[:limit]]
+            items = [self.buyer_dict(s, v) for v in self.views_for(s, rows[:limit])]
             nxt = encode_cursor(rows[limit - 1].updated_at, rows[limit - 1].order_id) if len(rows) > limit else None
             return {"items": items, "next_cursor": nxt}
 
@@ -113,8 +113,9 @@ class OrdersMixin(ServiceBase):
             "sourcing_deadline": v.sourcing_deadline.isoformat() if v.sourcing_deadline else None,
             "firm_qty": firm, "sourcing_qty": max(0, v.qty - firm),
             "parent_id": v.parent_id, "children": v.children, "version": v.version,
-            "labels": self.labels_for(s, v.design_class),  # type: ignore[attr-defined]
-            "design_name": self.design_name(s, v.design_class),
+            "labels": self.memo(s, ("labels", v.design_class),
+                                lambda: self.labels_for(s, v.design_class)),  # type: ignore[attr-defined]
+            "design_name": self.memo(s, ("design_name", v.design_class), lambda: self.design_name(s, v.design_class)),
             "progress": self._progress(s, v),
             "timeline": self._timeline(s, v),
         }
@@ -143,7 +144,7 @@ class OrdersMixin(ServiceBase):
                 "p_on_time": v.p_on_time, "p_on_time_note": P_ON_TIME_NOTE,
                 "maker_count": len(v.active_makers()), "buyer_accepted": v.buyer_accepted,
                 # Past deliveries behind the estimate; the UI withholds the number when this is thin.
-                "history_deliveries": sum(h.on_time + h.late for m, h in self.histories(s).items()
+                "history_deliveries": sum(h.on_time + h.late for m, h in self.memo(s, ("histories",), lambda: self.histories(s)).items()
                                           if m in set(v.active_makers())),
                 "expires_at": p.quote_expires_at.isoformat() if p and p.quote_expires_at and v.state is S.QUOTED else None,
             }
@@ -155,7 +156,7 @@ class OrdersMixin(ServiceBase):
 
     def _progress(self, s: Session, v: OrderView) -> dict:
         """Aggregate production progress per stage (no maker identities)."""
-        stages = [n for n, _ in self.stages(s, v.design_class)]
+        stages = [n for n, _ in self.memo(s, ("stages", v.design_class), lambda: self.stages(s, v.design_class))]
         active = set(v.active_makers())
         done = {st: sum(min(d.get(st, 0), v.qty_by_maker().get(m, 0)) for m, d in v.stages_done.items() if m in active)
                 for st in stages}
@@ -182,7 +183,7 @@ class OrdersMixin(ServiceBase):
 
     def _timeline(self, s: Session, v: OrderView) -> list[dict]:
         out = []
-        for e in eventstore.read_stream(s, order_stream(v.order_id)):
+        for e in self.events_of(s, v):
             text = self.BUYER_TIMELINE.get(e.type)
             if e.type == "QUOTE_REFUSED" and e.data.get("decision") == "PRICE_TOO_LOW":
                 text = "Price was below what the makers accept"
@@ -312,7 +313,7 @@ class OrdersMixin(ServiceBase):
             if actor.role is Role.COORDINATOR and getattr(actor, "cluster", None):
                 where.append(OrderProjection.cluster == actor.cluster)  # row-level: own cluster only
             rows = self._page(s, where, cursor, limit)
-            items = [self.board_dict(self.order(s, r.order_id, actor)) for r in rows[:limit]]
+            items = [self.board_dict(v) for v in self.views_for(s, rows[:limit])]
             nxt = encode_cursor(rows[limit - 1].updated_at, rows[limit - 1].order_id) if len(rows) > limit else None
             return {"items": items, "next_cursor": nxt}
 
@@ -348,11 +349,10 @@ class OrdersMixin(ServiceBase):
             gap = sum(max(0, r.qty - r.firm_qty) for r in open_rows)
             missed = 0
             awaiting_makers = 0
-            for r in rows:
-                if r.state in ("IN_PRODUCTION", "QUOTED", "RE_PLANNING"):
-                    v = self.order(s, r.order_id, actor)
-                    missed += sum(len(x) for x in v.missed.values())
-                    awaiting_makers += sum(1 for l in v.active_lines() if not l.approved)
+            busy = [r for r in rows if r.state in ("IN_PRODUCTION", "QUOTED", "RE_PLANNING")]
+            for v in self.views_for(s, busy):
+                missed += sum(len(x) for x in v.missed.values())
+                awaiting_makers += sum(1 for l in v.active_lines() if not l.approved)
             qc_queue = len(s.execute(select(QualityCheckRecord).where(
                 QualityCheckRecord.status.in_(("PENDING_REVIEW", "QUEUED")))).scalars().all())
             return {"by_state": by_state, "open_orders": len(open_rows), "pieces_to_source": gap,

@@ -15,7 +15,9 @@ from __future__ import annotations
 
 import hashlib
 import json
+import threading
 import uuid
+from collections import OrderedDict
 from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from datetime import datetime, timedelta
@@ -91,6 +93,12 @@ class ServiceBase:
         if not signing_key:
             raise ValueError("signing key required")
         self.sm = sm
+        # Write generation: bumped after every committed transaction that flushed a change. Read
+        # caches key on it, so they can never serve data older than the last write.
+        self.write_gen = 0
+        from sqlalchemy import event
+
+        event.listen(sm, "after_flush", lambda sess, _ctx: sess.info.__setitem__("wrote", True))
         self.key = signing_key
         self.payments = payments
         self.clock = clock or Clock()
@@ -106,6 +114,8 @@ class ServiceBase:
         try:
             yield s
             s.commit()
+            if s.info.pop("wrote", False):
+                self.write_gen += 1
         except Exception:
             s.rollback()
             raise
@@ -175,6 +185,87 @@ class ServiceBase:
              hold_until: datetime | None = None) -> OrderView:
         check_transition(view.state, target)
         return self.emit(s, view.order_id, type_, {**data, "to_state": target.value}, actor, hold_until)
+
+    # ------------------------------------------------------------------ shared read cache
+    def cached(self, key: tuple, fn: Callable[[], Any], max_age_s: float = 1.0) -> Any:
+        """Process-wide cache for hot, identical reads (public aggregates). An entry is reused only
+        while no write has committed since it was computed and it is younger than ``max_age_s``
+        (time-based facts such as mandate expiry). Concurrent misses compute once (single flight)."""
+        import time
+
+        store: dict = self.__dict__.setdefault("_shared_cache", {})
+        locks: dict = self.__dict__.setdefault("_shared_locks", {})
+        guard: threading.Lock = self.__dict__.setdefault("_shared_guard", threading.Lock())
+
+        def fresh(hit) -> bool:
+            return hit is not None and hit[0] == self.write_gen and time.monotonic() - hit[1] < max_age_s
+
+        hit = store.get(key)
+        if fresh(hit):
+            return hit[2]
+        with guard:
+            lock = locks.setdefault(key, threading.Lock())
+        with lock:
+            hit = store.get(key)
+            if fresh(hit):
+                return hit[2]
+            gen, at = self.write_gen, time.monotonic()
+            value = fn()
+            store[key] = (gen, at, value)
+            return value
+
+    # ------------------------------------------------------------------ per-request memo
+    def memo(self, s: Session, key: tuple, fn: Callable[[], Any]) -> Any:
+        """Cache a lookup for the life of one transaction (one request). List pages call the same
+        design/label/history lookups once per row; inside one transaction the answer cannot change."""
+        d = s.info.setdefault("memo", {})
+        if key not in d:
+            d[key] = fn()
+        return d[key]
+
+    # ------------------------------------------------------------------ read-side snapshot cache
+    _VIEW_CACHE_MAX = 20_000
+
+    def views_for(self, s: Session, rows: list[OrderProjection]) -> list[OrderView]:
+        """Order views for list pages, without one event-stream query per row.
+
+        Views are cached by (order_id, version). The projection row already carries the version, so
+        any new event changes the key and the stale view is never served. Misses are loaded with a
+        single batched query. The returned views are shared: callers must treat them as read-only
+        (list and summary code only reads them; commands keep using ``order()``)."""
+        cache: OrderedDict[str, OrderView] = self.__dict__.setdefault("_views", OrderedDict())
+        lock: threading.Lock = self.__dict__.setdefault("_views_lock", threading.Lock())
+        out: dict[str, OrderView] = {}
+        missing: list[str] = []
+        with lock:
+            for r in rows:
+                v = cache.get(r.order_id)
+                if v is not None and v.version == r.version:
+                    cache.move_to_end(r.order_id)
+                    out[r.order_id] = v
+                else:
+                    missing.append(r.order_id)
+        if missing:
+            loaded = eventstore.read_streams(s, [order_stream(o) for o in missing])
+            fresh = {o: replay(o, loaded[order_stream(o)]) for o in missing if loaded[order_stream(o)]}
+            events: dict[str, tuple[int, list]] = self.__dict__.setdefault("_view_events", {})
+            with lock:
+                for o, v in fresh.items():
+                    cache[o] = v
+                    cache.move_to_end(o)
+                    events[o] = (v.version, loaded[order_stream(o)])
+                while len(cache) > self._VIEW_CACHE_MAX:
+                    old, _ = cache.popitem(last=False)
+                    events.pop(old, None)
+            out.update(fresh)
+        return [out[r.order_id] for r in rows if r.order_id in out]
+
+    def events_of(self, s: Session, v: OrderView) -> list:
+        """The order's events: from the snapshot cache when it holds this exact version."""
+        hit = self.__dict__.get("_view_events", {}).get(v.order_id)
+        if hit is not None and hit[0] == v.version:
+            return hit[1]
+        return eventstore.read_stream(s, order_stream(v.order_id))
 
     def order(self, s: Session, order_id: str, actor: Actor | None = None) -> OrderView:
         """Load an order. With ``actor``, a coordinator scoped to a cluster sees only that cluster's

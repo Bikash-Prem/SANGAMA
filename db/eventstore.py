@@ -75,6 +75,17 @@ def read_stream(session: Session, stream: str) -> list[EventRecord]:
     return list(session.execute(select(EventRecord).where(EventRecord.stream == stream).order_by(EventRecord.seq)).scalars())
 
 
+def read_streams(session: Session, streams: list[str]) -> dict[str, list[EventRecord]]:
+    """Several streams in one query (list views), each in seq order."""
+    out: dict[str, list[EventRecord]] = {st: [] for st in streams}
+    if not streams:
+        return out
+    q = select(EventRecord).where(EventRecord.stream.in_(streams)).order_by(EventRecord.stream, EventRecord.seq)
+    for e in session.execute(q).scalars():
+        out[e.stream].append(e)
+    return out
+
+
 def streams_with_prefix(session: Session, prefix: str) -> list[str]:
     rows = session.execute(select(EventRecord.stream).where(EventRecord.stream.like(f"{prefix}%")).distinct())
     return sorted(r[0] for r in rows)

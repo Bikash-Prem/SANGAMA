@@ -9,9 +9,10 @@ from fastapi import APIRouter, Cookie, Depends, Header, HTTPException, Request, 
 
 from api import schemas as sc
 from api.deps import actor, svc
+from api.fastjson import FastJSONRoute
 from services import Sangama
 
-router = APIRouter(prefix="/v1/auth", tags=["auth"])
+router = APIRouter(prefix="/v1/auth", tags=["auth"], route_class=FastJSONRoute)
 RT_COOKIE, CSRF_COOKIE = "sangama_rt", "sangama_csrf"
 
 

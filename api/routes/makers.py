@@ -7,9 +7,10 @@ from fastapi import APIRouter, Depends, Query
 from api import schemas as sc
 from api.auth import Actor
 from api.deps import actor, idem, svc
+from api.fastjson import FastJSONRoute
 from services import Sangama
 
-router = APIRouter(prefix="/v1", tags=["makers"])
+router = APIRouter(prefix="/v1", tags=["makers"], route_class=FastJSONRoute)
 
 
 @router.post("/makers", status_code=201)

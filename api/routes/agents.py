@@ -9,10 +9,11 @@ from agents.buyer_dialogue import BuyerDialogueAgent
 from agents.discovery import suggest_makers
 from api.auth import Actor, Role, require
 from api.deps import actor, svc
+from api.fastjson import FastJSONRoute
 from api.schemas import Strict
 from services import Sangama
 
-router = APIRouter(prefix="/v1/agent", tags=["agents"])
+router = APIRouter(prefix="/v1/agent", tags=["agents"], route_class=FastJSONRoute)
 
 
 class DialogueIn(Strict):

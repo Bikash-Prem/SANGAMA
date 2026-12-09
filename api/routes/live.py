@@ -12,18 +12,20 @@ from __future__ import annotations
 
 import asyncio
 import contextlib
+import hashlib
 import json
 
-from fastapi import APIRouter, Query, Request, Response, WebSocket
+from fastapi import APIRouter, Header, Query, Request, Response, WebSocket
 from fastapi.responses import StreamingResponse
 from starlette.concurrency import run_in_threadpool
 
 from api.auth import Forbidden, Role, require
-from api.deps import ws_actor
+from api.deps import etag_response, ws_actor
+from api.fastjson import FastJSONRoute
 from api.stream import in_scope, public
 from services.errors import ServiceError
 
-router = APIRouter(tags=["live"])
+router = APIRouter(tags=["live"], route_class=FastJSONRoute)
 
 WS_UNAUTHORIZED, WS_FORBIDDEN, WS_NOT_FOUND = 4401, 4403, 4404
 
@@ -103,9 +105,17 @@ def public_clusters(request: Request, response: Response):
 
 
 @router.get("/v1/public/capacity", tags=["public"], summary="Live pilot-cluster capacity aggregate (no sign-in)")
-def public_capacity(request: Request, response: Response):
-    response.headers["Cache-Control"] = "no-cache"
-    return _capacity(request)
+def public_capacity(request: Request, response: Response,
+                    if_none_match: str | None = Header(None, include_in_schema=False)):
+    # Same numbers for every visitor: a CDN may serve them for 2 s and keep serving the last copy
+    # for 10 s while it refetches. Browsers revalidate with the ETag and usually get a 304.
+    response.headers["Cache-Control"] = "public, max-age=0, s-maxage=2, stale-while-revalidate=10"
+    cap = _capacity(request)
+    tag = '"' + hashlib.sha256(json.dumps({k: v for k, v in cap.items() if k != "as_of"}, sort_keys=True)
+                               .encode()).hexdigest()[:20] + '"'
+    if etag_response(response, tag, if_none_match):
+        return Response(status_code=304, headers={"ETag": tag, "Cache-Control": response.headers["Cache-Control"]})
+    return cap
 
 
 @router.get("/v1/stream/public", tags=["public"], summary="SSE of capacity snapshots when they change (no sign-in)")

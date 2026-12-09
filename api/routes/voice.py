@@ -16,11 +16,12 @@ from fastapi import APIRouter, Request, Response
 from starlette.concurrency import run_in_threadpool
 
 from adapters.telephony import _x, twiml_say_gather
+from api.fastjson import FastJSONRoute
 from api.problems import problem
 from api.webhooks import WebhookRejected, claim_nonce, verify
 from voice.flow import CallEvent, Prompt, VoiceFlow
 
-router = APIRouter(prefix="/v1/voice", tags=["voice"])
+router = APIRouter(prefix="/v1/voice", tags=["voice"], route_class=FastJSONRoute)
 LANG_CODES = {"kn": "kn-IN", "en": "en-IN"}
 
 
