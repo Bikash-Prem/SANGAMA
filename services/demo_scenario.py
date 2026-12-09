@@ -35,8 +35,10 @@ class DemoStepFailed(Conflict):
 
 
 # ---------------------------------------------------------------- the synthetic world
-def seed_world(svc, makers: int = 4, buyer: bool = False) -> dict:
-    """Craft schemas, clusters, designs and ``makers`` synthetic makers with signed mandates."""
+def seed_world(svc, makers: int = 4, buyer: bool = False, phones: bool = True) -> dict:
+    """Craft schemas, clusters, designs and ``makers`` synthetic makers with signed mandates.
+    ``phones=False`` (hosted demo with real SMS): synthetic makers get no phone number, so no
+    sign-in code can ever be texted to a stranger who happens to own one of the made-up numbers."""
     from api.auth import Actor, Role
     from db.seed import seed_catalog
 
@@ -48,7 +50,8 @@ def seed_world(svc, makers: int = 4, buyer: bool = False) -> dict:
         svc.register_maker(coord, mid, f"Synthetic maker {i}", CLUSTER, language="kn",
                            consents={"mandate": True, "phone": True, "photo": True, "story_public": True,
                                      "voice_public": True},
-                           phone=f"+9190000000{i:02d}", evidence="synthetic seed", idem_key=f"seed-{mid}",
+                           phone=f"+9190000000{i:02d}" if phones else None, evidence="synthetic seed",
+                           idem_key=f"seed-{mid}",
                            village=SEED_VILLAGE)
         maker = Actor(Role.MAKER, mid)
         d = svc.draft_mandate(maker, mid, DESIGN, 60, ready, FLOOR, 30, idem_key=f"seed-d-{mid}")

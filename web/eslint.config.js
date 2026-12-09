@@ -5,7 +5,7 @@ import reactHooks from "eslint-plugin-react-hooks";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
-  { ignores: ["**/dist/**", "storybook-static/**", "playwright-report/**", "test-results/**", "**/public/sw.js"] },
+  { ignores: ["**/dist/**", "storybook-static/**", "playwright-report/**", "test-results/**", "**/public/sw.js", "apps/web/android/**"] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   jsxA11y.flatConfigs.recommended,

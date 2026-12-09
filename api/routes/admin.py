@@ -98,7 +98,7 @@ def process_metrics(a: Actor = Depends(actor), s: Sangama = Depends(svc)):
 
 @router.post("/dev/clock/advance", include_in_schema=False)
 def advance(body: sc.AdvanceClock, request: Request, a: Actor = Depends(actor), s: Sangama = Depends(svc)):
-    if a.role is not Role.ADMIN or not isinstance(s.clock, FakeClock) or request.app.state.settings.is_prod:
+    if a.role is not Role.ADMIN or not isinstance(s.clock, FakeClock) or request.app.state.settings.is_hosted:
         raise HTTPException(404, "not available")
     s.clock.advance(days=body.days, hours=body.hours)
     return {"now": s.clock.now().isoformat()}

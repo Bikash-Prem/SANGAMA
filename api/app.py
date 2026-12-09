@@ -83,6 +83,7 @@ def create_app(service: Sangama | None = None, cfg: Settings | None = None, redi
         from adapters.registry import build_adapters
 
         svc.adapters = build_adapters(cfg)  # mocks unless providers are configured
+    svc.buyer_phone_signup = cfg.buyer_phone_signup
     from workers.outbox import MemoryBus
     from workers.queue import InProcessQueue
     from workers.tasks import Context, build_tasks
@@ -112,7 +113,7 @@ def create_app(service: Sangama | None = None, cfg: Settings | None = None, redi
     # Streams have their own heartbeat; dev demo steps make many in-process calls (dev/test only).
     app.add_middleware(TimeoutMiddleware, timeout_s=cfg.request_timeout_s, exempt=("/v1/stream", "/v1/dev/"))
     app.add_middleware(BodyLimitMiddleware)
-    app.add_middleware(SecurityHeadersMiddleware, hsts=cfg.is_prod)
+    app.add_middleware(SecurityHeadersMiddleware, hsts=cfg.is_hosted)
     app.add_middleware(CORSMiddleware, allow_origins=list(cfg.cors_origins), allow_credentials=True,
                        allow_methods=["GET", "POST", "PUT"],
                        allow_headers=["Authorization", "Content-Type", "Idempotency-Key", "If-Match",
@@ -136,7 +137,9 @@ def create_app(service: Sangama | None = None, cfg: Settings | None = None, redi
     def meta():
         return {"version": API_VERSION, "env": cfg.env, "dev_sign_in": cfg.dev_header_auth,
                 "payments": "sandbox" if cfg.payments_provider == "sandbox" else "test-mode",
-                "synthetic_data": cfg.env in ("dev", "test")}
+                "synthetic_data": cfg.synthetic_data,
+                # How sign-in codes are delivered here: the sign-in page asks for the right thing.
+                "sign_in": ["phone", "email"] if getattr(svc.sms, "delivers_email", False) else ["phone"]}
 
     @app.get("/healthz", tags=["ops"], summary="Liveness: the process is up")
     def healthz():
@@ -164,7 +167,7 @@ def create_app(service: Sangama | None = None, cfg: Settings | None = None, redi
     @app.get("/metrics", tags=["ops"], include_in_schema=False)
     def prometheus(request: Request):
         token = os.environ.get("SANGAMA_METRICS_TOKEN")
-        if not token and cfg.is_prod:
+        if not token and cfg.is_hosted:
             return Response(status_code=404)  # no scrape token configured: metrics are not exposed
         if token and not hmac.compare_digest(request.headers.get("authorization", ""), f"Bearer {token}"):
             return Response(status_code=401)
@@ -178,7 +181,7 @@ def create_app(service: Sangama | None = None, cfg: Settings | None = None, redi
 
 
 def _docs_public(cfg) -> bool:
-    return not cfg.is_prod or os.environ.get("SANGAMA_PUBLIC_DOCS") == "1"
+    return not cfg.is_hosted or os.environ.get("SANGAMA_PUBLIC_DOCS") == "1"
 
 
 def _optional_routers():

@@ -26,6 +26,13 @@ class Invalid(ServiceError):
     code = "invalid"
 
 
+class Unavailable(ServiceError):
+    """A provider we depend on (SMS, payments) failed; the caller may retry later."""
+
+    status = 503
+    code = "unavailable"
+
+
 class PreconditionFailed(ServiceError):
     status = 412
     code = "precondition_failed"

@@ -15,3 +15,6 @@ reports
 .env.*
 !.env.example
 var
+web/apps/web/android
+qa
+screenshots

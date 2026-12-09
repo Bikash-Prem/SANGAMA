@@ -85,5 +85,16 @@ def build_adapters(cfg) -> Adapters:
 
     from adapters.llm import build_llm
 
-    return Adapters(payments=payments, sms=MockSms(), telephony=telephony, whatsapp=whatsapp, speech=speech,
+    if cfg.sms_provider == "twilio":
+        from adapters.sms import TwilioSms
+
+        sms: Any = TwilioSms(*_env("TWILIO_ACCOUNT_SID", "TWILIO_AUTH_TOKEN", "TWILIO_SMS_FROM"))
+    elif cfg.sms_provider == "msg91":
+        from adapters.sms import Msg91Sms
+
+        sms = Msg91Sms(*_env("MSG91_AUTH_KEY", "MSG91_OTP_TEMPLATE_ID"))
+    else:
+        sms = MockSms()
+
+    return Adapters(payments=payments, sms=sms, telephony=telephony, whatsapp=whatsapp, speech=speech,
                     storage=storage, llm=build_llm(cfg))

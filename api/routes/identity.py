@@ -17,7 +17,7 @@ RT_COOKIE, CSRF_COOKIE = "sangama_rt", "sangama_csrf"
 
 
 def _set_cookies(request: Request, response: Response, tokens: dict) -> None:
-    secure = request.app.state.settings.is_prod or request.url.scheme == "https"
+    secure = request.app.state.settings.is_hosted or request.url.scheme == "https"
     csrf = secrets.token_urlsafe(24)
     response.set_cookie(RT_COOKIE, tokens["refresh_token"], httponly=True, secure=secure, samesite="strict",
                         path="/v1/auth", max_age=request.app.state.svc.refresh_ttl_s)

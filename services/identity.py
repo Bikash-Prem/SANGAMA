@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import hmac
+import logging
 import secrets
 import uuid
 from dataclasses import dataclass
@@ -16,20 +17,27 @@ from datetime import timedelta
 from typing import Any
 
 import jwt
-from sqlalchemy import select, update
+from sqlalchemy import delete, select, update
 from sqlalchemy.orm import Session
 
+from adapters.http import AdapterError
 from adapters.sms import SmsPort
 from api.auth import Actor, Forbidden, Role, require
 from common import crypto
 from db.models import MakerRecord, OtpChallenge, RefreshToken, UserRecord
 from services.base import ServiceBase, new_id
-from services.errors import Conflict, Invalid, NotFound
+from services.errors import Conflict, Invalid, NotFound, Unavailable
+
+log = logging.getLogger("sangama")
 
 OTP_TTL = timedelta(minutes=5)
 OTP_MAX_ATTEMPTS = 5
 OTP_RESEND_LIMIT = 5  # per login per OTP_TTL window
 JWT_ALG = "HS256"
+
+
+class SmsUnavailable(Unavailable):
+    code = "sms_unavailable"
 
 
 class AuthError(Forbidden):
@@ -83,6 +91,8 @@ class IdentityMixin(ServiceBase):
     def request_otp(self, login: str) -> dict:
         """Always answers the same way, whether or not the login exists (no account enumeration)."""
         norm, kind = _normalise_login(login)
+        if kind == "email" and not getattr(self.sms, "delivers_email", False):
+            raise Invalid("this deployment sends sign-in codes by SMS: enter your phone number")
         lh = crypto.lookup_hash(norm)
         now = self.clock.now()
         with self.tx() as s:
@@ -95,7 +105,15 @@ class IdentityMixin(ServiceBase):
             s.add(OtpChallenge(challenge_id=cid, login_hash=lh, code_hash=self._code_hash(cid, code),
                                expires_at=now + OTP_TTL))
         # Delivered by SMS for phones; for email the same port stands in for the mailer (mock).
-        self.sms.send(norm, f"SANGAMA code {code}. Valid 5 minutes. Do not share it.", idempotency_key=cid)
+        try:
+            self.sms.send(norm, f"SANGAMA code {code}. Valid 5 minutes. Do not share it.", idempotency_key=cid)
+        except AdapterError as e:
+            # Nothing was delivered: drop the challenge so it does not count against the resend limit,
+            # and tell the caller to retry without exposing provider details.
+            log.warning("otp delivery failed", extra={"fields": {"challenge_id": cid, "error": str(e)[:200]}})
+            with self.tx() as s:
+                s.execute(delete(OtpChallenge).where(OtpChallenge.challenge_id == cid))
+            raise SmsUnavailable("could not send the code right now; try again in a minute") from None
         return {"challenge_id": cid, "expires_in": int(OTP_TTL.total_seconds()), "channel": kind}
 
     def _code_hash(self, challenge_id: str, code: str) -> str:
@@ -127,6 +145,13 @@ class IdentityMixin(ServiceBase):
         """Makers are matched to their registered phone; buyers self-register by email."""
         if kind == "phone":
             maker = s.execute(select(MakerRecord).where(MakerRecord.phone_hash == lh)).scalar_one_or_none()
+            if (maker is None or maker.erased_at) and getattr(self, "buyer_phone_signup", False):
+                # Deployments that sign buyers in by SMS: a phone that is no maker's becomes a buyer.
+                u = UserRecord(user_id=new_id("buy"), role="buyer", login_hash=lh, login_enc=norm,
+                               created_at=self.clock.now())
+                s.add(u)
+                s.flush()
+                return u
             if maker is None or maker.erased_at:
                 raise AuthError("this phone is not registered with a cluster coordinator")
             u = UserRecord(user_id=maker.maker_id, role="maker", login_hash=lh, login_enc=norm,

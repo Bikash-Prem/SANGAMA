@@ -23,7 +23,12 @@
     "notFoundTitle": "Page not found",
     "notFoundBody": "This address does not match any page.",
     "home": "Go to the start page",
-    "role": { "buyer": "Buyer", "maker": "Maker", "coordinator": "Coordinator", "admin": "Admin" },
+    "role": {
+      "buyer": "Buyer",
+      "maker": "Maker",
+      "coordinator": "Coordinator",
+      "admin": "Admin"
+    },
     "devRole": "Dev role",
     "devRoleHint": "Development sign-in. Not available in production."
   },
@@ -47,6 +52,9 @@
     "codeSent": "We sent a code by {{channel}}. It expires in {{minutes}} minutes.",
     "devTitle": "Development sign-in",
     "devBody": "Pick a role to act as a synthetic user. The server refuses this in production.",
-    "continueAs": "Continue as {{role}}"
+    "continueAs": "Continue as {{role}}",
+    "hint": "Makers sign in by phone. Buyers and coordinators use the email their organisation registered.",
+    "hintPhone": "Enter your mobile number. We will text you a 6-digit code. New numbers get a buyer account.",
+    "loginPhone": "Mobile number"
   }
 }

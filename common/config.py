@@ -52,6 +52,8 @@ class Settings:
     speech_provider: str = "mock"       # mock | bhashini
     payments_provider: str = "sandbox"  # sandbox | razorpay
     storage_provider: str = "local"     # local | gcs
+    sms_provider: str = "mock"          # mock | twilio | msg91 (one-time sign-in codes)
+    buyer_phone_signup: bool = False    # an unknown phone signs up as a buyer (makers are still matched first)
     storage_dir: str = "./var/storage"
     public_base_url: str = "http://localhost:8000"
     # Cluster coordinator helplines shown to makers ("Call coordinator"): staff numbers, not personal
@@ -64,9 +66,14 @@ class Settings:
         return self.env in ("prod", "staging")
 
     @property
+    def is_hosted(self) -> bool:
+        """Reachable by the public: prod, staging and the hosted demo. Developer surfaces are off."""
+        return self.env in ("prod", "staging", "demo")
+
+    @property
     def synthetic_data(self) -> bool:
-        """Dev and test deployments run on synthetic data (same rule as GET /v1/meta)."""
-        return self.env in ("dev", "test")
+        """Dev, test and the hosted demo run on synthetic data (same rule as GET /v1/meta)."""
+        return self.env in ("dev", "test", "demo")
 
     def validate(self) -> Settings:
         if self.is_prod:
@@ -81,6 +88,19 @@ class Settings:
                 raise ConfigError("DATABASE_URL is required")
             if "*" in self.cors_origins:
                 raise ConfigError("wildcard CORS is not allowed in staging/prod")
+        if self.env == "demo":
+            # Hosted demo: in-memory data reseeded at start, but real sign-in and real secrets.
+            missing = [n for n in ("signing_key", "field_key", "pii_pepper", "jwt_secret") if not getattr(self, n)]
+            if missing:
+                raise ConfigError(f"missing secrets in demo: {missing}")
+            if self.dev_header_auth or self.dev_clock:
+                raise ConfigError("dev header auth / dev clock are forbidden outside dev and test")
+            if self.database_url != "sqlite://":
+                raise ConfigError("the demo runs on the in-memory database only (DATABASE_URL=sqlite://)")
+            if self.sms_provider == "mock":
+                raise ConfigError("the demo needs a real SMS provider for sign-in codes (SANGAMA_SMS)")
+            if "*" in self.cors_origins:
+                raise ConfigError("wildcard CORS is not allowed in demo")
         if self.field_key and len(self.field_key) != 32:
             raise ConfigError("SANGAMA_FIELD_KEY must decode to 32 bytes")
         return self
@@ -161,6 +181,8 @@ def load_settings() -> Settings:
         payments_provider=os.environ.get("SANGAMA_PAYMENTS", "sandbox"),
         storage_provider=os.environ.get("SANGAMA_STORAGE", "local"),
         storage_dir=os.environ.get("SANGAMA_STORAGE_DIR", "./var/storage"),
+        sms_provider=os.environ.get("SANGAMA_SMS", "mock"),
+        buyer_phone_signup=_bool("SANGAMA_BUYER_PHONE_SIGNUP"),
         public_base_url=os.environ.get("SANGAMA_PUBLIC_URL", "http://localhost:8000"),
         cluster_helplines=helplines,
         pilot_cluster=os.environ.get("SANGAMA_PILOT_CLUSTER", "channapatna"),
