@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- SANGAMA brand colour (design/tokens.css, color-brand). -->
+    <color name="ic_launcher_background">#A13E26</color>
+    <color name="sangama_bg">#FFF4EF</color>
+    <color name="sangama_brand">#A13E26</color>
+</resources>

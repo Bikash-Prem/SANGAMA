@@ -3,6 +3,7 @@ import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { RequireRole } from "./auth/RequireRole";
 import { RouteFallback } from "./components/RouteFallback";
 import { Toaster } from "./components/Toaster";
+import { isNative } from "./native/platform";
 
 const Landing = lazy(() => import("./screens/landing"));
 const SignIn = lazy(() => import("./screens/signin"));
@@ -15,6 +16,7 @@ const Passport = lazy(() => import("./screens/passport"));
 const Admin = lazy(() => import("./screens/admin"));
 const Demo = lazy(() => import("./screens/demo"));
 const NotFound = lazy(() => import("./screens/notfound"));
+const NativeStart = lazy(() => import("./native/NativeStart"));
 
 /** Move focus to the main landmark on navigation so screen readers announce the new page. */
 function FocusOnNavigate() {
@@ -33,7 +35,7 @@ export function App() {
       <FocusOnNavigate />
       <Suspense fallback={<RouteFallback />}>
         <Routes>
-          <Route path="/" element={<Landing />} />
+          <Route path="/" element={isNative ? <NativeStart /> : <Landing />} />
           <Route path="/signin" element={<SignIn />} />
           <Route path="/passport/:passportId" element={<Passport />} />
           <Route path="/demo" element={<Demo />} />

@@ -41,3 +41,7 @@ node scripts/run.mjs playwright test -c playwright.web.config.ts --grep @shots
 ```
 
 The QA Verifier owns the specs in `web/e2e/`. Builders can take ad-hoc screenshots with `node scripts/shoot.mjs <path> <screen> <round>` (writes `screenshots/<screen>/round<N>-{360,768,1440}.png`).
+
+## Android app
+
+The same app ships as an Android app via Capacitor (`android/`, `capacitor.config.ts`, `src/native/`). Build with `npm run android:apk`. See [docs/MOBILE.md](../../../docs/MOBILE.md).

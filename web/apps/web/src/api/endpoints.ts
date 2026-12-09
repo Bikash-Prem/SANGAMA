@@ -3,7 +3,7 @@
  * (reads) and useAction (writes). The mapping action -> endpoint -> UI lives in docs/WIRING.md.
  */
 import { z } from "zod";
-import { call } from "./client";
+import { API_BASE, call } from "./client";
 import { ApiError } from "./errors";
 import * as S from "./schemas";
 
@@ -105,5 +105,5 @@ export const demoStep = (name: S.DemoStep, key: string) =>
 export const getOtpOutbox = (phone: string, signal?: AbortSignal) => get(`/v1/dev/otp-outbox?phone=${enc(phone)}`, S.OtpOutbox, signal);
 /** Public passport JSON (served by the API outside /v1). */
 export const getPassport = (pid: string, signal?: AbortSignal) => call("GET", `/p/${enc(pid)}.json`, { signal }).then((r) => r.data as Record<string, unknown>);
-export const passportQrUrl = (pid: string) => `/p/${enc(pid)}/qr.svg`;
-export const passportVoiceUrl = (pid: string, n: number) => `/p/${enc(pid)}/voice/${n}`;
+export const passportQrUrl = (pid: string) => `${API_BASE}/p/${enc(pid)}/qr.svg`;
+export const passportVoiceUrl = (pid: string, n: number) => `${API_BASE}/p/${enc(pid)}/voice/${n}`;

@@ -280,6 +280,18 @@ def test_cors_preflight_allows_idempotency_and_request_id():
     assert "access-control-allow-origin" not in r.headers
 
 
+def test_cors_preflight_allows_dev_role_headers_only_with_dev_header_auth():
+    """The Android app calls the API cross-origin (no dev proxy), so dev header auth must pass CORS."""
+    pre = {"Origin": "http://localhost:5173", "Access-Control-Request-Method": "POST",
+           "Access-Control-Request-Headers": "x-role,x-actor-id,idempotency-key"}
+    r = client(World(), dev_header_auth=True).options("/v1/orders", headers=pre)
+    assert r.status_code == 200
+    allowed = r.headers["access-control-allow-headers"].lower()
+    assert "x-role" in allowed and "x-actor-id" in allowed
+    r = client(World(), dev_header_auth=False).options("/v1/orders", headers=pre)
+    assert r.status_code == 400  # dev identity headers stay off the CORS allow-list in prod
+
+
 def test_dev_cors_defaults_include_loopback_ports(monkeypatch, tmp_path):
     from common.config import load_settings
 

@@ -6,11 +6,13 @@ import path from "node:path";
 
 const api = process.env.SANGAMA_API ?? "http://127.0.0.1:8000";
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   plugins: [
     react(),
     tailwind(),
     VitePWA({
+      // The Android app (mode "mobile") ships its files in the APK: no service worker there.
+      disable: mode === "mobile",
       registerType: "autoUpdate",
       injectRegister: false, // registered from the maker route only (src/pwa/register.ts)
       manifest: {
@@ -52,7 +54,7 @@ export default defineConfig({
   preview: { port: 4175, strictPort: true, proxy: { "/v1": { target: api, ws: true }, "^/p/": api } },
   build: {
     target: "es2020",
-    sourcemap: true,
+    sourcemap: mode !== "mobile",
     manifest: true,
   },
-});
+}));

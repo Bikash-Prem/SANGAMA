@@ -2,11 +2,30 @@
  * Speak a number with Web Speech (kn-IN first, then en-IN). There are no recorded number clips in
  * the repo yet, so when no voice exists the caller shows "Could not play sound" (see REPORT.md).
  */
+import { isNative } from "../../native/platform";
+
 export function canSpeak(): boolean {
-  return typeof window !== "undefined" && "speechSynthesis" in window;
+  return isNative || (typeof window !== "undefined" && "speechSynthesis" in window);
+}
+
+/**
+ * Android WebView has no speechSynthesis, so the app uses the device's text-to-speech engine
+ * through the Capacitor plugin. Kannada first; English (India) when no Kannada voice is installed.
+ */
+async function speakNative(text: string, lang: "kn" | "en"): Promise<void> {
+  const { TextToSpeech } = await import("@capacitor-community/text-to-speech");
+  const order = lang === "kn" ? ["kn-IN", "en-IN"] : ["en-IN"];
+  for (const l of order) {
+    const { supported } = await TextToSpeech.isLanguageSupported({ lang: l }).catch(() => ({ supported: false }));
+    if (!supported) continue;
+    await TextToSpeech.speak({ text, lang: l, rate: 0.9 });
+    return;
+  }
+  throw new Error("no speech");
 }
 
 export function speak(text: string, lang: "kn" | "en"): Promise<void> {
+  if (isNative) return speakNative(text, lang);
   return new Promise((resolve, reject) => {
     if (!canSpeak()) return reject(new Error("no speech"));
     const voices = speechSynthesis.getVoices();

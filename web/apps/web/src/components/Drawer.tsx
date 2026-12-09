@@ -9,6 +9,7 @@ export function Drawer({ open, onOpenChange, title, sub, children, footer, class
       <D.Portal>
         <D.Overlay className="fixed inset-0 z-40 bg-[rgb(30_27_46/.32)] data-[state=open]:animate-[fade-in_300ms_var(--ease-out)]" />
         <D.Content
+          data-native-safe="top"
           className={cn(
             "fixed inset-y-0 right-0 z-50 flex w-full flex-col bg-surface-raised shadow-lg outline-none md:w-[480px] md:rounded-l-lg",
             "data-[state=open]:animate-[drawer-in_300ms_var(--ease-out)] motion-reduce:animate-none",

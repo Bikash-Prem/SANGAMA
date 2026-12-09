@@ -22,6 +22,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 os.environ.setdefault("SANGAMA_NO_DEFAULT_APP", "1")
 
 
+# The Android app (web/apps/web, Capacitor) loads from http://localhost or https://localhost
+# depending on SANGAMA_ANDROID_SCHEME, so the dev API accepts both.
+MOBILE_CORS = ("http://localhost", "https://localhost")
+
+
 def build(makers: int = 4, rate_limit: int = 100_000):
     import uvicorn  # noqa: F401  (import check)
 
@@ -38,7 +43,7 @@ def build(makers: int = 4, rate_limit: int = 100_000):
                    jwt_secret=secrets.token_bytes(32), dev_header_auth=True, dev_clock=True,
                    webhook_secrets={"telephony": b"dev-webhook-telephony", "whatsapp": b"dev-webhook-whatsapp",
                                     "payments": b"dev-webhook-payments"},
-                   cors_origins=tuple(DEV_CORS.split(",")),
+                   cors_origins=tuple(DEV_CORS.split(",")) + MOBILE_CORS,
                    cluster_helplines={"channapatna": {"name": "Channapatna coordinator desk (synthetic)",
                                                       "phone": "+919000000500"}},
                    rate_limit_per_min=rate_limit, public_base_url="http://localhost:8000")

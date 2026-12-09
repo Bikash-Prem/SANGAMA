@@ -3,6 +3,7 @@
  * The AuthProvider interface lets dev header auth and OTP + JWT swap without touching screens.
  */
 import { createStore, useStore } from "zustand";
+import { isNative } from "../native/platform";
 
 export type Role = "buyer" | "maker" | "coordinator" | "admin";
 export const ROLES: Role[] = ["buyer", "maker", "coordinator", "admin"];
@@ -87,10 +88,18 @@ export class OtpAuthProvider implements AuthProvider {
 
 const KEY = "sangama.session";
 
+/**
+ * The web keeps the session per tab (sessionStorage). The Android app keeps it across launches
+ * (WebView localStorage is private to the app), so makers are not signed out every time.
+ */
+function store(): Storage {
+  return isNative ? localStorage : sessionStorage;
+}
+
 function saveStored(s: StoredSession | null) {
   try {
-    if (s) sessionStorage.setItem(KEY, JSON.stringify(s));
-    else sessionStorage.removeItem(KEY);
+    if (s) store().setItem(KEY, JSON.stringify(s));
+    else store().removeItem(KEY);
   } catch {
     /* storage unavailable (private mode): session lives in memory only */
   }
@@ -98,7 +107,7 @@ function saveStored(s: StoredSession | null) {
 
 function loadStored(): AuthProvider | null {
   try {
-    const raw = sessionStorage.getItem(KEY);
+    const raw = store().getItem(KEY);
     if (!raw) return null;
     const s = JSON.parse(raw) as StoredSession;
     if (s.kind === "dev") return DEV_AUTH_ENABLED ? new DevAuthProvider(s.role, s.actorId) : null;

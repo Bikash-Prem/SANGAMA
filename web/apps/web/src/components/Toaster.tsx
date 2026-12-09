@@ -20,7 +20,7 @@ export function Toaster() {
     [],
   );
   return (
-    <div className="pointer-events-none fixed inset-x-4 bottom-4 z-50 flex flex-col items-end gap-2 sm:left-auto sm:w-[380px]">
+    <div data-native-safe="bottom" className="pointer-events-none fixed inset-x-4 bottom-4 z-50 flex flex-col items-end gap-2 sm:left-auto sm:w-[380px]">
       {items.map((n) => {
         const I = ICON[n.tone];
         return (

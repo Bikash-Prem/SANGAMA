@@ -113,7 +113,9 @@ def create_app(service: Sangama | None = None, cfg: Settings | None = None, redi
     app.add_middleware(CORSMiddleware, allow_origins=list(cfg.cors_origins), allow_credentials=True,
                        allow_methods=["GET", "POST", "PUT"],
                        allow_headers=["Authorization", "Content-Type", "Idempotency-Key", "If-Match",
-                                      "If-None-Match", "X-CSRF-Token", "X-Trace-Id", "X-Request-Id"],
+                                      "If-None-Match", "X-CSRF-Token", "X-Trace-Id", "X-Request-Id"]
+                       # Dev header auth only: lets a cross-origin client (the Android app) send them.
+                       + (["X-Role", "X-Actor-Id"] if cfg.dev_header_auth else []),
                        expose_headers=["ETag", "X-Trace-Id", "Retry-After", "X-Request-Id"], max_age=600)
     app.add_middleware(BrotliMiddleware, minimum_size=500, gzip_fallback=True)
     app.add_middleware(TraceMiddleware)
