@@ -22,6 +22,7 @@ import { GuardResultCard } from "../../components/GuardResultCard";
 import { LandingNav } from "./LandingNav";
 import { CapacityCard } from "./CapacityCard";
 import { ClusterSection } from "./ClusterSection";
+import { DEV_AUTH_ENABLED } from "../../auth/session";
 
 /** Real IVR prompts from voice/prompts.py (Kannada first). Shown as an example, not a live call. */
 const CALL: { kn: string; en: string }[] = [
@@ -84,13 +85,15 @@ export default function Landing() {
                 {t("landing.hero.cta")}
                 <ArrowRight aria-hidden className="size-5" />
               </Link>
-              <Link
-                to="/demo"
-                className="inline-flex h-13 items-center justify-center gap-2 rounded-md border border-line-strong bg-surface px-6 font-semibold text-brand transition-colors duration-150 hover:bg-brand-soft"
-              >
-                <PlayCircle aria-hidden className="size-5" />
-                {t("landing.hero.secondary")}
-              </Link>
+              {DEV_AUTH_ENABLED && (
+                <Link
+                  to="/demo"
+                  className="inline-flex h-13 items-center justify-center gap-2 rounded-md border border-line-strong bg-surface px-6 font-semibold text-brand transition-colors duration-150 hover:bg-brand-soft"
+                >
+                  <PlayCircle aria-hidden className="size-5" />
+                  {t("landing.hero.secondary")}
+                </Link>
+              )}
             </div>
             <p className="mt-4 text-sm text-ink-muted">{t("landing.hero.note")}</p>
           </div>

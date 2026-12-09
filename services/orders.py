@@ -58,7 +58,7 @@ class OrdersMixin(ServiceBase):
             order_id = new_id("ord")
             self._create_order(s, actor, order_id, design_class, qty, deadline, now + timedelta(days=sourcing_days), None)
             self.track(s, "order_requested", qty_band=_band(qty), design_class=design_class)
-            return self.buyer_dict(s, self.order(s, order_id))
+            return self.buyer_dict(s, self.order(s, order_id, actor))
 
         return self.run(actor, "order.request", idem_key, req, fn)
 
@@ -70,7 +70,7 @@ class OrdersMixin(ServiceBase):
         self.move(s, self.order(s, order_id), S.SOURCING, "SOURCING_STARTED", {}, actor)
 
     def own_order(self, s: Session, actor: Actor, order_id: str) -> OrderView:
-        v = self.order(s, order_id)
+        v = self.order(s, order_id, actor)
         if actor.role is Role.BUYER and v.buyer_id != actor.actor_id:
             raise NotFound(f"order {order_id} not found")  # never reveal other buyers' orders
         return v
@@ -84,7 +84,7 @@ class OrdersMixin(ServiceBase):
         require(actor, "order.read_buyer")
         with self.tx() as s:
             rows = self._page(s, [OrderProjection.buyer_id == actor.actor_id], cursor, limit)
-            items = [self.buyer_dict(s, self.order(s, r.order_id)) for r in rows[:limit]]
+            items = [self.buyer_dict(s, self.order(s, r.order_id, actor)) for r in rows[:limit]]
             nxt = encode_cursor(rows[limit - 1].updated_at, rows[limit - 1].order_id) if len(rows) > limit else None
             return {"items": items, "next_cursor": nxt}
 
@@ -222,7 +222,7 @@ class OrdersMixin(ServiceBase):
                 self.move(s, v, S.SOURCING, "ORDER_SPLIT", {"kept_qty": kept, "child_order_id": child}, actor)
                 self._create_order(s, actor, child, v.design_class, rest, deadline or v.deadline,
                                    max(v.sourcing_deadline, now + timedelta(days=7)), order_id)
-                return {**self.buyer_dict(s, self.order(s, order_id)), "child": self.buyer_dict(s, self.order(s, child))}
+                return {**self.buyer_dict(s, self.order(s, order_id, actor)), "child": self.buyer_dict(s, self.order(s, child, actor))}
             data: dict[str, Any] = {}
             if qty is not None:
                 if qty <= 0:
@@ -235,7 +235,7 @@ class OrdersMixin(ServiceBase):
             if not data:
                 raise Invalid("nothing to revise")
             self.move(s, v, S.SOURCING, "ORDER_REVISED", data, actor)
-            return self.buyer_dict(s, self.order(s, order_id))
+            return self.buyer_dict(s, self.order(s, order_id, actor))
 
         return self.run(actor, "order.revise", idem_key, req, fn)
 
@@ -247,7 +247,7 @@ class OrdersMixin(ServiceBase):
         req = {"order_id": order_id, "price_paise": price_paise}
 
         def fn(s: Session) -> dict:
-            v = self.order(s, order_id)
+            v = self.order(s, order_id, actor)
             check_transition(v.state, S.QUOTED)
             self.lock_capacity(s, v.design_class)
             now = self.clock.now()
@@ -272,7 +272,7 @@ class OrdersMixin(ServiceBase):
                 }, actor)
                 return {"ok": False, "decision": result.decision.value, "reason": result.reason,
                         "earliest_full_date": result.earliest_full_date.isoformat() if result.earliest_full_date else None,
-                        "order": self.buyer_dict(s, self.order(s, order_id))}
+                        "order": self.buyer_dict(s, self.order(s, order_id, actor))}
             floors = self.floors(s, [l.mandate_id for l in result.plan.lines])
             priced = [settlement.PricedLine(l.mandate_id, l.maker_id, l.qty, floors[l.mandate_id]) for l in result.plan.lines]
             pays = settlement.unit_pays(priced, settlement.maker_budget(price_paise, cfg.fee_bps))
@@ -292,7 +292,7 @@ class OrdersMixin(ServiceBase):
         """Read-only guard evaluation for the dialogue agent's read_guard_result tool. Writes nothing."""
         require(actor, "order.quote")
         with self.tx() as s:
-            v = self.order(s, order_id)
+            v = self.order(s, order_id, actor)
             cfg = self.guard_config(s, v.design_class)
             mandates = [m for m in self.mandates_for(s, v.design_class) if m.mandate_id not in v.declined_mandates]
             r = guard(Offer(order_id, v.design_class, v.qty, v.deadline, price_paise), mandates, self.key,
@@ -312,14 +312,14 @@ class OrdersMixin(ServiceBase):
             if actor.role is Role.COORDINATOR and getattr(actor, "cluster", None):
                 where.append(OrderProjection.cluster == actor.cluster)  # row-level: own cluster only
             rows = self._page(s, where, cursor, limit)
-            items = [self.board_dict(self.order(s, r.order_id)) for r in rows[:limit]]
+            items = [self.board_dict(self.order(s, r.order_id, actor)) for r in rows[:limit]]
             nxt = encode_cursor(rows[limit - 1].updated_at, rows[limit - 1].order_id) if len(rows) > limit else None
             return {"items": items, "next_cursor": nxt}
 
     def order_detail(self, actor: Actor, order_id: str) -> dict:
         require(actor, "order.read_board")
         with self.tx() as s:
-            v = self.order(s, order_id)
+            v = self.order(s, order_id, actor)
             events = eventstore.read_stream(s, order_stream(order_id))
             return {**self.board_dict(v), "events": [
                 {"seq": e.seq, "type": e.type, "actor": e.actor, "at": e.at, "hash": e.hash[:16]} for e in events]}
@@ -350,7 +350,7 @@ class OrdersMixin(ServiceBase):
             awaiting_makers = 0
             for r in rows:
                 if r.state in ("IN_PRODUCTION", "QUOTED", "RE_PLANNING"):
-                    v = self.order(s, r.order_id)
+                    v = self.order(s, r.order_id, actor)
                     missed += sum(len(x) for x in v.missed.values())
                     awaiting_makers += sum(1 for l in v.active_lines() if not l.approved)
             qc_queue = len(s.execute(select(QualityCheckRecord).where(

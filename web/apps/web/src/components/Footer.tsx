@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { LanguageSwitch } from "./LanguageSwitch";
+import { DEV_AUTH_ENABLED } from "../auth/session";
 
 export function Footer() {
   return (
@@ -14,7 +15,7 @@ export function Footer() {
           <p className="font-semibold text-ink">Product</p>
           <ul className="mt-2 space-y-1.5">
             <li><Link className="text-ink hover:underline" to="/#how">How it works</Link></li>
-            <li><Link className="text-ink hover:underline" to="/demo">Run the demo</Link></li>
+            {DEV_AUTH_ENABLED && <li><Link className="text-ink hover:underline" to="/demo">Run the demo</Link></li>}
             <li><Link className="text-ink hover:underline" to="/signin">Sign in</Link></li>
           </ul>
         </div>

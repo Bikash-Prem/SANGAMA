@@ -9,6 +9,7 @@ TLS and HTTP/2 terminate at the load balancer / ingress (see infra/).
 
 from __future__ import annotations
 
+import hmac
 import os
 from contextlib import asynccontextmanager
 
@@ -74,6 +75,8 @@ def create_app(service: Sangama | None = None, cfg: Settings | None = None, redi
         description=("Signed Capacity Mandates for artisan clusters. Every offer passes a deterministic guard. "
                      "Payments are sandbox-only in this build; SANGAMA never holds funds."),
         servers=[{"url": cfg.public_base_url}],
+        # The API map is for developers: off in staging/prod unless SANGAMA_PUBLIC_DOCS=1.
+        **({} if _docs_public(cfg) else {"docs_url": None, "redoc_url": None, "openapi_url": None}),
     )
     app.state.svc, app.state.settings, app.state.broadcaster = svc, cfg, broadcaster
     if getattr(svc, "adapters", None) is None:
@@ -161,7 +164,9 @@ def create_app(service: Sangama | None = None, cfg: Settings | None = None, redi
     @app.get("/metrics", tags=["ops"], include_in_schema=False)
     def prometheus(request: Request):
         token = os.environ.get("SANGAMA_METRICS_TOKEN")
-        if token and request.headers.get("authorization") != f"Bearer {token}":
+        if not token and cfg.is_prod:
+            return Response(status_code=404)  # no scrape token configured: metrics are not exposed
+        if token and not hmac.compare_digest(request.headers.get("authorization", ""), f"Bearer {token}"):
             return Response(status_code=401)
         metrics_prom.SSE_SUBSCRIBERS.set(broadcaster.subscribers)
         return Response(metrics_prom.render(), media_type="text/plain; version=0.0.4")
@@ -170,6 +175,10 @@ def create_app(service: Sangama | None = None, cfg: Settings | None = None, redi
 
     setup_tracing(app, cfg)
     return app
+
+
+def _docs_public(cfg) -> bool:
+    return not cfg.is_prod or os.environ.get("SANGAMA_PUBLIC_DOCS") == "1"
 
 
 def _optional_routers():

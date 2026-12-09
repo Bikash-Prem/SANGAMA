@@ -5,6 +5,7 @@ import { Menu, X } from "lucide-react";
 import { Wordmark } from "../../components/Wordmark";
 import { LanguageSwitch } from "../../components/LanguageSwitch";
 import { cn } from "../../lib/cn";
+import { DEV_AUTH_ENABLED } from "../../auth/session";
 
 const linkCls = "inline-flex h-11 items-center rounded-sm px-1 text-sm font-medium text-ink-muted transition-colors duration-150 hover:text-ink";
 
@@ -34,7 +35,7 @@ export function LandingNav() {
     <>
       <a className={linkCls} href="#how" onClick={close}>{t("landing.nav.how")}</a>
       <a className={linkCls} href="#makers" onClick={close}>{t("landing.nav.makers")}</a>
-      <Link className={linkCls} to="/demo" onClick={close}>{t("landing.nav.demo")}</Link>
+      {DEV_AUTH_ENABLED && <Link className={linkCls} to="/demo" onClick={close}>{t("landing.nav.demo")}</Link>}
     </>
   );
 

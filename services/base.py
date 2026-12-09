@@ -26,7 +26,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, sessionmaker
 
 from adapters.payments import PaymentPort
-from api.auth import Actor
+from api.auth import Actor, Role
 from api.observability import Metrics, current_trace_id, info
 from core import settlement
 from core.allocator import DEFAULT_FEE_BPS, DEFAULT_MAX_SHARE, Plan, PlanLine
@@ -166,7 +166,9 @@ class ServiceBase:
         self._sync_reservations(s, view, hold_until)
         self._sync_projection(s, view)
         if self.notifier:
-            self.notifier({"order_id": order_id, "type": type_, "state": view.state.value, "version": view.version})
+            # "_cluster" is routing metadata for stream scoping; api/stream.py strips "_" keys before sending.
+            self.notifier({"order_id": order_id, "type": type_, "state": view.state.value, "version": view.version,
+                           "_cluster": self.cluster_of(s, view.design_class)})
         return view
 
     def move(self, s: Session, view: OrderView, target: OrderState, type_: str, data: dict, actor: Actor,
@@ -174,11 +176,17 @@ class ServiceBase:
         check_transition(view.state, target)
         return self.emit(s, view.order_id, type_, {**data, "to_state": target.value}, actor, hold_until)
 
-    def order(self, s: Session, order_id: str) -> OrderView:
+    def order(self, s: Session, order_id: str, actor: Actor | None = None) -> OrderView:
+        """Load an order. With ``actor``, a coordinator scoped to a cluster sees only that cluster's
+        orders: any other order is reported as not found, so its id does not even confirm it exists."""
         events = eventstore.read_stream(s, order_stream(order_id))
         if not events or events[0].type != "ORDER_REQUESTED":
             raise NotFound(f"order {order_id} not found")
-        return replay(order_id, events)
+        v = replay(order_id, events)
+        if (actor is not None and actor.role is Role.COORDINATOR and actor.cluster
+                and self.cluster_of(s, v.design_class) != actor.cluster):
+            raise NotFound(f"order {order_id} not found")
+        return v
 
     def _sync_projection(self, s: Session, v: OrderView) -> None:
         p = s.get(OrderProjection, v.order_id)

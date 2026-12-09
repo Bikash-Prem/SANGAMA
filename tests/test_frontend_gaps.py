@@ -240,6 +240,7 @@ def test_ws_order_carries_same_event_json_as_sse():
 
 def test_ws_board_with_access_token_and_auth_failures():
     w = World()
+    seed_catalog(w.svc)  # the coordinator is scoped to channapatna; orders must map to it to be streamed
     w.makers(5)
     c = client(w)
     w.svc.create_staff_user(None, "coordinator", "coord@example.org", cluster="channapatna")

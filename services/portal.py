@@ -71,7 +71,7 @@ class PortalMixin(ServiceBase):
             rows: list[dict] = []
             for oid in sorted(order_ids):
                 try:
-                    v = self.order(s, oid)
+                    v = self.order(s, oid, actor)
                 except NotFound:
                     continue
                 row = self._earning_row(v, maker_id)
@@ -121,7 +121,7 @@ class PortalMixin(ServiceBase):
             require(actor, "order.read_buyer")
             return self.own_order(s, actor, order_id)  # 404 unless it is hers
         require(actor, "order.read_board")
-        return self.order(s, order_id)
+        return self.order(s, order_id, actor)
 
     def order_passport_ref(self, actor: Actor, order_id: str, base_url: str) -> dict:
         with self.tx() as s:

@@ -18,6 +18,20 @@ from collections.abc import AsyncIterator, Callable
 from contextlib import asynccontextmanager
 
 
+def public(event: dict) -> dict:
+    """The event as clients see it: keys starting with "_" are server-side routing metadata."""
+    return {k: v for k, v in event.items() if not k.startswith("_")}
+
+
+def in_scope(actor, event: dict) -> bool:
+    """Board-wide streams: a coordinator scoped to a cluster gets only that cluster's events."""
+    from api.auth import Role
+
+    if actor.role is Role.COORDINATOR and actor.cluster:
+        return event.get("_cluster") == actor.cluster
+    return True
+
+
 class Broadcaster:
     def __init__(self) -> None:
         self._subs: set[tuple[asyncio.AbstractEventLoop, asyncio.Queue, Callable[[dict], bool]]] = set()
@@ -51,7 +65,7 @@ class Broadcaster:
                     yield ": keep-alive\n\n"
                     continue
                 sent += 1
-                yield f"id: {ev.get('order_id')}-{ev.get('version')}\nevent: order\ndata: {json.dumps(ev)}\n\n"
+                yield f"id: {ev.get('order_id')}-{ev.get('version')}\nevent: order\ndata: {json.dumps(public(ev))}\n\n"
         finally:
             with self._lock:
                 self._subs.discard(entry)

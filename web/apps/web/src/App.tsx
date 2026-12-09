@@ -4,6 +4,7 @@ import { RequireRole } from "./auth/RequireRole";
 import { RouteFallback } from "./components/RouteFallback";
 import { Toaster } from "./components/Toaster";
 import { isNative } from "./native/platform";
+import { DEV_AUTH_ENABLED } from "./auth/session";
 
 const Landing = lazy(() => import("./screens/landing"));
 const SignIn = lazy(() => import("./screens/signin"));
@@ -38,7 +39,8 @@ export function App() {
           <Route path="/" element={isNative ? <NativeStart /> : <Landing />} />
           <Route path="/signin" element={<SignIn />} />
           <Route path="/passport/:passportId" element={<Passport />} />
-          <Route path="/demo" element={<Demo />} />
+          {/* The demo runner drives dev-only API routes; production builds do not ship it. */}
+          {DEV_AUTH_ENABLED && <Route path="/demo" element={<Demo />} />}
           <Route path="/buyer" element={<RequireRole roles={["buyer"]}><BuyerHome /></RequireRole>} />
           <Route path="/buyer/new" element={<RequireRole roles={["buyer"]}><BuyerWizard /></RequireRole>} />
           <Route path="/buyer/orders/:orderId" element={<RequireRole roles={["buyer"]}><Tracker /></RequireRole>} />

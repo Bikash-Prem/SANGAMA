@@ -47,7 +47,7 @@ class ProductionMixin(ServiceBase):
                 .where(MandateRecord.maker_id == maker_id, ReservationRecord.status.in_(("HELD", "COMMITTED"))).distinct())]
             lines, adjustments, active = [], [], []
             for oid in order_ids:
-                v = self.order(s, oid)
+                v = self.order(s, oid, actor)
                 for l in self._her_lines(v, maker_id):
                     item = {"order_id": oid, "design_class": v.design_class, "qty": l.qty,
                             "deadline": v.deadline.isoformat(), "unit_pay_paise": l.unit_pay_paise,
@@ -71,7 +71,7 @@ class ProductionMixin(ServiceBase):
         require_self(actor, maker_id)
 
         def fn(s: Session) -> dict:
-            v = self.order(s, order_id)
+            v = self.order(s, order_id, actor)
             if v.state not in (S.QUOTED, S.RE_PLANNING):
                 raise IllegalTransition(v.state, S.APPROVED)
             if not any(not l.approved for l in self._her_lines(v, maker_id)):
@@ -87,7 +87,7 @@ class ProductionMixin(ServiceBase):
         require_self(actor, maker_id)
 
         def fn(s: Session) -> dict:
-            v = self.order(s, order_id)
+            v = self.order(s, order_id, actor)
             if not any(not l.approved for l in self._her_lines(v, maker_id)):
                 raise Conflict("nothing awaiting this maker's decision")
             if v.state is S.QUOTED:
@@ -106,7 +106,7 @@ class ProductionMixin(ServiceBase):
         require(actor, "order.start_production")
 
         def fn(s: Session) -> dict:
-            v = self.move(s, self.order(s, order_id), S.IN_PRODUCTION, "PRODUCTION_STARTED", {}, actor)
+            v = self.move(s, self.order(s, order_id, actor), S.IN_PRODUCTION, "PRODUCTION_STARTED", {}, actor)
             return self.board_dict(v)  # type: ignore[attr-defined]
 
         return self.run(actor, "order.start_production", idem_key, {"order_id": order_id}, fn)
@@ -119,7 +119,7 @@ class ProductionMixin(ServiceBase):
         req = {"order_id": order_id, "maker_id": maker_id, "stages": stages}
 
         def fn(s: Session) -> dict:
-            v = self.order(s, order_id)
+            v = self.order(s, order_id, actor)
             if v.state not in (S.IN_PRODUCTION, S.QUALITY_CHECK, S.RE_PLANNING):
                 raise Conflict(f"check-ins are not accepted in {v.state.value}")
             her_qty = sum(l.qty for l in self._her_lines(v, maker_id))
@@ -157,7 +157,7 @@ class ProductionMixin(ServiceBase):
         require_self(actor, maker_id)
 
         def fn(s: Session) -> dict:
-            v = self.order(s, order_id)
+            v = self.order(s, order_id, actor)
             if not self._her_lines(v, maker_id):
                 raise Conflict("maker has no active lines on this order")
             if v.state is S.QUOTED:
@@ -221,7 +221,7 @@ class ProductionMixin(ServiceBase):
         require(actor, "order.replan")
 
         def fn(s: Session) -> dict:
-            v = self.order(s, order_id)
+            v = self.order(s, order_id, actor)
             if v.state is not S.RE_PLANNING:
                 raise Conflict("order is not re-planning")
             return self.board_dict(self.try_replan(s, v, actor))  # type: ignore[attr-defined]
@@ -233,7 +233,7 @@ class ProductionMixin(ServiceBase):
         require(actor, "order.start_qc")
 
         def fn(s: Session) -> dict:
-            v = self.order(s, order_id)
+            v = self.order(s, order_id, actor)
             waiting = [m for m in v.active_makers() if m not in v.delivered_at]
             if v.state is S.IN_PRODUCTION and waiting:
                 raise Conflict(f"{len(waiting)} maker(s) have not reported the final stage yet")
@@ -254,7 +254,7 @@ class ProductionMixin(ServiceBase):
         def fn(s: Session) -> dict:
             if result not in ("PASS", "REWORK", "REPLACE"):
                 raise Invalid("result must be PASS, REWORK or REPLACE")
-            v = self.order(s, order_id)
+            v = self.order(s, order_id, actor)
             if v.state is not S.QUALITY_CHECK:
                 raise IllegalTransition(v.state, S.SETTLED if result == "PASS" else S.RE_PLANNING)
             if maker_id not in v.active_makers():
@@ -288,7 +288,7 @@ class ProductionMixin(ServiceBase):
         req = {"order_id": order_id, "maker_id": maker_id, "amount_paise": amount_paise, "reason": reason}
 
         def fn(s: Session) -> dict:
-            v = self.order(s, order_id)
+            v = self.order(s, order_id, actor)
             if v.state in (S.SETTLED, S.LAPSED):
                 raise Conflict("order is closed")
             if not reason.strip():
@@ -305,7 +305,7 @@ class ProductionMixin(ServiceBase):
         require(actor, "maker.decide_adjustment")
 
         def fn(s: Session) -> dict:
-            v = self.order(s, order_id)
+            v = self.order(s, order_id, actor)
             a = v.adjustments.get(adj_id)
             if a is None:
                 raise NotFound("adjustment not found")
@@ -323,7 +323,7 @@ class ProductionMixin(ServiceBase):
         require(actor, "order.settle")
 
         def fn(s: Session) -> dict:
-            v = self.order(s, order_id)
+            v = self.order(s, order_id, actor)
             check_transition(v.state, S.SETTLED)
             makers = v.active_makers()
             not_passed = [m for m in makers if v.qc.get(m) != "PASS"]

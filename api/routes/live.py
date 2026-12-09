@@ -20,6 +20,7 @@ from starlette.concurrency import run_in_threadpool
 
 from api.auth import Forbidden, Role, require
 from api.deps import ws_actor
+from api.stream import in_scope, public
 from services.errors import ServiceError
 
 router = APIRouter(tags=["live"])
@@ -42,7 +43,7 @@ async def _pump(websocket: WebSocket, allowed) -> None:
                         return
                     recv = asyncio.ensure_future(websocket.receive())  # client messages are ignored
                     continue
-                await websocket.send_text(json.dumps(get.result()))
+                await websocket.send_text(json.dumps(public(get.result())))
         finally:
             recv.cancel()
             with contextlib.suppress(BaseException):
@@ -71,7 +72,7 @@ async def ws_order(websocket: WebSocket, order_id: str):
         if a.role is Role.BUYER:
             await run_in_threadpool(s.buyer_view, a, order_id)  # 404 unless it is hers
         else:
-            require(a, "order.read_board")
+            await run_in_threadpool(s.order_detail, a, order_id)  # role + cluster scope; 404 otherwise
 
     if await _authorise(websocket, check):
         await _pump(websocket, lambda e: e.get("order_id") == order_id)
@@ -79,11 +80,14 @@ async def ws_order(websocket: WebSocket, order_id: str):
 
 @router.websocket("/v1/ws/board")
 async def ws_board(websocket: WebSocket):
+    who: list = []
+
     async def check(a):
         require(a, "order.read_board")
+        who.append(a)
 
     if await _authorise(websocket, check):
-        await _pump(websocket, lambda e: True)
+        await _pump(websocket, lambda e: in_scope(who[0], e))
 
 
 # ------------------------------------------------------------------ public landing (no auth)

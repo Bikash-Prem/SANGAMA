@@ -8,6 +8,7 @@ from fastapi.responses import StreamingResponse
 from api import schemas as sc
 from api.auth import Actor, Role, require
 from api.deps import actor, etag_response, idem, svc
+from api.stream import in_scope
 from services import PreconditionFailed, Sangama
 
 router = APIRouter(prefix="/v1", tags=["orders"])
@@ -146,7 +147,7 @@ async def stream_order(order_id: str, request: Request, max_events: int | None =
     if a.role is Role.BUYER:
         await run_in_threadpool(s.buyer_view, a, order_id)  # 404 unless it is hers
     else:
-        require(a, "order.read_board")
+        await run_in_threadpool(s.order_detail, a, order_id)  # role + cluster scope; 404 otherwise
     gen = request.app.state.broadcaster.subscribe(lambda e: e.get("order_id") == order_id, max_events=max_events)
     return StreamingResponse(gen, media_type="text/event-stream",
                              headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
@@ -156,6 +157,6 @@ async def stream_order(order_id: str, request: Request, max_events: int | None =
 async def stream_board(request: Request, max_events: int | None = Query(None, ge=1, le=1000),
                        a: Actor = Depends(actor)):
     require(a, "order.read_board")
-    gen = request.app.state.broadcaster.subscribe(lambda e: True, max_events=max_events)
+    gen = request.app.state.broadcaster.subscribe(lambda e: in_scope(a, e), max_events=max_events)
     return StreamingResponse(gen, media_type="text/event-stream",
                              headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
