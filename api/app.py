@@ -139,7 +139,8 @@ def create_app(service: Sangama | None = None, cfg: Settings | None = None, redi
                 "payments": "sandbox" if cfg.payments_provider == "sandbox" else "test-mode",
                 "synthetic_data": cfg.synthetic_data,
                 # How sign-in codes are delivered here: the sign-in page asks for the right thing.
-                "sign_in": ["phone", "email"] if getattr(svc.sms, "delivers_email", False) else ["phone"]}
+                "sign_in": [c for c, on in (("phone", getattr(svc.sms, "delivers_sms", True)),
+                                            ("email", getattr(svc.sms, "delivers_email", False))) if on]}
 
     @app.get("/healthz", tags=["ops"], summary="Liveness: the process is up")
     def healthz():

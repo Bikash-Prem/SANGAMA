@@ -63,6 +63,7 @@ class OtpRouter:
 
     def __init__(self, sms: Any, mail: SmtpMailer) -> None:
         self.sms, self.mail = sms, mail
+        self.delivers_sms = getattr(sms, "delivers_sms", True)
 
     def send(self, to: str, text: str, idempotency_key: str) -> str:
         target = self.mail if "@" in to else self.sms

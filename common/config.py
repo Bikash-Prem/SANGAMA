@@ -52,7 +52,8 @@ class Settings:
     speech_provider: str = "mock"       # mock | bhashini
     payments_provider: str = "sandbox"  # sandbox | razorpay
     storage_provider: str = "local"     # local | gcs
-    sms_provider: str = "mock"          # mock | twilio | msg91 (one-time sign-in codes)
+    sms_provider: str = "mock"          # mock | twilio | msg91 | none (one-time sign-in codes)
+    mail_provider: str = ""             # "" | smtp (email sign-in codes; SMTP_* env vars)
     buyer_phone_signup: bool = False    # an unknown phone signs up as a buyer (makers are still matched first)
     storage_dir: str = "./var/storage"
     public_base_url: str = "http://localhost:8000"
@@ -95,10 +96,12 @@ class Settings:
                 raise ConfigError(f"missing secrets in demo: {missing}")
             if self.dev_header_auth or self.dev_clock:
                 raise ConfigError("dev header auth / dev clock are forbidden outside dev and test")
-            if self.database_url != "sqlite://":
-                raise ConfigError("the demo runs on the in-memory database only (DATABASE_URL=sqlite://)")
+            if self.database_url != "sqlite://" and not self.database_url.startswith(("postgres://", "postgresql")):
+                raise ConfigError("the demo runs on PostgreSQL or the in-memory database (DATABASE_URL=sqlite://)")
             if self.sms_provider == "mock":
-                raise ConfigError("the demo needs a real SMS provider for sign-in codes (SANGAMA_SMS)")
+                raise ConfigError("the demo needs real sign-in codes: SANGAMA_SMS=twilio|msg91, or none with SANGAMA_MAIL=smtp")
+            if self.sms_provider == "none" and self.mail_provider != "smtp":
+                raise ConfigError("SANGAMA_SMS=none needs SANGAMA_MAIL=smtp, or no sign-in code can be delivered")
             if "*" in self.cors_origins:
                 raise ConfigError("wildcard CORS is not allowed in demo")
         if self.field_key and len(self.field_key) != 32:
@@ -182,6 +185,7 @@ def load_settings() -> Settings:
         storage_provider=os.environ.get("SANGAMA_STORAGE", "local"),
         storage_dir=os.environ.get("SANGAMA_STORAGE_DIR", "./var/storage"),
         sms_provider=os.environ.get("SANGAMA_SMS", "mock"),
+        mail_provider=os.environ.get("SANGAMA_MAIL", "").lower(),
         buyer_phone_signup=_bool("SANGAMA_BUYER_PHONE_SIGNUP"),
         public_base_url=os.environ.get("SANGAMA_PUBLIC_URL", "http://localhost:8000"),
         cluster_helplines=helplines,

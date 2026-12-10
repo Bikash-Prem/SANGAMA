@@ -203,7 +203,8 @@ def test_public_url_and_cors_default_to_the_render_url_but_never_override():
     env = {"RENDER_EXTERNAL_URL": "https://sangama-demo.onrender.com/"}
     origin_from_platform(env)
     assert env["SANGAMA_PUBLIC_URL"] == "https://sangama-demo.onrender.com"
-    assert env["SANGAMA_CORS_ORIGINS"] == "https://sangama-demo.onrender.com"
+    # the Android app (Capacitor, androidScheme https) calls the API from https://localhost
+    assert env["SANGAMA_CORS_ORIGINS"] == "https://sangama-demo.onrender.com,https://localhost"
 
     env = {"RENDER_EXTERNAL_URL": "https://x.onrender.com", "SANGAMA_PUBLIC_URL": "https://shop.example",
            "SANGAMA_CORS_ORIGINS": "https://shop.example"}
@@ -214,3 +215,59 @@ def test_public_url_and_cors_default_to_the_render_url_but_never_override():
     env = {}
     origin_from_platform(env)
     assert env == {}
+
+
+# ------------------------------------------------------------------ free deploy: Postgres + email-only sign-in
+def test_demo_accepts_a_postgres_database():
+    Settings(**{**DEMO, "database_url": "postgresql://u:p@db.internal:5432/sangama"}).validate()
+
+
+def test_demo_may_sign_in_by_email_only_when_smtp_is_set():
+    Settings(**{**DEMO, "sms_provider": "none", "mail_provider": "smtp"}).validate()
+    with pytest.raises(ConfigError):  # no way to deliver any code
+        Settings(**{**DEMO, "sms_provider": "none", "mail_provider": ""}).validate()
+    with pytest.raises(ConfigError):  # the mock never delivers; refused even next to SMTP
+        Settings(**{**DEMO, "sms_provider": "mock", "mail_provider": "smtp"}).validate()
+
+
+def test_email_only_deployments_refuse_phone_logins_and_say_so():
+    from adapters.mail import OtpRouter, SmtpMailer
+    from adapters.sms import NoSms
+    from services.errors import Invalid
+    from tests.test_mail import FakeSmtp
+
+    w = World()
+    w.svc.sms = OtpRouter(sms=NoSms(), mail=SmtpMailer("h", 587, "u", "p", "f@example.org", smtp_factory=FakeSmtp))
+    with pytest.raises(Invalid, match="email"):
+        w.svc.request_otp("+919812300001")
+    assert w.svc.request_otp("someone@example.org")["channel"] == "email"
+    assert client(w).get("/v1/meta").json()["sign_in"] == ["email"]
+
+
+def test_registry_builds_email_only_sign_in(monkeypatch):
+    from adapters.mail import OtpRouter
+    from adapters.registry import build_adapters
+
+    for k, v in {"SANGAMA_MAIL": "smtp", "SMTP_HOST": "h", "SMTP_PORT": "587", "SMTP_USER": "u",
+                 "SMTP_PASSWORD": "p", "SMTP_FROM": "f@example.org"}.items():
+        monkeypatch.setenv(k, v)
+    ad = build_adapters(Settings(env="test", sms_provider="none", mail_provider="smtp"))
+    assert isinstance(ad.sms, OtpRouter) and ad.sms.delivers_sms is False
+
+
+def test_seed_runs_only_on_an_empty_database(monkeypatch):
+    from scripts.serve_demo import seed_if_empty
+
+    w = World()
+    assert seed_if_empty(w.svc, makers=3) is True
+    assert seed_if_empty(w.svc, makers=3) is False  # a restart must not duplicate makers or mandates
+
+
+def test_bootstrap_staff_accepts_email_logins():
+    from scripts.serve_demo import bootstrap_staff
+
+    w = World()
+    assert bootstrap_staff(w.svc, "admin:owner@example.org,coordinator:c@example.org@channapatna") == 2
+    a = w.svc.actor_from_token(_sign_in(w, "c@example.org")["access_token"])
+    assert a.role is Role.COORDINATOR and a.cluster == "channapatna"
+    assert w.svc.actor_from_token(_sign_in(w, "owner@example.org")["access_token"]).role is Role.ADMIN

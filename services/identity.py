@@ -93,6 +93,8 @@ class IdentityMixin(ServiceBase):
         norm, kind = _normalise_login(login)
         if kind == "email" and not getattr(self.sms, "delivers_email", False):
             raise Invalid("this deployment sends sign-in codes by SMS: enter your phone number")
+        if kind == "phone" and not getattr(self.sms, "delivers_sms", True):
+            raise Invalid("this deployment sends sign-in codes by email: enter your email address")
         lh = crypto.lookup_hash(norm)
         now = self.clock.now()
         with self.tx() as s:
