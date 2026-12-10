@@ -96,5 +96,11 @@ def build_adapters(cfg) -> Adapters:
     else:
         sms = MockSms()
 
+    if os.environ.get("SANGAMA_MAIL", "").lower() == "smtp":
+        from adapters.mail import OtpRouter, SmtpMailer
+
+        host, port, user, password, from_ = _env("SMTP_HOST", "SMTP_PORT", "SMTP_USER", "SMTP_PASSWORD", "SMTP_FROM")
+        sms = OtpRouter(sms=sms, mail=SmtpMailer(host, int(port), user, password, from_))
+
     return Adapters(payments=payments, sms=sms, telephony=telephony, whatsapp=whatsapp, speech=speech,
                     storage=storage, llm=build_llm(cfg))
