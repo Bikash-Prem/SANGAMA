@@ -93,8 +93,18 @@ def build_adapters(cfg) -> Adapters:
         from adapters.sms import Msg91Sms
 
         sms = Msg91Sms(*_env("MSG91_AUTH_KEY", "MSG91_OTP_TEMPLATE_ID"))
+    elif cfg.sms_provider == "none":
+        from adapters.sms import NoSms
+
+        sms = NoSms()
     else:
         sms = MockSms()
+
+    if cfg.mail_provider == "smtp" or os.environ.get("SANGAMA_MAIL", "").lower() == "smtp":
+        from adapters.mail import OtpRouter, SmtpMailer
+
+        host, port, user, password, from_ = _env("SMTP_HOST", "SMTP_PORT", "SMTP_USER", "SMTP_PASSWORD", "SMTP_FROM")
+        sms = OtpRouter(sms=sms, mail=SmtpMailer(host, int(port), user, password, from_))
 
     return Adapters(payments=payments, sms=sms, telephony=telephony, whatsapp=whatsapp, speech=speech,
                     storage=storage, llm=build_llm(cfg))

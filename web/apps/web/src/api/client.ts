@@ -15,6 +15,33 @@ export function authHeaders(): Record<string, string> {
 // Requests go through `call` below (one place for auth, request ids, idempotency and errors).
 // The OpenAPI types in ./schema.d.ts are generated with `npm run gen:api` and checked in CI.
 
+/**
+ * A request with no answer after this long fails as a network error, so the query layer retries it
+ * with backoff instead of the screen spinning forever (a sleeping free-tier host can hold a request).
+ */
+export const REQUEST_TIMEOUT_MS = 20_000;
+
+/** The caller's signal plus a timeout. AbortSignal.any is missing in older Android WebViews. */
+export function withTimeout(outer?: AbortSignal, ms: number = REQUEST_TIMEOUT_MS) {
+  const ac = new AbortController();
+  let timedOut = false;
+  const onAbort = () => ac.abort();
+  if (outer?.aborted) ac.abort();
+  else outer?.addEventListener("abort", onAbort, { once: true });
+  const timer = setTimeout(() => {
+    timedOut = true;
+    ac.abort();
+  }, ms);
+  return {
+    signal: ac.signal,
+    timedOut: () => timedOut,
+    clear: () => {
+      clearTimeout(timer);
+      outer?.removeEventListener("abort", onAbort);
+    },
+  };
+}
+
 type RawOpts = {
   body?: unknown;
   idempotencyKey?: string;
@@ -38,17 +65,21 @@ export async function call<T = unknown>(method: string, path: string, opts: RawO
   if (opts.idempotencyKey) headers["Idempotency-Key"] = opts.idempotencyKey;
   if (opts.ifMatch) headers["If-Match"] = opts.ifMatch;
   let res: Response;
+  const timed = withTimeout(opts.signal);
   try {
     res = await fetch(API_BASE + path, {
       method,
       headers,
       body: opts.body === undefined ? undefined : JSON.stringify(opts.body),
-      signal: opts.signal,
+      signal: timed.signal,
       credentials: "include",
     });
   } catch (e) {
+    if (timed.timedOut()) throw new ApiError("network", 0, null, "The server took too long to answer.");
     if ((e as Error)?.name === "AbortError") throw e;
     throw new ApiError("network", 0, null, "The network request did not reach the server.");
+  } finally {
+    timed.clear();
   }
   if (res.status === 401 && !opts.headers?.["X-Retry-Auth"]) {
     const provider = session.getState().provider;

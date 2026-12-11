@@ -20,6 +20,8 @@
     "errorBody": "[needs-review] {{message}} ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
     "serverBanner": "[needs-review] ಸರ್ವರ್ ತೊಂದರೆ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
     "offlineBanner": "[needs-review] ಆಫ್‌ಲೈನ್. ಹಳೆಯ ಪ್ರತಿ ತೋರಿಸುತ್ತಿದೆ.",
+    "wakingBanner": "[needs-review] ಸರ್ವರ್ ಆರಂಭವಾಗುತ್ತಿದೆ, ಒಂದು ನಿಮಿಷದವರೆಗೆ ಆಗಬಹುದು.",
+    "serverDownBanner": "[needs-review] ಸರ್ವರ್ ತಲುಪಲಾಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ, ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
     "notFoundTitle": "[needs-review] ಪುಟ ಸಿಗಲಿಲ್ಲ",
     "notFoundBody": "[needs-review] ಈ ವಿಳಾಸದಲ್ಲಿ ಪುಟ ಇಲ್ಲ.",
     "home": "[needs-review] ಮೊದಲ ಪುಟಕ್ಕೆ ಹೋಗಿ",
@@ -55,6 +57,8 @@
     "continueAs": "[needs-review] {{role}} ಆಗಿ ಮುಂದುವರಿಸಿ",
     "hint": "[needs-review] ಕುಶಲಕರ್ಮಿಗಳು ಫೋನ್ ಮೂಲಕ ಒಳಗೆ ಬರುತ್ತಾರೆ. ಖರೀದಿದಾರರು ಮತ್ತು ಸಂಯೋಜಕರು ನೋಂದಾಯಿತ ಇಮೇಲ್ ಬಳಸುತ್ತಾರೆ.",
     "hintPhone": "[needs-review] ನಿಮ್ಮ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ. ನಾವು 6 ಅಂಕಿಯ ಕೋಡ್ ಕಳುಹಿಸುತ್ತೇವೆ.",
-    "loginPhone": "[needs-review] ಮೊಬೈಲ್ ಸಂಖ್ಯೆ"
+    "loginPhone": "[needs-review] ಮೊಬೈಲ್ ಸಂಖ್ಯೆ",
+    "hintEmail": "[needs-review] ನಿಮ್ಮ ಇಮೇಲ್ ವಿಳಾಸ ನಮೂದಿಸಿ. ನಾವು 6 ಅಂಕಿಯ ಕೋಡ್ ಇಮೇಲ್ ಮಾಡುತ್ತೇವೆ.",
+    "loginEmail": "[needs-review] ಇಮೇಲ್ ವಿಳಾಸ"
   }
 }

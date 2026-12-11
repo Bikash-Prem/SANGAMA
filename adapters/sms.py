@@ -40,6 +40,18 @@ class MockSms:
         return None
 
 
+class NoSms:
+    """No SMS provider (email-only sign-in). Phone logins are refused before anything is sent."""
+
+    delivers_email = False
+    delivers_sms = False
+
+    def send(self, to: str, text: str, idempotency_key: str) -> str:
+        from adapters.http import AdapterError
+
+        raise AdapterError("sms: no SMS provider is configured")
+
+
 _CODE = re.compile(r"\b(\d{6})\b")
 
 

@@ -50,6 +50,8 @@ RUN apt-get update && apt-get upgrade -y \
 COPY --from=py /opt/venv /opt/venv
 WORKDIR /app
 COPY --chown=sangama:sangama scripts/serve_demo.py scripts/serve_demo.py
+# Alembic migrations for a PostgreSQL DATABASE_URL (outside /app/db so they never shadow the db package).
+COPY db/migrations /app/migrations
 COPY --from=web /web/apps/web/dist /usr/share/nginx/web
 COPY infra/docker/nginx.conf.template /etc/sangama/nginx.conf.template
 COPY infra/docker/proxy.conf /etc/nginx/snippets/proxy.conf
@@ -57,7 +59,8 @@ COPY infra/docker/security-headers.conf /etc/nginx/snippets/security-headers.con
 COPY infra/render/nginx-main.conf /etc/sangama/nginx-main.conf
 COPY --chmod=0755 infra/render/start.sh /app/start.sh
 ENV PATH=/opt/venv/bin:$PATH PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 \
-    SANGAMA_ENV=demo DATABASE_URL=sqlite:// SANGAMA_NO_DEFAULT_APP=1 PORT=10000
+    SANGAMA_ENV=demo DATABASE_URL=sqlite:// SANGAMA_NO_DEFAULT_APP=1 PORT=10000 \
+    SANGAMA_MIGRATIONS_DIR=/app/migrations
 USER 10001:10001
 EXPOSE 10000
 HEALTHCHECK --interval=30s --timeout=3s CMD python -c "import os,urllib.request; urllib.request.urlopen(f'http://127.0.0.1:{os.environ[\"PORT\"]}/healthz', timeout=2)" || exit 1
