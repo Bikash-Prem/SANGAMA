@@ -24,7 +24,7 @@ def test_demo_settings_validate_with_in_memory_db():
     assert s.is_hosted and not s.is_prod and s.synthetic_data
 
 
-@pytest.mark.parametrize("bad", [dict(dev_header_auth=True), dict(dev_clock=True), dict(sms_provider="mock"),
+@pytest.mark.parametrize("bad", [dict(dev_header_auth=True), dict(dev_clock=True), dict(sms_provider="mock"),  # mock SMS needs demo sign-ins
                                  dict(cors_origins=("*",)), dict(jwt_secret=b""),
                                  dict(database_url="sqlite:///file.db")])
 def test_demo_refuses_unsafe_settings(bad):
@@ -214,3 +214,152 @@ def test_public_url_and_cors_default_to_the_render_url_but_never_override():
     env = {}
     origin_from_platform(env)
     assert env == {}
+
+
+# ------------------------------------------------------------------ demo sign-in without paid SMS
+MOCK_DEMO = {**DEMO, "sms_provider": "mock", "demo_logins": (("+919800000001", "482910"),)}
+
+
+def _demo_world(**logins) -> World:
+    from adapters.sms import MockSms
+
+    w = World()
+    w.svc.sms = MockSms()
+    w.svc.sms.delivers_email = False
+    w.svc.demo_logins = logins or {"+919800000001": "482910"}
+    w.svc.buyer_phone_signup = True
+    return w
+
+
+def test_demo_with_mock_sms_validates_only_with_explicit_demo_logins():
+    s = Settings(**MOCK_DEMO).validate()
+    assert s.sms_provider == "mock" and s.demo_logins
+    with pytest.raises(ConfigError):
+        Settings(**{**MOCK_DEMO, "demo_logins": ()}).validate()  # nobody could ever sign in
+
+
+@pytest.mark.parametrize("env", ["prod", "staging", "dev", "test"])
+def test_demo_logins_are_refused_outside_the_demo(env):
+    base = dict(env=env, database_url="postgresql+psycopg://u:p@h/db", demo_logins=(("+919800000001", "482910"),),
+                **SECRETS)
+    with pytest.raises(ConfigError, match="DEMO_LOGINS"):
+        Settings(**base).validate()
+
+
+@pytest.mark.parametrize("code", ["12345", "1234567", "abcdef", "000000", "123456", "654321"])
+def test_demo_login_codes_must_be_six_non_trivial_digits(code):
+    with pytest.raises(ConfigError):
+        Settings(**{**MOCK_DEMO, "demo_logins": (("+919800000001", code),)}).validate()
+
+
+def test_demo_logins_env_parsing(monkeypatch):
+    from common.config import _demo_logins
+
+    monkeypatch.setenv("SANGAMA_DEMO_LOGINS", "9800000001:482910, +919800000002:105937")
+    assert _demo_logins() == (("+919800000001", "482910"), ("+919800000002", "105937"))
+    monkeypatch.setenv("SANGAMA_DEMO_LOGINS", "no-code")
+    with pytest.raises(ConfigError):
+        _demo_logins()
+
+
+def test_demo_server_boots_with_mock_sms_and_no_twilio_credentials(monkeypatch):
+    from fastapi.testclient import TestClient
+
+    from scripts.serve_demo import build
+
+    for k in ("TWILIO_ACCOUNT_SID", "TWILIO_AUTH_TOKEN", "TWILIO_SMS_FROM"):
+        monkeypatch.delenv(k, raising=False)
+    for k, v in {"SANGAMA_ENV": "demo", "DATABASE_URL": "sqlite://", "SANGAMA_SMS": "mock",
+                 "SANGAMA_DEMO_LOGINS": "+919800000001:482910",
+                 "SANGAMA_FIELD_KEY": "f" * 40, "SANGAMA_SIGNING_KEY": "s" * 40, "SANGAMA_PII_PEPPER": "p" * 40,
+                 "SANGAMA_JWT_SECRET": "j" * 40, "SANGAMA_CORS_ORIGINS": "https://sangama.onrender.com",
+                 "SANGAMA_BUYER_PHONE_SIGNUP": "1", "SANGAMA_ENV_FILE": "nonexistent.env",
+                 "SANGAMA_BOOTSTRAP_STAFF": "admin:+919800000001"}.items():
+        monkeypatch.setenv(k, v)
+    c = TestClient(build(makers=3))
+    assert c.get("/v1/meta").json()["sign_in"] == ["phone"]
+    # the code is configured, so the full HTTP flow signs the bootstrap admin in; the code is never in a response
+    r = c.post("/v1/auth/otp", json={"login": "+919800000001"})
+    assert r.status_code == 200 and "482910" not in r.text
+    v = c.post("/v1/auth/token", json={"challenge_id": r.json()["challenge_id"], "code": "482910",
+                                            "login": "+919800000001"})
+    assert v.status_code == 200 and v.json()["role"] == "admin"
+    assert "482910" not in v.text
+    assert c.get("/v1/dev/otp-outbox", params={"phone": "+919800000001"}).status_code == 404  # outbox not public
+
+
+def test_configured_demo_phone_signs_in_without_any_sms_and_code_is_one_time():
+    from services.identity import AuthError
+
+    w = _demo_world()
+    ch = w.svc.request_otp("+919800000001")
+    assert w.svc.sms.outbox == []  # nothing texted, nothing recorded
+    assert w.svc.verify_otp(ch["challenge_id"], "482910", "+919800000001")["role"] == "buyer"
+    with pytest.raises(AuthError):  # used
+        w.svc.verify_otp(ch["challenge_id"], "482910", "+919800000001")
+
+
+def test_unlisted_phone_gets_a_random_unreadable_code_not_the_demo_code():
+    from services.identity import AuthError
+
+    w = _demo_world()
+    ch = w.svc.request_otp("+919811110000")
+    with pytest.raises(AuthError):
+        w.svc.verify_otp(ch["challenge_id"], "482910", "+919811110000")  # another phone's demo code does not work
+    ch2 = w.svc.request_otp("+919811110000")
+    with pytest.raises(AuthError):
+        w.svc.verify_otp(ch2["challenge_id"], "482910", "+919811110000")
+
+
+def test_demo_code_is_bound_to_its_own_phone_and_challenge():
+    from services.identity import AuthError
+
+    w = _demo_world(**{"+919800000001": "482910", "+919800000002": "105937"})
+    ch = w.svc.request_otp("+919800000001")
+    with pytest.raises(AuthError):
+        w.svc.verify_otp(ch["challenge_id"], "105937", "+919800000001")  # the other demo user's code
+    with pytest.raises(AuthError):
+        w.svc.verify_otp(ch["challenge_id"], "482910", "+919800000002")  # right code, wrong login
+
+
+def test_demo_code_expires_and_attempts_are_limited():
+    from services.identity import OTP_MAX_ATTEMPTS, AuthError
+
+    w = _demo_world()
+    ch = w.svc.request_otp("+919800000001")
+    w.clock.advance(minutes=6)
+    with pytest.raises(AuthError):
+        w.svc.verify_otp(ch["challenge_id"], "482910", "+919800000001")
+    ch = w.svc.request_otp("+919800000001")
+    for _ in range(OTP_MAX_ATTEMPTS):
+        with pytest.raises(AuthError):
+            w.svc.verify_otp(ch["challenge_id"], "000001", "+919800000001")
+    with pytest.raises(AuthError, match="too many"):  # locked even for the right code
+        w.svc.verify_otp(ch["challenge_id"], "482910", "+919800000001")
+
+
+def test_demo_code_requests_are_rate_limited():
+    from services.errors import Conflict
+    from services.identity import OTP_RESEND_LIMIT
+
+    w = _demo_world()
+    for _ in range(OTP_RESEND_LIMIT):
+        w.svc.request_otp("+919800000001")
+    with pytest.raises(Conflict):
+        w.svc.request_otp("+919800000001")
+
+
+def test_demo_login_gives_the_role_of_the_account_never_more():
+    from scripts.serve_demo import bootstrap_staff
+
+    w = _demo_world()
+    bootstrap_staff(w.svc, "admin:+919800000009")  # staff phone that is NOT a demo login
+    # a demo phone that is not staff is just a buyer
+    a = w.svc.actor_from_token(w.svc.verify_otp(w.svc.request_otp("+919800000001")["challenge_id"], "482910",
+                                                "+919800000001")["access_token"])
+    assert a.role is Role.BUYER
+    # the admin phone cannot be entered with a demo code that belongs to another phone
+    from services.identity import AuthError
+    ch = w.svc.request_otp("+919800000009")
+    with pytest.raises(AuthError):
+        w.svc.verify_otp(ch["challenge_id"], "482910", "+919800000009")

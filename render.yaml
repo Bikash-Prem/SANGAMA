@@ -27,19 +27,15 @@ services:
         generateValue: true
       - key: SANGAMA_METRICS_TOKEN
         generateValue: true
-      # Sign-in by SMS. Use twilio or msg91 and fill in that provider's values only.
+      # Sign-in WITHOUT paid SMS: a mock SMS adapter plus explicit demo sign-ins. Nobody is texted; the
+      # one-time codes for the phones in SANGAMA_DEMO_LOGINS are the ones you set in the dashboard.
       - key: SANGAMA_SMS
-        value: twilio
-      - key: TWILIO_ACCOUNT_SID
+        value: mock
+      # "+91XXXXXXXXXX:NNNNNN,+91YYYYYYYYYY:MMMMMM" (phone:6-digit code). Pick your own codes; never commit them.
+      - key: SANGAMA_DEMO_LOGINS
         sync: false
-      - key: TWILIO_AUTH_TOKEN
-        sync: false
-      - key: TWILIO_SMS_FROM       # +1... number, or a Messaging Service SID (MG...)
-        sync: false
-      # - key: MSG91_AUTH_KEY        # for SANGAMA_SMS=msg91 (India DLT-approved OTP template)
-      #   sync: false
-      # - key: MSG91_OTP_TEMPLATE_ID
-      #   sync: false
+      # For real SMS later: set SANGAMA_SMS=twilio (+ TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_SMS_FROM)
+      # or SANGAMA_SMS=msg91 (+ MSG91_AUTH_KEY, MSG91_OTP_TEMPLATE_ID). See docs/DEPLOY_RENDER.md.
       # Who you are: "admin:+91XXXXXXXXXX" (comma-separate more; coordinator:+91...@channapatna).
       - key: SANGAMA_BOOTSTRAP_STAFF
         sync: false

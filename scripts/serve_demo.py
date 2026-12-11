@@ -1,13 +1,15 @@
-"""Hosted demo server (SANGAMA_ENV=demo): the real API on an in-memory database, real sign-in.
+"""Hosted demo server (SANGAMA_ENV=demo): the real API on an in-memory database, real sign-in flow.
 
     SANGAMA_ENV=demo SANGAMA_SMS=twilio ... python scripts/serve_demo.py [--port 8000]
 
 * Data lives only in this process's RAM. Every start reseeds the craft catalog and synthetic
   makers with signed mandates (no phone numbers, so no code is ever texted to a stranger).
-* Sign-in is by one-time SMS code (Twilio or MSG91). Phones that are no maker's sign up as buyers.
+* Sign-in is by one-time code: texted (Twilio or MSG91), or for phones listed in SANGAMA_DEMO_LOGINS
+  (``+91XXXXXXXXXX:123456,...``) a code you set in the environment, with SANGAMA_SMS=mock and no paid
+  SMS. Phones that are no maker's sign up as buyers.
 * Staff accounts come from SANGAMA_BOOTSTRAP_STAFF on every start, e.g.
   ``admin:+919800000001,coordinator:+919800000002@channapatna``.
-* Settings.validate() refuses dev sign-in headers, the dev clock, mock SMS and any database other
+* Settings.validate() refuses dev sign-in headers, the dev clock, mock SMS without demo sign-ins and any database other
   than ``sqlite://`` in this mode. API docs and /metrics are off (see api/app.py).
 
 Secrets may be any long random string (Render's generateValue); keys that must be exactly 32 bytes
@@ -85,10 +87,13 @@ def build(makers: int = 6):
                   jwt_secret=cfg.jwt_secret, access_ttl_s=cfg.access_token_ttl_s,
                   refresh_ttl_s=cfg.refresh_token_ttl_s)
     svc.adapters = ad
+    svc.demo_logins = dict(cfg.demo_logins)  # explicit demo phones only; validate() refused them outside demo
+    if cfg.sms_provider == "mock":
+        ad.sms.delivers_email = False  # nobody can read a mock mailbox on a hosted demo: phone sign-in only
     seed_world(svc, makers, phones=False)
     made = bootstrap_staff(svc, os.environ.get("SANGAMA_BOOTSTRAP_STAFF", ""))
     print(f"SANGAMA demo: in-memory data reseeded ({makers} synthetic makers), {made} staff accounts, "
-          f"SMS via {cfg.sms_provider}")
+          f"SMS via {cfg.sms_provider}, {len(cfg.demo_logins)} demo sign-ins")
     return create_app(svc, cfg)
 
 

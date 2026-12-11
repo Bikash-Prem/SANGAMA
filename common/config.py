@@ -9,6 +9,7 @@ from __future__ import annotations
 import base64
 import json
 import os
+import re
 import secrets
 from dataclasses import dataclass, field
 from functools import lru_cache
@@ -54,6 +55,9 @@ class Settings:
     storage_provider: str = "local"     # local | gcs
     sms_provider: str = "mock"          # mock | twilio | msg91 (one-time sign-in codes)
     buyer_phone_signup: bool = False    # an unknown phone signs up as a buyer (makers are still matched first)
+    # Hosted DEMO only (SANGAMA_DEMO_LOGINS="+91...:123456,..."): fixed one-time codes for these phones, so a demo
+    # needs no paid SMS. Codes come from the environment, never from source; refused outside env=demo.
+    demo_logins: tuple[tuple[str, str], ...] = ()
     storage_dir: str = "./var/storage"
     public_base_url: str = "http://localhost:8000"
     # Cluster coordinator helplines shown to makers ("Call coordinator"): staff numbers, not personal
@@ -97,13 +101,40 @@ class Settings:
                 raise ConfigError("dev header auth / dev clock are forbidden outside dev and test")
             if self.database_url != "sqlite://":
                 raise ConfigError("the demo runs on the in-memory database only (DATABASE_URL=sqlite://)")
-            if self.sms_provider == "mock":
-                raise ConfigError("the demo needs a real SMS provider for sign-in codes (SANGAMA_SMS)")
+            if self.sms_provider == "mock" and not self.demo_logins:
+                raise ConfigError("the demo needs a real SMS provider (SANGAMA_SMS) or explicit demo sign-ins "
+                                  "(SANGAMA_DEMO_LOGINS): with neither, nobody could receive a sign-in code")
             if "*" in self.cors_origins:
                 raise ConfigError("wildcard CORS is not allowed in demo")
+        if self.demo_logins:
+            if self.env != "demo":
+                raise ConfigError("SANGAMA_DEMO_LOGINS is only allowed with SANGAMA_ENV=demo")
+            for login, code in self.demo_logins:
+                if not _DEMO_CODE.fullmatch(code) or len(set(code)) == 1 or code in _WEAK_CODES:
+                    raise ConfigError(f"demo sign-in code for {login[:6]}... must be 6 digits and not trivial")
         if self.field_key and len(self.field_key) != 32:
             raise ConfigError("SANGAMA_FIELD_KEY must decode to 32 bytes")
         return self
+
+
+_DEMO_CODE = re.compile(r"\d{6}")
+_WEAK_CODES = {"123456", "654321", "012345", "123123", "121212", "112233"}
+
+
+def _demo_logins() -> tuple[tuple[str, str], ...]:
+    """``SANGAMA_DEMO_LOGINS=+919800000001:482910,+919800000002:105937`` -> ((normalised phone, code), ...)."""
+    from common.crypto import normalise_phone
+
+    out: list[tuple[str, str]] = []
+    for item in (x.strip() for x in os.environ.get("SANGAMA_DEMO_LOGINS", "").split(",") if x.strip()):
+        login, sep, code = item.rpartition(":")
+        if not sep or not login:
+            raise ConfigError("SANGAMA_DEMO_LOGINS items look like +91XXXXXXXXXX:123456 (phone:code)")
+        try:
+            out.append((normalise_phone(login), code.strip()))
+        except ValueError as exc:
+            raise ConfigError(f"SANGAMA_DEMO_LOGINS: bad phone number ({exc})") from None
+    return tuple(out)
 
 
 def _secret(name: str, dev_default: bytes | None) -> bytes:
@@ -183,6 +214,7 @@ def load_settings() -> Settings:
         storage_dir=os.environ.get("SANGAMA_STORAGE_DIR", "./var/storage"),
         sms_provider=os.environ.get("SANGAMA_SMS", "mock"),
         buyer_phone_signup=_bool("SANGAMA_BUYER_PHONE_SIGNUP"),
+        demo_logins=_demo_logins(),
         public_base_url=os.environ.get("SANGAMA_PUBLIC_URL", "http://localhost:8000"),
         cluster_helplines=helplines,
         pilot_cluster=os.environ.get("SANGAMA_PILOT_CLUSTER", "channapatna"),

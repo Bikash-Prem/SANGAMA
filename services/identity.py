@@ -79,6 +79,8 @@ class IdentityMixin(ServiceBase):
     jwt_secret: bytes
     access_ttl_s: int = 900
     refresh_ttl_s: int = 30 * 24 * 3600
+    # Hosted demo only: {normalised phone: fixed code from the environment}. Empty everywhere else.
+    demo_logins: dict[str, str] = {}
 
     def configure_identity(self, sms: SmsPort, jwt_secret: bytes, access_ttl_s: int = 900,
                            refresh_ttl_s: int = 30 * 24 * 3600) -> None:
@@ -100,10 +102,16 @@ class IdentityMixin(ServiceBase):
                                                           OtpChallenge.expires_at > now)).scalars().all()
             if len(recent) >= OTP_RESEND_LIMIT:
                 raise Conflict("too many codes requested; wait a few minutes")
-            code = f"{secrets.randbelow(10**6):06d}"
+            demo_code = self.demo_logins.get(norm) if kind == "phone" else None
+            code = demo_code or f"{secrets.randbelow(10**6):06d}"
             cid = new_id("otp")
             s.add(OtpChallenge(challenge_id=cid, login_hash=lh, code_hash=self._code_hash(cid, code),
                                expires_at=now + OTP_TTL))
+        if demo_code:
+            # Demo sign-in for an explicitly configured phone: the code is already known to its owner,
+            # so nothing is sent (and the code is never logged). Expiry, attempt limit and one-time use
+            # still apply through the challenge above.
+            return {"challenge_id": cid, "expires_in": int(OTP_TTL.total_seconds()), "channel": kind}
         # Delivered by SMS for phones; for email the same port stands in for the mailer (mock).
         try:
             self.sms.send(norm, f"SANGAMA code {code}. Valid 5 minutes. Do not share it.", idempotency_key=cid)
