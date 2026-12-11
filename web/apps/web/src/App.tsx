@@ -3,6 +3,7 @@ import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { RequireRole } from "./auth/RequireRole";
 import { RouteFallback } from "./components/RouteFallback";
 import { Toaster } from "./components/Toaster";
+import { ServerWakeBanner } from "./components/ServerWakeBanner";
 import { isNative } from "./native/platform";
 import { DEV_AUTH_ENABLED } from "./auth/session";
 
@@ -34,6 +35,7 @@ export function App() {
   return (
     <>
       <FocusOnNavigate />
+      <ServerWakeBanner />
       <Suspense fallback={<RouteFallback />}>
         <Routes>
           <Route path="/" element={isNative ? <NativeStart /> : <Landing />} />

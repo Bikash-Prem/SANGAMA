@@ -20,6 +20,8 @@
     "errorBody": "{{message}} Try again, or reload the page.",
     "serverBanner": "The server had a problem. Your last action was not saved. Try again.",
     "offlineBanner": "You are offline. Showing the last saved copy.",
+    "wakingBanner": "Waking up the server, this can take up to a minute.",
+    "serverDownBanner": "Could not reach the server. Check your internet, then try again.",
     "notFoundTitle": "Page not found",
     "notFoundBody": "This address does not match any page.",
     "home": "Go to the start page",

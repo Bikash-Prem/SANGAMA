@@ -1,12 +1,22 @@
 import react from "@vitejs/plugin-react";
 import tailwind from "@tailwindcss/vite";
 import { VitePWA } from "vite-plugin-pwa";
-import { defineConfig } from "vite";
+import { defineConfig, loadEnv, type UserConfig } from "vite";
 import path from "node:path";
 
 const api = process.env.SANGAMA_API ?? "http://127.0.0.1:8000";
 
-export default defineConfig(({ mode }) => ({
+export default defineConfig(({ mode }) => {
+  // An https app (SANGAMA_ANDROID_SCHEME=https, cleartext off) cannot call a plain-http API:
+  // Android blocks it and every screen fails. Stop the build instead of shipping that APK.
+  const apiBase = loadEnv(mode, import.meta.dirname, "VITE_").VITE_API_BASE ?? "";
+  if (mode === "mobile" && process.env.SANGAMA_ANDROID_SCHEME === "https" && !apiBase.startsWith("https://")) {
+    throw new Error(`SANGAMA_ANDROID_SCHEME=https needs an https VITE_API_BASE, got "${apiBase}"`);
+  }
+  return config(mode);
+});
+
+const config = (mode: string): UserConfig => ({
   plugins: [
     react(),
     tailwind(),
@@ -49,12 +59,12 @@ export default defineConfig(({ mode }) => ({
     port: 5175,
     strictPort: true,
     fs: { allow: [path.resolve(import.meta.dirname, "../../..")] },
-    proxy: { "/v1": { target: api, ws: true }, "^/p/": api },
+    proxy: { "/v1": { target: api, ws: true }, "^/p/": api, "/healthz": api },
   },
-  preview: { port: 4175, strictPort: true, proxy: { "/v1": { target: api, ws: true }, "^/p/": api } },
+  preview: { port: 4175, strictPort: true, proxy: { "/v1": { target: api, ws: true }, "^/p/": api, "/healthz": api } },
   build: {
     target: "es2020",
     sourcemap: mode !== "mobile",
     manifest: true,
   },
-}));
+});
