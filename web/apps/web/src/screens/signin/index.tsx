@@ -1,9 +1,9 @@
 import { useState } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { ArrowRight, Briefcase, Hammer, KeyRound, Shield, Users } from "lucide-react";
-import { getMeta, requestOtp, verifyOtp } from "../../api/endpoints";
+import { getMeta, googleSignIn, requestOtp, verifyOtp } from "../../api/endpoints";
 import { useAction } from "../../api/useAction";
 import { API_BASE } from "../../api/client";
 import { claimsOf, DEV_ACTORS, DEV_AUTH_ENABLED, DevAuthProvider, homeFor, OtpAuthProvider, ROLES, session, type Role } from "../../auth/session";
@@ -13,6 +13,8 @@ import { Card } from "../../components/Card";
 import { Wordmark } from "../../components/Wordmark";
 import { LanguageSwitch } from "../../components/LanguageSwitch";
 import { Banner } from "../../components/Banner";
+import { isNative } from "../../native/platform";
+import { GoogleButton } from "./GoogleButton";
 
 const ROLE_ICON: Record<Role, typeof Hammer> = { buyer: Briefcase, maker: Hammer, coordinator: Users, admin: Shield };
 
@@ -32,15 +34,22 @@ export default function SignIn() {
     run: () => requestOtp(login.trim()),
     onSuccess: (c) => setChallenge({ id: c.challenge_id, channel: c.channel, minutes: Math.round(c.expires_in / 60) }),
   });
+  const finish = (tok: Awaited<ReturnType<typeof verifyOtp>>) => {
+    const c = claimsOf(tok.access_token);
+    const role = tok.role as Role;
+    session.getState().signIn(new OtpAuthProvider(role, c.maker_id ?? c.sub ?? "", tok.access_token, tok.refresh_token, API_BASE));
+    go(role);
+  };
   const verify = useAction<void, Awaited<ReturnType<typeof verifyOtp>>>({
     run: () => verifyOtp(challenge!.id, code.trim(), login.trim()),
-    onSuccess: (tok) => {
-      const c = claimsOf(tok.access_token);
-      const role = tok.role as Role;
-      session.getState().signIn(new OtpAuthProvider(role, c.maker_id ?? c.sub ?? "", tok.access_token, tok.refresh_token, API_BASE));
-      go(role);
-    },
+    onSuccess: finish,
   });
+  const google = useAction<string, Awaited<ReturnType<typeof googleSignIn>>>({
+    run: (idToken) => googleSignIn(idToken),
+    onSuccess: finish,
+  });
+  // Google refuses its sign-in inside embedded web views, so the Android app keeps phone sign-in only.
+  const googleClientId = isNative ? null : meta.data?.google_client_id;
   const devOn = DEV_AUTH_ENABLED && meta.data?.dev_sign_in;
   const phoneOnly = meta.data?.sign_in?.length === 1 && meta.data.sign_in[0] === "phone";
 
@@ -82,6 +91,16 @@ export default function SignIn() {
               </Button>
             </form>
           </Card>
+          {googleClientId && (
+            <section aria-labelledby="google-h" className="mt-6 space-y-3">
+              <h2 id="google-h" className="text-sm font-semibold text-ink">{t("signin.googleTitle")}</h2>
+              <GoogleButton clientId={googleClientId} onCredential={(tok) => void google.run(tok)} />
+              {google.error && <p role="alert" className="text-sm text-danger">{google.error.message}</p>}
+            </section>
+          )}
+          <p className="mt-6 text-sm">
+            <Link to="/privacy" className="text-ink-muted underline">{t("signin.privacy")}</Link>
+          </p>
         </div>
         {devOn ? (
           <section aria-labelledby="dev-h" className="rounded-lg border border-dashed border-line-strong p-6">

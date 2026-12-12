@@ -42,4 +42,7 @@ services:
       # Phone numbers that belong to no maker or staff member sign up as buyers.
       - key: SANGAMA_BUYER_PHONE_SIGNUP
         value: "1"
+      # "Sign in with Google" for buyers: your OAuth web client id. Leave empty to turn it off.
+      - key: SANGAMA_GOOGLE_CLIENT_ID
+        sync: false
       # SANGAMA_PUBLIC_URL and SANGAMA_CORS_ORIGINS default to RENDER_EXTERNAL_URL (the onrender.com URL).

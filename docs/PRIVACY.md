@@ -12,7 +12,7 @@ SANGAMA is a **Data Fiduciary** for makers, buyers and staff. This maps the Digi
 | Delivery history | maker | reliability estimate | `makers.on_time/late` | aggregate counts only |
 | Voice clip and story | maker | public passport (optional) | GCS + `media` | encrypted blobs; shown only while consented |
 | Photos of work | maker | quality checks | GCS + `media` | encrypted; deleted on photo-consent withdrawal |
-| Email | buyer, staff | login | `users.login_enc` | encrypted; peppered hash |
+| Email | buyer, staff | login (buyers may use Google sign-in; the Workspace domain, if any, is kept as `users.org`; name and photo are not stored) | `users.login_enc` | encrypted; peppered hash |
 | Prior income per piece | maker (self-reported, optional) | pilot earnings metric | `makers.prior_unit_income_paise` | encrypted; analytics see only ratios |
 
 The analytics events (`analytics_events`) contain no names, phones, floors or free text.

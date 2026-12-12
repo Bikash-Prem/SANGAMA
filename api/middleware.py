@@ -15,8 +15,11 @@ from starlette.types import ASGIApp, Message, Receive, Scope, Send
 from api.observability import info, new_trace_id, trace_id_var
 from api.ratelimit import RateLimiter
 
-CSP = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; "
-       "media-src 'self' blob:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; "
+# The accounts.google.com/gsi entries are what "Sign in with Google" needs, and nothing wider.
+CSP = ("default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client; "
+       "style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: blob:; "
+       "media-src 'self' blob:; connect-src 'self' https://accounts.google.com/gsi/; "
+       "frame-src https://accounts.google.com/gsi/; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; "
        "object-src 'none'; upgrade-insecure-requests")
 
 
@@ -81,7 +84,7 @@ class SecurityHeadersMiddleware:
                 h.setdefault("X-Frame-Options", "DENY")
                 h.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
                 h.setdefault("Permissions-Policy", "camera=(self), microphone=(self), geolocation=()")
-                h.setdefault("Cross-Origin-Opener-Policy", "same-origin")
+                h.setdefault("Cross-Origin-Opener-Policy", "same-origin-allow-popups")
                 if not path.startswith(("/docs", "/redoc")):
                     h.setdefault("Content-Security-Policy", CSP)
                 if self.hsts:

@@ -26,6 +26,7 @@ export const Meta = z.looseObject({
     payments: z.string(),
     synthetic_data: z.boolean(),
     sign_in: z.optional(z.array(z.string())),
+    google_client_id: z.optional(z.nullable(z.string())),
   });
 export type Meta = z.infer<typeof Meta>;
 

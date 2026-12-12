@@ -258,6 +258,9 @@ class IdentityMixin(ServiceBase):
                                   org=str(claims.get("hd", "")), created_at=self.clock.now())
                 s.add(user)
                 s.flush()
+            if user.role != "buyer":
+                # Staff and makers never get their role through a third-party identity provider.
+                raise AuthError("this account cannot use Google sign-in; sign in with your phone")
             if not user.active:
                 raise AuthError("account is disabled")
             return self._issue(s, user).as_dict()
@@ -276,7 +279,7 @@ class IdentityMixin(ServiceBase):
 class OidcVerifier:
     """Verifies RS256 ID tokens against an IdP's JWKS (Google Workspace, Azure AD, Okta...)."""
 
-    def __init__(self, issuer: str, audience: str, jwks_url: str | None = None, jwk_client: Any = None):
+    def __init__(self, issuer: str | tuple[str, ...], audience: str, jwks_url: str | None = None, jwk_client: Any = None):
         self.issuer, self.audience = issuer, audience
         self.client = jwk_client or jwt.PyJWKClient(jwks_url, cache_keys=True, timeout=5)
 

@@ -14,6 +14,7 @@ const Tracker = lazy(() => import("./screens/tracker"));
 const Maker = lazy(() => import("./screens/maker"));
 const Kanban = lazy(() => import("./screens/kanban"));
 const Passport = lazy(() => import("./screens/passport"));
+const PrivacyPolicy = lazy(() => import("./screens/privacy"));
 const Admin = lazy(() => import("./screens/admin"));
 const Demo = lazy(() => import("./screens/demo"));
 const NotFound = lazy(() => import("./screens/notfound"));
@@ -38,6 +39,7 @@ export function App() {
         <Routes>
           <Route path="/" element={isNative ? <NativeStart /> : <Landing />} />
           <Route path="/signin" element={<SignIn />} />
+          <Route path="/privacy" element={<PrivacyPolicy />} />
           <Route path="/passport/:passportId" element={<Passport />} />
           {/* The demo runner drives dev-only API routes; production builds do not ship it. */}
           {DEV_AUTH_ENABLED && <Route path="/demo" element={<Demo />} />}
