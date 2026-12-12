@@ -34,7 +34,8 @@ for (const name of ["landing", "buyer-wizard", "tracker", "maker", "kanban", "pa
   budgets.push({ name: `Route chunk: ${name}`, path: routeOnly, limit: "80 KB" });
 }
 for (const [name, src, limit] of [
-  ["maplibre (map chunk)", "ClusterMap", "300 KB"],
+  // 320, was 300: MapLibre 6 (a security upgrade) is about 301 KB. It loads after first paint.
+  ["maplibre (map chunk)", "ClusterMap", "320 KB"],
   ["wavesurfer (story player)", "StoryPlayer", "40 KB"],
 ]) {
   const k = Object.keys(manifest).find((x) => x.includes(src));
