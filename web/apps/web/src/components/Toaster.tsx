@@ -20,7 +20,10 @@ export function Toaster() {
     [],
   );
   return (
-    <div data-native-safe="bottom" className="pointer-events-none fixed inset-x-4 bottom-4 z-50 flex flex-col items-end gap-2 sm:left-auto sm:w-[380px]">
+    <div
+      data-native-safe="bottom"
+      className="pointer-events-none fixed inset-x-4 bottom-4 z-50 flex flex-col items-end gap-2 sm:left-auto sm:w-[380px]"
+    >
       {items.map((n) => {
         const I = ICON[n.tone];
         return (
@@ -34,7 +37,12 @@ export function Toaster() {
           >
             <I aria-hidden className="mt-0.5 size-4 shrink-0" />
             <p className="flex-1">{n.text}</p>
-            <button type="button" aria-label="Dismiss" className="-my-1 grid size-8 place-items-center rounded-sm hover:bg-surface-sunken" onClick={() => setItems((xs) => xs.filter((x) => x.id !== n.id))}>
+            <button
+              type="button"
+              aria-label="Dismiss"
+              className="-my-1 grid size-8 place-items-center rounded-sm hover:bg-surface-sunken"
+              onClick={() => setItems((xs) => xs.filter((x) => x.id !== n.id))}
+            >
               <X aria-hidden className="size-4" />
             </button>
           </div>

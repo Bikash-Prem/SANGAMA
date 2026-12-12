@@ -13,9 +13,7 @@ import { isNative } from "./native/platform";
 if (isNative) {
   document.documentElement.classList.add("cap-native");
   // A missing native plugin must never block the app: the web UI works without the shell extras.
-  import("./native/bootstrap")
-    .then((m) => m.startNative())
-    .catch((e: unknown) => console.warn("Native shell setup incomplete", e));
+  import("./native/bootstrap").then((m) => m.startNative()).catch((e: unknown) => console.warn("Native shell setup incomplete", e));
 }
 
 createRoot(document.getElementById("root")!).render(

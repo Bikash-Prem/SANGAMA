@@ -4,3 +4,8 @@ playwright-report
 test-results
 node_modules
 package-lock.json
+apps/web/src/api/schema.d.ts
+apps/web/android
+e2e/*.json
+e2e/pid.txt
+e2e/{probe,r2*,r3*}.mjs

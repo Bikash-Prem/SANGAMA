@@ -5,7 +5,15 @@
  */
 import { useEffect, useRef } from "react";
 import type { Feature, FeatureCollection } from "geojson";
-import { LngLatBounds, Map as MapLibreMap, Marker, NavigationControl, setWorkerUrl, type GeoJSONSource, type StyleSpecification } from "maplibre-gl";
+import {
+  LngLatBounds,
+  Map as MapLibreMap,
+  Marker,
+  NavigationControl,
+  setWorkerUrl,
+  type GeoJSONSource,
+  type StyleSpecification,
+} from "maplibre-gl";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import "maplibre-gl/dist/maplibre-gl.css";
 import type { PublicCluster } from "../../api/schemas";
@@ -20,8 +28,30 @@ function token(name: string): string {
 
 function graticule(): FeatureCollection {
   const features: Feature[] = [];
-  for (let lon = 66; lon <= 92; lon += 1) features.push({ type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: [[lon, 4], [lon, 28]] } });
-  for (let lat = 4; lat <= 28; lat += 1) features.push({ type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: [[66, lat], [92, lat]] } });
+  for (let lon = 66; lon <= 92; lon += 1)
+    features.push({
+      type: "Feature",
+      properties: {},
+      geometry: {
+        type: "LineString",
+        coordinates: [
+          [lon, 4],
+          [lon, 28],
+        ],
+      },
+    });
+  for (let lat = 4; lat <= 28; lat += 1)
+    features.push({
+      type: "Feature",
+      properties: {},
+      geometry: {
+        type: "LineString",
+        coordinates: [
+          [66, lat],
+          [92, lat],
+        ],
+      },
+    });
   return { type: "FeatureCollection", features };
 }
 
@@ -65,7 +95,14 @@ export default function ClusterMap({ clusters, label, onFail }: { clusters: Publ
           id: `ring-${r}`,
           type: "circle" as const,
           source: "clusters",
-          paint: { "circle-radius": r, "circle-color": token("brand"), "circle-opacity": 0.03, "circle-stroke-color": token("line-strong"), "circle-stroke-width": 1, "circle-stroke-opacity": 0.45 },
+          paint: {
+            "circle-radius": r,
+            "circle-color": token("brand"),
+            "circle-opacity": 0.03,
+            "circle-stroke-color": token("line-strong"),
+            "circle-stroke-width": 1,
+            "circle-stroke-opacity": 0.45,
+          },
         })),
         {
           id: "halo",

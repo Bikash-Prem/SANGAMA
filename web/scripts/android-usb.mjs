@@ -32,7 +32,9 @@ function sdkDir() {
     process.env.ANDROID_SDK_ROOT,
     win ? path.join(process.env.LOCALAPPDATA ?? "", "Android", "Sdk") : undefined,
     process.platform === "darwin" ? path.join(os.homedir(), "Library/Android/sdk") : path.join(os.homedir(), "Android/Sdk"),
-  ].filter(Boolean).find((p) => existsSync(path.join(p, "platform-tools")));
+  ]
+    .filter(Boolean)
+    .find((p) => existsSync(path.join(p, "platform-tools")));
 }
 
 const sdk = sdkDir();
@@ -40,7 +42,13 @@ if (!sdk) fail("No Android SDK found. Install Android Studio or set ANDROID_HOME
 const adb = path.join(sdk, "platform-tools", win ? "adb.exe" : "adb");
 
 function run(cmd, args, opts = {}) {
-  const r = spawnSync(cmd, args, { stdio: opts.capture ? "pipe" : "inherit", encoding: "utf8", shell: opts.shell ?? false, cwd: opts.cwd ?? appDir, env: { ...process.env, ...(opts.env ?? {}) } });
+  const r = spawnSync(cmd, args, {
+    stdio: opts.capture ? "pipe" : "inherit",
+    encoding: "utf8",
+    shell: opts.shell ?? false,
+    cwd: opts.cwd ?? appDir,
+    env: { ...process.env, ...(opts.env ?? {}) },
+  });
   if (r.status !== 0 && !opts.allowFail) fail(`Command failed: ${cmd} ${args.join(" ")}\n${r.stderr ?? ""}`);
   return r;
 }
@@ -57,9 +65,13 @@ function step(msg) {
 // 1. Phone
 step("Looking for a phone on USB");
 const list = run(adb, ["devices"], { capture: true }).stdout;
-const lines = list.split(/\r?\n/).slice(1).filter((l) => l.trim());
+const lines = list
+  .split(/\r?\n/)
+  .slice(1)
+  .filter((l) => l.trim());
 const ready = lines.filter((l) => /\tdevice$/.test(l)).map((l) => l.split("\t")[0]);
-if (lines.some((l) => /\tunauthorized$/.test(l))) fail("Phone found but not authorised. Unlock it and tap Allow on the \"Allow USB debugging?\" prompt, then run again.");
+if (lines.some((l) => /\tunauthorized$/.test(l)))
+  fail('Phone found but not authorised. Unlock it and tap Allow on the "Allow USB debugging?" prompt, then run again.');
 if (!ready.length) fail("No phone found. Connect it with a data USB cable, turn on Developer options > USB debugging, and run again.");
 if (ready.length > 1) console.log(`  ${ready.length} devices found; using ${ready[0]} (set ANDROID_SERIAL to pick another).`);
 const serial = process.env.ANDROID_SERIAL ?? ready[0];
@@ -98,7 +110,7 @@ if (inst.status !== 0 || !/Success/.test(out)) {
     run(adb, ["-s", serial, "uninstall", APP_ID], { allowFail: true });
     run(adb, ["-s", serial, "install", apk]);
   } else if (/INSTALL_FAILED_USER_RESTRICTED|INSTALL_CANCELED_BY_USER/.test(out)) {
-    fail("The phone blocked the install. On Xiaomi/Oppo/Vivo enable Developer options > \"Install via USB\", then run again.");
+    fail('The phone blocked the install. On Xiaomi/Oppo/Vivo enable Developer options > "Install via USB", then run again.');
   } else {
     fail(`Install failed:\n${out}`);
   }
@@ -106,7 +118,10 @@ if (inst.status !== 0 || !/Success/.test(out)) {
 console.log("  Installed");
 
 step("Opening SANGAMA on the phone");
-run(adb, ["-s", serial, "shell", "monkey", "-p", APP_ID, "-c", "android.intent.category.LAUNCHER", "1"], { capture: true, allowFail: true });
+run(adb, ["-s", serial, "shell", "monkey", "-p", APP_ID, "-c", "android.intent.category.LAUNCHER", "1"], {
+  capture: true,
+  allowFail: true,
+});
 
 console.log(`
 ✔ Done. SANGAMA is on ${model || serial}.

@@ -66,17 +66,32 @@ function DataRequests() {
         <ErrorState error={q.error} onRetry={() => void q.refetch()} />
       ) : q.data.length === 0 ? (
         <div className="rounded-lg border border-line bg-surface">
-          <EmptyState rings={false} icon={<FileClock aria-hidden />} title={t("admin.privacy.requestsEmpty")} body={t("admin.privacy.requestsEmptyBody")} />
+          <EmptyState
+            rings={false}
+            icon={<FileClock aria-hidden />}
+            title={t("admin.privacy.requestsEmpty")}
+            body={t("admin.privacy.requestsEmptyBody")}
+          />
         </div>
       ) : (
         <Ledger label={t("admin.privacy.requests")}>
           <thead>
             <tr>
-              <th scope="col" className={th}>{t("admin.privacy.colRequest")}</th>
-              <th scope="col" className={th}>{t("admin.privacy.colMaker")}</th>
-              <th scope="col" className={th}>{t("admin.privacy.colKind")}</th>
-              <th scope="col" className={th}>{t("admin.privacy.colStatus")}</th>
-              <th scope="col" className={th}>{t("admin.privacy.colAt")}</th>
+              <th scope="col" className={th}>
+                {t("admin.privacy.colRequest")}
+              </th>
+              <th scope="col" className={th}>
+                {t("admin.privacy.colMaker")}
+              </th>
+              <th scope="col" className={th}>
+                {t("admin.privacy.colKind")}
+              </th>
+              <th scope="col" className={th}>
+                {t("admin.privacy.colStatus")}
+              </th>
+              <th scope="col" className={th}>
+                {t("admin.privacy.colAt")}
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -86,7 +101,11 @@ function DataRequests() {
                 <td className={cn(td, "font-mono text-xs")}>{r.maker_id}</td>
                 <td className={td}>{t(`admin.privacy.kind.${r.kind}`, { defaultValue: r.kind })}</td>
                 <td className={td}>
-                  <span className={cn("rounded-full px-2 py-0.5 text-xs font-semibold", STATUS_TONE[r.status] ?? "bg-surface-sunken text-ink")}>{r.status}</span>
+                  <span
+                    className={cn("rounded-full px-2 py-0.5 text-xs font-semibold", STATUS_TONE[r.status] ?? "bg-surface-sunken text-ink")}
+                  >
+                    {r.status}
+                  </span>
                 </td>
                 <td className={cn(td, "tabular text-data")}>
                   {day(r.created_at, i18n.language)} {time(r.created_at, i18n.language)}
@@ -115,27 +134,38 @@ function Makers({ onConsents, onErase }: { onConsents: (m: MakerRow) => void; on
 
   const actions = (m: MakerRow) => (
     <div className="flex gap-1 md:justify-end">
-                    <Button variant="ghost" icon={<Eye aria-hidden className="size-4" />} onClick={() => onConsents(m)} aria-label={t("admin.privacy.consentsAria", { id: m.maker_id })}>
-                      <span className="sr-only md:not-sr-only">{t("admin.privacy.consents")}</span>
-                    </Button>
-                    <Button
-                      variant="ghost"
-                      icon={<Download aria-hidden className="size-4" />}
-                      pending={exp.pending && exporting === m.maker_id}
-                      pendingLabel={t("admin.privacy.exporting")}
-                      disabledReason={exp.pending && exporting !== m.maker_id ? t("admin.privacy.exportBusy") : null}
-                      onClick={() => {
-                        setExporting(m.maker_id);
-                        void exp.run(m.maker_id);
-                      }}
-                      aria-label={t("admin.privacy.exportAria", { id: m.maker_id })}
-                    >
-                      <span className="sr-only md:not-sr-only">{t("admin.privacy.export")}</span>
-                    </Button>
-                    <Button variant="ghost" className="text-danger" icon={<Trash2 aria-hidden className="size-4" />} onClick={() => onErase(m)} aria-label={t("admin.privacy.eraseAria", { id: m.maker_id })}>
-                      <span className="sr-only md:not-sr-only">{t("admin.privacy.erase")}</span>
-                    </Button>
-                  </div>
+      <Button
+        variant="ghost"
+        icon={<Eye aria-hidden className="size-4" />}
+        onClick={() => onConsents(m)}
+        aria-label={t("admin.privacy.consentsAria", { id: m.maker_id })}
+      >
+        <span className="sr-only md:not-sr-only">{t("admin.privacy.consents")}</span>
+      </Button>
+      <Button
+        variant="ghost"
+        icon={<Download aria-hidden className="size-4" />}
+        pending={exp.pending && exporting === m.maker_id}
+        pendingLabel={t("admin.privacy.exporting")}
+        disabledReason={exp.pending && exporting !== m.maker_id ? t("admin.privacy.exportBusy") : null}
+        onClick={() => {
+          setExporting(m.maker_id);
+          void exp.run(m.maker_id);
+        }}
+        aria-label={t("admin.privacy.exportAria", { id: m.maker_id })}
+      >
+        <span className="sr-only md:not-sr-only">{t("admin.privacy.export")}</span>
+      </Button>
+      <Button
+        variant="ghost"
+        className="text-danger"
+        icon={<Trash2 aria-hidden className="size-4" />}
+        onClick={() => onErase(m)}
+        aria-label={t("admin.privacy.eraseAria", { id: m.maker_id })}
+      >
+        <span className="sr-only md:not-sr-only">{t("admin.privacy.erase")}</span>
+      </Button>
+    </div>
   );
 
   return (
@@ -143,7 +173,9 @@ function Makers({ onConsents, onErase }: { onConsents: (m: MakerRow) => void; on
       <SectionTitle id="makers-h" sub={t("admin.privacy.makersSub")}>
         {t("admin.privacy.makers")}
       </SectionTitle>
-      <ActionError message={exp.error && exp.error.kind !== "forbidden" ? t("admin.privacy.exportFailed", { message: exp.error.message }) : null} />
+      <ActionError
+        message={exp.error && exp.error.kind !== "forbidden" ? t("admin.privacy.exportFailed", { message: exp.error.message }) : null}
+      />
       {q.isPending ? (
         <TableSkeleton label={t("admin.loading")} cols={4} rows={4} />
       ) : q.isError ? (
@@ -154,10 +186,18 @@ function Makers({ onConsents, onErase }: { onConsents: (m: MakerRow) => void; on
         <Ledger label={t("admin.privacy.makers")} className="mt-2" minW="min-w-0 md:min-w-[560px]">
           <thead>
             <tr>
-              <th scope="col" className={th}>{t("admin.privacy.colMaker")}</th>
-              <th scope="col" className={cn(th, "hidden sm:table-cell")}>{t("admin.privacy.colCluster")}</th>
-              <th scope="col" className={cn(th, "hidden text-right sm:table-cell")}>{t("admin.privacy.colMandates")}</th>
-              <th scope="col" className={cn(th, "hidden text-right md:table-cell")}>{t("admin.actions")}</th>
+              <th scope="col" className={th}>
+                {t("admin.privacy.colMaker")}
+              </th>
+              <th scope="col" className={cn(th, "hidden sm:table-cell")}>
+                {t("admin.privacy.colCluster")}
+              </th>
+              <th scope="col" className={cn(th, "hidden text-right sm:table-cell")}>
+                {t("admin.privacy.colMandates")}
+              </th>
+              <th scope="col" className={cn(th, "hidden text-right md:table-cell")}>
+                {t("admin.actions")}
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -166,7 +206,9 @@ function Makers({ onConsents, onErase }: { onConsents: (m: MakerRow) => void; on
                 <td className={td}>
                   <span className="font-semibold">{m.display_name ?? t("admin.privacy.erasedName")}</span>
                   <span className="block font-mono text-xs text-ink-muted">{m.maker_id}</span>
-                  <span className="tabular mt-1 block text-sm text-data sm:hidden">{t("admin.privacy.signed", { count: m.active_mandates, qty: num(m.signed_qty) })}</span>
+                  <span className="tabular mt-1 block text-sm text-data sm:hidden">
+                    {t("admin.privacy.signed", { count: m.active_mandates, qty: num(m.signed_qty) })}
+                  </span>
                   <div className="mt-2 md:hidden">{actions(m)}</div>
                 </td>
                 <td className={cn(td, "hidden sm:table-cell")}>{m.cluster ?? "—"}</td>
@@ -207,7 +249,12 @@ function ConsentDrawer({ maker, onClose }: { maker: MakerRow | null; onClose: ()
   const id = maker?.maker_id ?? "";
   const q = useQuery({ queryKey: qk.consents(id), queryFn: ({ signal }) => getConsents(id, signal), enabled: !!maker });
   return (
-    <Drawer open={!!maker} onOpenChange={(o) => !o && onClose()} title={t("admin.privacy.consentsTitle")} sub={<span className="font-mono">{id}</span>}>
+    <Drawer
+      open={!!maker}
+      onOpenChange={(o) => !o && onClose()}
+      title={t("admin.privacy.consentsTitle")}
+      sub={<span className="font-mono">{id}</span>}
+    >
       {q.isPending ? (
         <Loading label={t("admin.loading")}>
           <div className="space-y-4">
@@ -226,7 +273,12 @@ function ConsentDrawer({ maker, onClose }: { maker: MakerRow | null; onClose: ()
               <li key={k} className="rounded-md border border-line p-4">
                 <div className="flex items-center justify-between gap-3">
                   <span className="font-mono text-sm font-semibold text-ink">{k}</span>
-                  <span className={cn("rounded-full px-2 py-0.5 text-xs font-semibold", granted ? "bg-live-soft text-live-ink" : "bg-surface-sunken text-ink-muted")}>
+                  <span
+                    className={cn(
+                      "rounded-full px-2 py-0.5 text-xs font-semibold",
+                      granted ? "bg-live-soft text-live-ink" : "bg-surface-sunken text-ink-muted",
+                    )}
+                  >
                     {granted ? t("admin.privacy.granted") : t("admin.privacy.notGranted")}
                   </span>
                 </div>

@@ -33,9 +33,17 @@ for (const name of ["landing", "buyer-wizard", "tracker", "maker", "kanban", "pa
   const routeOnly = own.filter((f) => !/maplibre|wavesurfer/.test(f));
   budgets.push({ name: `Route chunk: ${name}`, path: routeOnly, limit: "80 KB" });
 }
-for (const [name, src, limit] of [["maplibre (map chunk)", "ClusterMap", "300 KB"], ["wavesurfer (story player)", "StoryPlayer", "40 KB"]]) {
+for (const [name, src, limit] of [
+  ["maplibre (map chunk)", "ClusterMap", "300 KB"],
+  ["wavesurfer (story player)", "StoryPlayer", "40 KB"],
+]) {
   const k = Object.keys(manifest).find((x) => x.includes(src));
   if (k) budgets.push({ name: `Deferred vendor: ${name}, loads after first paint`, path: ["dist/" + manifest[k].file], limit });
 }
-budgets.push({ name: "Images (public/)", path: ["dist/*.svg", "dist/*.png", "dist/assets/*.png", "dist/assets/*.jpg", "dist/assets/*.webp"], limit: "150 KB", gzip: false });
+budgets.push({
+  name: "Images (public/)",
+  path: ["dist/*.svg", "dist/*.png", "dist/assets/*.png", "dist/assets/*.jpg", "dist/assets/*.webp"],
+  limit: "150 KB",
+  gzip: false,
+});
 module.exports = budgets.map((b) => ({ gzip: true, brotli: false, ...b }));

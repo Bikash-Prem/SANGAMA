@@ -14,19 +14,36 @@ export function AvatarStack({ people, max = 5, className }: { people: Person[]; 
     <div className={className}>
       <ul aria-label={label} className="flex items-center">
         {shown.map((p, i) => (
-          <li key={i} title={p.village ? `${p.first_name}, ${p.village}` : p.first_name} className={cn("-ml-2 grid size-10 place-items-center rounded-full text-xs font-semibold text-ink ring-2 ring-surface first:ml-0", FILLS[i % 4])}>
+          <li
+            key={i}
+            title={p.village ? `${p.first_name}, ${p.village}` : p.first_name}
+            className={cn(
+              "-ml-2 grid size-10 place-items-center rounded-full text-xs font-semibold text-ink ring-2 ring-surface first:ml-0",
+              FILLS[i % 4],
+            )}
+          >
             <span aria-hidden>{p.initials ?? p.first_name.slice(0, 2).toUpperCase()}</span>
           </li>
         ))}
         {extra > 0 && (
           <li className="-ml-2">
-            <button type="button" aria-expanded={open} onClick={() => setOpen((o) => !o)} className="grid size-10 place-items-center rounded-full bg-surface-sunken text-xs font-semibold text-ink-muted ring-2 ring-surface">
+            <button
+              type="button"
+              aria-expanded={open}
+              onClick={() => setOpen((o) => !o)}
+              className="grid size-10 place-items-center rounded-full bg-surface-sunken text-xs font-semibold text-ink-muted ring-2 ring-surface"
+            >
               +{extra}
             </button>
           </li>
         )}
       </ul>
-      <button type="button" aria-expanded={open} onClick={() => setOpen((o) => !o)} className="mt-2 text-sm text-brand underline-offset-4 hover:underline">
+      <button
+        type="button"
+        aria-expanded={open}
+        onClick={() => setOpen((o) => !o)}
+        className="mt-2 text-sm text-brand underline-offset-4 hover:underline"
+      >
         {open ? "Hide names" : "Show names"}
       </button>
       {open && (

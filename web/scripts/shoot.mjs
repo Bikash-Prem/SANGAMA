@@ -24,14 +24,26 @@ fs.mkdirSync(outDir, { recursive: true });
 const browser = await chromium.launch();
 const errors = [];
 for (const width of [360, 768, 1440]) {
-  const ctx = await browser.newContext({ viewport: { width, height: width === 360 ? 780 : width === 768 ? 1024 : 900 }, reducedMotion: "reduce" });
+  const ctx = await browser.newContext({
+    viewport: { width, height: width === 360 ? 780 : width === 768 ? 1024 : 900 },
+    reducedMotion: "reduce",
+  });
   if (role && role !== "-") {
-    await ctx.addInitScript(([r, a]) => {
-      sessionStorage.setItem("sangama.session", JSON.stringify({ kind: "dev", role: r, actorId: a }));
-    }, [role, actors[role] ?? role]);
+    await ctx.addInitScript(
+      ([r, a]) => {
+        sessionStorage.setItem("sangama.session", JSON.stringify({ kind: "dev", role: r, actorId: a }));
+      },
+      [role, actors[role] ?? role],
+    );
   }
   const page = await ctx.newPage();
-  page.on("console", (m) => (m.type() === "error" || m.type() === "warning") && !/GL Driver Message|GPU stall/.test(m.text()) && errors.push(`[${width}] ${m.type()}: ${m.text()}`));
+  page.on(
+    "console",
+    (m) =>
+      (m.type() === "error" || m.type() === "warning") &&
+      !/GL Driver Message|GPU stall/.test(m.text()) &&
+      errors.push(`[${width}] ${m.type()}: ${m.text()}`),
+  );
   page.on("pageerror", (e) => errors.push(`[${width}] pageerror: ${e.message}`));
   await page.goto(base + route, { waitUntil: "load" });
   if (waitSel) await page.waitForSelector(waitSel, { timeout: 15000 });

@@ -3,7 +3,8 @@ import { ChevronRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { cn } from "../../lib/cn";
 
-const cls = "flex min-h-[72px] w-full items-center gap-4 rounded-lg border border-line bg-surface p-4 text-left shadow-sm transition-colors duration-150 active:bg-brand-soft";
+const cls =
+  "flex min-h-[72px] w-full items-center gap-4 rounded-lg border border-line bg-surface p-4 text-left shadow-sm transition-colors duration-150 active:bg-brand-soft";
 
 function Inner({ icon, label, sub }: { icon: ReactNode; label: ReactNode; sub?: ReactNode }) {
   return (
@@ -20,7 +21,23 @@ function Inner({ icon, label, sub }: { icon: ReactNode; label: ReactNode; sub?: 
   );
 }
 
-export function MakerCard({ icon, label, sub, to, href, onClick, className }: { icon: ReactNode; label: ReactNode; sub?: ReactNode; to?: string; href?: string; onClick?: () => void; className?: string }) {
+export function MakerCard({
+  icon,
+  label,
+  sub,
+  to,
+  href,
+  onClick,
+  className,
+}: {
+  icon: ReactNode;
+  label: ReactNode;
+  sub?: ReactNode;
+  to?: string;
+  href?: string;
+  onClick?: () => void;
+  className?: string;
+}) {
   if (to)
     return (
       <Link to={to} className={cn(cls, className)}>

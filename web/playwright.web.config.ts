@@ -10,6 +10,12 @@ export default defineConfig({
   retries: 0,
   reporter: [["list"], ["json", { outputFile: process.env.QA_JSON ?? "../qa/results/report.json" }]],
   outputDir: "../qa/results/artifacts",
-  use: { ...devices["Desktop Chrome"], baseURL: "http://127.0.0.1:5177", viewport: { width: 1440, height: 900 }, trace: "off", screenshot: "only-on-failure" },
+  use: {
+    ...devices["Desktop Chrome"],
+    baseURL: "http://127.0.0.1:5177",
+    viewport: { width: 1440, height: 900 },
+    trace: "off",
+    screenshot: "only-on-failure",
+  },
   projects: [{ name: "chromium" }],
 });

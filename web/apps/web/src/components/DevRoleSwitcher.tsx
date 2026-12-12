@@ -18,7 +18,10 @@ export function DevRoleSwitcher() {
         nav(homeFor(r as Role));
       }}
     >
-      <Sel.Trigger aria-label={t("common.devRole")} className="inline-flex h-11 items-center gap-2 rounded-md border border-dashed border-line-strong px-3 text-sm text-ink hover:bg-surface-sunken">
+      <Sel.Trigger
+        aria-label={t("common.devRole")}
+        className="inline-flex h-11 items-center gap-2 rounded-md border border-dashed border-line-strong px-3 text-sm text-ink hover:bg-surface-sunken"
+      >
         <span className="text-xs text-ink-muted">{t("common.devRole")}</span>
         <Sel.Value placeholder="—" />
         <ChevronsUpDown aria-hidden className="size-4 text-ink-muted" />
@@ -27,7 +30,11 @@ export function DevRoleSwitcher() {
         <Sel.Content position="popper" sideOffset={4} className="z-50 rounded-md border border-line bg-surface-raised p-1 shadow-md">
           <Sel.Viewport>
             {ROLES.map((r) => (
-              <Sel.Item key={r} value={r} className="flex h-10 cursor-pointer items-center justify-between gap-6 rounded-sm px-3 text-sm text-ink outline-none data-[highlighted]:bg-surface-sunken data-[state=checked]:bg-brand-soft">
+              <Sel.Item
+                key={r}
+                value={r}
+                className="flex h-10 cursor-pointer items-center justify-between gap-6 rounded-sm px-3 text-sm text-ink outline-none data-[highlighted]:bg-surface-sunken data-[state=checked]:bg-brand-soft"
+              >
                 <Sel.ItemText>{t(`common.role.${r}`)}</Sel.ItemText>
                 <Sel.ItemIndicator>
                   <Check aria-hidden className="size-4 text-brand" />

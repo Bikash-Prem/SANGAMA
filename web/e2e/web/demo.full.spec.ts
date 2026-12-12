@@ -1,6 +1,17 @@
 import { api, expect, resetApi, signInUi, test } from "./helpers";
 
-const STEPS = ["request_300", "fifth_maker_signs", "quote", "buyer_accept", "maker_approvals", "withdrawal", "replan", "quality", "settle", "passport"];
+const STEPS = [
+  "request_300",
+  "fifth_maker_signs",
+  "quote",
+  "buyer_accept",
+  "maker_approvals",
+  "withdrawal",
+  "replan",
+  "quality",
+  "settle",
+  "passport",
+];
 
 test("demo full story: UI + backend state, buyer / coordinator / maker UIs", async ({ browser, request, watch }) => {
   await resetApi(request);
@@ -193,7 +204,12 @@ test("maker approves a pending line on /maker (state built by demo API up to buy
 
   // The remaining makers approve by API; the order becomes APPROVED and the buyer tracker says so.
   for (const l of b.lines.filter((l: any) => !l.approved)) {
-    const r = await api(request, "maker", `/v1/orders/${orderId}/makers/${l.maker_id}/approve`, { method: "POST", data: {}, key: key(), actor: l.maker_id });
+    const r = await api(request, "maker", `/v1/orders/${orderId}/makers/${l.maker_id}/approve`, {
+      method: "POST",
+      data: {},
+      key: key(),
+      actor: l.maker_id,
+    });
     expect(r.status, `${l.maker_id}: ${JSON.stringify(r.body)}`).toBe(200);
   }
   b = (await api(request, "coordinator", `/v1/board/${orderId}`)).body;

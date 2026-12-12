@@ -15,7 +15,16 @@ export function GuardSeal({ className }: { className?: string }) {
     <svg aria-hidden viewBox="0 0 48 48" className={cn("size-12 shrink-0", className)}>
       <circle cx="24" cy="24" r="24" className="fill-live" />
       <circle cx="24" cy="24" r="19" fill="none" className="stroke-on-live" strokeOpacity=".25" strokeWidth="1" />
-      <path d="M15 24.5l6 6 12-13" fill="none" className="stroke-on-live animate-seal-draw" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray="1" />
+      <path
+        d="M15 24.5l6 6 12-13"
+        fill="none"
+        className="stroke-on-live animate-seal-draw"
+        strokeWidth="3.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        pathLength={1}
+        strokeDasharray="1"
+      />
     </svg>
   );
 }
@@ -25,11 +34,24 @@ export type GuardView =
   | { status: "approved"; title?: string; body?: ReactNode }
   | { status: "refused"; decision: string; reason: string; body?: ReactNode };
 
-export function GuardResultCard({ view, actions, className, headingLevel = 3 }: { view: GuardView; actions?: ReactNode; className?: string; headingLevel?: 2 | 3 }) {
+export function GuardResultCard({
+  view,
+  actions,
+  className,
+  headingLevel = 3,
+}: {
+  view: GuardView;
+  actions?: ReactNode;
+  className?: string;
+  headingLevel?: 2 | 3;
+}) {
   const H = headingLevel === 2 ? "h2" : "h3";
   if (view.status === "pending") {
     return (
-      <Loading label={view.label ?? "Checking with the guard"} className={cn("rounded-lg border border-line bg-surface p-6 shadow-sm", className)}>
+      <Loading
+        label={view.label ?? "Checking with the guard"}
+        className={cn("rounded-lg border border-line bg-surface p-6 shadow-sm", className)}
+      >
         <div className="flex items-center gap-4">
           <Skeleton shape="circle" className="size-12" />
           <div className="flex-1 space-y-2">
@@ -57,7 +79,11 @@ export function GuardResultCard({ view, actions, className, headingLevel = 3 }: 
   }
   const r = REFUSAL[view.decision] ?? { title: "The guard did not approve this", Icon: ShieldQuestion };
   return (
-    <section role="status" aria-live="polite" className={cn("overflow-hidden rounded-lg border border-line bg-surface shadow-sm", className)}>
+    <section
+      role="status"
+      aria-live="polite"
+      className={cn("overflow-hidden rounded-lg border border-line bg-surface shadow-sm", className)}
+    >
       <div className="flex items-center gap-3 bg-warn-soft px-6 py-3">
         <r.Icon aria-hidden className="size-5 text-warn" />
         <H className="text-h3 font-semibold text-ink">{r.title}</H>

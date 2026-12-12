@@ -66,9 +66,7 @@ export function makersWaiting(o: BoardOrder): number {
   return [...active].filter((m) => !delivered.has(m)).length;
 }
 
-export type Transition =
-  | { ok: true; run: (key: string) => Promise<unknown>; verb: string }
-  | { ok: false; reason: string };
+export type Transition = { ok: true; run: (key: string) => Promise<unknown>; verb: string } | { ok: false; reason: string };
 
 /** The only moves with a real endpoint behind them. Everything else is refused with a reason. */
 export function transition(o: BoardOrder, to: ColumnId, t: TFunction): Transition {

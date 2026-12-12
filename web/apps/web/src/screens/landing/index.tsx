@@ -26,8 +26,14 @@ import { DEV_AUTH_ENABLED } from "../../auth/session";
 
 /** Real IVR prompts from voice/prompts.py (Kannada first). Shown as an example, not a live call. */
 const CALL: { kn: string; en: string }[] = [
-  { kn: "ಎಷ್ಟು ತುಣುಕುಗಳನ್ನು ಮಾಡಬಹುದು? ಸಂಖ್ಯೆಯನ್ನು ಹೇಳಿ, ಅಥವಾ ಒತ್ತಿ ನಂತರ ಹ್ಯಾಶ್ ಒತ್ತಿ.", en: "How many pieces can you make? Say the number, or type it and press hash." },
-  { kn: "ಒಂದು ತುಣುಕಿಗೆ ನೀವು ಒಪ್ಪುವ ಕನಿಷ್ಠ ಬೆಲೆ ಎಷ್ಟು ರೂಪಾಯಿ? ಒತ್ತಿ, ನಂತರ ಹ್ಯಾಶ್. ಇದು ನಿಮಗೆ ಮಾತ್ರ ಕಾಣುತ್ತದೆ.", en: "What is the least price per piece you accept, in rupees? Type it, then hash. Only you will see this." },
+  {
+    kn: "ಎಷ್ಟು ತುಣುಕುಗಳನ್ನು ಮಾಡಬಹುದು? ಸಂಖ್ಯೆಯನ್ನು ಹೇಳಿ, ಅಥವಾ ಒತ್ತಿ ನಂತರ ಹ್ಯಾಶ್ ಒತ್ತಿ.",
+    en: "How many pieces can you make? Say the number, or type it and press hash.",
+  },
+  {
+    kn: "ಒಂದು ತುಣುಕಿಗೆ ನೀವು ಒಪ್ಪುವ ಕನಿಷ್ಠ ಬೆಲೆ ಎಷ್ಟು ರೂಪಾಯಿ? ಒತ್ತಿ, ನಂತರ ಹ್ಯಾಶ್. ಇದು ನಿಮಗೆ ಮಾತ್ರ ಕಾಣುತ್ತದೆ.",
+    en: "What is the least price per piece you accept, in rupees? Type it, then hash. Only you will see this.",
+  },
   { kn: "ನೀವು ನಿರಾಕರಿಸಿದ್ದೀರಿ. ಯಾವುದೇ ದಂಡವಿಲ್ಲ.", en: "You declined. There is no penalty." },
 ];
 
@@ -35,7 +41,9 @@ function SectionHead({ id, eyebrow, title, children }: { id: string; eyebrow: st
   return (
     <div className="max-w-2xl">
       <p className="text-sm font-semibold text-ink-muted">{eyebrow}</p>
-      <h2 id={id} className="mt-2 font-display text-h1 font-semibold text-brand">{title}</h2>
+      <h2 id={id} className="mt-2 font-display text-h1 font-semibold text-brand">
+        {title}
+      </h2>
       {children && <p className="mt-4 text-body text-ink-muted">{children}</p>}
     </div>
   );
@@ -68,14 +76,21 @@ export default function Landing() {
 
   return (
     <div className="min-h-dvh overflow-x-clip bg-bg">
-      <a href="#main" className="skip-link">{t("common.skip")}</a>
+      <a href="#main" className="skip-link">
+        {t("common.skip")}
+      </a>
       <LandingNav />
       <main id="main" tabIndex={-1} className="outline-none">
         {/* Hero: 7/5 split */}
-        <section aria-labelledby="hero-title" className="mx-auto grid max-w-6xl items-center gap-12 px-4 pb-12 pt-10 sm:px-6 md:pt-16 lg:grid-cols-12 lg:gap-16 lg:pb-16 lg:pt-20">
+        <section
+          aria-labelledby="hero-title"
+          className="mx-auto grid max-w-6xl items-center gap-12 px-4 pb-12 pt-10 sm:px-6 md:pt-16 lg:grid-cols-12 lg:gap-16 lg:pb-16 lg:pt-20"
+        >
           <div className="lg:col-span-7">
             <p className="text-sm font-semibold text-ink-muted">{t("landing.hero.eyebrow")}</p>
-            <h1 id="hero-title" className="mt-4 font-display text-display font-semibold text-brand">{t("landing.hero.title")}</h1>
+            <h1 id="hero-title" className="mt-4 font-display text-display font-semibold text-brand">
+              {t("landing.hero.title")}
+            </h1>
             <p className="mt-6 max-w-xl text-h3 text-ink">{t("landing.hero.sub")}</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Link
@@ -98,7 +113,10 @@ export default function Landing() {
             <p className="mt-4 text-sm text-ink-muted">{t("landing.hero.note")}</p>
           </div>
           <div className="relative lg:col-span-5">
-            <div aria-hidden className="lathe-rings pointer-events-none absolute left-1/2 top-1/2 w-[140%] max-w-[640px] -translate-x-1/2 -translate-y-1/2" />
+            <div
+              aria-hidden
+              className="lathe-rings pointer-events-none absolute left-1/2 top-1/2 w-[140%] max-w-[640px] -translate-x-1/2 -translate-y-1/2"
+            />
             <CapacityCard clusterName={clusters.data?.find((c) => c.id === "channapatna")?.name ?? clusters.data?.[0]?.name} />
           </div>
         </section>
@@ -127,7 +145,9 @@ export default function Landing() {
                 {key === "sign" && (
                   <ul className="mt-4 flex flex-wrap gap-2">
                     {signTerms.map((term) => (
-                      <li key={term} className="rounded-full bg-surface-sunken px-3 py-1 text-xs font-semibold text-ink">{term}</li>
+                      <li key={term} className="rounded-full bg-surface-sunken px-3 py-1 text-xs font-semibold text-ink">
+                        {term}
+                      </li>
                     ))}
                   </ul>
                 )}
@@ -163,12 +183,14 @@ export default function Landing() {
               </div>
               <p className="mt-4 font-semibold text-ink">{t("landing.explainer.ai.lede")}</p>
               <ul className="mt-4 space-y-3">
-                {t("landing.explainer.ai.items").split("|").map((s) => (
-                  <li key={s} className="flex gap-3 text-ink-muted">
-                    <MessageSquareText aria-hidden className="mt-0.5 size-4 shrink-0 text-data" />
-                    {s}
-                  </li>
-                ))}
+                {t("landing.explainer.ai.items")
+                  .split("|")
+                  .map((s) => (
+                    <li key={s} className="flex gap-3 text-ink-muted">
+                      <MessageSquareText aria-hidden className="mt-0.5 size-4 shrink-0 text-data" />
+                      {s}
+                    </li>
+                  ))}
               </ul>
             </div>
             <div className="rounded-lg border border-line bg-surface p-6 shadow-sm sm:p-8">
@@ -180,16 +202,20 @@ export default function Landing() {
               </div>
               <p className="mt-4 font-semibold text-ink">{t("landing.explainer.guard.lede")}</p>
               <ul className="mt-4 space-y-3">
-                {t("landing.explainer.guard.items").split("|").map((s) => (
-                  <li key={s} className="flex gap-3 text-ink-muted">
-                    <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-live-ink" />
-                    {s}
-                  </li>
-                ))}
+                {t("landing.explainer.guard.items")
+                  .split("|")
+                  .map((s) => (
+                    <li key={s} className="flex gap-3 text-ink-muted">
+                      <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-live-ink" />
+                      {s}
+                    </li>
+                  ))}
               </ul>
               <figure className="mt-8">
                 <div className="mb-2 flex items-center gap-2">
-                  <span className="rounded-full border border-line-strong px-2 py-0.5 text-xs font-semibold text-ink">{t("landing.explainer.example")}</span>
+                  <span className="rounded-full border border-line-strong px-2 py-0.5 text-xs font-semibold text-ink">
+                    {t("landing.explainer.example")}
+                  </span>
                   <figcaption className="text-xs text-ink-muted">{t("landing.explainer.exampleCaption")}</figcaption>
                 </div>
                 <GuardResultCard
@@ -237,8 +263,12 @@ export default function Landing() {
               <ol className="mt-6 space-y-4">
                 {CALL.map((l, i) => (
                   <li key={i} className="border-l-[3px] border-line-strong pl-4">
-                    <p lang="kn" className="text-ink">{l.kn}</p>
-                    <p lang="en" className="mt-1 text-sm text-ink-muted">{l.en}</p>
+                    <p lang="kn" className="text-ink">
+                      {l.kn}
+                    </p>
+                    <p lang="en" className="mt-1 text-sm text-ink-muted">
+                      {l.en}
+                    </p>
                   </li>
                 ))}
               </ol>

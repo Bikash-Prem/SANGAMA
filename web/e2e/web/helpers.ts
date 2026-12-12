@@ -15,7 +15,10 @@ export class Watch {
   problems: string[] = [];
   allow: Allow[] = [...ALLOW_404_PASSPORT];
   requests = 0;
-  constructor(public page: Page, public label: string) {
+  constructor(
+    public page: Page,
+    public label: string,
+  ) {
     page.on("console", (m) => {
       if (m.type() !== "error" && m.type() !== "warning") return;
       const t = m.text();
@@ -50,7 +53,9 @@ export const test = base.extend<{ watch: (page: Page, label?: string) => Watch }
       const w = new Watch(page, label);
       // Unhandled promise rejections surface as console errors / pageerror in Chromium; also hook the window event.
       void page.addInitScript(() => {
-        window.addEventListener("unhandledrejection", (e) => console.error("UNHANDLED REJECTION: " + String((e as PromiseRejectionEvent).reason)));
+        window.addEventListener("unhandledrejection", (e) =>
+          console.error("UNHANDLED REJECTION: " + String((e as PromiseRejectionEvent).reason)),
+        );
       });
       all.push(w);
       return w;
@@ -60,13 +65,22 @@ export const test = base.extend<{ watch: (page: Page, label?: string) => Watch }
 });
 export { expect };
 
-export async function api<T = any>(req: APIRequestContext, role: Role, path: string, init?: { method?: string; data?: unknown; key?: string; actor?: string }) {
+export async function api<T = any>(
+  req: APIRequestContext,
+  role: Role,
+  path: string,
+  init?: { method?: string; data?: unknown; key?: string; actor?: string },
+) {
   const headers: Record<string, string> = { "X-Role": role, "X-Actor-Id": init?.actor ?? ACTORS[role] };
   if (init?.method && init.method !== "GET") headers["Idempotency-Key"] = init.key ?? `qa-${Math.random().toString(36).slice(2)}`;
   const res = await req.fetch(`${API}${path}`, { method: init?.method ?? "GET", headers, data: init?.data });
   const text = await res.text();
   let body: any = null;
-  try { body = JSON.parse(text); } catch { body = text; }
+  try {
+    body = JSON.parse(text);
+  } catch {
+    body = text;
+  }
   return { status: res.status(), body: body as T };
 }
 
