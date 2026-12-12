@@ -68,7 +68,7 @@ export function BuyerData() {
             {t("admin.buyerData.erase")}
           </Button>
         </div>
-        <ActionError error={download.error} />
+        <ActionError message={download.error?.message} />
       </div>
       <Dialog
         open={confirming}
@@ -89,7 +89,7 @@ export function BuyerData() {
           </>
         }
       >
-        <ActionError error={erase.error} />
+        <ActionError message={erase.error?.message} />
       </Dialog>
     </section>
   );
