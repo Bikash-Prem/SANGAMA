@@ -2,6 +2,7 @@ import { LogOut, WifiOff, AlertCircle, Check } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Route, Routes, useNavigate } from "react-router-dom";
 import { session, useSession } from "../../auth/session";
+import { CurrentUser } from "../../components/CurrentUser";
 import { Banner } from "../../components/Banner";
 import { LanguageSwitch } from "../../components/LanguageSwitch";
 import { Wordmark } from "../../components/Wordmark";
@@ -38,6 +39,7 @@ function Header() {
           </span>
         </button>
       </div>
+      <CurrentUser className="mx-auto max-w-[560px] px-4 pb-2" />
     </header>
   );
 }

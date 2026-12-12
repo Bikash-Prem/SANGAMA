@@ -265,6 +265,15 @@ class IdentityMixin(ServiceBase):
                 raise AuthError("account is disabled")
             return self._issue(s, user).as_dict()
 
+    def display_for(self, actor: Actor) -> str | None:
+        """What to call the signed-in person: a maker's name, otherwise their own login."""
+        with self.tx() as s:
+            if actor.role is Role.MAKER:
+                maker = s.get(MakerRecord, actor.actor_id)
+                return maker.display_name if maker and not maker.erased_at else None
+            user = s.get(UserRecord, actor.actor_id)
+            return user.login_enc if user else None
+
     def deactivate_user(self, actor: Actor, user_id: str) -> dict:
         require(actor, "admin.users")
         with self.tx() as s:

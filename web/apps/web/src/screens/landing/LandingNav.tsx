@@ -5,7 +5,8 @@ import { Menu, X } from "lucide-react";
 import { Wordmark } from "../../components/Wordmark";
 import { LanguageSwitch } from "../../components/LanguageSwitch";
 import { cn } from "../../lib/cn";
-import { DEV_AUTH_ENABLED } from "../../auth/session";
+import { DEV_AUTH_ENABLED, homeFor, useSession } from "../../auth/session";
+import { CurrentUser } from "../../components/CurrentUser";
 
 const linkCls = "inline-flex h-11 items-center rounded-sm px-1 text-sm font-medium text-ink-muted transition-colors duration-150 hover:text-ink";
 
@@ -15,6 +16,7 @@ export function LandingNav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const panelId = useId();
+  const provider = useSession((s) => s.provider);
 
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 8);
@@ -54,10 +56,10 @@ export function LandingNav() {
         <div className="ml-auto hidden items-center gap-4 lg:flex">
           <LanguageSwitch />
           <Link
-            to="/signin"
+            to={provider ? homeFor(provider.role) : "/signin"}
             className="inline-flex h-11 items-center rounded-md border border-line-strong bg-surface px-4 text-sm font-semibold text-brand transition-colors duration-150 hover:bg-brand-soft"
           >
-            {t("landing.nav.signin")}
+            {provider ? <CurrentUser className="text-brand" /> : t("landing.nav.signin")}
           </Link>
         </div>
         <button
@@ -75,7 +77,9 @@ export function LandingNav() {
         <div id={panelId} className="border-t border-line px-4 pb-6 pt-2 lg:hidden">
           <nav aria-label={t("landing.nav.label")} className="flex flex-col">
             {links}
-            <Link className={linkCls} to="/signin" onClick={close}>{t("landing.nav.signin")}</Link>
+            <Link className={linkCls} to={provider ? homeFor(provider.role) : "/signin"} onClick={close}>
+              {provider ? <CurrentUser /> : t("landing.nav.signin")}
+            </Link>
           </nav>
           <div className="mt-4">
             <LanguageSwitch />

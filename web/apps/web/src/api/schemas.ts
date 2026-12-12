@@ -156,7 +156,7 @@ const Loose = z.record(z.string(), z.unknown());
 export const MakerPending = z.looseObject({ maker_id: z.string(), lines: z.array(Loose), active: z.array(Loose), adjustments: z.array(Loose) });
 export type MakerPending = z.infer<typeof MakerPending>;
 
-export const Me = z.looseObject({ role: z.string(), actor_id: z.string(), cluster: z.optional(z.nullable(z.string())) });
+export const Me = z.looseObject({ role: z.string(), actor_id: z.string(), cluster: z.optional(z.nullable(z.string())), display: z.optional(z.nullable(z.string())) });
 export const OtpChallenge = z.looseObject({ challenge_id: z.string(), expires_in: z.number(), channel: z.string() });
 export const TokenPair = z.looseObject({ access_token: z.string(), refresh_token: z.string(), token_type: z.string(), expires_in: z.number(), role: z.string() });
 export type TokenPair = z.infer<typeof TokenPair>;

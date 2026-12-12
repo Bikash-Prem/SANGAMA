@@ -3,6 +3,7 @@
  * The AuthProvider interface lets dev header auth and OTP + JWT swap without touching screens.
  */
 import { createStore, useStore } from "zustand";
+import { queryClient } from "../api/query";
 import { isNative } from "../native/platform";
 
 export type Role = "buyer" | "maker" | "coordinator" | "admin";
@@ -51,8 +52,17 @@ export class DevAuthProvider implements AuthProvider {
   }
 }
 
+const csrfToken = () => /(?:^|;\s*)sangama_csrf=([^;]+)/.exec(document.cookie)?.[1] ?? "";
+
+/** One renewal at a time across tabs, so two tabs never present the same token together. */
+function withRefreshLock<T>(run: () => Promise<T>): Promise<T> {
+  const locks = typeof navigator === "undefined" ? undefined : navigator.locks;
+  return locks ? (locks.request("sangama.refresh", run) as Promise<T>) : run();
+}
+
 export class OtpAuthProvider implements AuthProvider {
   readonly kind = "otp" as const;
+  private renewing: Promise<boolean> | null = null;
   constructor(
     readonly role: Role,
     readonly actorId: string,
@@ -60,40 +70,65 @@ export class OtpAuthProvider implements AuthProvider {
     private refreshToken: string,
     private readonly base: string,
   ) {}
+  /** Same-origin web keeps the refresh token in the server's httpOnly cookie, never in storage. */
+  private get useCookie() {
+    return !isNative && this.base === "";
+  }
+  private post(path: string) {
+    return fetch(`${this.base}${path}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", ...(this.useCookie ? { "X-CSRF-Token": csrfToken() } : {}) },
+      body: JSON.stringify(this.useCookie ? {} : { refresh_token: this.refreshToken }),
+      credentials: "include",
+      keepalive: true,
+    });
+  }
   headers(): Record<string, string> {
     return { Authorization: `Bearer ${this.accessToken}` };
   }
-  async refresh() {
+  /** Requests that fail together share one renewal: reusing a refresh token revokes the login. */
+  refresh() {
+    this.renewing ??= withRefreshLock(() => this.renew()).finally(() => {
+      this.renewing = null;
+    });
+    return this.renewing;
+  }
+  private async renew() {
     try {
-      const res = await fetch(`${this.base}/v1/auth/refresh`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ refresh_token: this.refreshToken }),
-        credentials: "include",
-      });
+      const res = await this.post("/v1/auth/refresh");
+      // Only a clear "no" ends the session. A sleeping or restarting server does not.
+      if (res.status === 401 || res.status === 403) {
+        if (session.getState().provider === this) session.getState().forget();
+        return false;
+      }
       if (!res.ok) return false;
       const t = (await res.json()) as { access_token: string; refresh_token: string };
       this.accessToken = t.access_token;
       this.refreshToken = t.refresh_token;
-      saveStored(this.persist());
+      if (session.getState().provider === this) saveStored(this.persist());
       return true;
     } catch {
       return false;
     }
   }
+  async end() {
+    try {
+      await this.post("/v1/auth/logout");
+    } catch {
+      /* offline: the local session is cleared anyway */
+    }
+  }
   persist(): StoredSession {
-    return { kind: "otp", role: this.role, actorId: this.actorId, accessToken: this.accessToken, refreshToken: this.refreshToken };
+    const refreshToken = this.useCookie ? "" : this.refreshToken;
+    return { kind: "otp", role: this.role, actorId: this.actorId, accessToken: this.accessToken, refreshToken };
   }
 }
 
 const KEY = "sangama.session";
 
-/**
- * The web keeps the session per tab (sessionStorage). The Android app keeps it across launches
- * (WebView localStorage is private to the app), so makers are not signed out every time.
- */
+/** localStorage, so a reload, a new tab or reopening the installed app stays signed in. */
 function store(): Storage {
-  return isNative ? localStorage : sessionStorage;
+  return localStorage;
 }
 
 function saveStored(s: StoredSession | null) {
@@ -122,19 +157,39 @@ type SessionState = {
   provider: AuthProvider | null;
   signIn(p: AuthProvider): void;
   signOut(): void;
+  /** Drop the local session only (the server has already rejected it). */
+  forget(): void;
 };
 
-export const session = createStore<SessionState>((set) => ({
+export const session = createStore<SessionState>((set, get) => ({
   provider: loadStored(),
   signIn(p) {
     saveStored(p.persist());
     set({ provider: p });
   },
   signOut() {
+    const p = get().provider;
+    if (p instanceof OtpAuthProvider) void p.end();
+    get().forget();
+  },
+  forget() {
     saveStored(null);
+    queryClient.clear(); // the next person on this device must not see cached data
     set({ provider: null });
   },
 }));
+
+// Signing in or out in one tab applies to the others.
+if (typeof window !== "undefined") {
+  window.addEventListener("storage", (e) => {
+    if (e.key !== KEY) return;
+    const next = loadStored();
+    const now = session.getState().provider;
+    if (next?.actorId === now?.actorId && next?.role === now?.role) return;
+    queryClient.clear();
+    session.setState({ provider: next });
+  });
+}
 
 export function useSession<T>(sel: (s: SessionState) => T): T {
   return useStore(session, sel);

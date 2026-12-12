@@ -75,5 +75,5 @@ def logout(response: Response, body: sc.RefreshBody | None = None,
 
 
 @router.get("/me")
-def me(a=Depends(actor)):
-    return {"role": a.role.value, "actor_id": a.actor_id, "cluster": a.cluster}
+def me(a=Depends(actor), s: Sangama = Depends(svc)):
+    return {"role": a.role.value, "actor_id": a.actor_id, "cluster": a.cluster, "display": s.display_for(a)}

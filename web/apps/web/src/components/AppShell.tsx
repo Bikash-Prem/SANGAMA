@@ -6,6 +6,7 @@ import { session, useSession } from "../auth/session";
 import { cn } from "../lib/cn";
 import { LanguageSwitch } from "./LanguageSwitch";
 import { DevRoleSwitcher } from "./DevRoleSwitcher";
+import { CurrentUser } from "./CurrentUser";
 import { Wordmark } from "./Wordmark";
 import { Drawer } from "./Drawer";
 import { Footer } from "./Footer";
@@ -76,6 +77,7 @@ export function AppShell({ nav = [], right, children, wide = false }: { nav?: Na
             {right}
             <LanguageSwitch />
             <DevRoleSwitcher />
+            <CurrentUser />
             <SignOutButton />
           </div>
           <button type="button" aria-label="Open menu" onClick={() => setMenu(true)} className="ml-auto grid size-11 place-items-center rounded-md text-ink hover:bg-surface-sunken lg:hidden">
@@ -88,6 +90,7 @@ export function AppShell({ nav = [], right, children, wide = false }: { nav?: Na
           {links("flex h-11 items-center rounded-md px-2 text-body font-medium")}
         </nav>
         <div className="mt-6 flex flex-col items-start gap-3 border-t border-line pt-6">
+          <CurrentUser />
           {right}
           <LanguageSwitch />
           <DevRoleSwitcher />
