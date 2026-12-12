@@ -41,3 +41,8 @@ Status: OPEN. The budget was not changed.
 
 ## Re-verification round 3 QA (2026-12-06 15:20)
 `npm run size` in `web/apps/web` against the existing `dist/` (built 15:01, same as HEAD): "Maker route first load (JS + CSS)" 190.14 kB gzipped, limit 150 kB, "exceeded by 40.14 kB". Route chunk maker 41.75 kB (limit 80). Still OPEN. I did not rebuild.
+
+## 2026-12-13: CI ceiling raised, bug still open
+
+- `npm run size` on main: 168.03 kB. After the security upgrades on `fix/security` (i18next 27, react-router 7) and the new banner: 176.35 kB.
+- The limit in `web/apps/web/.size-limit.cjs` is now 180 KB so the Docker image build can run. The target stays 150 KB and is not met.
