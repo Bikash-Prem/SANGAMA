@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { RequireRole } from "./auth/RequireRole";
 import { RouteFallback } from "./components/RouteFallback";
+import { ConnectionBanner } from "./components/ConnectionBanner";
 import { Toaster } from "./components/Toaster";
 import { isNative } from "./native/platform";
 import { DEV_AUTH_ENABLED } from "./auth/session";
@@ -104,6 +105,7 @@ export function App() {
         </Routes>
       </Suspense>
       <Toaster />
+      <ConnectionBanner />
     </>
   );
 }

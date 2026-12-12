@@ -59,6 +59,39 @@ python -m sim.adversarial                  # 100 scripted buyers vs the agent an
 python -m sim.calibration                  # predicted vs simulated on-time outcomes
 ```
 
+## Deploy free (Render)
+
+Follow [docs/DEPLOY_RENDER.md](docs/DEPLOY_RENDER.md). Environment variables (names only):
+`SANGAMA_ENV`, `SANGAMA_SIGNING_KEY`, `SANGAMA_FIELD_KEY`, `SANGAMA_PII_PEPPER`, `SANGAMA_JWT_SECRET`,
+`SANGAMA_METRICS_TOKEN`, `SANGAMA_SMS`, `SANGAMA_DEMO_LOGINS`, `SANGAMA_BOOTSTRAP_STAFF`,
+`SANGAMA_BUYER_PHONE_SIGNUP`, `SANGAMA_GOOGLE_CLIENT_ID`.
+
+Optional GitHub settings: the variable `APP_URL` turns on the keep-warm ping, and the secret
+`RENDER_DEPLOY_HOOK_URL` deploys `main` after the Python tests pass. `/health` reports whether the
+database answers.
+
+## Known free-tier limits
+
+Check each against the provider's current terms.
+
+- **Data is not yet permanent.** The hosted demo keeps its database in memory: a restart, redeploy or
+  sleep erases accounts, orders and sign-ins. There is no backup or restore yet.
+- Render free web service: sleeps after about 15 minutes idle and has a monthly allowance of instance hours.
+- GitHub scheduled workflows can run late, and stop after 60 days without repository activity.
+
+## What is simulated
+
+Phone calls, WhatsApp, speech, the AI model, payments and SMS. Test phone numbers sign in with a fixed
+code and nothing is texted. All makers, orders and prices are synthetic; no real artisan or buyer has used it.
+
+## Security notes
+
+- `guard()` alone approves or refuses offers. AI output is a suggestion.
+- Roles are checked on the server (`tests/test_access_matrix.py`).
+- Admins can export or delete a maker's or a buyer's data.
+- Known open item: `orjson` has advisories with no fixed release. The app no longer calls it, but
+  `langgraph` still installs it, so `pip-audit` reports it.
+
 ## Repository map
 
 | Path | What |

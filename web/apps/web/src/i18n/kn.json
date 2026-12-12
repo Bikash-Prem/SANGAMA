@@ -20,6 +20,7 @@
     "errorBody": "[needs-review] {{message}} ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
     "serverBanner": "[needs-review] ಸರ್ವರ್ ತೊಂದರೆ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
     "offlineBanner": "[needs-review] ಆಫ್‌ಲೈನ್. ಹಳೆಯ ಪ್ರತಿ ತೋರಿಸುತ್ತಿದೆ.",
+    "waking": "[needs-review] ಸರ್ವರ್ ಎಚ್ಚರಗೊಳ್ಳುತ್ತಿದೆ. ಒಂದು ನಿಮಿಷ ಆಗಬಹುದು.",
     "notFoundTitle": "[needs-review] ಪುಟ ಸಿಗಲಿಲ್ಲ",
     "notFoundBody": "[needs-review] ಈ ವಿಳಾಸದಲ್ಲಿ ಪುಟ ಇಲ್ಲ.",
     "home": "[needs-review] ಮೊದಲ ಪುಟಕ್ಕೆ ಹೋಗಿ",

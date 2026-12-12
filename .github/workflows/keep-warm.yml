@@ -1,0 +1,19 @@
+# Pings the free Render service so it rarely sleeps. Set the repository variable APP_URL to turn it on.
+# Uses /healthz, which does not touch the database. GitHub may delay scheduled runs, and it disables
+# schedules in a public repository after 60 days without activity.
+name: keep-warm
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+permissions: {}
+jobs:
+  ping:
+    if: vars.APP_URL != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: ping
+        env:
+          APP_URL: ${{ vars.APP_URL }}
+        run: curl -fsS --max-time 90 --retry 2 "$APP_URL/healthz"

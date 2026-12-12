@@ -4,7 +4,6 @@ name: ci
 on:
   pull_request:
   push:
-    branches: [main]
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -150,3 +149,19 @@ jobs:
           gcloud run deploy sangama-api --project "${{ vars.GCP_PROJECT }}" --region asia-south1 \
             --image "asia-south1-docker.pkg.dev/${{ vars.GCP_PROJECT }}/sangama/api:${{ github.sha }}" \
             --tag "pr-${{ github.event.number }}" --no-traffic
+
+  # Deploys main to Render once the tests pass. Off until the RENDER_DEPLOY_HOOK_URL secret is set
+  # (Render: service -> Settings -> Deploy Hook).
+  deploy-render:
+    name: deploy to Render (main)
+    needs: [python]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: trigger deploy hook
+        env:
+          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$HOOK" ]; then echo "no deploy hook configured; skipping"; exit 0; fi
+          curl -fsS -X POST --max-time 60 --retry 2 "$HOOK" > /dev/null
+
