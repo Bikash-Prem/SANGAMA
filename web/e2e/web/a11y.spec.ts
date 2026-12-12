@@ -42,6 +42,7 @@ type Screen = { name: string; role: Role | null; path: () => string; ready?: Reg
 const SCREENS: Screen[] = [
   { name: "landing", role: null, path: () => "/" },
   { name: "signin", role: null, path: () => "/signin" },
+  { name: "privacy", role: null, path: () => "/privacy" },
   { name: "demo", role: null, path: () => "/demo" },
   { name: "passport", role: null, path: () => `/passport/${passportId}` },
   { name: "passport-404", role: null, path: () => "/passport/doesnotexist" },
