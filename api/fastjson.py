@@ -1,10 +1,11 @@
 """Fast JSON responses for plain dict/list results.
 
 FastAPI passes every non-Response return value through ``jsonable_encoder`` before serialising it.
-On list pages that walk costs more than the query itself (1.6 ms vs 0.03 ms with orjson for a
-50-order board page). ``FastJSONRoute`` serialises dict and list results directly with orjson and
+On list pages that walk costs more than the query itself. ``FastJSONRoute`` serialises dict and
+list results directly with the standard library's C encoder (orjson was dropped: it had unpatched
+memory-safety advisories) and
 keeps everything else FastAPI does: the route's status code, headers and status set on an injected
-``Response``, and ``jsonable_encoder`` for any value orjson cannot encode natively. Responses that an
+``Response``, and ``jsonable_encoder`` for any value JSON cannot encode natively. Responses that an
 endpoint builds itself (``Response``, ``StreamingResponse``, ...) pass through untouched.
 """
 
@@ -13,9 +14,9 @@ from __future__ import annotations
 import asyncio
 import functools
 import inspect
+import json
 from typing import Any
 
-import orjson
 from fastapi import Response
 from fastapi.dependencies.utils import get_typed_signature
 from fastapi.encoders import jsonable_encoder
@@ -29,7 +30,7 @@ def _default(obj: Any) -> Any:
 
 
 def render(content: Any, status_code: int, sub: Response | None) -> Response:
-    body = orjson.dumps(content, default=_default)
+    body = json.dumps(content, default=_default, ensure_ascii=False, allow_nan=False, separators=(",", ":")).encode()
     resp = Response(body, status_code=(sub.status_code if sub is not None and sub.status_code else status_code),
                     media_type="application/json")
     if sub is not None:

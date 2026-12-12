@@ -111,7 +111,7 @@ async function exerciseRoute(page: Page, w: Watch, route: string, role: Role | n
     await page.evaluate(() => localStorage.clear()).catch(() => {});
     await open();
     await scope(page); // fresh page per control: earlier clicks (language, filters, dialogs) must not shift the others
-    let el = await locate(page, c.key);
+    const el = await locate(page, c.key);
     if (!el) { rep.skipped.push(`${c.name} (gone after earlier click)`); continue; }
     const info = await el.evaluate((e) => ({
       marker: !!e.closest(".maplibregl-marker"),

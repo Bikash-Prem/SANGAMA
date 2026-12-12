@@ -6,7 +6,7 @@ test("demo full story: UI + backend state, buyer / coordinator / maker UIs", asy
   await resetApi(request);
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const demo = await ctx.newPage();
-  const wDemo = watch(demo, "demo");
+  watch(demo, "demo");
   await demo.goto("/demo");
   const list = demo.locator("#demo-steps-list li");
   const card = (n: number) => demo.locator(`article:has(#demo-step-${n})`);
