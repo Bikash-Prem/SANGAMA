@@ -89,8 +89,6 @@ code and nothing is texted. All makers, orders and prices are synthetic; no real
 - `guard()` alone approves or refuses offers. AI output is a suggestion.
 - Roles are checked on the server (`tests/test_access_matrix.py`).
 - Admins can export or delete a maker's or a buyer's data.
-- Known open item: `orjson` has advisories with no fixed release. The app no longer calls it, but
-  `langgraph` still installs it, so `pip-audit` reports it.
 
 ## Repository map
 
