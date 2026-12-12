@@ -13,8 +13,8 @@ export default defineConfig(({ mode }) => ({
     VitePWA({
       // The Android app (mode "mobile") ships its files in the APK: no service worker there.
       disable: mode === "mobile",
-      registerType: "autoUpdate",
-      injectRegister: false, // registered from the maker route only (src/pwa/register.ts)
+      registerType: "prompt", // the app offers the update; see src/lib/registerApp.ts
+      injectRegister: false, // turned on by the maker route (src/screens/maker/pwa.ts)
       manifest: {
         name: "SANGAMA for makers",
         short_name: "SANGAMA",

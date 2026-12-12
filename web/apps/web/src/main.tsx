@@ -7,8 +7,14 @@ import "./styles/index.css";
 import "./i18n";
 import { queryClient } from "./api/query";
 import { App } from "./App";
-import { ErrorBoundary } from "./components/ErrorBoundary";
+import { RoutedErrorBoundary } from "./components/ErrorBoundary";
+import { registerApp } from "./lib/registerApp";
+import { reloadOnStaleBuild } from "./lib/staleBuild";
 import { isNative } from "./native/platform";
+
+reloadOnStaleBuild();
+// A service worker installed by an earlier visit must keep being checked for updates on every screen.
+if (navigator.serviceWorker?.controller) registerApp();
 
 if (isNative) {
   document.documentElement.classList.add("cap-native");
@@ -20,9 +26,9 @@ createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
-        <ErrorBoundary>
+        <RoutedErrorBoundary>
           <App />
-        </ErrorBoundary>
+        </RoutedErrorBoundary>
       </BrowserRouter>
     </QueryClientProvider>
   </StrictMode>,

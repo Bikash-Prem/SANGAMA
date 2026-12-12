@@ -270,7 +270,10 @@ export default function Tracker() {
       ) : missing || !orderId ? (
         <NotFound />
       ) : (
-        <ErrorState error={err} onRetry={() => void q.refetch()} />
+        <>
+          <h1 className="sr-only">{t("common.errorTitle")}</h1>
+          <ErrorState error={err} onRetry={() => void q.refetch()} />
+        </>
       )}
     </AppShell>
   );
