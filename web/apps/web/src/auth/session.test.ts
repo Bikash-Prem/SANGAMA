@@ -42,10 +42,16 @@ describe("web session", () => {
     const m = await load();
     const p = new m.OtpAuthProvider("buyer", "buy_1", "access-1", "refresh-1", "");
     m.session.getState().signIn(p);
-    vi.stubGlobal("fetch", vi.fn(async () => new Response("", { status: 503 })));
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => new Response("", { status: 503 })),
+    );
     expect(await p.refresh()).toBe(false);
     expect(m.session.getState().provider).not.toBeNull();
-    vi.stubGlobal("fetch", vi.fn(async () => new Response("", { status: 401 })));
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => new Response("", { status: 401 })),
+    );
     expect(await p.refresh()).toBe(false);
     expect(m.session.getState().provider).toBeNull();
   });

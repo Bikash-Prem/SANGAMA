@@ -6,7 +6,18 @@ import { ArrowRight, Briefcase, Hammer, KeyRound, Shield, Users } from "lucide-r
 import { getMeta, googleSignIn, requestOtp, verifyOtp } from "../../api/endpoints";
 import { useAction } from "../../api/useAction";
 import { API_BASE } from "../../api/client";
-import { claimsOf, DEV_ACTORS, DEV_AUTH_ENABLED, DevAuthProvider, homeFor, OtpAuthProvider, ROLES, session, useSession, type Role } from "../../auth/session";
+import {
+  claimsOf,
+  DEV_ACTORS,
+  DEV_AUTH_ENABLED,
+  DevAuthProvider,
+  homeFor,
+  OtpAuthProvider,
+  ROLES,
+  session,
+  useSession,
+  type Role,
+} from "../../auth/session";
 import { Button } from "../../components/Button";
 import { Input } from "../../components/Field";
 import { Card } from "../../components/Card";
@@ -59,7 +70,9 @@ export default function SignIn() {
 
   return (
     <div className="min-h-dvh">
-      <a href="#main" className="skip-link">{t("common.skip")}</a>
+      <a href="#main" className="skip-link">
+        {t("common.skip")}
+      </a>
       <header className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6">
         <Wordmark />
         <LanguageSwitch />
@@ -68,6 +81,11 @@ export default function SignIn() {
         <div>
           <h1 className="font-display text-h1 font-semibold text-brand">{t("signin.title")}</h1>
           <p className="mt-3 max-w-md text-ink-muted">{t(phoneOnly ? "signin.hintPhone" : "signin.hint")}</p>
+          {meta.data?.test_codes && (
+            <Banner variant="synthetic" className="mt-5">
+              {t("signin.simulated")}
+            </Banner>
+          )}
           <Card className="mt-8">
             <form
               noValidate
@@ -78,37 +96,76 @@ export default function SignIn() {
               }}
               className="space-y-4"
             >
-              <Input label={t(phoneOnly ? "signin.loginPhone" : "signin.login")} autoComplete={phoneOnly ? "tel" : "username"} inputMode={phoneOnly ? "tel" : undefined} value={login} onChange={(e) => setLogin(e.target.value)} error={send.fieldErrors.login} required disabled={!!challenge} />
+              <Input
+                label={t(phoneOnly ? "signin.loginPhone" : "signin.login")}
+                autoComplete={phoneOnly ? "tel" : "username"}
+                inputMode={phoneOnly ? "tel" : undefined}
+                value={login}
+                onChange={(e) => setLogin(e.target.value)}
+                error={send.fieldErrors.login}
+                required
+                disabled={!!challenge}
+              />
               {challenge && (
                 <>
-                  <p role="status" className="text-sm text-ink-muted">{t("signin.codeSent", { channel: challenge.channel, minutes: challenge.minutes })}</p>
-                  <Input label={t("signin.code")} inputMode="numeric" autoComplete="one-time-code" value={code} onChange={(e) => setCode(e.target.value)} error={verify.fieldErrors.code} required />
+                  <p role="status" className="text-sm text-ink-muted">
+                    {t("signin.codeSent", { channel: challenge.channel, minutes: challenge.minutes })}
+                  </p>
+                  <Input
+                    label={t("signin.code")}
+                    inputMode="numeric"
+                    autoComplete="one-time-code"
+                    value={code}
+                    onChange={(e) => setCode(e.target.value)}
+                    error={verify.fieldErrors.code}
+                    required
+                  />
                 </>
               )}
               {(send.error && !Object.keys(send.fieldErrors).length) || verify.error ? (
                 <p role="alert" className="text-sm text-danger">
-                  {verify.error?.kind === "auth" || verify.error?.status === 400 ? "That code did not match. Check it and try again." : (verify.error ?? send.error)?.message}
+                  {verify.error?.kind === "auth" || verify.error?.status === 400
+                    ? "That code did not match. Check it and try again."
+                    : (verify.error ?? send.error)?.message}
                 </p>
               ) : null}
-              <Button type="submit" icon={<KeyRound aria-hidden className="size-4" />} pending={send.pending || verify.pending} pendingLabel="Sending…" disabledReason={!login.trim() ? "Enter your phone or email first" : challenge && !code.trim() ? "Enter the code first" : null}>
+              <Button
+                type="submit"
+                icon={<KeyRound aria-hidden className="size-4" />}
+                pending={send.pending || verify.pending}
+                pendingLabel="Sending…"
+                disabledReason={
+                  !login.trim() ? "Enter your phone or email first" : challenge && !code.trim() ? "Enter the code first" : null
+                }
+              >
                 {challenge ? t("signin.verify") : t("signin.sendCode")}
               </Button>
             </form>
           </Card>
           {googleClientId && (
             <section aria-labelledby="google-h" className="mt-6 space-y-3">
-              <h2 id="google-h" className="text-sm font-semibold text-ink">{t("signin.googleTitle")}</h2>
+              <h2 id="google-h" className="text-sm font-semibold text-ink">
+                {t("signin.googleTitle")}
+              </h2>
               <GoogleButton clientId={googleClientId} onCredential={(tok) => void google.run(tok)} />
-              {google.error && <p role="alert" className="text-sm text-danger">{google.error.message}</p>}
+              {google.error && (
+                <p role="alert" className="text-sm text-danger">
+                  {google.error.message}
+                </p>
+              )}
             </section>
           )}
           <p className="mt-6 text-sm">
-            <Link to="/privacy" className="text-ink-muted underline">{t("signin.privacy")}</Link>
+            <Link to="/privacy" className="text-ink-muted underline">
+              {t("signin.privacy")}
+            </Link>
           </p>
         </div>
         {devOn ? (
           <section aria-labelledby="dev-h" className="rounded-lg border border-dashed border-line-strong p-6">
-            <h2 id="dev-h" className="text-h3 font-semibold text-ink">{t("signin.devTitle")}</h2>
+            <h2 id="dev-h" className="text-h3 font-semibold text-ink">
+              {t("signin.devTitle")}
+            </h2>
             <p className="mt-1 text-sm text-ink-muted">{t("signin.devBody")}</p>
             <ul className="mt-5 grid gap-3 sm:grid-cols-2">
               {ROLES.map((r) => {
@@ -123,21 +180,37 @@ export default function SignIn() {
                       }}
                       className="group flex h-full w-full items-center gap-3 rounded-md border border-line bg-surface p-4 text-left shadow-sm transition-shadow duration-150 hover:shadow-md"
                     >
-                      <span aria-hidden className="grid size-10 place-items-center rounded-full bg-brand-soft text-brand"><I className="size-5" /></span>
+                      <span aria-hidden className="grid size-10 place-items-center rounded-full bg-brand-soft text-brand">
+                        <I className="size-5" />
+                      </span>
                       <span className="flex-1">
                         <span className="block font-semibold text-ink">{t(`common.role.${r}`)}</span>
                         <span className="block font-mono text-xs text-ink-muted">{DEV_ACTORS[r]}</span>
                       </span>
-                      <ArrowRight aria-hidden className="size-4 text-ink-muted transition-transform duration-150 group-hover:translate-x-0.5" />
+                      <ArrowRight
+                        aria-hidden
+                        className="size-4 text-ink-muted transition-transform duration-150 group-hover:translate-x-0.5"
+                      />
                     </button>
                   </li>
                 );
               })}
             </ul>
-            {meta.data?.synthetic_data && <Banner variant="synthetic" className="mt-5">Demo data. Nothing here is real.</Banner>}
+            {meta.data?.synthetic_data && (
+              <Banner variant="synthetic" className="mt-5">
+                Demo data. Nothing here is real.
+              </Banner>
+            )}
           </section>
         ) : meta.isError ? (
-          <Banner variant="retry" action={<Button variant="secondary" size="sm" onClick={() => void meta.refetch()}>{t("common.retry")}</Button>}>
+          <Banner
+            variant="retry"
+            action={
+              <Button variant="secondary" size="sm" onClick={() => void meta.refetch()}>
+                {t("common.retry")}
+              </Button>
+            }
+          >
             Could not reach the server to check sign-in options.
           </Banner>
         ) : null}

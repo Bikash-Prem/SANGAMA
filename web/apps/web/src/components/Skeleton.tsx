@@ -1,8 +1,15 @@
 import { cn } from "../lib/cn";
 
-const base = "relative overflow-hidden bg-surface-sunken before:absolute before:inset-0 before:animate-shimmer before:bg-[linear-gradient(90deg,transparent,rgb(255_255_255/.6),transparent)] before:bg-[length:200%_100%] motion-reduce:before:hidden";
+const base =
+  "relative overflow-hidden bg-surface-sunken before:absolute before:inset-0 before:animate-shimmer before:bg-[linear-gradient(90deg,transparent,rgb(255_255_255/.6),transparent)] before:bg-[length:200%_100%] motion-reduce:before:hidden";
 
-export function Skeleton({ className, shape = "line" }: { className?: string; shape?: "line" | "title" | "stat" | "circle" | "bar" | "block" }) {
+export function Skeleton({
+  className,
+  shape = "line",
+}: {
+  className?: string;
+  shape?: "line" | "title" | "stat" | "circle" | "bar" | "block";
+}) {
   const s = {
     line: "h-4 w-full rounded-sm",
     title: "h-7 w-1/2 rounded-sm",

@@ -383,7 +383,11 @@ function SummaryRow({ summary }: { summary: UseQueryResult<BoardSummary> }) {
   const s = summary.data;
   return (
     <dl className="mt-8 grid grid-cols-2 gap-6 md:grid-cols-4">
-      <Stat label={t("kanban.stats.open")} value={Object.entries(s.by_state).reduce((n, [st, c]) => (st === "SETTLED" || st === "LAPSED" ? n : n + c), 0)} unit={t("kanban.stats.openUnit")} />
+      <Stat
+        label={t("kanban.stats.open")}
+        value={Object.entries(s.by_state).reduce((n, [st, c]) => (st === "SETTLED" || st === "LAPSED" ? n : n + c), 0)}
+        unit={t("kanban.stats.openUnit")}
+      />
       <Stat label={t("kanban.stats.toSource")} value={s.pieces_to_source} unit={t("kanban.stats.toSourceUnit")} />
       <Stat label={t("kanban.stats.approvals")} value={s.maker_approvals_pending} unit={t("kanban.stats.approvalsUnit")} />
       <Stat label={t("kanban.stats.quality")} value={s.quality_queue} unit={t("kanban.stats.qualityUnit")} />

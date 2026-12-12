@@ -10,7 +10,10 @@ export function WizardStepper({ steps, current, className }: { steps: string[]; 
         Step {current + 1} of {steps.length} · <span className="font-semibold text-ink">{steps[current]}</span>
       </p>
       <div aria-hidden className="mt-2 h-1 rounded-full bg-surface-sunken md:hidden">
-        <div className="h-full rounded-full bg-brand transition-[width] duration-300" style={{ width: `${((current + 1) / steps.length) * 100}%` }} />
+        <div
+          className="h-full rounded-full bg-brand transition-[width] duration-300"
+          style={{ width: `${((current + 1) / steps.length) * 100}%` }}
+        />
       </div>
       <ol className="hidden items-center md:flex">
         {steps.map((s, i) => {
@@ -41,14 +44,24 @@ export function WizardStepper({ steps, current, className }: { steps: string[]; 
   );
 }
 
-export type TrackStep = { label: string; status: "done" | "current" | "upcoming" | "blocked" | "error"; sub?: ReactNode; extra?: ReactNode };
+export type TrackStep = {
+  label: string;
+  status: "done" | "current" | "upcoming" | "blocked" | "error";
+  sub?: ReactNode;
+  extra?: ReactNode;
+};
 
 export function TrackerStepper({ steps, className }: { steps: TrackStep[]; className?: string }) {
   return (
     <ol className={cn("relative", className)}>
       {steps.map((s, i) => (
         <li key={s.label} aria-current={s.status === "current" ? "step" : undefined} className="relative flex gap-4 pb-6 last:pb-0">
-          {i < steps.length - 1 && <span aria-hidden className={cn("absolute top-8 left-[15px] h-[calc(100%-32px)] w-0.5", s.status === "done" ? "bg-live-ink" : "bg-line")} />}
+          {i < steps.length - 1 && (
+            <span
+              aria-hidden
+              className={cn("absolute top-8 left-[15px] h-[calc(100%-32px)] w-0.5", s.status === "done" ? "bg-live-ink" : "bg-line")}
+            />
+          )}
           <span
             aria-hidden
             className={cn(
@@ -68,7 +81,16 @@ export function TrackerStepper({ steps, className }: { steps: TrackStep[]; class
           <div className="min-w-0 pt-1">
             <p className={cn("text-h3 font-semibold", s.status === "upcoming" ? "text-ink-muted" : "text-ink")}>
               {s.label}
-              <span className="sr-only">, {s.status === "done" ? "done" : s.status === "current" ? "in progress" : s.status === "blocked" ? "needs re-planning" : s.status}</span>
+              <span className="sr-only">
+                ,{" "}
+                {s.status === "done"
+                  ? "done"
+                  : s.status === "current"
+                    ? "in progress"
+                    : s.status === "blocked"
+                      ? "needs re-planning"
+                      : s.status}
+              </span>
             </p>
             {s.sub && <p className={cn("text-sm", s.status === "blocked" ? "text-warn-ink" : "text-ink-muted")}>{s.sub}</p>}
             {s.extra}

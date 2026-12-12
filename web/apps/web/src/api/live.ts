@@ -74,12 +74,15 @@ export function useLive(spec: Spec): LiveStatus {
         if (navigator.onLine) refresh();
       }, ref.current.pollMs ?? 10_000);
       // Keep trying to get back to a push transport.
-      retry = setTimeout(() => {
-        if (stopped) return;
-        if (poll) clearInterval(poll);
-        poll = null;
-        void startSse();
-      }, 30_000 + backoff(failures));
+      retry = setTimeout(
+        () => {
+          if (stopped) return;
+          if (poll) clearInterval(poll);
+          poll = null;
+          void startSse();
+        },
+        30_000 + backoff(failures),
+      );
     };
 
     const startWs = () => {

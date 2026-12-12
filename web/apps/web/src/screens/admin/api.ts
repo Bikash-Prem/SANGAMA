@@ -46,15 +46,17 @@ export const DataRequest = z.object({
 });
 export type DataRequest = z.infer<typeof DataRequest>;
 export const getDataRequests = (signal?: AbortSignal) =>
-  call("GET", "/v1/admin/data-requests", { signal }).then((r) => parse(z.object({ items: z.array(DataRequest) }), r.data, "data requests").items);
+  call("GET", "/v1/admin/data-requests", { signal }).then(
+    (r) => parse(z.object({ items: z.array(DataRequest) }), r.data, "data requests").items,
+  );
 
 export const MakerRow = z.looseObject({
-    maker_id: z.string(),
-    display_name: z.nullable(z.string()),
-    cluster: z.nullable(z.string()),
-    active_mandates: z.number(),
-    signed_qty: z.number(),
-  });
+  maker_id: z.string(),
+  display_name: z.nullable(z.string()),
+  cluster: z.nullable(z.string()),
+  active_mandates: z.number(),
+  signed_qty: z.number(),
+});
 export type MakerRow = z.infer<typeof MakerRow>;
 export const listMakers = (signal?: AbortSignal) =>
   call("GET", "/v1/makers", { signal }).then((r) => parse(z.object({ items: z.array(MakerRow) }), r.data, "maker directory").items);
@@ -73,7 +75,17 @@ export const exportMaker = (makerId: string) =>
   call<Record<string, unknown>>("GET", `/v1/makers/${enc(makerId)}/export`).then((r) => r.data);
 
 export const eraseMaker = (makerId: string, key: string) =>
-  call("POST", `/v1/makers/${enc(makerId)}/erase`, { idempotencyKey: key }).then((r) => parse(z.looseObject({ maker_id: z.string(), erased: z.boolean() }), r.data, "erase"));
+  call("POST", `/v1/makers/${enc(makerId)}/erase`, { idempotencyKey: key }).then((r) =>
+    parse(z.looseObject({ maker_id: z.string(), erased: z.boolean() }), r.data, "erase"),
+  );
+
+export const exportBuyer = (login: string) =>
+  call<Record<string, unknown>>("POST", "/v1/admin/buyers/export", { body: { login } }).then((r) => r.data);
+
+export const eraseBuyer = (login: string, key: string) =>
+  call("POST", "/v1/admin/buyers/erase", { body: { login }, idempotencyKey: key }).then((r) =>
+    parse(z.looseObject({ user_id: z.string(), erased: z.boolean() }), r.data, "erase buyer"),
+  );
 
 export const AuditVerify = z.object({
   ok: z.boolean(),
@@ -87,14 +99,14 @@ export const verifyAudit = (signal?: AbortSignal) =>
 
 const MaybeNum = z.nullable(z.number());
 export const PilotMetrics = z.looseObject({
-    label: z.string(),
-    mandate_completion_s: z.object({ median: MaybeNum, n: z.number() }),
-    guard_refusal_rate: MaybeNum,
-    quote_to_order_rate: MaybeNum,
-    on_time_rate: MaybeNum,
-    forecast_calibration: z.nullable(z.looseObject({ brier: z.number() })),
-    maker_earnings_vs_prior: z.object({ median_ratio: MaybeNum, n: z.number(), basis: z.string() }),
-  });
+  label: z.string(),
+  mandate_completion_s: z.object({ median: MaybeNum, n: z.number() }),
+  guard_refusal_rate: MaybeNum,
+  quote_to_order_rate: MaybeNum,
+  on_time_rate: MaybeNum,
+  forecast_calibration: z.nullable(z.looseObject({ brier: z.number() })),
+  maker_earnings_vs_prior: z.object({ median_ratio: MaybeNum, n: z.number(), basis: z.string() }),
+});
 export type PilotMetrics = z.infer<typeof PilotMetrics>;
 export const getPilotMetrics = (signal?: AbortSignal) =>
   call("GET", "/v1/admin/metrics/pilot", { signal }).then((r) => parse(PilotMetrics, r.data, "pilot metrics"));

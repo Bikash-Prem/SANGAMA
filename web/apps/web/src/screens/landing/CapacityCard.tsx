@@ -61,12 +61,23 @@ export function CapacityCard({ clusterName }: { clusterName?: string }) {
             <WifiOff aria-hidden className="size-5" />
           </span>
           <div className="min-w-0">
-            <h2 id="cap-title" className="text-h3 font-semibold text-ink">{t("landing.capacity.unavailableTitle")}</h2>
-            <p role="alert" className="mt-1 text-sm text-ink-muted">{t("landing.capacity.unavailableBody")}</p>
+            <h2 id="cap-title" className="text-h3 font-semibold text-ink">
+              {t("landing.capacity.unavailableTitle")}
+            </h2>
+            <p role="alert" className="mt-1 text-sm text-ink-muted">
+              {t("landing.capacity.unavailableBody")}
+            </p>
           </div>
         </div>
         <Skeleton shape="bar" className="mt-6 h-4 before:hidden" />
-        <Button className="mt-6" variant="secondary" icon={<RefreshCw aria-hidden className="size-4" />} pending={q.isFetching} pendingLabel={t("common.loading")} onClick={() => void q.refetch()}>
+        <Button
+          className="mt-6"
+          variant="secondary"
+          icon={<RefreshCw aria-hidden className="size-4" />}
+          pending={q.isFetching}
+          pendingLabel={t("common.loading")}
+          onClick={() => void q.refetch()}
+        >
           {t("common.retry")}
         </Button>
       </section>

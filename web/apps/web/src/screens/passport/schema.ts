@@ -11,27 +11,26 @@ export const Cue = z.looseObject({ start: z.number(), end: z.number(), text: z.s
 export type Cue = z.infer<typeof Cue>;
 
 export const PassportMaker = z.looseObject({
-    maker: z.string(),
-    first_name: z.nullish(z.string()),
-    story: z.nullish(z.string()),
-    story_proof: z.nullish(z.string()),
-    voice_clip: z.nullish(z.string()),
-    subtitles: z.nullish(z.union([z.string(), z.array(Cue)])),
-  });
+  maker: z.string(),
+  first_name: z.nullish(z.string()),
+  story: z.nullish(z.string()),
+  story_proof: z.nullish(z.string()),
+  voice_clip: z.nullish(z.string()),
+  subtitles: z.nullish(z.union([z.string(), z.array(Cue)])),
+});
 export type PassportMaker = z.infer<typeof PassportMaker>;
 
 export const Passport = z.looseObject({
-    passport_id: z.string(),
-    craft: z.nullish(z.string()),
-    state: z.string(),
-    issued: z.string(),
-    claims: z._default(z.array(z.looseObject({ claim: z.string(), proof: z.string() })), []),
-    stages: z._default(z
-      .array(z.looseObject({ maker: z.string(), stage: z.string(), first_reported: z.string(), proof: z.string() })), []),
-    makers: z._default(z.array(PassportMaker), []),
-    proof_levels: z._default(z.array(z.string()), ["maker-stated", "ledger-recorded", "photo-checked", "credential-verified"]),
-    audit: z.nullish(z.looseObject({ events: z.number(), chain_head: z.nullish(z.string()) })),
-  });
+  passport_id: z.string(),
+  craft: z.nullish(z.string()),
+  state: z.string(),
+  issued: z.string(),
+  claims: z._default(z.array(z.looseObject({ claim: z.string(), proof: z.string() })), []),
+  stages: z._default(z.array(z.looseObject({ maker: z.string(), stage: z.string(), first_reported: z.string(), proof: z.string() })), []),
+  makers: z._default(z.array(PassportMaker), []),
+  proof_levels: z._default(z.array(z.string()), ["maker-stated", "ledger-recorded", "photo-checked", "credential-verified"]),
+  audit: z.nullish(z.looseObject({ events: z.number(), chain_head: z.nullish(z.string()) })),
+});
 export type Passport = z.infer<typeof Passport>;
 
 /** The voice clip index from "/p/{pid}/voice/{n}". */

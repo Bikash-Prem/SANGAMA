@@ -7,7 +7,7 @@ from sqlalchemy import select
 
 from api import schemas as sc
 from api.auth import Actor, Role, require
-from api.deps import actor, svc
+from api.deps import actor, idem, svc
 from api.fastjson import FastJSONRoute
 from db.models import DataRequest, DeadLetter
 from services import FakeClock, Sangama
@@ -55,6 +55,16 @@ def flags(a: Actor = Depends(actor), s: Sangama = Depends(svc)):
 @router.put("/flags/{key}")
 def set_flag(key: str, body: sc.Flag, a: Actor = Depends(actor), s: Sangama = Depends(svc)):
     return s.set_flag(a, key, body.enabled, body.rollout_pct)
+
+
+@router.post("/buyers/export", summary="DPDP right to information: everything held about one buyer")
+def export_buyer(body: sc.BuyerLogin, a: Actor = Depends(actor), s: Sangama = Depends(svc)):
+    return s.export_buyer(a, body.login)
+
+
+@router.post("/buyers/erase", summary="DPDP right to erasure for a buyer")
+def erase_buyer(body: sc.BuyerLogin, a: Actor = Depends(actor), k: str = Depends(idem), s: Sangama = Depends(svc)):
+    return s.erase_buyer(a, body.login, idem_key=k)
 
 
 @router.get("/data-requests")

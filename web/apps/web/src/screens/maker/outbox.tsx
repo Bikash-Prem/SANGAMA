@@ -27,7 +27,13 @@ type Ctx = {
   report: FlushReport;
   clearReport: () => void;
   /** Send now, or queue with the SAME idempotency key when offline or the network fails. */
-  sendOrQueue: (a: { kind: QueuedAction["kind"]; path: string; body?: unknown; key: string; send: () => Promise<unknown> }) => Promise<"sent" | "queued">;
+  sendOrQueue: (a: {
+    kind: QueuedAction["kind"];
+    path: string;
+    body?: unknown;
+    key: string;
+    send: () => Promise<unknown>;
+  }) => Promise<"sent" | "queued">;
 };
 
 const OutboxContext = createContext<Ctx | null>(null);
@@ -84,7 +90,10 @@ export function OutboxProvider({ children }: { children: ReactNode }) {
     [refresh],
   );
 
-  const value = useMemo(() => ({ online, items, report, clearReport: () => setReport(null), sendOrQueue }), [online, items, report, sendOrQueue]);
+  const value = useMemo(
+    () => ({ online, items, report, clearReport: () => setReport(null), sendOrQueue }),
+    [online, items, report, sendOrQueue],
+  );
   return <OutboxContext.Provider value={value}>{children}</OutboxContext.Provider>;
 }
 

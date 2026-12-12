@@ -26,7 +26,10 @@ function OrderRow({ o }: { o: BuyerOrder }) {
             <StatusPill state={o.state} />
           </div>
           <h2 className="mt-2 text-h3 font-semibold text-ink">
-            <Link to={`/buyer/orders/${encodeURIComponent(o.order_id)}`} className="after:absolute after:inset-0 after:rounded-lg after:content-[''] hover:text-brand">
+            <Link
+              to={`/buyer/orders/${encodeURIComponent(o.order_id)}`}
+              className="after:absolute after:inset-0 after:rounded-lg after:content-[''] hover:text-brand"
+            >
               {o.design_name ?? o.design_class}
             </Link>
           </h2>

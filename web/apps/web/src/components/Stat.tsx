@@ -3,7 +3,19 @@ import { cn } from "../lib/cn";
 import { useCountUp } from "../lib/motion";
 import { num } from "../lib/format";
 
-export function Stat({ label, value, unit, format, className }: { label: ReactNode; value: number | null; unit?: ReactNode; format?: (n: number) => string; className?: string }) {
+export function Stat({
+  label,
+  value,
+  unit,
+  format,
+  className,
+}: {
+  label: ReactNode;
+  value: number | null;
+  unit?: ReactNode;
+  format?: (n: number) => string;
+  className?: string;
+}) {
   const shown = useCountUp(value ?? 0);
   const f = format ?? ((n: number) => num(n));
   return (

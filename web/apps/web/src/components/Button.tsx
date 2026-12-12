@@ -32,7 +32,20 @@ export type ButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "disable
 };
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
-  { variant = "primary", size = "md", icon, trailingIcon, pending, pendingLabel, disabledReason, className, children, onClick, type = "button", ...rest },
+  {
+    variant = "primary",
+    size = "md",
+    icon,
+    trailingIcon,
+    pending,
+    pendingLabel,
+    disabledReason,
+    className,
+    children,
+    onClick,
+    type = "button",
+    ...rest
+  },
   ref,
 ) {
   const reasonId = useId();
@@ -75,14 +88,15 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
   return disabledReason ? <Tooltip content={disabledReason}>{btn}</Tooltip> : btn;
 });
 
-export const IconButton = forwardRef<HTMLButtonElement, Omit<ButtonProps, "children" | "icon"> & { label: string; icon: ReactNode; tooltip?: boolean }>(
-  function IconButton({ label, icon, size = "md", variant = "ghost", className, tooltip = true, ...rest }, ref) {
-    const dims = size === "sm" ? "size-8 px-0" : size === "lg" ? "size-13 px-0" : size === "maker" ? "size-16 w-16 px-0" : "size-11 px-0";
-    const b = (
-      <Button ref={ref} aria-label={label} variant={variant} size={size} icon={icon} className={cn(dims, className)} {...rest}>
-        {null}
-      </Button>
-    );
-    return tooltip && !rest.disabledReason ? <Tooltip content={label}>{b}</Tooltip> : b;
-  },
-);
+export const IconButton = forwardRef<
+  HTMLButtonElement,
+  Omit<ButtonProps, "children" | "icon"> & { label: string; icon: ReactNode; tooltip?: boolean }
+>(function IconButton({ label, icon, size = "md", variant = "ghost", className, tooltip = true, ...rest }, ref) {
+  const dims = size === "sm" ? "size-8 px-0" : size === "lg" ? "size-13 px-0" : size === "maker" ? "size-16 w-16 px-0" : "size-11 px-0";
+  const b = (
+    <Button ref={ref} aria-label={label} variant={variant} size={size} icon={icon} className={cn(dims, className)} {...rest}>
+      {null}
+    </Button>
+  );
+  return tooltip && !rest.disabledReason ? <Tooltip content={label}>{b}</Tooltip> : b;
+});

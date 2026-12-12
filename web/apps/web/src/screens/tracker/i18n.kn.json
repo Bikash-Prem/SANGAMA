@@ -91,7 +91,11 @@
     "sub": "[needs-review] ಮೊದಲ ಹೆಸರು ಮತ್ತು ಊರು, ಒಪ್ಪಿಗೆಯೊಂದಿಗೆ",
     "hidden": "[needs-review] ಒಪ್ಪಿಗೆ ನೀಡಿದ ನಂತರ ಕುಶಲಕರ್ಮಿಗಳನ್ನು ತೋರಿಸಲಾಗುತ್ತದೆ."
   },
-  "passport": { "title": "[needs-review] ಕರಕುಶಲ ಪಾಸ್‌ಪೋರ್ಟ್", "link": "[needs-review] ಕರಕುಶಲ ಪಾಸ್‌ಪೋರ್ಟ್ ನೋಡಿ", "sub": "[needs-review] ಯಾರು, ಹೇಗೆ ಮಾಡಿದರು, ಏನು ಪರಿಶೀಲಿತ" },
+  "passport": {
+    "title": "[needs-review] ಕರಕುಶಲ ಪಾಸ್‌ಪೋರ್ಟ್",
+    "link": "[needs-review] ಕರಕುಶಲ ಪಾಸ್‌ಪೋರ್ಟ್ ನೋಡಿ",
+    "sub": "[needs-review] ಯಾರು, ಹೇಗೆ ಮಾಡಿದರು, ಏನು ಪರಿಶೀಲಿತ"
+  },
   "related": {
     "title": "[needs-review] ಸಂಬಂಧಿತ ಆರ್ಡರ್‌ಗಳು",
     "parent": "[needs-review] ಆರ್ಡರ್ {{ref}} ನಿಂದ ವಿಭಜಿಸಲಾಗಿದೆ",

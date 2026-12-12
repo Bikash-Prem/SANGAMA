@@ -55,7 +55,11 @@ export function day(iso: string | null | undefined, lang = "en"): string {
   if (!iso) return "—";
   const d = new Date(iso.length === 10 ? `${iso}T00:00:00` : iso);
   if (Number.isNaN(d.getTime())) return iso;
-  const parts = new Intl.DateTimeFormat(lang === "kn" ? "kn-IN" : "en-GB", { day: "numeric", month: "long", year: "numeric" }).formatToParts(d);
+  const parts = new Intl.DateTimeFormat(lang === "kn" ? "kn-IN" : "en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  }).formatToParts(d);
   const g = (t: string) => parts.find((p) => p.type === t)?.value ?? "";
   return `${g("day")} ${g("month")} ${g("year")}`;
 }

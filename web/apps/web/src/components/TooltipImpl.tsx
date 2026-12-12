@@ -2,7 +2,15 @@ import * as T from "@radix-ui/react-tooltip";
 import type { ReactNode } from "react";
 
 /** Radix tooltip, loaded on demand by ./Tooltip so it stays out of the first-load bundle. */
-export default function TooltipImpl({ content, children, side }: { content: ReactNode; children: ReactNode; side: "top" | "bottom" | "left" | "right" }) {
+export default function TooltipImpl({
+  content,
+  children,
+  side,
+}: {
+  content: ReactNode;
+  children: ReactNode;
+  side: "top" | "bottom" | "left" | "right";
+}) {
   return (
     <T.Provider delayDuration={400}>
       <T.Root>

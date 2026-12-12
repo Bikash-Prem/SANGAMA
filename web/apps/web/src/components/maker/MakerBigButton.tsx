@@ -2,7 +2,23 @@ import type { ReactNode } from "react";
 import { Loader2 } from "lucide-react";
 import { cn } from "../../lib/cn";
 
-export function MakerBigButton({ icon, label, onClick, pressed, busy, tone = "brand", sub }: { icon: ReactNode; label: string; onClick: () => void; pressed?: boolean; busy?: boolean; tone?: "brand" | "danger"; sub?: ReactNode }) {
+export function MakerBigButton({
+  icon,
+  label,
+  onClick,
+  pressed,
+  busy,
+  tone = "brand",
+  sub,
+}: {
+  icon: ReactNode;
+  label: string;
+  onClick: () => void;
+  pressed?: boolean;
+  busy?: boolean;
+  tone?: "brand" | "danger";
+  sub?: ReactNode;
+}) {
   return (
     <div className="flex flex-col items-center gap-3">
       <button

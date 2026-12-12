@@ -66,5 +66,9 @@ export function KanbanColumn({
 
 export function EmptyColumn() {
   const { t } = useTranslation();
-  return <li className="list-none rounded-md border border-dashed border-line px-3 py-6 text-center text-xs text-ink-muted">{t("kanban.emptyColumn")}</li>;
+  return (
+    <li className="list-none rounded-md border border-dashed border-line px-3 py-6 text-center text-xs text-ink-muted">
+      {t("kanban.emptyColumn")}
+    </li>
+  );
 }

@@ -25,7 +25,23 @@ function parseTyped(s: string): Date | null {
 }
 
 /** Typed date (e.g. "14 Feb 2027") plus a keyboard-operable calendar. Value is ISO yyyy-mm-dd. */
-export function DateField({ label, value, onChange, min, helper, error, required }: { label: string; value: string; onChange: (iso: string) => void; min?: string; helper?: React.ReactNode; error?: string | null; required?: boolean }) {
+export function DateField({
+  label,
+  value,
+  onChange,
+  min,
+  helper,
+  error,
+  required,
+}: {
+  label: string;
+  value: string;
+  onChange: (iso: string) => void;
+  min?: string;
+  helper?: React.ReactNode;
+  error?: string | null;
+  required?: boolean;
+}) {
   const id = useId();
   const selected = parseIso(value);
   const minD = min ? parseIso(min) : null;
@@ -77,19 +93,32 @@ export function DateField({ label, value, onChange, min, helper, error, required
           }}
         />
         <P.Root open={open} onOpenChange={setOpen}>
-          <P.Trigger aria-label="Open calendar" className="absolute inset-y-0 right-0 grid w-11 place-items-center rounded-r-sm text-ink-muted hover:text-ink">
+          <P.Trigger
+            aria-label="Open calendar"
+            className="absolute inset-y-0 right-0 grid w-11 place-items-center rounded-r-sm text-ink-muted hover:text-ink"
+          >
             <Calendar aria-hidden className="size-5" />
           </P.Trigger>
           <P.Portal>
             <P.Content align="end" sideOffset={6} className="z-50 w-[328px] rounded-md border border-line bg-surface-raised p-3 shadow-md">
               <div className="mb-2 flex items-center justify-between">
-                <button type="button" aria-label="Previous month" onClick={() => move(-1, "m")} className="grid size-11 place-items-center rounded-md hover:bg-surface-sunken">
+                <button
+                  type="button"
+                  aria-label="Previous month"
+                  onClick={() => move(-1, "m")}
+                  className="grid size-11 place-items-center rounded-md hover:bg-surface-sunken"
+                >
                   <ChevronLeft aria-hidden className="size-4" />
                 </button>
                 <p className="text-sm font-semibold text-ink" aria-live="polite">
                   {MONTHS[focus.getMonth()]} {focus.getFullYear()}
                 </p>
-                <button type="button" aria-label="Next month" onClick={() => move(1, "m")} className="grid size-11 place-items-center rounded-md hover:bg-surface-sunken">
+                <button
+                  type="button"
+                  aria-label="Next month"
+                  onClick={() => move(1, "m")}
+                  className="grid size-11 place-items-center rounded-md hover:bg-surface-sunken"
+                >
                   <ChevronRight aria-hidden className="size-4" />
                 </button>
               </div>

@@ -87,6 +87,8 @@ server {
   # Health checks must reach the API (the SPA fallback below would answer 200 for any path).
   location = /healthz { proxy_pass http://api; include /etc/nginx/snippets/proxy.conf; access_log off; }
   location = /readyz { proxy_pass http://api; include /etc/nginx/snippets/proxy.conf; access_log off; }
+  # Status for people and monitors: includes database connectivity.
+  location = /health { proxy_pass http://api/readyz; include /etc/nginx/snippets/proxy.conf; access_log off; }
 
   location ^~ /v1/auth/ {
     limit_req zone=auth burst=10 nodelay;

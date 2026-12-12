@@ -5,7 +5,21 @@ import { Button } from "./Button";
 import { useTranslation } from "react-i18next";
 import { ApiError } from "../api/errors";
 
-export function EmptyState({ icon, title, body, action, className, rings = true }: { icon: ReactNode; title: ReactNode; body?: ReactNode; action?: ReactNode; className?: string; rings?: boolean }) {
+export function EmptyState({
+  icon,
+  title,
+  body,
+  action,
+  className,
+  rings = true,
+}: {
+  icon: ReactNode;
+  title: ReactNode;
+  body?: ReactNode;
+  action?: ReactNode;
+  className?: string;
+  rings?: boolean;
+}) {
   return (
     <div className={cn("mx-auto flex max-w-[360px] flex-col items-center px-4 py-10 text-center", className)}>
       <div className={cn("relative grid place-items-center text-brand", rings ? "lathe-rings size-24 sm:size-40" : "size-12")}>
@@ -19,7 +33,17 @@ export function EmptyState({ icon, title, body, action, className, rings = true 
 }
 
 /** Error state: what happened, what to do, trace id, Try again. */
-export function ErrorState({ error, onRetry, className, title }: { error: unknown; onRetry?: () => void; className?: string; title?: string }) {
+export function ErrorState({
+  error,
+  onRetry,
+  className,
+  title,
+}: {
+  error: unknown;
+  onRetry?: () => void;
+  className?: string;
+  title?: string;
+}) {
   const { t } = useTranslation();
   const msg = error instanceof Error ? error.message : String(error);
   const trace = error instanceof ApiError ? error.traceId : null;

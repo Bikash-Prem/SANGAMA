@@ -51,7 +51,12 @@ export function Fees() {
                       <h2 className="font-display text-h3 font-semibold text-ink">{c.name}</h2>
                       <p className="font-mono text-xs text-ink-muted">{c.cluster_id}</p>
                     </div>
-                    <Button variant="secondary" icon={<Pencil aria-hidden className="size-4" />} onClick={() => setEditing(c)} aria-label={t("admin.fees.editAria", { name: c.name })}>
+                    <Button
+                      variant="secondary"
+                      icon={<Pencil aria-hidden className="size-4" />}
+                      onClick={() => setEditing(c)}
+                      aria-label={t("admin.fees.editAria", { name: c.name })}
+                    >
                       {t("admin.edit")}
                     </Button>
                   </div>
@@ -68,7 +73,11 @@ export function Fees() {
                     </div>
                   </dl>
                   <p className="mt-6 border-t border-line pt-4 text-sm text-ink-muted">
-                    {t("admin.fees.example", { order: rupees(EXAMPLE_PAISE, i18n.language), fee: rupees(feePaise, i18n.language), share: bpsPct(c.max_share_bps) })}
+                    {t("admin.fees.example", {
+                      order: rupees(EXAMPLE_PAISE, i18n.language),
+                      fee: rupees(feePaise, i18n.language),
+                      share: bpsPct(c.max_share_bps),
+                    })}
                   </p>
                 </Card>
               </li>

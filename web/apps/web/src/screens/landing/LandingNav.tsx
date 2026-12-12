@@ -8,7 +8,8 @@ import { cn } from "../../lib/cn";
 import { DEV_AUTH_ENABLED, homeFor, useSession } from "../../auth/session";
 import { CurrentUser } from "../../components/CurrentUser";
 
-const linkCls = "inline-flex h-11 items-center rounded-sm px-1 text-sm font-medium text-ink-muted transition-colors duration-150 hover:text-ink";
+const linkCls =
+  "inline-flex h-11 items-center rounded-sm px-1 text-sm font-medium text-ink-muted transition-colors duration-150 hover:text-ink";
 
 /** Sticky landing nav: transparent at the top, cream glass with a hairline once scrolled. */
 export function LandingNav() {
@@ -35,9 +36,17 @@ export function LandingNav() {
   const close = () => setOpen(false);
   const links = (
     <>
-      <a className={linkCls} href="#how" onClick={close}>{t("landing.nav.how")}</a>
-      <a className={linkCls} href="#makers" onClick={close}>{t("landing.nav.makers")}</a>
-      {DEV_AUTH_ENABLED && <Link className={linkCls} to="/demo" onClick={close}>{t("landing.nav.demo")}</Link>}
+      <a className={linkCls} href="#how" onClick={close}>
+        {t("landing.nav.how")}
+      </a>
+      <a className={linkCls} href="#makers" onClick={close}>
+        {t("landing.nav.makers")}
+      </a>
+      {DEV_AUTH_ENABLED && (
+        <Link className={linkCls} to="/demo" onClick={close}>
+          {t("landing.nav.demo")}
+        </Link>
+      )}
     </>
   );
 

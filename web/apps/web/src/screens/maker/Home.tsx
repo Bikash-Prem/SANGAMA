@@ -1,6 +1,22 @@
 import { useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { AlertCircle, ArrowLeft, CalendarDays, Check, CircleDot, Clock, Hammer, IndianRupee, Pause, Phone, Play, Sun, Volume2, WifiOff, X } from "lucide-react";
+import {
+  AlertCircle,
+  ArrowLeft,
+  CalendarDays,
+  Check,
+  CircleDot,
+  Clock,
+  Hammer,
+  IndianRupee,
+  Pause,
+  Phone,
+  Play,
+  Sun,
+  Volume2,
+  WifiOff,
+  X,
+} from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { declineLine, approveLine, getContact, getMakerPending, withdrawLine } from "../../api/endpoints";
 import { ApiError } from "../../api/errors";
@@ -116,7 +132,12 @@ function ConfirmScreen({
       <div className="mt-8 space-y-3">
         {disabledReason ? (
           <>
-            <button type="button" aria-disabled="true" aria-describedby="confirm-reason" className="flex h-16 w-full cursor-not-allowed items-center justify-center gap-2 rounded-md border border-line bg-surface-sunken font-semibold text-ink-disabled">
+            <button
+              type="button"
+              aria-disabled="true"
+              aria-describedby="confirm-reason"
+              className="flex h-16 w-full cursor-not-allowed items-center justify-center gap-2 rounded-md border border-line bg-surface-sunken font-semibold text-ink-disabled"
+            >
               <WifiOff aria-hidden className="size-6" />
               {confirmLabel}
             </button>
@@ -126,7 +147,14 @@ function ConfirmScreen({
             </p>
           </>
         ) : (
-          <Button size="maker" variant={danger ? "danger" : "secondary"} icon={confirmIcon} pending={pending} pendingLabel={pendingLabel} onClick={onConfirm}>
+          <Button
+            size="maker"
+            variant={danger ? "danger" : "secondary"}
+            icon={confirmIcon}
+            pending={pending}
+            pendingLabel={pendingLabel}
+            onClick={onConfirm}
+          >
             {confirmLabel}
           </Button>
         )}
@@ -146,10 +174,27 @@ function ConfirmScreen({
 
 function ContactCard({ makerId }: { makerId: string }) {
   const { t } = useTranslation();
-  const q = useQuery({ queryKey: ["maker", "contact", makerId], queryFn: ({ signal }) => getContact(makerId, signal), retry: (n, e) => n < 2 && !(e instanceof ApiError && e.kind === "not_found"), staleTime: 300_000 });
+  const q = useQuery({
+    queryKey: ["maker", "contact", makerId],
+    queryFn: ({ signal }) => getContact(makerId, signal),
+    retry: (n, e) => n < 2 && !(e instanceof ApiError && e.kind === "not_found"),
+    staleTime: 300_000,
+  });
   if (q.isPending && q.fetchStatus !== "idle") return <Skeleton shape="block" className="h-[72px] w-full" />;
   if (q.data)
-    return <MakerCard icon={<Phone />} href={q.data.tel} label={t("maker.cards.call")} sub={<><span className="block">{q.data.name}</span><span className="block tabular-nums">{q.data.phone_masked}</span></>} />;
+    return (
+      <MakerCard
+        icon={<Phone />}
+        href={q.data.tel}
+        label={t("maker.cards.call")}
+        sub={
+          <>
+            <span className="block">{q.data.name}</span>
+            <span className="block tabular-nums">{q.data.phone_masked}</span>
+          </>
+        }
+      />
+    );
   const noHelpline = q.error instanceof ApiError && q.error.kind === "not_found";
   return (
     <div className="flex min-h-[72px] items-center gap-4 rounded-lg border border-line bg-surface-sunken p-4">
@@ -158,7 +203,9 @@ function ContactCard({ makerId }: { makerId: string }) {
       </span>
       <div className="min-w-0 flex-1">
         <p className="font-semibold text-ink">{t("maker.cards.call")}</p>
-        <p className={noHelpline ? "text-ink-muted" : "text-danger"}>{noHelpline ? t("maker.cards.noHelpline") : t("maker.cards.contactError")}</p>
+        <p className={noHelpline ? "text-ink-muted" : "text-danger"}>
+          {noHelpline ? t("maker.cards.noHelpline") : t("maker.cards.contactError")}
+        </p>
       </div>
       {!noHelpline && (
         <Button variant="secondary" size="md" onClick={() => void q.refetch()}>
@@ -179,13 +226,19 @@ export function MakerHome({ makerId }: { makerId: string }) {
   const jobRef = useRef<HTMLHeadingElement>(null);
   const speaker = useSpeaker();
 
-  const q = useQuery({ queryKey: ["maker", "pending", makerId], queryFn: ({ signal }) => getMakerPending(makerId, signal), refetchInterval: 30_000 });
+  const q = useQuery({
+    queryKey: ["maker", "pending", makerId],
+    queryFn: ({ signal }) => getMakerPending(makerId, signal),
+    refetchInterval: 30_000,
+  });
 
   const lines = (q.data?.lines ?? []).map((r) => toJob(r, true)).filter((j): j is Job => !!j);
   const active = (q.data?.active ?? []).map((r) => toJob(r, false)).filter((j): j is Job => !!j);
   const job = lines[0] ?? active[0] ?? null;
   const more = lines.length + active.length - (job ? 1 : 0);
-  const queuedForJob = job ? items.find((i) => i.path.includes(`/orders/${encodeURIComponent(job.orderId)}/`) && i.kind !== "checkin") : undefined;
+  const queuedForJob = job
+    ? items.find((i) => i.path.includes(`/orders/${encodeURIComponent(job.orderId)}/`) && i.kind !== "checkin")
+    : undefined;
 
   const answer = useAction<{ job: Job; yes: boolean }, "sent" | "queued">({
     run: ({ job: j, yes }, key) =>
@@ -266,7 +319,11 @@ export function MakerHome({ makerId }: { makerId: string }) {
           <div role="status" className="mt-3 space-y-1 rounded-md bg-surface p-3 shadow-sm">
             {decided && (
               <p className="flex items-center gap-2 text-ink">
-                {decided.answer === "yes" ? <Check aria-hidden className="size-6 text-live-ink" /> : <X aria-hidden className="size-6 text-ink-muted" />}
+                {decided.answer === "yes" ? (
+                  <Check aria-hidden className="size-6 text-live-ink" />
+                ) : (
+                  <X aria-hidden className="size-6 text-ink-muted" />
+                )}
                 {decided.answer === "yes" ? t("maker.saidYes") : t("maker.saidNo")}
               </p>
             )}
@@ -302,7 +359,9 @@ export function MakerHome({ makerId }: { makerId: string }) {
               {t("maker.errorTitle")}
             </p>
             <p className="mt-1 text-ink-muted">{t("maker.errorBody")}</p>
-            {q.error instanceof ApiError && q.error.traceId && <p className="mt-1 font-mono text-xs text-ink-muted">trace {q.error.traceId}</p>}
+            {q.error instanceof ApiError && q.error.traceId && (
+              <p className="mt-1 font-mono text-xs text-ink-muted">trace {q.error.traceId}</p>
+            )}
             <Button size="maker" variant="secondary" className="mt-4" onClick={() => void q.refetch()}>
               {t("maker.retry")}
             </Button>
@@ -314,7 +373,14 @@ export function MakerHome({ makerId }: { makerId: string }) {
             body={t("maker.emptyBody")}
             className="py-6"
             action={
-              <Button size="maker" variant="primary" className="min-h-16 min-w-48" icon={speaker.playing ? <Pause aria-hidden className="size-6" /> : <Volume2 aria-hidden className="size-6" />} aria-pressed={speaker.playing} onClick={() => void speaker.toggle(spokenJob)}>
+              <Button
+                size="maker"
+                variant="primary"
+                className="min-h-16 min-w-48"
+                icon={speaker.playing ? <Pause aria-hidden className="size-6" /> : <Volume2 aria-hidden className="size-6" />}
+                aria-pressed={speaker.playing}
+                onClick={() => void speaker.toggle(spokenJob)}
+              >
                 {speaker.playing ? t("maker.stop") : t("maker.listen")}
               </Button>
             }
@@ -330,7 +396,13 @@ export function MakerHome({ makerId }: { makerId: string }) {
                 label={speaker.playing ? t("maker.stop") : t("maker.listen")}
                 pressed={speaker.playing}
                 onClick={() => void speaker.toggle(spokenJob)}
-                sub={speaker.failed ? <p role="status" className="text-danger">{t("maker.soundFailed")}</p> : undefined}
+                sub={
+                  speaker.failed ? (
+                    <p role="status" className="text-danger">
+                      {t("maker.soundFailed")}
+                    </p>
+                  ) : undefined
+                }
               />
             </div>
             <dl className="mt-5 divide-y divide-line rounded-lg border border-line bg-surface px-4 shadow-sm">
@@ -339,13 +411,23 @@ export function MakerHome({ makerId }: { makerId: string }) {
                   {t("maker.qtyLabel")} · {designName(job.designClass)}
                 </dt>
                 <dd>
-                  <SpeakNumber value={job.qty} unit={t("maker.pieces")} display={num(job.qty, lang)} spoken={`${num(job.qty, lang)} ${t("maker.pieces")}`} />
+                  <SpeakNumber
+                    value={job.qty}
+                    unit={t("maker.pieces")}
+                    display={num(job.qty, lang)}
+                    spoken={`${num(job.qty, lang)} ${t("maker.pieces")}`}
+                  />
                 </dd>
               </div>
               <div className="py-3">
                 <dt className="text-ink-muted">{t("maker.payLabel")}</dt>
                 <dd>
-                  <SpeakNumber value={job.unitPayPaise / 100} unit={t("maker.perPiece")} display={rupees(job.unitPayPaise, lang)} spoken={`${t("maker.perPiece")} ${rupees(job.unitPayPaise, lang)}`} />
+                  <SpeakNumber
+                    value={job.unitPayPaise / 100}
+                    unit={t("maker.perPiece")}
+                    display={rupees(job.unitPayPaise, lang)}
+                    spoken={`${t("maker.perPiece")} ${rupees(job.unitPayPaise, lang)}`}
+                  />
                 </dd>
               </div>
               <div className="flex items-center gap-3 py-4">
@@ -376,11 +458,19 @@ export function MakerHome({ makerId }: { makerId: string }) {
               </p>
             )}
 
-            {!job.awaiting && CHECKIN_STATES.includes(job.state) && job.stages.length > 0 && <CheckIn key={job.orderId} job={job} makerId={makerId} />}
+            {!job.awaiting && CHECKIN_STATES.includes(job.state) && job.stages.length > 0 && (
+              <CheckIn key={job.orderId} job={job} makerId={makerId} />
+            )}
 
             {!job.awaiting && (
               <div className="mt-6">
-                <Button size="maker" variant="ghost" className="border border-line-strong text-danger" icon={<X aria-hidden className="size-6" />} onClick={() => setView("withdraw")}>
+                <Button
+                  size="maker"
+                  variant="ghost"
+                  className="border border-line-strong text-danger"
+                  icon={<X aria-hidden className="size-6" />}
+                  onClick={() => setView("withdraw")}
+                >
                   {t("maker.withdraw")}
                 </Button>
                 {!online && (

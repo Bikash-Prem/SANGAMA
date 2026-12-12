@@ -1,8 +1,15 @@
 import { shoot, step, close, api } from "./r3lib.mjs";
-const S = async (n) => { const r = await step(n); console.log("step", n, r.status, JSON.stringify(r.body).slice(0, 250)); return r; };
-const id = "ord_b5d129782ece", T=`/buyer/orders/${id}`;
-await S("withdrawal"); await S("replan");
-const b = (await api("GET", `/v1/board/${id}`, "coordinator", "coord1")).body; console.log(b.state, JSON.stringify(b.lines.map(l=>[l.maker_id,l.qty,l.approved,l.active])), JSON.stringify(b.withdrawn));
+const S = async (n) => {
+  const r = await step(n);
+  console.log("step", n, r.status, JSON.stringify(r.body).slice(0, 250));
+  return r;
+};
+const id = "ord_b5d129782ece",
+  T = `/buyer/orders/${id}`;
+await S("withdrawal");
+await S("replan");
+const b = (await api("GET", `/v1/board/${id}`, "coordinator", "coord1")).body;
+console.log(b.state, JSON.stringify(b.lines.map((l) => [l.maker_id, l.qty, l.approved, l.active])), JSON.stringify(b.withdrawn));
 await shoot("tracker-production", T, "buyer", { state: "IN_PRODUCTION after replan", full: true, wait: "h1" });
 await shoot("maker-active", "/maker", "maker", { state: "maker1 active job", full: true, wait: "h1" });
 await shoot("kanban-production", "/coordinator", "coordinator", { state: "In production", full: true, wait: "h1" });
@@ -13,7 +20,9 @@ await shoot("kanban", "/coordinator", "coordinator", { state: "after settle", fu
 await shoot("kanban-drawer", `/coordinator/orders/${id}`, "coordinator", { state: "drawer", wait: "[role=dialog]" });
 await shoot("tracker", T, "buyer", { state: "SETTLED, passport not yet", full: true, wait: "h1" });
 await shoot("maker-earnings", "/maker/earnings", "maker", { state: "after settle", full: true, wait: "h1" });
-const p = await S("passport"); const pid = p.body?.result?.passport_id ?? p.body?.passport_id; console.log("PID", pid);
+const p = await S("passport");
+const pid = p.body?.result?.passport_id ?? p.body?.passport_id;
+console.log("PID", pid);
 await shoot("tracker", T, "buyer", { state: "SETTLED with passport", full: true, wait: "h1" });
 await shoot("passport", `/passport/${pid}`, "-", { state: "issued", full: true, wait: "h1" });
 await shoot("passport-404", "/passport/doesnotexist", "-", { state: "unknown id" });

@@ -60,10 +60,16 @@ function CraftCard({ craft, designs, onEdit }: { craft: Craft; designs: number; 
         <div className="min-w-0">
           <h2 className="font-display text-h3 font-semibold text-ink">{craft.name}</h2>
           <p className="mt-1 text-sm text-ink-muted">
-            <span className="font-mono">{craft.craft_id}</span> · {t("admin.crafts.medium")}: {craft.medium} · {t("admin.crafts.designs", { count: designs })}
+            <span className="font-mono">{craft.craft_id}</span> · {t("admin.crafts.medium")}: {craft.medium} ·{" "}
+            {t("admin.crafts.designs", { count: designs })}
           </p>
         </div>
-        <Button variant="secondary" icon={<Pencil aria-hidden className="size-4" />} onClick={onEdit} aria-label={t("admin.crafts.editAria", { name: craft.name })}>
+        <Button
+          variant="secondary"
+          icon={<Pencil aria-hidden className="size-4" />}
+          onClick={onEdit}
+          aria-label={t("admin.crafts.editAria", { name: craft.name })}
+        >
           {t("admin.edit")}
         </Button>
       </div>
@@ -82,9 +88,15 @@ function CraftCard({ craft, designs, onEdit }: { craft: Craft; designs: number; 
             <caption className="sr-only">{t("admin.crafts.attributesOf", { name: craft.name })}</caption>
             <thead>
               <tr className="border-b border-line text-xs text-ink-muted">
-                <th scope="col" className="py-2 pr-3 font-semibold">{t("admin.crafts.attrKey")}</th>
-                <th scope="col" className="py-2 pr-3 font-semibold">{t("admin.crafts.attrRequired")}</th>
-                <th scope="col" className="py-2 font-semibold">{t("admin.crafts.attrEnum")}</th>
+                <th scope="col" className="py-2 pr-3 font-semibold">
+                  {t("admin.crafts.attrKey")}
+                </th>
+                <th scope="col" className="py-2 pr-3 font-semibold">
+                  {t("admin.crafts.attrRequired")}
+                </th>
+                <th scope="col" className="py-2 font-semibold">
+                  {t("admin.crafts.attrEnum")}
+                </th>
               </tr>
             </thead>
             <tbody>
@@ -92,7 +104,12 @@ function CraftCard({ craft, designs, onEdit }: { craft: Craft; designs: number; 
                 <tr key={k} className="border-b border-line last:border-b-0">
                   <td className="py-2 pr-3 font-mono text-xs text-ink">{k}</td>
                   <td className="py-2 pr-3">
-                    <span className={cn("rounded-full px-2 py-0.5 text-xs font-semibold", spec.required ? "bg-brand-soft text-brand" : "bg-surface-sunken text-ink-muted")}>
+                    <span
+                      className={cn(
+                        "rounded-full px-2 py-0.5 text-xs font-semibold",
+                        spec.required ? "bg-brand-soft text-brand" : "bg-surface-sunken text-ink-muted",
+                      )}
+                    >
                       {spec.required ? t("admin.crafts.required") : t("admin.crafts.optional")}
                     </span>
                   </td>
@@ -172,13 +189,23 @@ function CraftDrawer({ craft, onClose }: { craft: Craft | null; onClose: () => v
     void action.run({
       id: craft.craft_id,
       // attributes and credential types are not edited here; send them back unchanged (PUT replaces).
-      body: { name: name.trim(), medium: medium.trim(), stages: parsed, attributes: craft.attributes, credential_types: craft.credential_types },
+      body: {
+        name: name.trim(),
+        medium: medium.trim(),
+        stages: parsed,
+        attributes: craft.attributes,
+        credential_types: craft.credential_types,
+      },
     });
   }
 
   const formId = "admin-craft-form";
   const serverFields = Object.entries(action.fieldErrors);
-  const serverMsg = action.error ? (serverFields.length ? serverFields.map(([k, v]) => `${k}: ${v}`).join("; ") : action.error.message) : null;
+  const serverMsg = action.error
+    ? serverFields.length
+      ? serverFields.map(([k, v]) => `${k}: ${v}`).join("; ")
+      : action.error.message
+    : null;
 
   return (
     <Drawer
@@ -196,15 +223,35 @@ function CraftDrawer({ craft, onClose }: { craft: Craft | null; onClose: () => v
           <Button variant="ghost" onClick={onClose}>
             {t("admin.cancel")}
           </Button>
-          <Button type="submit" form={formId} icon={<Save aria-hidden className="size-4" />} pending={action.pending} pendingLabel={t("admin.saving")}>
+          <Button
+            type="submit"
+            form={formId}
+            icon={<Save aria-hidden className="size-4" />}
+            pending={action.pending}
+            pendingLabel={t("admin.saving")}
+          >
             {t("admin.save")}
           </Button>
         </div>
       }
     >
       <form id={formId} noValidate onSubmit={submit} className="flex flex-col gap-5">
-        <Input label={t("admin.crafts.name")} required value={name} onChange={(e) => setName(e.target.value)} error={show("name") ?? action.fieldErrors.name ?? null} maxLength={120} />
-        <Input label={t("admin.crafts.medium")} required value={medium} onChange={(e) => setMedium(e.target.value)} error={show("medium") ?? action.fieldErrors.medium ?? null} maxLength={40} />
+        <Input
+          label={t("admin.crafts.name")}
+          required
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          error={show("name") ?? action.fieldErrors.name ?? null}
+          maxLength={120}
+        />
+        <Input
+          label={t("admin.crafts.medium")}
+          required
+          value={medium}
+          onChange={(e) => setMedium(e.target.value)}
+          error={show("medium") ?? action.fieldErrors.medium ?? null}
+          maxLength={40}
+        />
 
         <fieldset className="flex flex-col gap-3">
           <legend className="mb-1 text-sm font-semibold text-ink">{t("admin.crafts.stages")}</legend>
@@ -248,7 +295,9 @@ function CraftDrawer({ craft, onClose }: { craft: Craft | null; onClose: () => v
               {!sumOk && ` · ${t("admin.crafts.sumMust")}`}
             </p>
           </div>
-          {stages.length > 0 && parsed.every(([, w]) => w > 0) && <StageBar stages={parsed.map(([n, w], i) => [n || t("admin.crafts.stageName", { n: i + 1 }), w])} />}
+          {stages.length > 0 && parsed.every(([, w]) => w > 0) && (
+            <StageBar stages={parsed.map(([n, w], i) => [n || t("admin.crafts.stageName", { n: i + 1 }), w])} />
+          )}
         </fieldset>
         <ActionError message={serverMsg} />
       </form>

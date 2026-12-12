@@ -19,7 +19,15 @@ html.cap-native body::before {
   background: var(--color-bg);
   z-index: 70;
 }
-html.cap-native #root header.sticky { top: env(safe-area-inset-top, 0px); }
-html.cap-native [data-native-safe="top"] { padding-top: env(safe-area-inset-top, 0px); }
-html.cap-native [data-native-safe="bottom"] { bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
-html.cap-native #root { min-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); }
+html.cap-native #root header.sticky {
+  top: env(safe-area-inset-top, 0px);
+}
+html.cap-native [data-native-safe="top"] {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+html.cap-native [data-native-safe="bottom"] {
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+}
+html.cap-native #root {
+  min-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+}

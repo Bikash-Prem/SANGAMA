@@ -186,5 +186,16 @@
     "added": "{{key}} added, off.",
     "errKey": "Use 2 to 60 lowercase letters, digits, dot, dash or underscore.",
     "errExists": "That flag already exists."
+  },
+  "buyerData": {
+    "title": "Buyer data requests",
+    "sub": "Find a buyer by the phone number or email they sign in with.",
+    "login": "Buyer's phone number or email",
+    "enterLogin": "Enter a phone number or email",
+    "export": "Download their data",
+    "erase": "Delete their account",
+    "erased": "Buyer account deleted.",
+    "confirmTitle": "Delete this buyer account?",
+    "confirmBody": "This removes the login {{login}} and signs them out. Past orders are kept under a random id. It cannot be undone."
   }
 }

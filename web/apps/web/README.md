@@ -16,18 +16,18 @@ Dev sign-in: `/signin` lists the four roles when `VITE_ENABLE_DEV_AUTH=true` and
 
 ## Conventions (builders must follow them)
 
-| Need | Use |
-|---|---|
-| Read data | `useQuery({ queryKey, queryFn: ({signal}) => endpoints.x(…, signal) })` from `src/api/endpoints.ts` |
-| Write data | `useAction({ run: (args, key) => endpoints.y(…, key), invalidate: [[…]] })` from `src/api/useAction.ts`. Pass the key through. Render `action.pending`, `action.error` and `action.fieldErrors`. |
-| Live updates | `useLive({ sse, ws, invalidate })` from `src/api/live.ts` plus `<LiveIndicator status>` |
-| Guard results | `<GuardResultCard view>`: pending, approved (seal) or refused (reason verbatim) |
-| Offline (maker) | `src/api/offlineQueue.ts`: check-in, approve and decline only |
-| Strings | `useTranslation()`; see below. Prefix Kannada values with `[needs-review] `. |
-| Formatting | `src/lib/format.ts` (`rupees` takes paise, `num`, `day`) |
-| Motion | `src/lib/motion.ts` (`useCountUp`, `useReducedMotion`, `SPRING`). Spring widths go through `src/lib/spring.ts` (no Framer). |
-| Layout | `<AppShell nav=[…]>` for desktop roles. Maker and landing have their own chrome. |
-| Icons | `lucide-react` only |
+| Need            | Use                                                                                                                                                                                              |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Read data       | `useQuery({ queryKey, queryFn: ({signal}) => endpoints.x(…, signal) })` from `src/api/endpoints.ts`                                                                                              |
+| Write data      | `useAction({ run: (args, key) => endpoints.y(…, key), invalidate: [[…]] })` from `src/api/useAction.ts`. Pass the key through. Render `action.pending`, `action.error` and `action.fieldErrors`. |
+| Live updates    | `useLive({ sse, ws, invalidate })` from `src/api/live.ts` plus `<LiveIndicator status>`                                                                                                          |
+| Guard results   | `<GuardResultCard view>`: pending, approved (seal) or refused (reason verbatim)                                                                                                                  |
+| Offline (maker) | `src/api/offlineQueue.ts`: check-in, approve and decline only                                                                                                                                    |
+| Strings         | `useTranslation()`; see below. Prefix Kannada values with `[needs-review] `.                                                                                                                     |
+| Formatting      | `src/lib/format.ts` (`rupees` takes paise, `num`, `day`)                                                                                                                                         |
+| Motion          | `src/lib/motion.ts` (`useCountUp`, `useReducedMotion`, `SPRING`). Spring widths go through `src/lib/spring.ts` (no Framer).                                                                      |
+| Layout          | `<AppShell nav=[…]>` for desktop roles. Maker and landing have their own chrome.                                                                                                                 |
+| Icons           | `lucide-react` only                                                                                                                                                                              |
 
 Shared components live in `src/components` (see `design/components.md`): Button, IconButton, Input, Textarea, Select, DateField, SegmentedControl, LanguageSwitch, WizardStepper, TrackerStepper, Card, CardHeader, Stat, CapacityBar, StatusPill, GuardResultCard, GuardSeal, Timeline, AvatarStack, Drawer, Tooltip, Toaster (`notify()`), Banner, LiveIndicator, Skeleton, Loading, CardSkeleton, EmptyState, ErrorState, PhotoPlaceholder, SyntheticBadge, AppShell, Footer, Wordmark, and the maker set (`MakerBigButton`, `MakerCard`, `SpeakNumber`, `YesNoBar`, `speech`).
 

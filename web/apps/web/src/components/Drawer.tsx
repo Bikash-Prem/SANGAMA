@@ -3,7 +3,23 @@ import type { ReactNode } from "react";
 import { X } from "lucide-react";
 import { cn } from "../lib/cn";
 
-export function Drawer({ open, onOpenChange, title, sub, children, footer, className }: { open: boolean; onOpenChange: (o: boolean) => void; title: ReactNode; sub?: ReactNode; children: ReactNode; footer?: ReactNode; className?: string }) {
+export function Drawer({
+  open,
+  onOpenChange,
+  title,
+  sub,
+  children,
+  footer,
+  className,
+}: {
+  open: boolean;
+  onOpenChange: (o: boolean) => void;
+  title: ReactNode;
+  sub?: ReactNode;
+  children: ReactNode;
+  footer?: ReactNode;
+  className?: string;
+}) {
   return (
     <D.Root open={open} onOpenChange={onOpenChange}>
       <D.Portal>
@@ -19,7 +35,11 @@ export function Drawer({ open, onOpenChange, title, sub, children, footer, class
           <header className="sticky top-0 flex items-start justify-between gap-4 border-b border-line px-6 py-4">
             <div className="min-w-0">
               <D.Title className="text-h2 font-display font-semibold text-ink">{title}</D.Title>
-              {sub ? <D.Description className="mt-1 text-sm text-ink-muted">{sub}</D.Description> : <D.Description className="sr-only">Details</D.Description>}
+              {sub ? (
+                <D.Description className="mt-1 text-sm text-ink-muted">{sub}</D.Description>
+              ) : (
+                <D.Description className="sr-only">Details</D.Description>
+              )}
             </div>
             <D.Close aria-label="Close" className="grid size-11 shrink-0 place-items-center rounded-md text-ink hover:bg-surface-sunken">
               <X aria-hidden className="size-5" />

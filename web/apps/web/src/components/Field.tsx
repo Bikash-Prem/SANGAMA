@@ -53,7 +53,9 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
           className={cn(controlClass, suffix && "pr-14", rest.inputMode === "numeric" && "tabular-nums", inputClassName)}
           {...rest}
         />
-        {suffix && <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-sm text-ink-muted">{suffix}</span>}
+        {suffix && (
+          <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-sm text-ink-muted">{suffix}</span>
+        )}
       </div>
     </Field>
   );
@@ -108,7 +110,11 @@ export function Select({
           </Sel.Icon>
         </Sel.Trigger>
         <Sel.Portal>
-          <Sel.Content position="popper" sideOffset={4} className="z-50 min-w-[var(--radix-select-trigger-width)] rounded-md border border-line bg-surface-raised p-1 shadow-md">
+          <Sel.Content
+            position="popper"
+            sideOffset={4}
+            className="z-50 min-w-[var(--radix-select-trigger-width)] rounded-md border border-line bg-surface-raised p-1 shadow-md"
+          >
             <Sel.Viewport>
               {options.map((o) => (
                 <Sel.Item

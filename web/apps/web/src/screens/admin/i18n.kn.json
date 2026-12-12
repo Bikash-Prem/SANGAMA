@@ -19,5 +19,16 @@
   "fees": { "title": "[needs-review] ಶುಲ್ಕಗಳು" },
   "privacy": { "title": "[needs-review] ಸಮ್ಮತಿ ಮತ್ತು ಡೇಟಾ" },
   "audit": { "title": "[needs-review] ಲೆಕ್ಕಪರಿಶೋಧನೆ" },
-  "flags": { "title": "[needs-review] ವೈಶಿಷ್ಟ್ಯ ಫ್ಲ್ಯಾಗ್‌ಗಳು" }
+  "flags": { "title": "[needs-review] ವೈಶಿಷ್ಟ್ಯ ಫ್ಲ್ಯಾಗ್‌ಗಳು" },
+  "buyerData": {
+    "title": "[needs-review] ಖರೀದಿದಾರರ ಡೇಟಾ ವಿನಂತಿಗಳು",
+    "sub": "[needs-review] ಅವರು ಒಳಗೆ ಬರಲು ಬಳಸುವ ಫೋನ್ ಅಥವಾ ಇಮೇಲ್ ಮೂಲಕ ಹುಡುಕಿ.",
+    "login": "[needs-review] ಖರೀದಿದಾರರ ಫೋನ್ ಅಥವಾ ಇಮೇಲ್",
+    "enterLogin": "[needs-review] ಫೋನ್ ಅಥವಾ ಇಮೇಲ್ ನಮೂದಿಸಿ",
+    "export": "[needs-review] ಅವರ ಡೇಟಾ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ",
+    "erase": "[needs-review] ಅವರ ಖಾತೆ ಅಳಿಸಿ",
+    "erased": "[needs-review] ಖರೀದಿದಾರರ ಖಾತೆ ಅಳಿಸಲಾಗಿದೆ.",
+    "confirmTitle": "[needs-review] ಈ ಖರೀದಿದಾರರ ಖಾತೆ ಅಳಿಸಬೇಕೇ?",
+    "confirmBody": "[needs-review] {{login}} ಖಾತೆಯನ್ನು ತೆಗೆದು ಸೈನ್ ಔಟ್ ಮಾಡುತ್ತದೆ. ಹಳೆಯ ಆರ್ಡರ್‌ಗಳು ಉಳಿಯುತ್ತವೆ. ಇದನ್ನು ಹಿಂದಕ್ಕೆ ತರಲಾಗದು."
+  }
 }

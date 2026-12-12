@@ -112,7 +112,10 @@ export function SourcingPanel({ design, clusterName, qty }: { design: DesignRow 
 
       <div className="mt-6 border-t border-line pt-6">
         <h3 className="text-sm font-semibold text-ink">{t("buyer-wizard.panel.quoteTitle")}</h3>
-        <GuardResultCard view={{ status: "pending", label: t("buyer-wizard.panel.quotePending") }} className="mt-3 p-4 shadow-none sm:p-4" />
+        <GuardResultCard
+          view={{ status: "pending", label: t("buyer-wizard.panel.quotePending") }}
+          className="mt-3 p-4 shadow-none sm:p-4"
+        />
         <p className="mt-3 flex gap-2 text-xs text-ink-muted">
           <Info aria-hidden className="mt-0.5 size-3.5 shrink-0" />
           {t("buyer-wizard.panel.quoteNote")}

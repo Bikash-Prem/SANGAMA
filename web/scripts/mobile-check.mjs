@@ -26,14 +26,28 @@ async function visit(name, route, session) {
     if (s) localStorage.setItem("sangama.session", JSON.stringify(s));
   }, session ?? null);
   const page = await ctx.newPage();
-  page.on("console", (m) => { if (m.type() === "error" && !IGNORE.test(m.text())) problems.push(`${name}: console: ${m.text()}`); });
+  page.on("console", (m) => {
+    if (m.type() === "error" && !IGNORE.test(m.text())) problems.push(`${name}: console: ${m.text()}`);
+  });
   page.on("pageerror", (e) => problems.push(`${name}: pageerror: ${e.message}`));
-  page.on("response", (r) => { if (r.url().includes("/v1/") && r.status() >= 500) problems.push(`${name}: ${r.status()} ${r.url()}`); });
-  page.on("requestfailed", (r) => { if (r.url().includes("/v1/") && !/stream|ws\//.test(r.url())) problems.push(`${name}: failed ${r.url()} ${r.failure()?.errorText}`); });
+  page.on("response", (r) => {
+    if (r.url().includes("/v1/") && r.status() >= 500) problems.push(`${name}: ${r.status()} ${r.url()}`);
+  });
+  page.on("requestfailed", (r) => {
+    if (r.url().includes("/v1/") && !/stream|ws\//.test(r.url())) problems.push(`${name}: failed ${r.url()} ${r.failure()?.errorText}`);
+  });
   await page.goto(base + route, { waitUntil: "load" });
-  await page.locator("h1").first().waitFor({ timeout: 15000 }).catch(() => problems.push(`${name}: no h1`));
+  await page
+    .locator("h1")
+    .first()
+    .waitFor({ timeout: 15000 })
+    .catch(() => problems.push(`${name}: no h1`));
   await page.waitForTimeout(1500);
-  const info = await page.evaluate(() => ({ path: location.pathname, native: document.documentElement.classList.contains("cap-native"), h1: document.querySelector("h1")?.textContent?.trim() }));
+  const info = await page.evaluate(() => ({
+    path: location.pathname,
+    native: document.documentElement.classList.contains("cap-native"),
+    h1: document.querySelector("h1")?.textContent?.trim(),
+  }));
   await page.screenshot({ path: out(name) });
   results.push({ name, ...info });
   await ctx.close();

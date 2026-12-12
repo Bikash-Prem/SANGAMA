@@ -41,6 +41,8 @@ Signed Capacity Mandates for artisan clusters. Every offer passes a deterministi
 | Method | Path | Summary |
 |---|---|---|
 | `GET` | `/v1/admin/audit/verify` | Audit |
+| `POST` | `/v1/admin/buyers/erase` | DPDP right to erasure for a buyer |
+| `POST` | `/v1/admin/buyers/export` | DPDP right to information: everything held about one buyer |
 | `PUT` | `/v1/admin/clusters/{cluster_id}` | Cluster settings, including the coordinator fee |
 | `PUT` | `/v1/admin/crafts/{craft_id}` | Craft |
 | `POST` | `/v1/admin/credentials` | Credential |
@@ -80,8 +82,8 @@ Signed Capacity Mandates for artisan clusters. Every offer passes a deterministi
 | `GET` | `/v1/board` | Board |
 | `GET` | `/v1/board/summary` | Coordinator dashboard KPIs |
 | `GET` | `/v1/board/{order_id}` | Board Detail |
-| `POST` | `/v1/orders` | Request Order |
 | `GET` | `/v1/orders` | My Orders |
+| `POST` | `/v1/orders` | Request Order |
 | `GET` | `/v1/orders/{order_id}` | Buyer View |
 | `POST` | `/v1/orders/{order_id}/accept` | Accept |
 | `POST` | `/v1/orders/{order_id}/adjustments` | Propose Adjustment |
@@ -105,8 +107,8 @@ Signed Capacity Mandates for artisan clusters. Every offer passes a deterministi
 | Method | Path | Summary |
 |---|---|---|
 | `GET` | `/v1/catalog` | Catalog |
-| `POST` | `/v1/makers` | Register Maker |
 | `GET` | `/v1/makers` | Directory |
+| `POST` | `/v1/makers` | Register Maker |
 | `GET` | `/v1/makers/{maker_id}` | Profile |
 | `GET` | `/v1/makers/{maker_id}/consents` | Consents |
 | `POST` | `/v1/makers/{maker_id}/consents` | Change Consent |

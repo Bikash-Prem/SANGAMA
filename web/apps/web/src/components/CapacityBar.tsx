@@ -48,7 +48,11 @@ export function CapacityBar({ total, firm, sourcing, size = "inline", caption = 
           {asOf && <span className="text-sm font-normal text-ink-muted"> · {asOf}</span>}
         </p>
       )}
-      <div role="img" aria-label={summary} className={cn("relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced", h)}>
+      <div
+        role="img"
+        aria-label={summary}
+        className={cn("relative flex w-full gap-0.5 overflow-hidden rounded-full border border-line-strong bg-cap-unsourced", h)}
+      >
         {firm > 0 && <div className="h-full rounded-full bg-cap-firm" style={{ width: `${fw}%` }} />}
         {sourcing > 0 && <div className="stripes h-full rounded-full bg-cap-sourcing" style={{ width: `${sw}%` }} />}
       </div>

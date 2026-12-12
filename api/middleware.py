@@ -137,8 +137,9 @@ class BodyLimitMiddleware:
 class RateLimitMiddleware:
     """Token bucket per client IP, and per authenticated principal (decoded lazily)."""
 
-    def __init__(self, app: ASGIApp, limiter: RateLimiter, principal: Callable[[Headers], str | None]):
-        self.app, self.limiter, self.principal = app, limiter, principal
+    def __init__(self, app: ASGIApp, limiter: RateLimiter, principal: Callable[[Headers], str | None],
+                 order_limiter: RateLimiter | None = None):
+        self.app, self.limiter, self.principal, self.order_limiter = app, limiter, principal, order_limiter
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
         if scope["type"] != "http" or scope["path"] in ("/healthz", "/readyz", "/metrics"):
@@ -153,4 +154,11 @@ class RateLimitMiddleware:
             if not ok:
                 return await _problem(send, 429, "Rate limited", "too many requests; slow down", "rate_limited",
                                       scope["path"], [(b"retry-after", str(max(1, int(retry))).encode())])
+        # New orders reserve makers' capacity and people's time: a much smaller allowance.
+        if self.order_limiter and scope["method"] == "POST" and scope["path"] == "/v1/orders":
+            ok, retry = self.order_limiter.allow(f"order:{who or keys[0]}")
+            if not ok:
+                return await _problem(send, 429, "Rate limited", "too many new orders; try again shortly",
+                                      "rate_limited", scope["path"],
+                                      [(b"retry-after", str(max(1, int(retry))).encode())])
         return await self.app(scope, receive, send)

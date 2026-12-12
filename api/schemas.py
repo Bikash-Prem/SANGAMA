@@ -106,6 +106,10 @@ class OtpVerify(Strict):
     login: str = Field(min_length=5, max_length=254)
 
 
+class BuyerLogin(Strict):
+    login: str = Field(min_length=5, max_length=254)
+
+
 class RefreshBody(Strict):
     refresh_token: str | None = Field(default=None, max_length=200)
 
