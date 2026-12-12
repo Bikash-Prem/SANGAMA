@@ -1,12 +1,12 @@
 import { useState } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { Link, Navigate, useNavigate, useSearchParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { ArrowRight, Briefcase, Hammer, KeyRound, Shield, Users } from "lucide-react";
 import { getMeta, googleSignIn, requestOtp, verifyOtp } from "../../api/endpoints";
 import { useAction } from "../../api/useAction";
 import { API_BASE } from "../../api/client";
-import { claimsOf, DEV_ACTORS, DEV_AUTH_ENABLED, DevAuthProvider, homeFor, OtpAuthProvider, ROLES, session, type Role } from "../../auth/session";
+import { claimsOf, DEV_ACTORS, DEV_AUTH_ENABLED, DevAuthProvider, homeFor, OtpAuthProvider, ROLES, session, useSession, type Role } from "../../auth/session";
 import { Button } from "../../components/Button";
 import { Input } from "../../components/Field";
 import { Card } from "../../components/Card";
@@ -28,7 +28,9 @@ export default function SignIn() {
   const [code, setCode] = useState("");
   const [challenge, setChallenge] = useState<{ id: string; channel: string; minutes: number } | null>(null);
 
-  const go = (role: Role) => nav(next && next.startsWith(`/${role}`) ? next : homeFor(role), { replace: true });
+  const signedIn = useSession((s) => s.provider);
+  const landingFor = (role: Role) => (next && next.startsWith(`/${role}`) ? next : homeFor(role));
+  const go = (role: Role) => nav(landingFor(role), { replace: true });
 
   const send = useAction<void, Awaited<ReturnType<typeof requestOtp>>>({
     run: () => requestOtp(login.trim()),
@@ -52,6 +54,8 @@ export default function SignIn() {
   const googleClientId = isNative ? null : meta.data?.google_client_id;
   const devOn = DEV_AUTH_ENABLED && meta.data?.dev_sign_in;
   const phoneOnly = meta.data?.sign_in?.length === 1 && meta.data.sign_in[0] === "phone";
+
+  if (signedIn) return <Navigate to={landingFor(signedIn.role)} replace />;
 
   return (
     <div className="min-h-dvh">
