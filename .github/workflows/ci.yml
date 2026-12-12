@@ -70,7 +70,16 @@ jobs:
       - name: semgrep
         run: |
           pip install semgrep
-          semgrep scan --config p/owasp-top-ten --config p/python --config p/react --error --exclude web/node_modules --exclude tests
+          status=0
+          semgrep scan --config p/owasp-top-ten --config p/python --config p/react --error --exclude web/node_modules --exclude tests --json-output=semgrep.json || status=$?
+          # Put each finding on the run page, so it can be read without digging through the log.
+          python - <<'PY'
+          import json, os
+          if os.path.exists("semgrep.json"):
+              for r in json.load(open("semgrep.json"))["results"]:
+                  print(f"::error file={r['path']},line={r['start']['line']}::semgrep {r['check_id']}")
+          PY
+          exit $status
 
   web:
     name: web (lint, types, unit + a11y, build, size budget, e2e)
