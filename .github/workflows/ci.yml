@@ -119,11 +119,35 @@ jobs:
         run: docker build -t sangama-api:${{ github.sha }} .
       - name: build web
         run: docker build -f infra/docker/web.Dockerfile -t sangama-web:${{ github.sha }} .
-      - name: trivy (fail on fixable HIGH/CRITICAL)
+      - name: trivy api (fail on fixable HIGH/CRITICAL)
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25  # v0.36.0
         with: { image-ref: "sangama-api:${{ github.sha }}", severity: "HIGH,CRITICAL", ignore-unfixed: true, exit-code: "1" }
-      - uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25  # v0.36.0
+      - name: trivy web (fail on fixable HIGH/CRITICAL)
+        if: ${{ !cancelled() }}
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25  # v0.36.0
         with: { image-ref: "sangama-web:${{ github.sha }}", severity: "HIGH,CRITICAL", ignore-unfixed: true, exit-code: "1" }
+      - name: list api image findings
+        if: failure()
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25  # v0.36.0
+        with: { image-ref: "sangama-api:${{ github.sha }}", severity: "HIGH,CRITICAL", ignore-unfixed: true, format: json, output: "trivy-api.json" }
+      - name: list web image findings
+        if: failure()
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25  # v0.36.0
+        with: { image-ref: "sangama-web:${{ github.sha }}", severity: "HIGH,CRITICAL", ignore-unfixed: true, format: json, output: "trivy-web.json" }
+      - name: show image findings as annotations
+        if: failure()
+        run: |
+          python3 - <<'PY'
+          import json, os
+          for img in ("api", "web"):
+              path = f"trivy-{img}.json"
+              if not os.path.exists(path):
+                  continue
+              rows = [f"{v['PkgName']} {v['InstalledVersion']} -> {v.get('FixedVersion')} {v['VulnerabilityID']} {v['Severity']} ({r['Target']})"
+                      for r in json.load(open(path)).get("Results", []) for v in r.get("Vulnerabilities", [])]
+              if rows:
+                  print(f"::error title=trivy {img}::" + "%0A".join(rows[:60]))
+          PY
       - name: helm lint + kubeconform
         run: |
           docker run --rm -v "$PWD/infra/helm:/charts" alpine/helm:3.16.3 lint /charts/sangama
