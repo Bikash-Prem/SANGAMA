@@ -58,6 +58,8 @@ class Settings:
     # Hosted DEMO only (SANGAMA_DEMO_LOGINS="+91...:123456,..."): fixed one-time codes for these phones, so a demo
     # needs no paid SMS. Codes come from the environment, never from source; refused outside env=demo.
     demo_logins: tuple[tuple[str, str], ...] = ()
+    # "Sign in with Google" for BUYERS: the OAuth web client id (public, not a secret). Empty = off.
+    google_client_id: str = ""
     storage_dir: str = "./var/storage"
     public_base_url: str = "http://localhost:8000"
     # Cluster coordinator helplines shown to makers ("Call coordinator"): staff numbers, not personal
@@ -215,6 +217,7 @@ def load_settings() -> Settings:
         sms_provider=os.environ.get("SANGAMA_SMS", "mock"),
         buyer_phone_signup=_bool("SANGAMA_BUYER_PHONE_SIGNUP"),
         demo_logins=_demo_logins(),
+        google_client_id=os.environ.get("SANGAMA_GOOGLE_CLIENT_ID", "").strip(),
         public_base_url=os.environ.get("SANGAMA_PUBLIC_URL", "http://localhost:8000"),
         cluster_helplines=helplines,
         pilot_cluster=os.environ.get("SANGAMA_PILOT_CLUSTER", "channapatna"),

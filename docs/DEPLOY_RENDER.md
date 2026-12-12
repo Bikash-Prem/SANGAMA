@@ -62,6 +62,17 @@ only known numbers). On a phone, use the browser's "Add to Home Screen" to insta
 To demo a maker, have a coordinator register a maker with a demo phone number and add that number
 to `SANGAMA_DEMO_LOGINS`.
 
+## Google sign-in for buyers (optional, no SMS needed)
+
+1. In Google Cloud Console, open **Google Auth Platform**, choose audience **External**, and create a
+   client of type **Web application**. Authorised JavaScript origins: your `https://<name>.onrender.com`
+   URL (and `http://localhost:5175` for local work). No redirect URI and no client secret are needed.
+2. In Render, set `SANGAMA_GOOGLE_CLIENT_ID` to the client ID and redeploy.
+3. While the Google app is in **Testing**, only the listed test users can sign in. To publish it, enter
+   the home page and `https://<name>.onrender.com/privacy` on the **Branding** page.
+
+Google sign-in only ever creates or opens a **buyer** account. Staff and makers sign in by phone.
+
 ## 3. Switching to real SMS
 
 In the service's **Environment** tab, either:

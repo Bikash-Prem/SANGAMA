@@ -92,7 +92,12 @@ def create_app(service: Sangama | None = None, cfg: Settings | None = None, redi
     app.state.queue = InProcessQueue(build_tasks(Context(svc, svc.adapters, MemoryBus())), svc.sm,
                                      sync=cfg.env == "test")
     app.state.webhook_handlers = hooks.default_handlers()
-    app.state.oidc = None  # set to services.OidcVerifier(...) when an IdP is configured
+    app.state.oidc = None  # buyer single sign-on: off unless a Google client id is configured
+    if cfg.google_client_id:
+        from services import OidcVerifier
+
+        app.state.oidc = OidcVerifier(("https://accounts.google.com", "accounts.google.com"), cfg.google_client_id,
+                                      jwks_url="https://www.googleapis.com/oauth2/v3/certs")
 
     limiter = (RedisRateLimiter(redis_client, cfg.rate_limit_per_min) if redis_client is not None
                else MemoryRateLimiter(cfg.rate_limit_per_min))
@@ -138,6 +143,7 @@ def create_app(service: Sangama | None = None, cfg: Settings | None = None, redi
         return {"version": API_VERSION, "env": cfg.env, "dev_sign_in": cfg.dev_header_auth,
                 "payments": "sandbox" if cfg.payments_provider == "sandbox" else "test-mode",
                 "synthetic_data": cfg.synthetic_data,
+                "google_client_id": cfg.google_client_id or None,
                 # How sign-in codes are delivered here: the sign-in page asks for the right thing.
                 "sign_in": ["phone", "email"] if getattr(svc.sms, "delivers_email", False) else ["phone"]}
 

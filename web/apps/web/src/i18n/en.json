@@ -55,6 +55,9 @@
     "continueAs": "Continue as {{role}}",
     "hint": "Makers sign in by phone. Buyers and coordinators use the email their organisation registered.",
     "hintPhone": "Enter your mobile number. We will text you a 6-digit code. New numbers get a buyer account.",
-    "loginPhone": "Mobile number"
+    "loginPhone": "Mobile number",
+    "googleTitle": "Buying? Sign in with Google",
+    "googleUnavailable": "Google sign-in could not load. Use your mobile number.",
+    "privacy": "Privacy policy"
   }
 }

@@ -55,6 +55,9 @@
     "continueAs": "[needs-review] {{role}} ಆಗಿ ಮುಂದುವರಿಸಿ",
     "hint": "[needs-review] ಕುಶಲಕರ್ಮಿಗಳು ಫೋನ್ ಮೂಲಕ ಒಳಗೆ ಬರುತ್ತಾರೆ. ಖರೀದಿದಾರರು ಮತ್ತು ಸಂಯೋಜಕರು ನೋಂದಾಯಿತ ಇಮೇಲ್ ಬಳಸುತ್ತಾರೆ.",
     "hintPhone": "[needs-review] ನಿಮ್ಮ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ. ನಾವು 6 ಅಂಕಿಯ ಕೋಡ್ ಕಳುಹಿಸುತ್ತೇವೆ.",
-    "loginPhone": "[needs-review] ಮೊಬೈಲ್ ಸಂಖ್ಯೆ"
+    "loginPhone": "[needs-review] ಮೊಬೈಲ್ ಸಂಖ್ಯೆ",
+    "googleTitle": "[needs-review] ಖರೀದಿದಾರರೇ? Google ಮೂಲಕ ಒಳಗೆ ಬನ್ನಿ",
+    "googleUnavailable": "[needs-review] Google ಪ್ರವೇಶ ತೆರೆಯಲಿಲ್ಲ. ನಿಮ್ಮ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಬಳಸಿ.",
+    "privacy": "[needs-review] ಗೌಪ್ಯತಾ ನೀತಿ"
   }
 }

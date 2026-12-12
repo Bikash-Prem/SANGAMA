@@ -30,6 +30,8 @@ export const getCatalog = (signal?: AbortSignal) => get("/v1/catalog", S.Catalog
 export const requestOtp = (login: string) => call("POST", "/v1/auth/otp", { body: { login } }).then((r) => parse(S.OtpChallenge, r.data, "otp"));
 export const verifyOtp = (challenge_id: string, code: string, login: string) =>
   call("POST", "/v1/auth/token", { body: { challenge_id, code, login } }).then((r) => parse(S.TokenPair, r.data, "token"));
+export const googleSignIn = (id_token: string) =>
+  call("POST", "/v1/auth/oidc", { body: { id_token } }).then((r) => parse(S.TokenPair, r.data, "token"));
 export const getMe = (signal?: AbortSignal) => get("/v1/auth/me", S.Me, signal);
 
 // ---------------------------------------------------------------- buyer
