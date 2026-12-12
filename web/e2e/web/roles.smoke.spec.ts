@@ -240,12 +240,10 @@ async function exerciseRoute(page: Page, w: Watch, route: string, role: Role | n
 
 function assertReport(report: Report[]) {
   const dead = report.flatMap((r) => r.dead.map((d) => `${r.route}: DEAD CONTROL ${d}`));
-  test
-    .info()
-    .annotations.push({
-      type: "controls",
-      description: report.map((r) => `${r.route} clicked=${r.clicked} skipped=${r.skipped.length} dead=${r.dead.length}`).join(" | "),
-    });
+  test.info().annotations.push({
+    type: "controls",
+    description: report.map((r) => `${r.route} clicked=${r.clicked} skipped=${r.skipped.length} dead=${r.dead.length}`).join(" | "),
+  });
   console.log(
     "SMOKE " +
       test.info().title +
