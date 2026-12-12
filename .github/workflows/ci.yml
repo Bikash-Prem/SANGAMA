@@ -142,11 +142,16 @@ jobs:
           for img in ("api", "web"):
               path = f"trivy-{img}.json"
               if not os.path.exists(path):
+                  print(f"::warning title=trivy {img}::no report file")
                   continue
-              rows = [f"{v['PkgName']} {v['InstalledVersion']} -> {v.get('FixedVersion')} {v['VulnerabilityID']} {v['Severity']} ({r['Target']})"
-                      for r in json.load(open(path)).get("Results", []) for v in r.get("Vulnerabilities", [])]
-              if rows:
-                  print(f"::error title=trivy {img}::" + "%0A".join(rows[:60]))
+              rows = []
+              for r in json.load(open(path)).get("Results", []):
+                  rows += [f"{v['PkgName']} {v['InstalledVersion']} -> {v.get('FixedVersion')} {v['VulnerabilityID']} {v['Severity']} ({r['Target']})"
+                           for v in r.get("Vulnerabilities", [])]
+                  # Rule and file only: never print the matched text.
+                  rows += [f"secret {x['RuleID']} {x['Severity']} in {r['Target']}:{x.get('StartLine')}" for x in r.get("Secrets", [])]
+              level = "error" if rows else "notice"
+              print(f"::{level} title=trivy {img}::" + ("%0A".join(rows[:60]) or "report has no findings"))
           PY
       - name: helm lint + kubeconform
         run: |
