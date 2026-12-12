@@ -58,6 +58,7 @@
     "loginPhone": "[needs-review] ಮೊಬೈಲ್ ಸಂಖ್ಯೆ",
     "googleTitle": "[needs-review] ಖರೀದಿದಾರರೇ? Google ಮೂಲಕ ಒಳಗೆ ಬನ್ನಿ",
     "googleUnavailable": "[needs-review] Google ಪ್ರವೇಶ ತೆರೆಯಲಿಲ್ಲ. ನಿಮ್ಮ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಬಳಸಿ.",
-    "privacy": "[needs-review] ಗೌಪ್ಯತಾ ನೀತಿ"
+    "privacy": "[needs-review] ಗೌಪ್ಯತಾ ನೀತಿ",
+    "simulated": "[needs-review] ಪ್ರಾಯೋಗಿಕ (SIMULATED) ಪ್ರವೇಶ: ಪರೀಕ್ಷಾ ಸಂಖ್ಯೆಗಳಿಗೆ ನಿಗದಿತ ಕೋಡ್. SMS ಕಳುಹಿಸುವುದಿಲ್ಲ."
   }
 }

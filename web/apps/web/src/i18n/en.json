@@ -58,6 +58,7 @@
     "loginPhone": "Mobile number",
     "googleTitle": "Buying? Sign in with Google",
     "googleUnavailable": "Google sign-in could not load. Use your mobile number.",
-    "privacy": "Privacy policy"
+    "privacy": "Privacy policy",
+    "simulated": "SIMULATED sign-in: test numbers use a fixed code and no SMS is sent."
   }
 }

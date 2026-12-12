@@ -101,6 +101,9 @@ def create_app(service: Sangama | None = None, cfg: Settings | None = None, redi
 
     limiter = (RedisRateLimiter(redis_client, cfg.rate_limit_per_min) if redis_client is not None
                else MemoryRateLimiter(cfg.rate_limit_per_min))
+    per_order = max(10, cfg.rate_limit_per_min // 12)  # 10 a minute at the default of 120
+    order_limiter = (RedisRateLimiter(redis_client, per_order) if redis_client is not None
+                     else MemoryRateLimiter(per_order))
 
     def principal(headers) -> str | None:
         auth = headers.get("authorization", "")
@@ -114,7 +117,7 @@ def create_app(service: Sangama | None = None, cfg: Settings | None = None, redi
     # Order matters: outermost first.
     from brotli_asgi import BrotliMiddleware
 
-    app.add_middleware(RateLimitMiddleware, limiter=limiter, principal=principal)
+    app.add_middleware(RateLimitMiddleware, limiter=limiter, principal=principal, order_limiter=order_limiter)
     # Streams have their own heartbeat; dev demo steps make many in-process calls (dev/test only).
     app.add_middleware(TimeoutMiddleware, timeout_s=cfg.request_timeout_s, exempt=("/v1/stream", "/v1/dev/"))
     app.add_middleware(BodyLimitMiddleware)
@@ -144,6 +147,8 @@ def create_app(service: Sangama | None = None, cfg: Settings | None = None, redi
                 "payments": "sandbox" if cfg.payments_provider == "sandbox" else "test-mode",
                 "synthetic_data": cfg.synthetic_data,
                 "google_client_id": cfg.google_client_id or None,
+                # Fixed sign-in codes for configured test phones: nothing is texted, and the UI says so.
+                "test_codes": bool(cfg.demo_logins),
                 # How sign-in codes are delivered here: the sign-in page asks for the right thing.
                 "sign_in": ["phone", "email"] if getattr(svc.sms, "delivers_email", False) else ["phone"]}
 

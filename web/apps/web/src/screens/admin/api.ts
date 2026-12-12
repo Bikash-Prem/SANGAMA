@@ -79,6 +79,14 @@ export const eraseMaker = (makerId: string, key: string) =>
     parse(z.looseObject({ maker_id: z.string(), erased: z.boolean() }), r.data, "erase"),
   );
 
+export const exportBuyer = (login: string) =>
+  call<Record<string, unknown>>("POST", "/v1/admin/buyers/export", { body: { login } }).then((r) => r.data);
+
+export const eraseBuyer = (login: string, key: string) =>
+  call("POST", "/v1/admin/buyers/erase", { body: { login }, idempotencyKey: key }).then((r) =>
+    parse(z.looseObject({ user_id: z.string(), erased: z.boolean() }), r.data, "erase buyer"),
+  );
+
 export const AuditVerify = z.object({
   ok: z.boolean(),
   checked: z.number(),

@@ -147,6 +147,8 @@ def test_maker_cannot_draft_mandate_for_another(setup):
     ("post", "/v1/orders/{oid}/settle", {}),
     ("post", "/v1/orders/{oid}/start-production", {}),
     ("post", "/v1/admin/users", {"role": "admin", "login": "+919999999999"}),
+    ("post", "/v1/admin/buyers/export", {"login": "+919999999999"}),
+    ("post", "/v1/admin/buyers/erase", {"login": "+919999999999"}),
     ("put", "/v1/admin/flags/x", {"enabled": True}),
     ("get", "/v1/admin/audit/verify", None),
     ("get", "/v1/admin/metrics/process", None),

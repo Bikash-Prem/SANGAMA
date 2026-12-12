@@ -11,6 +11,7 @@ import { Input } from "../../components/Field";
 import { Loading, Skeleton } from "../../components/Skeleton";
 import { cn } from "../../lib/cn";
 import { day, num, time } from "../../lib/format";
+import { BuyerData } from "./BuyerData";
 import { eraseMaker, exportMaker, getConsents, getDataRequests, listMakers, qk, type MakerRow } from "./api";
 import { ActionError, Dialog, Ledger, PageHeader, SectionTitle, TableSkeleton, td, th } from "./ui";
 
@@ -42,6 +43,8 @@ export function Privacy() {
     <>
       <PageHeader title={t("admin.privacy.title")} sub={t("admin.privacy.sub")} />
       <DataRequests />
+      <div className="lathe-divider my-12" aria-hidden />
+      <BuyerData />
       <div className="lathe-divider my-12" aria-hidden />
       <Makers onConsents={setConsentsFor} onErase={setEraseFor} />
       <div className="lathe-divider my-12" aria-hidden />

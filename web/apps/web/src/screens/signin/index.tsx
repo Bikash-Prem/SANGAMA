@@ -81,6 +81,11 @@ export default function SignIn() {
         <div>
           <h1 className="font-display text-h1 font-semibold text-brand">{t("signin.title")}</h1>
           <p className="mt-3 max-w-md text-ink-muted">{t(phoneOnly ? "signin.hintPhone" : "signin.hint")}</p>
+          {meta.data?.test_codes && (
+            <Banner variant="synthetic" className="mt-5">
+              {t("signin.simulated")}
+            </Banner>
+          )}
           <Card className="mt-8">
             <form
               noValidate
