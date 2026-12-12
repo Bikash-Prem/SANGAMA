@@ -1,0 +1,8 @@
+# Reviewed false positives for the image scan. Keep each entry to one rule and one path.
+secrets:
+  - id: gcp-service-account
+    paths:
+      - "**/site-packages/anthropic/**"
+    statement: >-
+      The anthropic SDK's docstrings contain the text {"type": "service_account"}, which the rule
+      takes for a Google key file. It is documentation, not a credential.

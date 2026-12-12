@@ -121,7 +121,7 @@ jobs:
         run: docker build -f infra/docker/web.Dockerfile -t sangama-web:${{ github.sha }} .
       - name: trivy api (fail on fixable HIGH/CRITICAL)
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25  # v0.36.0
-        with: { image-ref: "sangama-api:${{ github.sha }}", severity: "HIGH,CRITICAL", ignore-unfixed: true, exit-code: "1" }
+        with: { image-ref: "sangama-api:${{ github.sha }}", severity: "HIGH,CRITICAL", ignore-unfixed: true, trivyignores: .trivyignore.yaml, exit-code: "1" }
       - name: trivy web (fail on fixable HIGH/CRITICAL)
         if: ${{ !cancelled() }}
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25  # v0.36.0
@@ -129,7 +129,7 @@ jobs:
       - name: list api image findings
         if: failure()
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25  # v0.36.0
-        with: { image-ref: "sangama-api:${{ github.sha }}", severity: "HIGH,CRITICAL", ignore-unfixed: true, format: json, output: "trivy-api.json" }
+        with: { image-ref: "sangama-api:${{ github.sha }}", severity: "HIGH,CRITICAL", ignore-unfixed: true, trivyignores: .trivyignore.yaml, format: json, output: "trivy-api.json" }
       - name: list web image findings
         if: failure()
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25  # v0.36.0
