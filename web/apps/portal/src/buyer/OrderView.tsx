@@ -219,8 +219,8 @@ export function OrderView() {
                       On-time estimate not shown yet
                     </p>
                     <p className="m-0 mt-1 text-navy-soft">
-                      These makers have {q.history_deliveries} past {q.history_deliveries === 1 ? "delivery" : "deliveries"} on SANGAMA, too few for an honest estimate. It appears after
-                      a few completed orders.
+                      These makers have {q.history_deliveries} past {q.history_deliveries === 1 ? "delivery" : "deliveries"} on SANGAMA, too
+                      few for an honest estimate. It appears after a few completed orders.
                     </p>
                   </div>
                 )}
@@ -276,7 +276,10 @@ export function OrderView() {
             <div className="flex max-h-80 flex-col gap-3 overflow-y-auto px-5 py-4" aria-live="polite">
               {chat.length === 0 ? <p className="m-0 text-sm text-navy-soft">Ask about price, dates or what can be made.</p> : null}
               {chat.map((m, i) => (
-                <p key={i} data-from={m.from} className={`m-0 max-w-[90%] rounded-[var(--radius-control)] px-3 py-2 ${m.from === "you" ? "self-end bg-navy text-cream" : "self-start bg-cream-deep"}`}
+                <p
+                  key={i}
+                  data-from={m.from}
+                  className={`m-0 max-w-[90%] rounded-[var(--radius-control)] px-3 py-2 ${m.from === "you" ? "self-end bg-navy text-cream" : "self-start bg-cream-deep"}`}
                 >
                   {m.text}
                 </p>

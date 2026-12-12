@@ -11,7 +11,17 @@ function family(ev = ""): string {
   return "bg-ink-muted";
 }
 
-export function Timeline({ items, className, newestFirst = true, label = "Order history" }: { items: TimelineItem[]; className?: string; newestFirst?: boolean; label?: string }) {
+export function Timeline({
+  items,
+  className,
+  newestFirst = true,
+  label = "Order history",
+}: {
+  items: TimelineItem[];
+  className?: string;
+  newestFirst?: boolean;
+  label?: string;
+}) {
   const { i18n } = useTranslation();
   const list = newestFirst ? [...items].reverse() : items;
   if (!list.length) return <p className={cn("text-sm text-ink-muted", className)}>No events yet.</p>;

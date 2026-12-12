@@ -18,7 +18,12 @@
   "title": "[needs-review] ನಿಮಗೇನು ಬೇಕು ತಿಳಿಸಿ",
   "offline": "[needs-review] ನೀವು ಆಫ್‌ಲೈನ್ ಇದ್ದೀರಿ. ಉತ್ತರಗಳು ಇಲ್ಲೇ ಇರುತ್ತವೆ. ಆನ್‌ಲೈನ್ ಆದಾಗ ಕಳುಹಿಸಿ.",
   "enterHint": "[needs-review] ಮುಂದುವರಿಯಲು Enter ಒತ್ತಿ",
-  "steps": { "product": "[needs-review] ಉತ್ಪನ್ನ", "qty": "[needs-review] ಪ್ರಮಾಣ ಮತ್ತು ದಿನಾಂಕ", "specs": "[needs-review] ವಿವರಗಳು", "review": "[needs-review] ಪರಿಶೀಲನೆ" },
+  "steps": {
+    "product": "[needs-review] ಉತ್ಪನ್ನ",
+    "qty": "[needs-review] ಪ್ರಮಾಣ ಮತ್ತು ದಿನಾಂಕ",
+    "specs": "[needs-review] ವಿವರಗಳು",
+    "review": "[needs-review] ಪರಿಶೀಲನೆ"
+  },
   "product": {
     "heading": "[needs-review] ನಿಮಗೆ ಯಾವ ಉತ್ಪನ್ನ ಬೇಕು?",
     "intro": "[needs-review] ಪ್ರತಿ ವಿನ್ಯಾಸವನ್ನು ಒಂದು ಕರಕುಶಲ ಕ್ಲಸ್ಟರ್‌ನ ಕುಶಲಕರ್ಮಿಗಳು ಮಾಡುತ್ತಾರೆ.",

@@ -63,13 +63,24 @@ export function ProductStep({
   if (error) return <ErrorState error={error} onRetry={onRetry} title={t("buyer-wizard.product.errorTitle")} />;
   const designs = catalog?.designs ?? [];
   if (designs.length === 0) {
-    return <EmptyState icon={<PackageSearch aria-hidden />} title={t("buyer-wizard.product.emptyTitle")} body={t("buyer-wizard.product.emptyBody")} />;
+    return (
+      <EmptyState
+        icon={<PackageSearch aria-hidden />}
+        title={t("buyer-wizard.product.emptyTitle")}
+        body={t("buyer-wizard.product.emptyBody")}
+      />
+    );
   }
   const crafts = new Map(catalog!.crafts.map((c) => [c.craft_id, c]));
   const clusters = new Map(catalog!.clusters.map((c) => [c.cluster_id, c]));
   return (
     <div>
-      <div role="radiogroup" aria-labelledby={headingId} aria-describedby={fieldError ? "bw-product-err" : undefined} className="grid gap-4 sm:grid-cols-2">
+      <div
+        role="radiogroup"
+        aria-labelledby={headingId}
+        aria-describedby={fieldError ? "bw-product-err" : undefined}
+        className="grid gap-4 sm:grid-cols-2"
+      >
         {designs.map((d) => {
           const sel = d.design_class === value;
           return (
@@ -77,17 +88,29 @@ export function ProductStep({
               key={d.design_class}
               className={cn(
                 "group relative block cursor-pointer rounded-lg bg-surface p-3 transition-[box-shadow,transform,border-color] duration-150 ease-out has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent",
-                sel ? "border-2 border-brand" : "border border-line shadow-sm hover:-translate-y-px hover:shadow-md motion-reduce:hover:translate-y-0",
+                sel
+                  ? "border-2 border-brand"
+                  : "border border-line shadow-sm hover:-translate-y-px hover:shadow-md motion-reduce:hover:translate-y-0",
               )}
             >
-              <input type="radio" name="design" value={d.design_class} checked={sel} onChange={() => onChange(d.design_class)} className="sr-only" />
+              <input
+                type="radio"
+                name="design"
+                value={d.design_class}
+                checked={sel}
+                onChange={() => onChange(d.design_class)}
+                className="sr-only"
+              />
               <PhotoPlaceholder ratio="4/3" className="max-sm:!aspect-auto max-sm:h-30" label={t("buyer-wizard.product.photo")} />
               <div className="p-2 pt-4">
                 <div className="flex items-start justify-between gap-3">
                   <span className="text-h3 font-semibold text-ink">{d.name}</span>
                   <span
                     aria-hidden
-                    className={cn("mt-1 grid size-6 shrink-0 place-items-center rounded-full", sel ? "bg-brand text-on-brand" : "ring-1 ring-line-strong")}
+                    className={cn(
+                      "mt-1 grid size-6 shrink-0 place-items-center rounded-full",
+                      sel ? "bg-brand text-on-brand" : "ring-1 ring-line-strong",
+                    )}
                   >
                     {sel && <Check className="size-3.5" />}
                   </span>
@@ -152,7 +175,15 @@ export function QuantityStep({
         error={qtyError}
         inputClassName={qty ? "text-data" : undefined}
       />
-      <DateField label={t("buyer-wizard.date.label")} required value={deadline} onChange={onDeadline} min={minDate} helper={t("buyer-wizard.date.helper")} error={dateError} />
+      <DateField
+        label={t("buyer-wizard.date.label")}
+        required
+        value={deadline}
+        onChange={onDeadline}
+        min={minDate}
+        helper={t("buyer-wizard.date.helper")}
+        error={dateError}
+      />
     </div>
   );
 }
@@ -179,7 +210,9 @@ export function SpecsStep({
     <div className="grid gap-6">
       <Card variant="sunken" className="p-0 sm:p-0">
         <table className="w-full text-left text-sm">
-          <caption className="px-4 pt-4 text-left text-sm text-ink-muted sm:px-6">{t("buyer-wizard.specs.caption", { craft: craft?.name ?? design.craft_id })}</caption>
+          <caption className="px-4 pt-4 text-left text-sm text-ink-muted sm:px-6">
+            {t("buyer-wizard.specs.caption", { craft: craft?.name ?? design.craft_id })}
+          </caption>
           <thead>
             <tr className="border-b border-line">
               <th scope="col" className="px-4 py-3 font-semibold text-ink sm:px-6">
@@ -198,7 +231,9 @@ export function SpecsStep({
                 <tr key={k} className="border-b border-line last:border-b-0 align-top">
                   <th scope="row" className="px-4 py-3 font-normal sm:px-6">
                     <span className="block font-semibold text-ink">{attrLabel(k)}</span>
-                    <span className="block text-xs text-ink-muted">{rule?.required ? t("buyer-wizard.specs.required") : t("buyer-wizard.specs.optional")}</span>
+                    <span className="block text-xs text-ink-muted">
+                      {rule?.required ? t("buyer-wizard.specs.required") : t("buyer-wizard.specs.optional")}
+                    </span>
                   </th>
                   <td className="px-4 py-3 sm:px-6">
                     {v ? (
@@ -210,7 +245,9 @@ export function SpecsStep({
                       <span className="text-ink-muted">{t("buyer-wizard.specs.coordinator")}</span>
                     )}
                     {rule?.enum && rule.enum.length > 0 && (
-                      <span className="mt-1 block text-xs text-ink-muted">{t("buyer-wizard.specs.options", { list: rule.enum.join(", ") })}</span>
+                      <span className="mt-1 block text-xs text-ink-muted">
+                        {t("buyer-wizard.specs.options", { list: rule.enum.join(", ") })}
+                      </span>
                     )}
                   </td>
                 </tr>
@@ -303,7 +340,10 @@ export function ReviewStep({
     <Card className="p-0 sm:p-0">
       <dl>
         {rows.map((r) => (
-          <div key={r.label} className="relative grid grid-cols-1 gap-x-6 gap-y-1 border-b border-line px-4 py-4 last:border-b-0 sm:grid-cols-[10rem_minmax(0,1fr)_auto] sm:items-start sm:px-6">
+          <div
+            key={r.label}
+            className="relative grid grid-cols-1 gap-x-6 gap-y-1 border-b border-line px-4 py-4 last:border-b-0 sm:grid-cols-[10rem_minmax(0,1fr)_auto] sm:items-start sm:px-6"
+          >
             <dt className="text-sm text-ink-muted">{r.label}</dt>
             <dd className="min-w-0 flex-1">{r.value}</dd>
             <dd className="max-sm:absolute max-sm:right-2 max-sm:top-2">

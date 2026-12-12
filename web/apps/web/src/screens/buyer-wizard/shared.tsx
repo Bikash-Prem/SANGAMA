@@ -30,14 +30,28 @@ export function useOnline(): boolean {
 }
 
 /** Navigation that looks like a primary/secondary Button but is a real link. */
-export function LinkButton({ to, children, icon, variant = "primary", className }: { to: string; children: ReactNode; icon?: ReactNode; variant?: "primary" | "secondary"; className?: string }) {
+export function LinkButton({
+  to,
+  children,
+  icon,
+  variant = "primary",
+  className,
+}: {
+  to: string;
+  children: ReactNode;
+  icon?: ReactNode;
+  variant?: "primary" | "secondary";
+  className?: string;
+}) {
   return (
     <Link
       to={to}
       className={cn(
         "inline-flex h-11 select-none items-center justify-center gap-2 rounded-md px-4 text-body font-semibold whitespace-nowrap",
         "transition-[background-color,color,transform] duration-150 ease-out active:translate-y-px motion-reduce:active:translate-y-0",
-        variant === "primary" ? "bg-brand text-on-brand hover:bg-brand-hover" : "border border-line-strong bg-surface text-brand hover:bg-brand-soft",
+        variant === "primary"
+          ? "bg-brand text-on-brand hover:bg-brand-hover"
+          : "border border-line-strong bg-surface text-brand hover:bg-brand-soft",
         className,
       )}
     >

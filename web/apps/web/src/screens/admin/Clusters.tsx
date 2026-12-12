@@ -37,54 +37,89 @@ export function Clusters() {
           <EmptyState icon={<MapPinned aria-hidden />} title={t("admin.clusters.emptyTitle")} body={t("admin.clusters.emptyBody")} />
         ) : (
           <>
-          <ul className="flex flex-col gap-3 sm:hidden">
-            {q.data.clusters.map((c) => (
-              <li key={c.cluster_id} className="rounded-lg border border-line bg-surface p-4 shadow-sm">
-                <p className="font-semibold text-ink">{c.name}</p>
-                <p className="font-mono text-xs break-all text-ink-muted">{c.cluster_id}</p>
-                <p className="mt-1 text-sm text-ink-muted">{craftName(c.craft_id)}</p>
-                <dl className="mt-3 grid grid-cols-3 gap-2 text-sm">
-                  <div><dt className="text-xs text-ink-muted">{t("admin.clusters.feeCol")}</dt><dd className="tabular text-data">{bpsPct(c.fee_bps)}</dd></div>
-                  <div><dt className="text-xs text-ink-muted">{t("admin.clusters.shareCol")}</dt><dd className="tabular text-data">{bpsPct(c.max_share_bps)}</dd></div>
-                  <div><dt className="text-xs text-ink-muted">{t("admin.clusters.designsCol")}</dt><dd className="tabular text-data">{num(q.data.designs.filter((d) => d.cluster_id === c.cluster_id).length)}</dd></div>
-                </dl>
-                <Button className="mt-3" variant="secondary" icon={<Pencil aria-hidden className="size-4" />} onClick={() => setEditing(c)} aria-label={t("admin.clusters.editAria", { name: c.name })}>
-                  {t("admin.edit")}
-                </Button>
-              </li>
-            ))}
-          </ul>
-          <Ledger label={t("admin.clusters.tableLabel")} className="hidden sm:block">
-            <thead>
-              <tr>
-                <th scope="col" className={th}>{t("admin.clusters.name")}</th>
-                <th scope="col" className={th}>{t("admin.clusters.craft")}</th>
-                <th scope="col" className={`${th} text-right`}>{t("admin.clusters.feeCol")}</th>
-                <th scope="col" className={`${th} text-right`}>{t("admin.clusters.shareCol")}</th>
-                <th scope="col" className={`${th} text-right`}>{t("admin.clusters.designsCol")}</th>
-                <th scope="col" className={th}><span className="sr-only">{t("admin.actions")}</span></th>
-              </tr>
-            </thead>
-            <tbody>
+            <ul className="flex flex-col gap-3 sm:hidden">
               {q.data.clusters.map((c) => (
-                <tr key={c.cluster_id} className="last:[&>td]:border-b-0">
-                  <td className={td}>
-                    <span className="font-semibold">{c.name}</span>
-                    <span className="block font-mono text-xs text-ink-muted">{c.cluster_id}</span>
-                  </td>
-                  <td className={td}>{craftName(c.craft_id)}</td>
-                  <td className={`${td} tabular text-right text-data`}>{bpsPct(c.fee_bps)}</td>
-                  <td className={`${td} tabular text-right text-data`}>{bpsPct(c.max_share_bps)}</td>
-                  <td className={`${td} tabular text-right text-data`}>{num(q.data.designs.filter((d) => d.cluster_id === c.cluster_id).length)}</td>
-                  <td className={`${td} text-right`}>
-                    <Button variant="secondary" size="md" icon={<Pencil aria-hidden className="size-4" />} onClick={() => setEditing(c)} aria-label={t("admin.clusters.editAria", { name: c.name })}>
-                      {t("admin.edit")}
-                    </Button>
-                  </td>
-                </tr>
+                <li key={c.cluster_id} className="rounded-lg border border-line bg-surface p-4 shadow-sm">
+                  <p className="font-semibold text-ink">{c.name}</p>
+                  <p className="font-mono text-xs break-all text-ink-muted">{c.cluster_id}</p>
+                  <p className="mt-1 text-sm text-ink-muted">{craftName(c.craft_id)}</p>
+                  <dl className="mt-3 grid grid-cols-3 gap-2 text-sm">
+                    <div>
+                      <dt className="text-xs text-ink-muted">{t("admin.clusters.feeCol")}</dt>
+                      <dd className="tabular text-data">{bpsPct(c.fee_bps)}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-xs text-ink-muted">{t("admin.clusters.shareCol")}</dt>
+                      <dd className="tabular text-data">{bpsPct(c.max_share_bps)}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-xs text-ink-muted">{t("admin.clusters.designsCol")}</dt>
+                      <dd className="tabular text-data">{num(q.data.designs.filter((d) => d.cluster_id === c.cluster_id).length)}</dd>
+                    </div>
+                  </dl>
+                  <Button
+                    className="mt-3"
+                    variant="secondary"
+                    icon={<Pencil aria-hidden className="size-4" />}
+                    onClick={() => setEditing(c)}
+                    aria-label={t("admin.clusters.editAria", { name: c.name })}
+                  >
+                    {t("admin.edit")}
+                  </Button>
+                </li>
               ))}
-            </tbody>
-          </Ledger>
+            </ul>
+            <Ledger label={t("admin.clusters.tableLabel")} className="hidden sm:block">
+              <thead>
+                <tr>
+                  <th scope="col" className={th}>
+                    {t("admin.clusters.name")}
+                  </th>
+                  <th scope="col" className={th}>
+                    {t("admin.clusters.craft")}
+                  </th>
+                  <th scope="col" className={`${th} text-right`}>
+                    {t("admin.clusters.feeCol")}
+                  </th>
+                  <th scope="col" className={`${th} text-right`}>
+                    {t("admin.clusters.shareCol")}
+                  </th>
+                  <th scope="col" className={`${th} text-right`}>
+                    {t("admin.clusters.designsCol")}
+                  </th>
+                  <th scope="col" className={th}>
+                    <span className="sr-only">{t("admin.actions")}</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {q.data.clusters.map((c) => (
+                  <tr key={c.cluster_id} className="last:[&>td]:border-b-0">
+                    <td className={td}>
+                      <span className="font-semibold">{c.name}</span>
+                      <span className="block font-mono text-xs text-ink-muted">{c.cluster_id}</span>
+                    </td>
+                    <td className={td}>{craftName(c.craft_id)}</td>
+                    <td className={`${td} tabular text-right text-data`}>{bpsPct(c.fee_bps)}</td>
+                    <td className={`${td} tabular text-right text-data`}>{bpsPct(c.max_share_bps)}</td>
+                    <td className={`${td} tabular text-right text-data`}>
+                      {num(q.data.designs.filter((d) => d.cluster_id === c.cluster_id).length)}
+                    </td>
+                    <td className={`${td} text-right`}>
+                      <Button
+                        variant="secondary"
+                        size="md"
+                        icon={<Pencil aria-hidden className="size-4" />}
+                        onClick={() => setEditing(c)}
+                        aria-label={t("admin.clusters.editAria", { name: c.name })}
+                      >
+                        {t("admin.edit")}
+                      </Button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </Ledger>
           </>
         )}
       </section>
@@ -137,11 +172,20 @@ function PilotMetrics() {
         <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           <Metric
             label={t("admin.pilot.mandateTime")}
-            value={q.data.mandate_completion_s.median == null ? none : q.data.mandate_completion_s.median < 1 ? t("admin.pilot.underOne") : t("admin.pilot.seconds", { n: Math.round(q.data.mandate_completion_s.median) })}
+            value={
+              q.data.mandate_completion_s.median == null
+                ? none
+                : q.data.mandate_completion_s.median < 1
+                  ? t("admin.pilot.underOne")
+                  : t("admin.pilot.seconds", { n: Math.round(q.data.mandate_completion_s.median) })
+            }
             note={t("admin.pilot.n", { n: q.data.mandate_completion_s.n })}
           />
           <Metric label={t("admin.pilot.refusal")} value={q.data.guard_refusal_rate == null ? none : pct(q.data.guard_refusal_rate)} />
-          <Metric label={t("admin.pilot.quoteToOrder")} value={q.data.quote_to_order_rate == null ? none : pct(q.data.quote_to_order_rate)} />
+          <Metric
+            label={t("admin.pilot.quoteToOrder")}
+            value={q.data.quote_to_order_rate == null ? none : pct(q.data.quote_to_order_rate)}
+          />
           <Metric label={t("admin.pilot.onTime")} value={q.data.on_time_rate == null ? none : pct(q.data.on_time_rate)} />
           <Metric
             label={t("admin.pilot.brier")}
@@ -150,7 +194,9 @@ function PilotMetrics() {
           />
           <Metric
             label={t("admin.pilot.earnings")}
-            value={q.data.maker_earnings_vs_prior.median_ratio == null ? none : `${q.data.maker_earnings_vs_prior.median_ratio.toFixed(2)}x`}
+            value={
+              q.data.maker_earnings_vs_prior.median_ratio == null ? none : `${q.data.maker_earnings_vs_prior.median_ratio.toFixed(2)}x`
+            }
             note={`${t("admin.pilot.n", { n: q.data.maker_earnings_vs_prior.n })} · ${q.data.maker_earnings_vs_prior.basis}`}
           />
         </dl>

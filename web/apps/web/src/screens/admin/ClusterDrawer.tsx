@@ -21,7 +21,17 @@ function toInt(s: string): number | null {
   return Number(s.trim());
 }
 
-export function ClusterDrawer({ cluster, crafts, mode, onClose }: { cluster: ClusterRow | null; crafts: Catalog["crafts"]; mode: Mode; onClose: () => void }) {
+export function ClusterDrawer({
+  cluster,
+  crafts,
+  mode,
+  onClose,
+}: {
+  cluster: ClusterRow | null;
+  crafts: Catalog["crafts"];
+  mode: Mode;
+  onClose: () => void;
+}) {
   const { t } = useTranslation();
   const [name, setName] = useState("");
   const [craftId, setCraftId] = useState("");
@@ -81,7 +91,13 @@ export function ClusterDrawer({ cluster, crafts, mode, onClose }: { cluster: Clu
           <Button variant="ghost" onClick={onClose}>
             {t("admin.cancel")}
           </Button>
-          <Button type="submit" form={formId} icon={<Save aria-hidden className="size-4" />} pending={action.pending} pendingLabel={t("admin.saving")}>
+          <Button
+            type="submit"
+            form={formId}
+            icon={<Save aria-hidden className="size-4" />}
+            pending={action.pending}
+            pendingLabel={t("admin.saving")}
+          >
             {t("admin.save")}
           </Button>
         </div>
@@ -90,7 +106,14 @@ export function ClusterDrawer({ cluster, crafts, mode, onClose }: { cluster: Clu
       <form id={formId} noValidate onSubmit={submit} className="flex flex-col gap-5">
         {mode === "full" && (
           <>
-            <Input label={t("admin.clusters.name")} required value={name} onChange={(e) => setName(e.target.value)} error={err("name")} maxLength={120} />
+            <Input
+              label={t("admin.clusters.name")}
+              required
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              error={err("name")}
+              maxLength={120}
+            />
             <Select
               label={t("admin.clusters.craft")}
               required

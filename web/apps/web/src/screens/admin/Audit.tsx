@@ -42,7 +42,12 @@ function Verify() {
             </h2>
             <p className="mt-1 text-sm text-ink-muted">{t("admin.audit.verifyBody")}</p>
           </div>
-          <Button icon={<ShieldCheck aria-hidden className="size-4" />} pending={busy} pendingLabel={t("admin.audit.verifying")} onClick={run}>
+          <Button
+            icon={<ShieldCheck aria-hidden className="size-4" />}
+            pending={busy}
+            pendingLabel={t("admin.audit.verifying")}
+            onClick={run}
+          >
             {asked ? t("admin.audit.verifyAgain") : t("admin.audit.verify")}
           </Button>
         </div>
@@ -95,7 +100,12 @@ function Flags() {
         <div className="flex flex-col gap-4">
           {entries.length === 0 ? (
             <div className="rounded-lg border border-line bg-surface">
-              <EmptyState rings={false} icon={<FlagIcon aria-hidden />} title={t("admin.flags.emptyTitle")} body={t("admin.flags.emptyBody")} />
+              <EmptyState
+                rings={false}
+                icon={<FlagIcon aria-hidden />}
+                title={t("admin.flags.emptyTitle")}
+                body={t("admin.flags.emptyBody")}
+              />
             </div>
           ) : (
             <ul className="overflow-hidden rounded-lg border border-line bg-surface shadow-sm">
@@ -118,7 +128,11 @@ function FlagRow({ flagKey, flag }: { flagKey: string; flag: Flag }) {
   const save = useAction<Flag, Flag>({
     run: (body, key) => putFlag(flagKey, body, key),
     invalidate: [qk.flags],
-    onSuccess: (r) => notify({ tone: "success", text: t("admin.flags.saved", { key: flagKey, state: r.enabled ? t("admin.flags.on") : t("admin.flags.off"), pct: r.rollout_pct }) }),
+    onSuccess: (r) =>
+      notify({
+        tone: "success",
+        text: t("admin.flags.saved", { key: flagKey, state: r.enabled ? t("admin.flags.on") : t("admin.flags.off"), pct: r.rollout_pct }),
+      }),
   });
   const n = /^\d+$/.test(rollout.trim()) ? Number(rollout) : NaN;
   const rolloutErr = Number.isNaN(n) || n < 0 || n > 100 ? t("admin.flags.errRollout") : null;
@@ -135,7 +149,9 @@ function FlagRow({ flagKey, flag }: { flagKey: string; flag: Flag }) {
         />
         <div className="min-w-0">
           <p className="truncate font-mono text-sm font-semibold text-ink">{flagKey}</p>
-          <p className="text-xs text-ink-muted">{flag.enabled ? t("admin.flags.onFor", { pct: flag.rollout_pct }) : t("admin.flags.offAll")}</p>
+          <p className="text-xs text-ink-muted">
+            {flag.enabled ? t("admin.flags.onFor", { pct: flag.rollout_pct }) : t("admin.flags.offAll")}
+          </p>
         </div>
       </div>
       <form
@@ -154,7 +170,14 @@ function FlagRow({ flagKey, flag }: { flagKey: string; flag: Flag }) {
           onChange={(e) => setRollout(e.target.value)}
           error={rolloutErr ?? save.fieldErrors.rollout_pct ?? null}
         />
-        <Button type="submit" variant="secondary" pending={save.pending} pendingLabel={t("admin.saving")} disabledReason={!dirty ? t("admin.flags.noChange") : null} className="mb-0">
+        <Button
+          type="submit"
+          variant="secondary"
+          pending={save.pending}
+          pendingLabel={t("admin.saving")}
+          disabledReason={!dirty ? t("admin.flags.noChange") : null}
+          className="mb-0"
+        >
           {t("admin.save")}
         </Button>
       </form>
@@ -195,7 +218,14 @@ function AddFlag({ existing }: { existing: string[] }) {
         inputClassName="font-mono"
         autoComplete="off"
       />
-      <Button type="submit" variant="secondary" className="sm:mt-7" icon={<Plus aria-hidden className="size-4" />} pending={add.pending} pendingLabel={t("admin.saving")}>
+      <Button
+        type="submit"
+        variant="secondary"
+        className="sm:mt-7"
+        icon={<Plus aria-hidden className="size-4" />}
+        pending={add.pending}
+        pendingLabel={t("admin.saving")}
+      >
         {t("admin.flags.add")}
       </Button>
     </form>

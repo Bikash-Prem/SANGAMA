@@ -68,17 +68,20 @@ function NotFound() {
   const { t } = useTranslation();
   return (
     <>
-    <h1 className="sr-only">{t("tracker.notFound.title")}</h1>
-    <EmptyState
-      icon={<PackageSearch aria-hidden />}
-      title={<span className="font-display text-h2">{t("tracker.notFound.title")}</span>}
-      body={t("tracker.notFound.body")}
-      action={
-        <Link to="/buyer" className="inline-flex h-11 items-center rounded-md bg-brand px-4 font-semibold text-on-brand hover:bg-brand-hover">
-          {t("tracker.notFound.cta")}
-        </Link>
-      }
-    />
+      <h1 className="sr-only">{t("tracker.notFound.title")}</h1>
+      <EmptyState
+        icon={<PackageSearch aria-hidden />}
+        title={<span className="font-display text-h2">{t("tracker.notFound.title")}</span>}
+        body={t("tracker.notFound.body")}
+        action={
+          <Link
+            to="/buyer"
+            className="inline-flex h-11 items-center rounded-md bg-brand px-4 font-semibold text-on-brand hover:bg-brand-hover"
+          >
+            {t("tracker.notFound.cta")}
+          </Link>
+        }
+      />
     </>
   );
 }
@@ -106,7 +109,12 @@ function Makers({ id }: { id: string }) {
 
 function PassportLink({ id, settled }: { id: string; settled: boolean }) {
   const { t } = useTranslation();
-  const q = useQuery({ queryKey: ["order-passport", id], queryFn: ({ signal }) => getOrderPassport(id, signal), retry: false, enabled: settled });
+  const q = useQuery({
+    queryKey: ["order-passport", id],
+    queryFn: ({ signal }) => getOrderPassport(id, signal),
+    retry: false,
+    enabled: settled,
+  });
   if (!q.data) return null;
   return (
     <Card variant="sunken" className="flex items-start gap-4">
@@ -170,7 +178,8 @@ function OrderView({ order, etag, offline }: { order: BuyerOrder; etag: string |
         <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
           <StatusPill state={order.state} />
           <span className="text-ink-muted tabular-nums">
-            {t("tracker.neededBy", { date: day(order.deadline, lang) })} · <span className="text-data">{t("tracker.quote.pieces", { n: num(order.qty, lang) })}</span>
+            {t("tracker.neededBy", { date: day(order.deadline, lang) })} ·{" "}
+            <span className="text-data">{t("tracker.quote.pieces", { n: num(order.qty, lang) })}</span>
           </span>
         </div>
       </header>
@@ -181,7 +190,10 @@ function OrderView({ order, etag, offline }: { order: BuyerOrder; etag: string |
           <Banner
             variant="lapsed"
             action={
-              <Link to="/buyer/new" className="inline-flex h-11 shrink-0 items-center gap-2 rounded-md bg-brand px-4 font-semibold text-on-brand hover:bg-brand-hover">
+              <Link
+                to="/buyer/new"
+                className="inline-flex h-11 shrink-0 items-center gap-2 rounded-md bg-brand px-4 font-semibold text-on-brand hover:bg-brand-hover"
+              >
                 <Plus aria-hidden className="size-4" />
                 {t("tracker.lapsed.cta")}
               </Link>
@@ -202,7 +214,10 @@ function OrderView({ order, etag, offline }: { order: BuyerOrder; etag: string |
             <TrackerStepper steps={steps} />
           </Card>
           <Card>
-            <CardHeader title={<span className="font-display">{t("tracker.capacity.title")}</span>} sub={t("tracker.capacity.sub", { qty: num(order.qty, lang) })} />
+            <CardHeader
+              title={<span className="font-display">{t("tracker.capacity.title")}</span>}
+              sub={t("tracker.capacity.sub", { qty: num(order.qty, lang) })}
+            />
             <CapacityBar total={order.qty} firm={order.firm_qty} sourcing={order.sourcing_qty} legend />
           </Card>
           {order.progress && order.progress.stages.length > 0 && (
@@ -233,7 +248,11 @@ export default function Tracker() {
   const live = useLive({
     sse: `/v1/stream/orders/${orderId}`,
     ws: `/v1/ws/orders/${orderId}`,
-    invalidate: [["order", orderId], ["order-makers", orderId], ["order-passport", orderId]],
+    invalidate: [
+      ["order", orderId],
+      ["order-makers", orderId],
+      ["order-passport", orderId],
+    ],
     enabled: !!orderId && !!q.data,
   });
   const nav = [

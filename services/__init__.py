@@ -9,6 +9,7 @@ import secrets
 
 from adapters.sms import MockSms
 from services.base import ServiceBase
+from services.buyers import BuyersMixin
 from services.catalog import CatalogMixin, FlagsMixin
 from services.errors import Clock, Conflict, FakeClock, Invalid, NotFound, PreconditionFailed, ServiceError
 from services.identity import IdentityMixin, OidcVerifier
@@ -21,7 +22,7 @@ from services.production import ProductionMixin
 from services.reporting import ReportingMixin
 
 
-class Sangama(PortalMixin, IdentityMixin, ReportingMixin, JobsMixin, ProductionMixin, OrdersMixin, MandatesMixin, MakersMixin,
+class Sangama(BuyersMixin, PortalMixin, IdentityMixin, ReportingMixin, JobsMixin, ProductionMixin, OrdersMixin, MandatesMixin, MakersMixin,
               CatalogMixin, FlagsMixin, ServiceBase):
     """The modular monolith's application facade."""
 

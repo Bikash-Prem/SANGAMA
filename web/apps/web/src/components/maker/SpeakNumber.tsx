@@ -34,7 +34,10 @@ export function SpeakNumber({ value, unit, spoken, display }: { value: number; u
               setPlaying(false);
             }
           }}
-          className={cn("ml-auto grid size-16 shrink-0 place-items-center rounded-full border border-line-strong bg-surface text-brand", playing && "ring-2 ring-brand")}
+          className={cn(
+            "ml-auto grid size-16 shrink-0 place-items-center rounded-full border border-line-strong bg-surface text-brand",
+            playing && "ring-2 ring-brand",
+          )}
         >
           <Volume2 aria-hidden className="size-8" />
         </button>

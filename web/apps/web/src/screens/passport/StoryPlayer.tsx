@@ -86,7 +86,13 @@ export function StoryPlayer({ url, label, subtitles }: { url: string; label: str
             status === "ready" ? "bg-brand text-on-brand hover:bg-brand-hover" : "cursor-not-allowed bg-surface-sunken text-ink-disabled",
           )}
         >
-          {status === "loading" ? <Loader2 aria-hidden className="size-5 animate-spin motion-reduce:animate-none" /> : playing ? <Pause aria-hidden className="size-5" /> : <Play aria-hidden className="size-5" />}
+          {status === "loading" ? (
+            <Loader2 aria-hidden className="size-5 animate-spin motion-reduce:animate-none" />
+          ) : playing ? (
+            <Pause aria-hidden className="size-5" />
+          ) : (
+            <Play aria-hidden className="size-5" />
+          )}
         </button>
         <div className="min-w-0 flex-1">
           <div ref={host} aria-hidden className={cn(status === "error" && "hidden")} />
@@ -117,7 +123,10 @@ export function StoryPlayer({ url, label, subtitles }: { url: string; label: str
               <li
                 key={i}
                 aria-current={i === current || undefined}
-                className={cn("rounded-sm px-2 py-1 transition-colors duration-200", i === current ? "bg-accent-soft text-ink" : "text-ink-muted")}
+                className={cn(
+                  "rounded-sm px-2 py-1 transition-colors duration-200",
+                  i === current ? "bg-accent-soft text-ink" : "text-ink-muted",
+                )}
               >
                 {c.text}
               </li>

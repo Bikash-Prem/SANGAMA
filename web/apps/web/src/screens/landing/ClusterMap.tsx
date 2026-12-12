@@ -4,23 +4,58 @@
  * active_mandates changes.
  */
 import { useEffect, useRef } from "react";
-import maplibregl, { type GeoJSONSource, type Map as MLMap, type StyleSpecification } from "maplibre-gl";
+import type { Feature, FeatureCollection } from "geojson";
+import {
+  LngLatBounds,
+  Map as MapLibreMap,
+  Marker,
+  NavigationControl,
+  setWorkerUrl,
+  type GeoJSONSource,
+  type StyleSpecification,
+} from "maplibre-gl";
+import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import "maplibre-gl/dist/maplibre-gl.css";
 import type { PublicCluster } from "../../api/schemas";
 import { prefersReducedMotion } from "../../lib/motion";
+
+// MapLibre 6 is ES modules only: tell it where the bundled worker is (same origin, allowed by the CSP).
+setWorkerUrl(workerUrl);
 
 function token(name: string): string {
   return getComputedStyle(document.documentElement).getPropertyValue(`--color-${name}`).trim();
 }
 
-function graticule(): GeoJSON.FeatureCollection {
-  const features: GeoJSON.Feature[] = [];
-  for (let lon = 66; lon <= 92; lon += 1) features.push({ type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: [[lon, 4], [lon, 28]] } });
-  for (let lat = 4; lat <= 28; lat += 1) features.push({ type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: [[66, lat], [92, lat]] } });
+function graticule(): FeatureCollection {
+  const features: Feature[] = [];
+  for (let lon = 66; lon <= 92; lon += 1)
+    features.push({
+      type: "Feature",
+      properties: {},
+      geometry: {
+        type: "LineString",
+        coordinates: [
+          [lon, 4],
+          [lon, 28],
+        ],
+      },
+    });
+  for (let lat = 4; lat <= 28; lat += 1)
+    features.push({
+      type: "Feature",
+      properties: {},
+      geometry: {
+        type: "LineString",
+        coordinates: [
+          [66, lat],
+          [92, lat],
+        ],
+      },
+    });
   return { type: "FeatureCollection", features };
 }
 
-function points(clusters: PublicCluster[]): GeoJSON.FeatureCollection {
+function points(clusters: PublicCluster[]): FeatureCollection {
   return {
     type: "FeatureCollection",
     features: clusters.map((c) => ({
@@ -34,11 +69,11 @@ function points(clusters: PublicCluster[]): GeoJSON.FeatureCollection {
 
 export default function ClusterMap({ clusters, label, onFail }: { clusters: PublicCluster[]; label: string; onFail: () => void }) {
   const el = useRef<HTMLDivElement>(null);
-  const map = useRef<MLMap | null>(null);
+  const map = useRef<MapLibreMap | null>(null);
   const ready = useRef(false);
   const fitted = useRef(false);
   const prev = useRef<Map<string, number | null>>(new Map());
-  const markers = useRef<maplibregl.Marker[]>([]);
+  const markers = useRef<Marker[]>([]);
   const failRef = useRef(onFail);
   failRef.current = onFail;
   const latest = useRef(clusters);
@@ -60,7 +95,14 @@ export default function ClusterMap({ clusters, label, onFail }: { clusters: Publ
           id: `ring-${r}`,
           type: "circle" as const,
           source: "clusters",
-          paint: { "circle-radius": r, "circle-color": token("brand"), "circle-opacity": 0.03, "circle-stroke-color": token("line-strong"), "circle-stroke-width": 1, "circle-stroke-opacity": 0.45 },
+          paint: {
+            "circle-radius": r,
+            "circle-color": token("brand"),
+            "circle-opacity": 0.03,
+            "circle-stroke-color": token("line-strong"),
+            "circle-stroke-width": 1,
+            "circle-stroke-opacity": 0.45,
+          },
         })),
         {
           id: "halo",
@@ -85,9 +127,9 @@ export default function ClusterMap({ clusters, label, onFail }: { clusters: Publ
         },
       ],
     };
-    let m: MLMap;
+    let m: MapLibreMap;
     try {
-      m = new maplibregl.Map({
+      m = new MapLibreMap({
         container: el.current,
         style,
         center: [76.6, 14.2],
@@ -103,7 +145,7 @@ export default function ClusterMap({ clusters, label, onFail }: { clusters: Publ
       return;
     }
     map.current = m;
-    m.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
+    m.addControl(new NavigationControl({ showCompass: false }), "top-right");
     m.on("error", () => {
       /* a missing optional resource must not break the page; the list carries the data */
     });
@@ -153,7 +195,7 @@ export default function ClusterMap({ clusters, label, onFail }: { clusters: Publ
       lab.textContent = c.name;
       node.appendChild(lab);
       node.addEventListener("click", () => m.easeTo({ center: [c.lon, c.lat], duration: prefersReducedMotion() ? 0 : 400 }));
-      const mk = new maplibregl.Marker({ element: node, anchor: "top", offset: [0, -22] }).setLngLat([c.lon, c.lat]).addTo(m);
+      const mk = new Marker({ element: node, anchor: "top", offset: [0, -22] }).setLngLat([c.lon, c.lat]).addTo(m);
       // MapLibre stamps a generic "Map marker" label; the visible name must be the accessible name.
       node.removeAttribute("aria-label");
       return mk;
@@ -161,7 +203,7 @@ export default function ClusterMap({ clusters, label, onFail }: { clusters: Publ
     if (fitted.current) {
       /* keep the viewer's pan and zoom on refetch */
     } else if (cs.length > 1) {
-      const b = new maplibregl.LngLatBounds();
+      const b = new LngLatBounds();
       cs.forEach((c) => b.extend([c.lon, c.lat]));
       m.fitBounds(b, { padding: 72, maxZoom: 8, duration: 0 });
     } else if (cs.length === 1) {

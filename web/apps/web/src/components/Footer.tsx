@@ -14,9 +14,23 @@ export function Footer() {
         <div>
           <p className="font-semibold text-ink">Product</p>
           <ul className="mt-2 space-y-1.5">
-            <li><Link className="text-ink hover:underline" to="/#how">How it works</Link></li>
-            {DEV_AUTH_ENABLED && <li><Link className="text-ink hover:underline" to="/demo">Run the demo</Link></li>}
-            <li><Link className="text-ink hover:underline" to="/signin">Sign in</Link></li>
+            <li>
+              <Link className="text-ink hover:underline" to="/#how">
+                How it works
+              </Link>
+            </li>
+            {DEV_AUTH_ENABLED && (
+              <li>
+                <Link className="text-ink hover:underline" to="/demo">
+                  Run the demo
+                </Link>
+              </li>
+            )}
+            <li>
+              <Link className="text-ink hover:underline" to="/signin">
+                Sign in
+              </Link>
+            </li>
           </ul>
         </div>
         <div>
@@ -29,7 +43,9 @@ export function Footer() {
         </div>
         <div>
           <p className="font-semibold text-ink">Language</p>
-          <div className="mt-2"><LanguageSwitch /></div>
+          <div className="mt-2">
+            <LanguageSwitch />
+          </div>
           <p className="mt-4">Pilot: Channapatna. Payments run in sandbox mode.</p>
         </div>
       </div>

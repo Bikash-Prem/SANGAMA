@@ -53,7 +53,8 @@ export const CardFace = forwardRef<HTMLDivElement, FaceProps>(function CardFace(
           {o.gap_qty > 0 && (
             <>
               {" · "}
-              <span className="text-data">{num(o.gap_qty, lang)}</span> {sourcing > 0 ? t("kanban.card.sourcing") : t("kanban.card.unsourced")}
+              <span className="text-data">{num(o.gap_qty, lang)}</span>{" "}
+              {sourcing > 0 ? t("kanban.card.sourcing") : t("kanban.card.unsourced")}
             </>
           )}
         </p>

@@ -49,7 +49,14 @@ export function ClusterSection() {
     <ul className="divide-y divide-line rounded-lg border border-line bg-surface shadow-sm">
       {cs.map((c) => (
         <li key={c.id} className="flex items-start gap-3 p-4">
-          <span className={c.active_mandates == null ? "mt-1.5 size-3 shrink-0 rounded-full border-2 border-brand bg-surface" : "mt-1.5 size-3 shrink-0 rounded-full bg-brand"} aria-hidden />
+          <span
+            className={
+              c.active_mandates == null
+                ? "mt-1.5 size-3 shrink-0 rounded-full border-2 border-brand bg-surface"
+                : "mt-1.5 size-3 shrink-0 rounded-full bg-brand"
+            }
+            aria-hidden
+          />
           <div className="min-w-0">
             <p className="font-semibold text-ink">{c.name}</p>
             <p className="text-sm text-ink-muted">{c.district}</p>
@@ -60,7 +67,9 @@ export function ClusterSection() {
               </p>
             ) : (
               <p className="mt-1 text-sm text-ink">
-                <data className="font-semibold text-data" value={c.active_mandates}>{num(c.active_mandates, i18n.language)}</data>{" "}
+                <data className="font-semibold text-data" value={c.active_mandates}>
+                  {num(c.active_mandates, i18n.language)}
+                </data>{" "}
                 {t("landing.map.active", { count: c.active_mandates })}
               </p>
             )}
@@ -89,7 +98,14 @@ export function ClusterSection() {
     listSlot = (
       <div role="alert" className="rounded-lg border border-line bg-surface p-6">
         <p className="text-danger">{t("landing.map.error")}</p>
-        <Button className="mt-4" variant="secondary" icon={<RefreshCw aria-hidden className="size-4" />} pending={q.isFetching} pendingLabel={t("common.loading")} onClick={() => void q.refetch()}>
+        <Button
+          className="mt-4"
+          variant="secondary"
+          icon={<RefreshCw aria-hidden className="size-4" />}
+          pending={q.isFetching}
+          pendingLabel={t("common.loading")}
+          onClick={() => void q.refetch()}
+        >
           {t("common.retry")}
         </Button>
       </div>

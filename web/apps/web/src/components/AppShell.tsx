@@ -45,7 +45,17 @@ export function SignOutButton() {
 }
 
 /** Sticky top nav + main landmark + footer, used by every signed-in desktop surface. */
-export function AppShell({ nav = [], right, children, wide = false }: { nav?: NavItem[]; right?: ReactNode; children: ReactNode; wide?: boolean }) {
+export function AppShell({
+  nav = [],
+  right,
+  children,
+  wide = false,
+}: {
+  nav?: NavItem[];
+  right?: ReactNode;
+  children: ReactNode;
+  wide?: boolean;
+}) {
   const { t } = useTranslation();
   const scrolled = useScrolled();
   const [menu, setMenu] = useState(false);
@@ -57,7 +67,9 @@ export function AppShell({ nav = [], right, children, wide = false }: { nav?: Na
         to={n.to}
         end={n.end}
         onClick={() => setMenu(false)}
-        className={({ isActive }) => cn(cls, isActive ? "text-ink underline decoration-brand decoration-2 underline-offset-[6px]" : "text-ink-muted hover:text-ink")}
+        className={({ isActive }) =>
+          cn(cls, isActive ? "text-ink underline decoration-brand decoration-2 underline-offset-[6px]" : "text-ink-muted hover:text-ink")
+        }
       >
         {n.label}
       </NavLink>
@@ -67,7 +79,12 @@ export function AppShell({ nav = [], right, children, wide = false }: { nav?: Na
       <a href="#main" className="skip-link">
         {t("common.skip")}
       </a>
-      <header className={cn("sticky top-0 z-30 transition-[background-color,border-color] duration-150", scrolled ? "border-b border-line bg-bg/90 backdrop-blur-[8px] backdrop-saturate-[1.2]" : "border-b border-transparent")}>
+      <header
+        className={cn(
+          "sticky top-0 z-30 transition-[background-color,border-color] duration-150",
+          scrolled ? "border-b border-line bg-bg/90 backdrop-blur-[8px] backdrop-saturate-[1.2]" : "border-b border-transparent",
+        )}
+      >
         <div className={cn("mx-auto flex h-16 items-center gap-6 px-4 sm:px-6", wide ? "max-w-[1440px]" : "max-w-6xl")}>
           <Wordmark to={provider ? `/${provider.role}` : "/"} />
           <nav aria-label="Main" className="hidden items-center gap-5 lg:flex">
@@ -80,7 +97,12 @@ export function AppShell({ nav = [], right, children, wide = false }: { nav?: Na
             <CurrentUser />
             <SignOutButton />
           </div>
-          <button type="button" aria-label="Open menu" onClick={() => setMenu(true)} className="ml-auto grid size-11 place-items-center rounded-md text-ink hover:bg-surface-sunken lg:hidden">
+          <button
+            type="button"
+            aria-label="Open menu"
+            onClick={() => setMenu(true)}
+            className="ml-auto grid size-11 place-items-center rounded-md text-ink hover:bg-surface-sunken lg:hidden"
+          >
             <Menu aria-hidden className="size-5" />
           </button>
         </div>
@@ -97,7 +119,11 @@ export function AppShell({ nav = [], right, children, wide = false }: { nav?: Na
           <SignOutButton />
         </div>
       </Drawer>
-      <main id="main" tabIndex={-1} className={cn("mx-auto w-full flex-1 px-4 py-8 sm:px-6 sm:py-10", wide ? "max-w-[1440px]" : "max-w-6xl")}>
+      <main
+        id="main"
+        tabIndex={-1}
+        className={cn("mx-auto w-full flex-1 px-4 py-8 sm:px-6 sm:py-10", wide ? "max-w-[1440px]" : "max-w-6xl")}
+      >
         {children}
       </main>
       <Footer />

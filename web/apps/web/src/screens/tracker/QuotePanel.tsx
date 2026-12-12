@@ -34,7 +34,9 @@ function QuoteFacts({ quote, delivered = false }: { quote: BuyerQuote; delivered
         <span className="text-h2 font-semibold text-data">{rupees(quote.price_paise, lang)}</span>
         <span className="ml-2 text-sm text-ink-muted">{t("tracker.quote.total")}</span>
       </p>
-      {perPiece != null && <p className="text-sm text-ink-muted tabular-nums">{t("tracker.quote.perPiece", { price: rupees(perPiece, lang) })}</p>}
+      {perPiece != null && (
+        <p className="text-sm text-ink-muted tabular-nums">{t("tracker.quote.perPiece", { price: rupees(perPiece, lang) })}</p>
+      )}
       <dl className="mt-3">
         <Row label={t("tracker.quote.qty")}>
           <span className="tabular-nums text-data">{t("tracker.quote.pieces", { n: num(quote.qty, lang) })}</span>
@@ -51,23 +53,24 @@ function QuoteFacts({ quote, delivered = false }: { quote: BuyerQuote; delivered
         )}
       </dl>
       {!delivered && (
-      <div className="mt-3 rounded-md bg-surface-sunken p-3 text-sm">
-        {enough && quote.p_on_time != null ? (
-          <>
-            <p className="flex items-baseline justify-between gap-3">
-              <span className="text-ink">{t("tracker.quote.onTime")}</span>
-              <span className="font-semibold tabular-nums text-data">{pct(quote.p_on_time)}</span>
-            </p>
-            {quote.p_on_time_note && (
-              <p className="mt-1 text-sm text-ink-muted">
-                <span className="font-semibold uppercase tracking-wide text-warn-ink">{t("tracker.quote.assumed")}</span> · {quote.p_on_time_note.replace(/^assumed( model)?:\s*/i, "")}
+        <div className="mt-3 rounded-md bg-surface-sunken p-3 text-sm">
+          {enough && quote.p_on_time != null ? (
+            <>
+              <p className="flex items-baseline justify-between gap-3">
+                <span className="text-ink">{t("tracker.quote.onTime")}</span>
+                <span className="font-semibold tabular-nums text-data">{pct(quote.p_on_time)}</span>
               </p>
-            )}
-          </>
-        ) : (
-          <p className="text-ink-muted">{t("tracker.quote.noHistory", { count: quote.history_deliveries })}</p>
-        )}
-      </div>
+              {quote.p_on_time_note && (
+                <p className="mt-1 text-sm text-ink-muted">
+                  <span className="font-semibold uppercase tracking-wide text-warn-ink">{t("tracker.quote.assumed")}</span> ·{" "}
+                  {quote.p_on_time_note.replace(/^assumed( model)?:\s*/i, "")}
+                </p>
+              )}
+            </>
+          ) : (
+            <p className="text-ink-muted">{t("tracker.quote.noHistory", { count: quote.history_deliveries })}</p>
+          )}
+        </div>
       )}
     </div>
   );
@@ -113,7 +116,10 @@ function Options({ order, onResult }: { order: BuyerOrder; onResult: (r: RevResu
   const [dateErr, setDateErr] = useState<string | null>(null);
   const revise = useAction<Revision, Record<string, unknown>>({
     run: (body, key) => reviseOrder(id, body, key),
-    invalidate: [["order", id], ["order-makers", id]],
+    invalidate: [
+      ["order", id],
+      ["order-makers", id],
+    ],
     onSuccess: (data, args) => {
       const g = GuardResult.safeParse(data);
       onResult(g.success && "decision" in data ? { kind: "guard", g: g.data } : { kind: "order", args, data });
@@ -169,14 +175,22 @@ function Options({ order, onResult }: { order: BuyerOrder; onResult: (r: RevResu
                 >
                   {t("tracker.refused.split")}
                 </Button>
-                <p className="mt-1 text-sm text-ink-muted tabular-nums">{t("tracker.refused.splitBody", { firm: num(firm, lang), rest: num(rest, lang) })}</p>
+                <p className="mt-1 text-sm text-ink-muted tabular-nums">
+                  {t("tracker.refused.splitBody", { firm: num(firm, lang), rest: num(rest, lang) })}
+                </p>
               </li>
             )}
             {opts.includes("later date") && (
               <li>
                 {!dateOpen ? (
                   <>
-                    <Button variant="secondary" className="w-full justify-start" icon={<CalendarClock aria-hidden className="size-4" />} pending={busy} onClick={() => setDateOpen(true)}>
+                    <Button
+                      variant="secondary"
+                      className="w-full justify-start"
+                      icon={<CalendarClock aria-hidden className="size-4" />}
+                      pending={busy}
+                      onClick={() => setDateOpen(true)}
+                    >
                       {t("tracker.refused.later")}
                     </Button>
                     <p className="mt-1 text-sm text-ink-muted">{t("tracker.refused.laterBody")}</p>
@@ -253,7 +267,10 @@ function RevisionResult({ res }: { res: RevResult }) {
       </p>
       <p className="mt-2 text-sm text-ink-muted">{t("tracker.refused.doneNext")}</p>
       {child?.order_id && (
-        <Link to={`/buyer/orders/${child.order_id}`} className="mt-3 inline-flex h-11 items-center gap-2 text-sm font-semibold text-brand underline-offset-4 hover:underline">
+        <Link
+          to={`/buyer/orders/${child.order_id}`}
+          className="mt-3 inline-flex h-11 items-center gap-2 text-sm font-semibold text-brand underline-offset-4 hover:underline"
+        >
           {t("tracker.refused.openChild")}
           <ArrowRight aria-hidden className="size-4" />
         </Link>

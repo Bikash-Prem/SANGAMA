@@ -12,26 +12,53 @@ export async function api(method, p, role = "coordinator", actor, body) {
   if (method !== "GET") headers["Idempotency-Key"] = `qa-r2-${Date.now()}-${n++}`;
   const r = await fetch(API + p, { method, headers, body: body ? JSON.stringify(body) : undefined });
   const t = await r.text();
-  let j; try { j = JSON.parse(t); } catch { j = t; }
+  let j;
+  try {
+    j = JSON.parse(t);
+  } catch {
+    j = t;
+  }
   return { status: r.status, body: j };
 }
 export const step = (name) => api("POST", `/v1/dev/demo/step/${name}`, "coordinator", "coord1");
 export const reset = () => api("POST", "/v1/dev/demo/reset", "coordinator", "coord1");
 export const log = [];
 let browser;
-export async function B() { return (browser ??= await chromium.launch()); }
-export async function close() { await browser?.close(); fs.writeFileSync(`${ROOT}/web/e2e/round2-results.json`, JSON.stringify(log, null, 1)); }
+export async function B() {
+  return (browser ??= await chromium.launch());
+}
+export async function close() {
+  await browser?.close();
+  fs.writeFileSync(`${ROOT}/web/e2e/round2-results.json`, JSON.stringify(log, null, 1));
+}
 export async function shoot(name, route, role, o = {}) {
   const b = await B();
-  const outDir = path.join(ROOT, "screenshots", name); fs.mkdirSync(outDir, { recursive: true });
+  const outDir = path.join(ROOT, "screenshots", name);
+  fs.mkdirSync(outDir, { recursive: true });
   const rec = { name, route, role: role ?? "-", state: o.state ?? "", files: [], errors: [], overflow: {}, bad: [] };
   for (const width of o.widths ?? [360, 768, 1440]) {
-    const ctx = await b.newContext({ viewport: { width, height: width === 360 ? 780 : width === 768 ? 1024 : 900 }, reducedMotion: "reduce" });
-    if (role && role !== "-") await ctx.addInitScript(([r, a]) => sessionStorage.setItem("sangama.session", JSON.stringify({ kind: "dev", role: r, actorId: a })), [role, actors[role] ?? role]);
+    const ctx = await b.newContext({
+      viewport: { width, height: width === 360 ? 780 : width === 768 ? 1024 : 900 },
+      reducedMotion: "reduce",
+    });
+    if (role && role !== "-")
+      await ctx.addInitScript(
+        ([r, a]) => sessionStorage.setItem("sangama.session", JSON.stringify({ kind: "dev", role: r, actorId: a })),
+        [role, actors[role] ?? role],
+      );
     const page = await ctx.newPage();
-    page.on("console", (m) => (m.type() === "error" || m.type() === "warning") && !/GL Driver Message|GPU stall/.test(m.text()) && rec.errors.push(`[${width}] ${m.type()}: ${m.text().slice(0, 300)}`));
+    page.on(
+      "console",
+      (m) =>
+        (m.type() === "error" || m.type() === "warning") &&
+        !/GL Driver Message|GPU stall/.test(m.text()) &&
+        rec.errors.push(`[${width}] ${m.type()}: ${m.text().slice(0, 300)}`),
+    );
     page.on("pageerror", (e) => rec.errors.push(`[${width}] pageerror: ${e.message}`));
-    page.on("response", (r) => r.status() >= 400 && rec.bad.push(`[${width}] ${r.status()} ${r.request().method()} ${r.url().replace(BASE, "")}`));
+    page.on(
+      "response",
+      (r) => r.status() >= 400 && rec.bad.push(`[${width}] ${r.status()} ${r.request().method()} ${r.url().replace(BASE, "")}`),
+    );
     await page.goto(BASE + route, { waitUntil: "load" });
     if (o.wait) await page.waitForSelector(o.wait, { timeout: 15000 }).catch((e) => rec.errors.push(`[${width}] wait ${o.wait} failed`));
     else await page.waitForSelector("h1", { timeout: 15000 }).catch(() => {});
@@ -46,7 +73,18 @@ export async function shoot(name, route, role, o = {}) {
     await ctx.close();
   }
   log.push(rec);
-  console.log(name, "files", rec.files.length, "errors", rec.errors.length, "bad", rec.bad.length, "overflow", JSON.stringify(rec.overflow));
-  rec.errors.forEach((e) => console.log("  ", e)); rec.bad.forEach((e) => console.log("  ", e));
+  console.log(
+    name,
+    "files",
+    rec.files.length,
+    "errors",
+    rec.errors.length,
+    "bad",
+    rec.bad.length,
+    "overflow",
+    JSON.stringify(rec.overflow),
+  );
+  rec.errors.forEach((e) => console.log("  ", e));
+  rec.bad.forEach((e) => console.log("  ", e));
   return rec;
 }

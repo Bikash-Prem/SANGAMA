@@ -26,34 +26,42 @@ import { num, pct, rupees } from "../../lib/format";
 // Local runtime shapes for each step's `result`, written from live payloads of /v1/dev/demo/step/*.
 const Guard = z.looseObject({ decision: z.string(), reason: z.string() });
 const R = {
-  request_300: z.looseObject({ guard: Guard, buyer_sees: z.looseObject({ status_text: z.string(), options: z._default(z.array(z.string()), []) }) }),
+  request_300: z.looseObject({
+    guard: Guard,
+    buyer_sees: z.looseObject({ status_text: z.string(), options: z._default(z.array(z.string()), []) }),
+  }),
   fifth_maker_signs: z.looseObject({ turns: z.array(z.looseObject({ caller: z.string(), ivr: z.string() })) }),
   quote: z.looseObject({
-      guard: Guard,
-      quote: z.looseObject({
-          price_paise: z.nullable(z.number()),
-          maker_count: z.nullable(z.number()),
-          p_on_time: z.nullable(z.number()),
-          p_on_time_note: z.nullable(z.string()),
-          history_deliveries: z.optional(z.nullable(z.number())),
-        }),
+    guard: Guard,
+    quote: z.looseObject({
+      price_paise: z.nullable(z.number()),
+      maker_count: z.nullable(z.number()),
+      p_on_time: z.nullable(z.number()),
+      p_on_time_note: z.nullable(z.string()),
+      history_deliveries: z.optional(z.nullable(z.number())),
     }),
+  }),
   buyer_accept: z.looseObject({ state: z.string(), makers: z.array(z.string()) }),
-  maker_approvals: z.looseObject({ state: z.string(), approvals: z.array(z.looseObject({ maker_id: z.string(), via: z.string(), text: z.string() })) }),
+  maker_approvals: z.looseObject({
+    state: z.string(),
+    approvals: z.array(z.looseObject({ maker_id: z.string(), via: z.string(), text: z.string() })),
+  }),
   withdrawal: z.looseObject({ maker_id: z.string(), work_started: z.boolean(), state: z.string(), buyer_sees: z.string() }),
   replan: z.looseObject({
-      state: z.string(),
-      proposed: z.array(z.looseObject({ maker_id: z.string(), qty: z.number() })),
-      lines: z.array(z.looseObject({ maker_id: z.string(), qty: z.number() })),
-    }),
+    state: z.string(),
+    proposed: z.array(z.looseObject({ maker_id: z.string(), qty: z.number() })),
+    lines: z.array(z.looseObject({ maker_id: z.string(), qty: z.number() })),
+  }),
   quality: z.looseObject({
-      lots_passed: z.number(),
-      photo_checks: z.array(
-        z.looseObject({ check_id: z.string(), flags: z.array(z.unknown()), delta_e_2000: z.nullable(z.number()) }),
-      ),
-    }),
+    lots_passed: z.number(),
+    photo_checks: z.array(z.looseObject({ check_id: z.string(), flags: z.array(z.unknown()), delta_e_2000: z.nullable(z.number()) })),
+  }),
   settle: z.looseObject({ state: z.string(), makers_paid: z.number(), order_on_time: z.optional(z.nullable(z.boolean())) }),
-  passport: z.looseObject({ passport_id: z.string(), url: z.string(), claims: z.array(z.looseObject({ claim: z.string(), proof: z.string() })) }),
+  passport: z.looseObject({
+    passport_id: z.string(),
+    url: z.string(),
+    claims: z.array(z.looseObject({ claim: z.string(), proof: z.string() })),
+  }),
 } satisfies Record<DemoStep, z.ZodMiniType>;
 
 const KANNADA = /[ಀ-೿]/;

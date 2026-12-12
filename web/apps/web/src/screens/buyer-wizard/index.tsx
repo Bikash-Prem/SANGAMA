@@ -55,9 +55,24 @@ export default function BuyerWizard() {
   const qty = /^\d+$/.test(qtyText) ? Number(qtyText) : null;
   const validQty = qty != null && qty >= 1 && qty <= MAX_QTY ? qty : null;
 
-  const steps = [t("buyer-wizard.steps.product"), t("buyer-wizard.steps.qty"), t("buyer-wizard.steps.specs"), t("buyer-wizard.steps.review")];
-  const headings = [t("buyer-wizard.product.heading"), t("buyer-wizard.qty.heading"), t("buyer-wizard.specs.heading"), t("buyer-wizard.review.heading")];
-  const intros = [t("buyer-wizard.product.intro"), t("buyer-wizard.qty.intro"), t("buyer-wizard.specs.intro"), t("buyer-wizard.review.intro")];
+  const steps = [
+    t("buyer-wizard.steps.product"),
+    t("buyer-wizard.steps.qty"),
+    t("buyer-wizard.steps.specs"),
+    t("buyer-wizard.steps.review"),
+  ];
+  const headings = [
+    t("buyer-wizard.product.heading"),
+    t("buyer-wizard.qty.heading"),
+    t("buyer-wizard.specs.heading"),
+    t("buyer-wizard.review.heading"),
+  ];
+  const intros = [
+    t("buyer-wizard.product.intro"),
+    t("buyer-wizard.qty.intro"),
+    t("buyer-wizard.specs.intro"),
+    t("buyer-wizard.review.intro"),
+  ];
 
   // Focus the step heading whenever the step changes (not on first paint).
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -137,7 +152,8 @@ export default function BuyerWizard() {
     requestAnimationFrame(() => nextRef.current());
   }
 
-  const nonFieldError = send.error && !(send.error.kind === "validation" && Object.keys(send.error.fieldErrors).some((k) => k.split(".")[0] in FIELD_STEP));
+  const nonFieldError =
+    send.error && !(send.error.kind === "validation" && Object.keys(send.error.fieldErrors).some((k) => k.split(".")[0] in FIELD_STEP));
   const handledElsewhere = send.error && ["auth", "forbidden", "conflict"].includes(send.error.kind);
 
   return (
@@ -166,7 +182,12 @@ export default function BuyerWizard() {
           }}
           aria-labelledby="bw-step-heading"
         >
-          <h2 id="bw-step-heading" ref={headingRef} tabIndex={-1} className="font-display text-h2 font-semibold text-ink outline-none! shadow-none!">
+          <h2
+            id="bw-step-heading"
+            ref={headingRef}
+            tabIndex={-1}
+            className="font-display text-h2 font-semibold text-ink outline-none! shadow-none!"
+          >
             {headings[step]}
           </h2>
           <p className="mt-2 mb-6 max-w-prose text-ink-muted">{intros[step]}</p>
@@ -204,7 +225,13 @@ export default function BuyerWizard() {
             />
           )}
           {step === 2 && design && catalog.data && (
-            <SpecsStep design={design} crafts={catalog.data.crafts} sourcingDays={sourcingDays} onSourcingDays={setSourcingDays} sourcingError={errors.sourcing_days} />
+            <SpecsStep
+              design={design}
+              crafts={catalog.data.crafts}
+              sourcingDays={sourcingDays}
+              onSourcingDays={setSourcingDays}
+              sourcingError={errors.sourcing_days}
+            />
           )}
           {step === 3 && design && validQty != null && (
             <ReviewStep
@@ -235,14 +262,24 @@ export default function BuyerWizard() {
 
           <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-line pt-6">
             {step > 0 && (
-              <Button variant="ghost" onClick={back} icon={<ArrowLeft aria-hidden className="size-4" />} disabledReason={send.pending ? t("buyer-wizard.review.sending") : null}>
+              <Button
+                variant="ghost"
+                onClick={back}
+                icon={<ArrowLeft aria-hidden className="size-4" />}
+                disabledReason={send.pending ? t("buyer-wizard.review.sending") : null}
+              >
                 {t("common.back")}
               </Button>
             )}
             <div className="flex items-center gap-3 max-sm:w-full sm:ml-auto">
               {step < 3 && <span className="hidden text-xs text-ink-muted sm:inline">{t("buyer-wizard.enterHint")}</span>}
               {step < 3 ? (
-                <Button type="submit" className="max-sm:min-h-12 max-sm:w-full" trailingIcon={<ArrowRight aria-hidden className="size-4" />} disabledReason={step === 0 && (catalog.isPending || catalog.isError) ? t("buyer-wizard.product.waitCatalog") : null}>
+                <Button
+                  type="submit"
+                  className="max-sm:min-h-12 max-sm:w-full"
+                  trailingIcon={<ArrowRight aria-hidden className="size-4" />}
+                  disabledReason={step === 0 && (catalog.isPending || catalog.isError) ? t("buyer-wizard.product.waitCatalog") : null}
+                >
                   {t("common.next")}
                 </Button>
               ) : (

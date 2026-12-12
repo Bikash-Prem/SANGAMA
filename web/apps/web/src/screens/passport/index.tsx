@@ -30,7 +30,12 @@ function ProofChip({ level }: { level: string }) {
   const p = PROOF[level];
   const Icon = p?.icon ?? FileQuestion;
   return (
-    <span className={cn("inline-flex h-6 shrink-0 self-start items-center sm:self-auto gap-1 rounded-full px-2 text-xs font-semibold", p?.cls ?? "border border-dashed border-line-strong text-ink-muted")}>
+    <span
+      className={cn(
+        "inline-flex h-6 shrink-0 self-start items-center sm:self-auto gap-1 rounded-full px-2 text-xs font-semibold",
+        p?.cls ?? "border border-dashed border-line-strong text-ink-muted",
+      )}
+    >
       <Icon aria-hidden className="size-3.5" />
       {p ? t(`passport.proof.${level}`) : level}
     </span>
@@ -169,7 +174,10 @@ function Process({ stages }: { stages: Passport["stages"] }) {
         <ol className="relative space-y-6 border-l-2 border-line pl-6">
           {groups.map((g, i) => (
             <li key={g.stage} className="relative">
-              <span aria-hidden className="absolute -left-[33px] top-1 grid size-4 place-items-center rounded-full border-2 border-brand bg-bg">
+              <span
+                aria-hidden
+                className="absolute -left-[33px] top-1 grid size-4 place-items-center rounded-full border-2 border-brand bg-bg"
+              >
                 <span className="size-1.5 rounded-full bg-brand" />
               </span>
               <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
@@ -349,7 +357,10 @@ function NotFound() {
       title={<span className="font-display text-h2">{t("passport.notFound.title")}</span>}
       body={t("passport.notFound.body")}
       action={
-        <Link to="/" className="inline-flex h-11 items-center rounded-md border border-line-strong bg-surface px-4 font-semibold text-brand hover:bg-brand-soft">
+        <Link
+          to="/"
+          className="inline-flex h-11 items-center rounded-md border border-line-strong bg-surface px-4 font-semibold text-brand hover:bg-brand-soft"
+        >
           {t("common.home")}
         </Link>
       }

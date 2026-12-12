@@ -20,6 +20,7 @@
     "errorBody": "[needs-review] {{message}} ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
     "serverBanner": "[needs-review] ಸರ್ವರ್ ತೊಂದರೆ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
     "offlineBanner": "[needs-review] ಆಫ್‌ಲೈನ್. ಹಳೆಯ ಪ್ರತಿ ತೋರಿಸುತ್ತಿದೆ.",
+    "waking": "[needs-review] ಸರ್ವರ್ ಎಚ್ಚರಗೊಳ್ಳುತ್ತಿದೆ. ಒಂದು ನಿಮಿಷ ಆಗಬಹುದು.",
     "notFoundTitle": "[needs-review] ಪುಟ ಸಿಗಲಿಲ್ಲ",
     "notFoundBody": "[needs-review] ಈ ವಿಳಾಸದಲ್ಲಿ ಪುಟ ಇಲ್ಲ.",
     "home": "[needs-review] ಮೊದಲ ಪುಟಕ್ಕೆ ಹೋಗಿ",
@@ -58,6 +59,7 @@
     "loginPhone": "[needs-review] ಮೊಬೈಲ್ ಸಂಖ್ಯೆ",
     "googleTitle": "[needs-review] ಖರೀದಿದಾರರೇ? Google ಮೂಲಕ ಒಳಗೆ ಬನ್ನಿ",
     "googleUnavailable": "[needs-review] Google ಪ್ರವೇಶ ತೆರೆಯಲಿಲ್ಲ. ನಿಮ್ಮ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಬಳಸಿ.",
-    "privacy": "[needs-review] ಗೌಪ್ಯತಾ ನೀತಿ"
+    "privacy": "[needs-review] ಗೌಪ್ಯತಾ ನೀತಿ",
+    "simulated": "[needs-review] ಪ್ರಾಯೋಗಿಕ (SIMULATED) ಪ್ರವೇಶ: ಪರೀಕ್ಷಾ ಸಂಖ್ಯೆಗಳಿಗೆ ನಿಗದಿತ ಕೋಡ್. SMS ಕಳುಹಿಸುವುದಿಲ್ಲ."
   }
 }

@@ -1,5 +1,9 @@
 import { ApiError, errorFromResponse } from "./errors";
 import { session } from "../auth/session";
+import { waking } from "./waking";
+
+/** Longer than a free server needs to wake, short enough that nothing hangs for ever. */
+const TIMEOUT_MS = 90_000;
 
 export const API_BASE: string = (import.meta.env.VITE_API_BASE as string | undefined) ?? "";
 
@@ -38,17 +42,27 @@ export async function call<T = unknown>(method: string, path: string, opts: RawO
   if (opts.idempotencyKey) headers["Idempotency-Key"] = opts.idempotencyKey;
   if (opts.ifMatch) headers["If-Match"] = opts.ifMatch;
   let res: Response;
+  const timeout = new AbortController();
+  const stop = () => timeout.abort();
+  const timer = setTimeout(stop, TIMEOUT_MS);
+  opts.signal?.addEventListener("abort", stop);
+  if (opts.signal?.aborted) stop();
+  const settled = waking.track();
   try {
     res = await fetch(API_BASE + path, {
       method,
       headers,
       body: opts.body === undefined ? undefined : JSON.stringify(opts.body),
-      signal: opts.signal,
+      signal: timeout.signal,
       credentials: "include",
     });
   } catch (e) {
-    if ((e as Error)?.name === "AbortError") throw e;
+    if (opts.signal?.aborted) throw e; // the caller gave up; a timeout is a network error
     throw new ApiError("network", 0, null, "The network request did not reach the server.");
+  } finally {
+    clearTimeout(timer);
+    settled();
+    opts.signal?.removeEventListener("abort", stop);
   }
   if (res.status === 401 && !opts.headers?.["X-Retry-Auth"]) {
     const provider = session.getState().provider;

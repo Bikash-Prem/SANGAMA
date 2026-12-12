@@ -47,7 +47,9 @@ export function MakerEarnings({ makerId }: { makerId: string }) {
             {t("maker.earnings.errorTitle")}
           </p>
           <p className="mt-1 text-ink-muted">{t("maker.errorBody")}</p>
-          {q.error instanceof ApiError && q.error.traceId && <p className="mt-1 font-mono text-xs text-ink-muted">trace {q.error.traceId}</p>}
+          {q.error instanceof ApiError && q.error.traceId && (
+            <p className="mt-1 font-mono text-xs text-ink-muted">trace {q.error.traceId}</p>
+          )}
           <Button size="maker" variant="secondary" className="mt-4" onClick={() => void q.refetch()}>
             {t("maker.retry")}
           </Button>
@@ -64,7 +66,12 @@ export function MakerEarnings({ makerId }: { makerId: string }) {
                 {t("maker.earnings.paid")}
               </dt>
               <dd>
-                <SpeakNumber value={q.data.paid_paise / 100} unit="" display={rupees(q.data.paid_paise, lang)} spoken={`${t("maker.earnings.paid")}: ${rupees(q.data.paid_paise, lang)}`} />
+                <SpeakNumber
+                  value={q.data.paid_paise / 100}
+                  unit=""
+                  display={rupees(q.data.paid_paise, lang)}
+                  spoken={`${t("maker.earnings.paid")}: ${rupees(q.data.paid_paise, lang)}`}
+                />
               </dd>
             </div>
             <div className="py-3">
@@ -73,7 +80,12 @@ export function MakerEarnings({ makerId }: { makerId: string }) {
                 {t("maker.earnings.pending")}
               </dt>
               <dd>
-                <SpeakNumber value={q.data.pending_paise / 100} unit="" display={rupees(q.data.pending_paise, lang)} spoken={`${t("maker.earnings.pending")}: ${rupees(q.data.pending_paise, lang)}`} />
+                <SpeakNumber
+                  value={q.data.pending_paise / 100}
+                  unit=""
+                  display={rupees(q.data.pending_paise, lang)}
+                  spoken={`${t("maker.earnings.pending")}: ${rupees(q.data.pending_paise, lang)}`}
+                />
               </dd>
             </div>
           </dl>
@@ -84,7 +96,12 @@ export function MakerEarnings({ makerId }: { makerId: string }) {
 
           <h2 className="font-display text-h3 font-semibold text-ink">{t("maker.earnings.orders")}</h2>
           {q.data.orders.length === 0 ? (
-            <EmptyState icon={<IndianRupee aria-hidden />} title={t("maker.earnings.empty")} body={t("maker.earnings.emptyBody")} className="py-6" />
+            <EmptyState
+              icon={<IndianRupee aria-hidden />}
+              title={t("maker.earnings.empty")}
+              body={t("maker.earnings.emptyBody")}
+              className="py-6"
+            />
           ) : (
             <ul className="mt-4 space-y-3">
               {q.data.orders.map((o) => {
@@ -93,7 +110,9 @@ export function MakerEarnings({ makerId }: { makerId: string }) {
                   <li key={o.order_id} className="rounded-lg border border-line bg-surface p-4 shadow-sm">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <p className="font-semibold text-ink">{designName(o.design_class)}</p>
-                      <p className={`inline-flex items-center gap-2 rounded-full px-3 py-1 ${settled ? "bg-live-soft text-live-ink" : "bg-warn-soft text-warn-ink"}`}>
+                      <p
+                        className={`inline-flex items-center gap-2 rounded-full px-3 py-1 ${settled ? "bg-live-soft text-live-ink" : "bg-warn-soft text-warn-ink"}`}
+                      >
                         {settled ? <CheckCircle2 aria-hidden className="size-5" /> : <Clock aria-hidden className="size-5" />}
                         {settled ? t("maker.earnings.statePaid") : t("maker.earnings.statePending")}
                       </p>

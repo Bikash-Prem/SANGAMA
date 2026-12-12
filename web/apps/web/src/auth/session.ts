@@ -22,8 +22,7 @@ export interface AuthProvider {
 }
 
 export type StoredSession =
-  | { kind: "dev"; role: Role; actorId: string }
-  | { kind: "otp"; role: Role; actorId: string; accessToken: string; refreshToken: string };
+  { kind: "dev"; role: Role; actorId: string } | { kind: "otp"; role: Role; actorId: string; accessToken: string; refreshToken: string };
 
 export const DEV_AUTH_ENABLED = import.meta.env.VITE_ENABLE_DEV_AUTH === "true";
 
