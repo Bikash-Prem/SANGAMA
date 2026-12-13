@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1.7
 # SANGAMA hosted demo: ONE container with nginx (web app + same-origin proxy) and the API.
-# One container on purpose: the demo database lives in the API process's memory (SANGAMA_ENV=demo,
-# see scripts/serve_demo.py), and same origin means no CORS preflight round trips.
+# One container on purpose: same origin means no CORS preflight round trips. The database is the
+# DATABASE_URL PostgreSQL (render.yaml) or, if unset, in-memory in the API process (scripts/serve_demo.py).
 # Build context: repository root.  docker build -f infra/render/Dockerfile -t sangama-demo .
 
 # ---------------------------------------------------------------- web app
@@ -50,6 +50,8 @@ RUN apt-get update && apt-get upgrade -y \
 COPY --from=py /opt/venv /opt/venv
 WORKDIR /app
 COPY --chown=sangama:sangama scripts/serve_demo.py scripts/serve_demo.py
+# Alembic migrations for a PostgreSQL DATABASE_URL (outside /app/db so they never shadow the db package).
+COPY db/migrations /app/migrations
 COPY --from=web /web/apps/web/dist /usr/share/nginx/web
 COPY infra/docker/nginx.conf.template /etc/sangama/nginx.conf.template
 COPY infra/docker/proxy.conf /etc/nginx/snippets/proxy.conf
@@ -57,7 +59,8 @@ COPY infra/docker/security-headers.conf /etc/nginx/snippets/security-headers.con
 COPY infra/render/nginx-main.conf /etc/sangama/nginx-main.conf
 COPY --chmod=0755 infra/render/start.sh /app/start.sh
 ENV PATH=/opt/venv/bin:$PATH PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 \
-    SANGAMA_ENV=demo DATABASE_URL=sqlite:// SANGAMA_NO_DEFAULT_APP=1 PORT=10000
+    SANGAMA_ENV=demo DATABASE_URL=sqlite:// SANGAMA_NO_DEFAULT_APP=1 PORT=10000 \
+    SANGAMA_MIGRATIONS_DIR=/app/migrations
 USER 10001:10001
 EXPOSE 10000
 HEALTHCHECK --interval=30s --timeout=3s CMD python -c "import os,urllib.request; urllib.request.urlopen(f'http://127.0.0.1:{os.environ[\"PORT\"]}/healthz', timeout=2)" || exit 1

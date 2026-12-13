@@ -19,7 +19,7 @@ nginx  (infra/docker/nginx.conf.template)
    |-- /v1/stream/*  /v1/ws/*      -> unbuffered SSE / WebSocket upgrade, 1 h timeout
    |-- /v1/*, /p/*, /healthz       -> API over a kept-alive upstream connection
    v
-FastAPI (uvicorn, one process)  ->  in-memory SQLite (demo) or the operator's database (prod)
+FastAPI (uvicorn, one process)  ->  the operator's PostgreSQL (Render free database for the demo; in-memory SQLite if unset)
 ```
 
 The web app and the API share one origin. The browser never sends a CORS preflight

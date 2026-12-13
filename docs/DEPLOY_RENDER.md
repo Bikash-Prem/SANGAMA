@@ -1,8 +1,13 @@
 # Deploy the hosted demo on Render
 
-One container: nginx (web app, edge cache, rate limits) in front of the FastAPI app. The
-database is SQLite in the API process's memory: every start or redeploy reseeds the craft
-catalog and six synthetic makers, and anything users created is gone.
+One container: nginx (web app, edge cache, rate limits) in front of the FastAPI app, plus a
+free Render PostgreSQL database (`sangama-db`) that the Blueprint creates for you. At every start
+the app brings the schema up to date (`alembic upgrade head`, never `create_all`; ADR-003). The craft
+catalog and six synthetic makers are seeded only into an empty database, so accounts and orders
+survive restarts, sleeps and redeploys.
+
+Without `DATABASE_URL` (or with `DATABASE_URL=sqlite://`) the same image runs on an in-memory
+database that is reseeded at every start.
 
 **Sign-in needs no paid SMS.** The Blueprint uses `SANGAMA_SMS=mock` plus `SANGAMA_DEMO_LOGINS`:
 a short list of phone numbers you choose, each with a 6-digit code you choose and set only in the
@@ -45,7 +50,7 @@ domain.
 
 The Blueprint has `autoDeploy: false`: pushing to GitHub does not redeploy. After a push, open the
 service in Render and choose **Manual Deploy**, then **Deploy latest commit**. Changing an
-environment variable restarts the service (and reseeds the in-memory data).
+environment variable restarts the service; the data in PostgreSQL is kept.
 
 ## 2. Check it
 
@@ -104,9 +109,12 @@ The registered template must match it (MSG91 fills in the code itself).
 ## Plans and limits
 
 - **Free plan:** the service sleeps after about 15 minutes without traffic. The next visit waits
-  for a cold start (tens of seconds) and finds freshly reseeded data. **Starter** stays on.
-- **One instance only** (`numInstances: 1`). The data is in one process's memory, so a second
-  instance would hold different data. Moving to a real database is what allows scaling out.
+  for a cold start (tens of seconds); the data is still there. **Starter** stays on.
+- **Free PostgreSQL:** 1 GB, no backups, and Render expires a free database 30 days after it is
+  created unless you upgrade it (Render emails before it does). Check Render's current terms. To
+  start over after expiry, delete `sangama-db` and sync the Blueprint again: a new empty database
+  is created and seeded.
+- **One instance** (`numInstances: 1`, the free plan's limit).
 - Real SMS providers bill per message (not used in the default setup). The edge allows 10 sign-in requests per minute per IP
   and the API allows a limited number of unexpired codes per phone number.
 
@@ -120,7 +128,8 @@ The registered template must match it (MSG91 fills in the code itself).
 | "code is invalid or expired" for a demo phone | Wrong code, older than 5 minutes, already used, or the phone is not in `SANGAMA_DEMO_LOGINS` |
 | Sign-in answers "could not send the code right now" (real SMS only) | The SMS provider refused the request: check credentials, balance, trial-verified numbers, DLT |
 | Code never arrives on an Indian number, provider shows "delivered" or "undelivered" | DLT template or sender not registered |
-| Data disappeared | The service restarted or slept; the demo database lives in memory |
+| Data disappeared | `DATABASE_URL` is unset or `sqlite://` (in-memory), or the free database expired |
+| Deploy fails in `alembic upgrade` | The database is unreachable or not yet ready: redeploy once `sangama-db` shows Available |
 
 Logs: the service's **Logs** tab. The API logs a warning `otp delivery failed` with the
 provider's error when a send fails; the user sees only the generic message.

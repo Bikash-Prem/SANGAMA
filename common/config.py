@@ -95,14 +95,15 @@ class Settings:
             if "*" in self.cors_origins:
                 raise ConfigError("wildcard CORS is not allowed in staging/prod")
         if self.env == "demo":
-            # Hosted demo: in-memory data reseeded at start, but real sign-in and real secrets.
+            # Hosted demo: PostgreSQL (kept across restarts) or in-memory data reseeded at start;
+            # real sign-in and real secrets either way.
             missing = [n for n in ("signing_key", "field_key", "pii_pepper", "jwt_secret") if not getattr(self, n)]
             if missing:
                 raise ConfigError(f"missing secrets in demo: {missing}")
             if self.dev_header_auth or self.dev_clock:
                 raise ConfigError("dev header auth / dev clock are forbidden outside dev and test")
-            if self.database_url != "sqlite://":
-                raise ConfigError("the demo runs on the in-memory database only (DATABASE_URL=sqlite://)")
+            if self.database_url != "sqlite://" and not self.database_url.startswith(("postgres://", "postgresql")):
+                raise ConfigError("the demo runs on PostgreSQL or the in-memory database (DATABASE_URL=sqlite://)")
             if self.sms_provider == "mock" and not self.demo_logins:
                 raise ConfigError("the demo needs a real SMS provider (SANGAMA_SMS) or explicit demo sign-ins "
                                   "(SANGAMA_DEMO_LOGINS): with neither, nobody could receive a sign-in code")
