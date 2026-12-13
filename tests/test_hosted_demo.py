@@ -32,6 +32,21 @@ def test_demo_refuses_unsafe_settings(bad):
         Settings(**{**DEMO, **bad}).validate()
 
 
+@pytest.mark.parametrize("url", ["postgresql://u:p@db.internal:5432/sangama",
+                                 "postgres://u:p@db.internal/sangama",
+                                 "postgresql+psycopg://u:p@db.internal/sangama"])
+def test_demo_accepts_a_postgres_database(url):
+    Settings(**{**DEMO, "database_url": url}).validate()
+
+
+def test_seed_runs_only_on_an_empty_database():
+    from scripts.serve_demo import seed_if_empty
+
+    w = World()
+    assert seed_if_empty(w.svc, makers=3) is True
+    assert seed_if_empty(w.svc, makers=3) is False  # a restart must not duplicate makers or mandates
+
+
 def test_prod_rules_unchanged():
     with pytest.raises(ConfigError):
         Settings(env="prod", database_url="sqlite://", **SECRETS).validate()

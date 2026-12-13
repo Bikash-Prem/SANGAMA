@@ -1,16 +1,19 @@
-"""Hosted demo server (SANGAMA_ENV=demo): the real API on an in-memory database, real sign-in flow.
+"""Hosted demo server (SANGAMA_ENV=demo): the real API on PostgreSQL or an in-memory database, real sign-in flow.
 
     SANGAMA_ENV=demo SANGAMA_SMS=twilio ... python scripts/serve_demo.py [--port 8000]
 
-* Data lives only in this process's RAM. Every start reseeds the craft catalog and synthetic
-  makers with signed mandates (no phone numbers, so no code is ever texted to a stranger).
+* DATABASE_URL=postgresql://... (Render's free PostgreSQL): the schema is migrated at start
+  (alembic upgrade head) and accounts and orders survive restarts. The craft catalog and synthetic
+  makers are seeded only into an empty database.
+* DATABASE_URL=sqlite:// (default): data lives only in this process's RAM and every start reseeds.
+  Seeded makers have no phone numbers, so no code is ever texted to a stranger.
 * Sign-in is by one-time code: texted (Twilio or MSG91), or for phones listed in SANGAMA_DEMO_LOGINS
   (``+91XXXXXXXXXX:123456,...``) a code you set in the environment, with SANGAMA_SMS=mock and no paid
   SMS. Phones that are no maker's sign up as buyers.
 * Staff accounts come from SANGAMA_BOOTSTRAP_STAFF on every start, e.g.
   ``admin:+919800000001,coordinator:+919800000002@channapatna``.
 * Settings.validate() refuses dev sign-in headers, the dev clock, mock SMS without demo sign-ins and any database other
-  than ``sqlite://`` in this mode. API docs and /metrics are off (see api/app.py).
+  than PostgreSQL or ``sqlite://`` in this mode. API docs and /metrics are off (see api/app.py).
 
 Secrets may be any long random string (Render's generateValue); keys that must be exactly 32 bytes
 are derived from them with SHA-256.
@@ -66,6 +69,34 @@ def bootstrap_staff(svc, spec: str) -> int:
     return made
 
 
+def seed_if_empty(svc, makers: int) -> bool:
+    """Seed the catalog and synthetic makers once. A persistent database keeps its data across
+    restarts, so a restart must not seed again. Returns True when it seeded."""
+    from sqlalchemy import func, select
+
+    from db.models import MakerRecord
+    from services.demo_scenario import seed_world
+
+    with svc.tx() as s:
+        if s.execute(select(func.count()).select_from(MakerRecord)).scalar_one():
+            return False
+    seed_world(svc, makers, phones=False)
+    return True
+
+
+def migrate(url: str) -> None:
+    """Bring a PostgreSQL schema up to date (alembic upgrade head). In-memory SQLite is created
+    from the models instead."""
+    from alembic import command
+    from alembic.config import Config
+
+    here = Path(__file__).resolve().parents[1] / "db" / "migrations"
+    cfg = Config()
+    cfg.set_main_option("script_location", os.environ.get("SANGAMA_MIGRATIONS_DIR", str(here)))
+    cfg.attributes["url"] = url
+    command.upgrade(cfg, "head")
+
+
 def build(makers: int = 6):
     from adapters.registry import build_adapters
     from api.app import create_app
@@ -73,26 +104,29 @@ def build(makers: int = 6):
     from common.config import load_settings
     from db.session import make_sessionmaker
     from services import Sangama
-    from services.demo_scenario import seed_world
 
     os.environ.setdefault("SANGAMA_ENV", "demo")
     os.environ.setdefault("DATABASE_URL", "sqlite://")
     derive_keys(os.environ)
     origin_from_platform(os.environ)
-    cfg = load_settings()  # validate(): demo rules (no dev auth, real SMS, in-memory DB only)
+    cfg = load_settings()  # validate(): demo rules (no dev auth, real sign-in, PostgreSQL or in-memory DB)
 
     crypto.configure(cfg.field_key, cfg.pii_pepper)
     ad = build_adapters(cfg)
-    svc = Sangama(make_sessionmaker("sqlite://"), cfg.signing_key, ad.payments, sms=ad.sms,
+    if cfg.database_url != "sqlite://":
+        migrate(cfg.database_url)
+    svc = Sangama(make_sessionmaker(cfg.database_url), cfg.signing_key, ad.payments, sms=ad.sms,
                   jwt_secret=cfg.jwt_secret, access_ttl_s=cfg.access_token_ttl_s,
                   refresh_ttl_s=cfg.refresh_token_ttl_s)
     svc.adapters = ad
     svc.demo_logins = dict(cfg.demo_logins)  # explicit demo phones only; validate() refused them outside demo
     if cfg.sms_provider == "mock":
         ad.sms.delivers_email = False  # nobody can read a mock mailbox on a hosted demo: phone sign-in only
-    seed_world(svc, makers, phones=False)
+    seeded = seed_if_empty(svc, makers)
     made = bootstrap_staff(svc, os.environ.get("SANGAMA_BOOTSTRAP_STAFF", ""))
-    print(f"SANGAMA demo: in-memory data reseeded ({makers} synthetic makers), {made} staff accounts, "
+    where = "in-memory database" if cfg.database_url == "sqlite://" else "PostgreSQL"
+    data = f"seeded {makers} synthetic makers" if seeded else "existing data kept"
+    print(f"SANGAMA demo: {where}, {data}, {made} staff accounts, "
           f"SMS via {cfg.sms_provider}, {len(cfg.demo_logins)} demo sign-ins")
     return create_app(svc, cfg)
 
@@ -105,7 +139,7 @@ def main() -> None:  # pragma: no cover - process entrypoint
     ap.add_argument("--host", default="127.0.0.1")  # behind nginx in the same container
     ap.add_argument("--makers", type=int, default=6)
     a = ap.parse_args()
-    # One process on purpose: the in-memory database lives in it.
+    # One process on purpose: with sqlite:// the in-memory database lives in it.
     uvicorn.run(build(a.makers), host=a.host, port=a.port, log_level="warning", proxy_headers=True,
                 forwarded_allow_ips="127.0.0.1", timeout_graceful_shutdown=10, server_header=False)
 

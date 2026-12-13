@@ -74,8 +74,8 @@ database answers.
 
 Check each against the provider's current terms.
 
-- **Data is not yet permanent.** The hosted demo keeps its database in memory: a restart, redeploy or
-  sleep erases accounts, orders and sign-ins. There is no backup or restore yet.
+- **Free database.** The hosted demo stores accounts and orders in Render's free PostgreSQL: 1 GB, no
+  backups, and it expires 30 days after creation unless upgraded (see docs/DEPLOY_RENDER.md).
 - Render free web service: sleeps after about 15 minutes idle and has a monthly allowance of instance hours.
 - GitHub scheduled workflows can run late, and stop after 60 days without repository activity.
 
