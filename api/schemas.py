@@ -59,6 +59,31 @@ class Revoke(Strict):
     reason: str = Field(default="", max_length=500)
 
 
+class ShopLine(Strict):
+    product_id: str = Id
+    qty: int = Field(ge=1, le=20)
+
+
+class ShopAddress(Strict):
+    name: str = Field(min_length=2, max_length=80)
+    phone: str = Field(pattern=r"^[6-9][0-9]{9}$")
+    line1: str = Field(min_length=3, max_length=160)
+    line2: str = Field(default="", max_length=160)
+    city: str = Field(min_length=2, max_length=60)
+    state: str = Field(default="Karnataka", min_length=2, max_length=60)
+    pincode: str = Field(pattern=r"^[1-9][0-9]{5}$")
+
+
+class ShopOrder(Strict):
+    items: list[ShopLine] = Field(min_length=1, max_length=20)
+    address: ShopAddress
+    payment: Literal["cod"] = "cod"
+
+
+class ShopAdvance(Strict):
+    to: Literal["PACKED", "SHIPPED", "OUT_FOR_DELIVERY", "DELIVERED"]
+
+
 class RequestOrder(Strict):
     design_class: str = Field(min_length=1, max_length=80)
     qty: int = Field(gt=0, le=100_000)

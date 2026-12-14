@@ -43,6 +43,7 @@ def seed_world(svc, makers: int = 4, buyer: bool = False, phones: bool = True) -
     from db.seed import seed_catalog
 
     seed_catalog(svc)
+    svc.seed_products()  # the shop's starting catalog (once)
     coord = Actor(Role.COORDINATOR, "coord1", CLUSTER)
     ready = svc.clock.now().date() + timedelta(days=20)
     for i in range(1, makers + 1):

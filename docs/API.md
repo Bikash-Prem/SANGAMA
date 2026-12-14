@@ -82,8 +82,8 @@ Signed Capacity Mandates for artisan clusters. Every offer passes a deterministi
 | `GET` | `/v1/board` | Board |
 | `GET` | `/v1/board/summary` | Coordinator dashboard KPIs |
 | `GET` | `/v1/board/{order_id}` | Board Detail |
-| `GET` | `/v1/orders` | My Orders |
 | `POST` | `/v1/orders` | Request Order |
+| `GET` | `/v1/orders` | My Orders |
 | `GET` | `/v1/orders/{order_id}` | Buyer View |
 | `POST` | `/v1/orders/{order_id}/accept` | Accept |
 | `POST` | `/v1/orders/{order_id}/adjustments` | Propose Adjustment |
@@ -107,8 +107,8 @@ Signed Capacity Mandates for artisan clusters. Every offer passes a deterministi
 | Method | Path | Summary |
 |---|---|---|
 | `GET` | `/v1/catalog` | Catalog |
-| `GET` | `/v1/makers` | Directory |
 | `POST` | `/v1/makers` | Register Maker |
+| `GET` | `/v1/makers` | Directory |
 | `GET` | `/v1/makers/{maker_id}` | Profile |
 | `GET` | `/v1/makers/{maker_id}/consents` | Consents |
 | `POST` | `/v1/makers/{maker_id}/consents` | Change Consent |
@@ -144,6 +144,18 @@ Signed Capacity Mandates for artisan clusters. Every offer passes a deterministi
 | `GET` | `/v1/public/capacity` | Live pilot-cluster capacity aggregate (no sign-in) |
 | `GET` | `/v1/public/clusters` | Clusters and k-anonymous village pins (no sign-in) |
 | `GET` | `/v1/stream/public` | SSE of capacity snapshots when they change (no sign-in) |
+
+## shop
+
+| Method | Path | Summary |
+|---|---|---|
+| `GET` | `/v1/public/products` | Shop catalog (no sign-in) |
+| `GET` | `/v1/public/products/{product_id}` | One product (no sign-in) |
+| `POST` | `/v1/shop/orders` | Place a cash-on-delivery order |
+| `GET` | `/v1/shop/orders` | Your shop orders (staff: all shop orders) |
+| `GET` | `/v1/shop/orders/{order_id}` | One |
+| `POST` | `/v1/shop/orders/{order_id}/advance` | Cluster staff: next delivery step |
+| `POST` | `/v1/shop/orders/{order_id}/cancel` | Cancel before it ships |
 
 ## voice
 

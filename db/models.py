@@ -466,6 +466,55 @@ class VoiceSession(Base):
     updated_at: Mapped[datetime] = mapped_column(UTCDateTime)
 
 
+# --------------------------------------------------------------------------- shop (migration 0003)
+SHOP_STATUSES = ("PLACED", "PACKED", "SHIPPED", "OUT_FOR_DELIVERY", "DELIVERED", "CANCELLED")
+
+
+class ProductRecord(Base):
+    """A ready-made item a cluster sells from stock (the shop). Custom bulk work stays in orders."""
+
+    __tablename__ = "products"
+    product_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    title: Mapped[str] = mapped_column(String(160))
+    category: Mapped[str] = mapped_column(String(40), index=True)  # toys | sarees | decor | ...
+    craft_id: Mapped[str] = mapped_column(ForeignKey("crafts.craft_id"), index=True)
+    cluster_id: Mapped[str] = mapped_column(ForeignKey("clusters.cluster_id"), index=True)
+    price_paise: Mapped[int] = mapped_column(Integer)
+    mrp_paise: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    images: Mapped[list] = mapped_column(JSON, default=list)  # public paths, first is the cover
+    description: Mapped[str] = mapped_column(Text, default="")
+    highlights: Mapped[list] = mapped_column(JSON, default=list)
+    stock: Mapped[int] = mapped_column(Integer, default=0)
+    active: Mapped[bool] = mapped_column(Boolean, default=True)
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime)
+    __table_args__ = (
+        CheckConstraint("price_paise > 0", name="ck_product_price"),
+        CheckConstraint("stock >= 0", name="ck_product_stock"),
+    )
+
+
+class ShopOrderRecord(Base):
+    """A shop purchase: fixed items at list price, cash on delivery, status with dated history."""
+
+    __tablename__ = "shop_orders"
+    order_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    buyer_id: Mapped[str] = mapped_column(String(64), index=True)
+    status: Mapped[str] = mapped_column(String(20))
+    payment: Mapped[str] = mapped_column(String(16))
+    items: Mapped[list] = mapped_column(JSON)  # [{product_id, title, image, qty, price_paise}]
+    total_paise: Mapped[int] = mapped_column(Integer)
+    address: Mapped[str] = mapped_column(EncryptedStr)  # JSON; name, phone and address are personal data
+    history: Mapped[list] = mapped_column(JSON)  # [{status, at}]
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime, index=True)
+    updated_at: Mapped[datetime] = mapped_column(UTCDateTime)
+    __table_args__ = (
+        CheckConstraint("total_paise > 0", name="ck_shop_total"),
+        CheckConstraint("payment IN ('COD')", name="ck_shop_payment"),
+        CheckConstraint("status IN ('PLACED','PACKED','SHIPPED','OUT_FOR_DELIVERY','DELIVERED','CANCELLED')",
+                        name="ck_shop_status"),
+    )
+
+
 # --------------------------------------------------------------------------- append-only guard
 class AppendOnlyViolation(RuntimeError):
     pass
