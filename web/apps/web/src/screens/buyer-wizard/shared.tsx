@@ -8,8 +8,9 @@ import { cn } from "../../lib/cn";
 export function useBuyerNav(): NavItem[] {
   const { t } = useTranslation();
   return [
-    { to: "/buyer", label: t("buyer-wizard.nav.orders"), end: true },
-    { to: "/buyer/new", label: t("buyer-wizard.nav.new") },
+    { to: "/", label: t("shop.tab.home"), end: true },
+    { to: "/orders?tab=custom", label: t("buyer-wizard.nav.orders") },
+    { to: "/custom/new", label: t("buyer-wizard.nav.new") },
   ];
 }
 

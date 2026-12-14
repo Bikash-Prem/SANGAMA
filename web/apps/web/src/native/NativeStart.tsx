@@ -1,8 +1,10 @@
 import { Navigate } from "react-router-dom";
 import { useSession } from "../auth/session";
+import ShopHome from "../screens/shop/Home";
 
-/** In the Android app "/" opens the signed-in role's home, or sign-in. The marketing page stays web-only. */
+/** In the Android app "/" is the shop for buyers and visitors; staff and makers open their own workspace. */
 export default function NativeStart() {
   const provider = useSession((s) => s.provider);
-  return <Navigate to={provider ? `/${provider.role}` : "/signin"} replace />;
+  if (provider && provider.role !== "buyer") return <Navigate to={`/${provider.role}`} replace />;
+  return <ShopHome />;
 }

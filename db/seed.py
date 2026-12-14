@@ -38,9 +38,9 @@ def seed_catalog(svc) -> None:
     svc.upsert_cluster(ADMIN, "channapatna", "Channapatna cluster (pilot)", "channapatna", fee_bps=1000,
                        max_share_bps=4000)
     svc.upsert_cluster(ADMIN, "ilkal", "Ilkal cluster", "ilkal", fee_bps=1000, max_share_bps=4000)
-    svc.upsert_design(ADMIN, "channapatna-rattle-v1", "channapatna", "channapatna", "Lacquered rattle (synthetic)",
+    svc.upsert_design(ADMIN, "channapatna-rattle-v1", "channapatna", "channapatna", "Lacquered rattle",
                       {"wood": "hale", "colours": ["red", "yellow"]})
-    svc.upsert_design(ADMIN, "ilkal-saree-v1", "ilkal", "ilkal", "Ilkal saree (synthetic)",
+    svc.upsert_design(ADMIN, "ilkal-saree-v1", "ilkal", "ilkal", "Ilkal saree",
                       {"length_m": 5.5, "border": "tope teni"})
 
 

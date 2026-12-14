@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from "react";
+import { lazy, Suspense, useEffect, type ReactNode } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { RequireRole } from "./auth/RequireRole";
 import { RouteFallback } from "./components/RouteFallback";
@@ -20,6 +20,18 @@ const Admin = lazy(() => import("./screens/admin"));
 const Demo = lazy(() => import("./screens/demo"));
 const NotFound = lazy(() => import("./screens/notfound"));
 const NativeStart = lazy(() => import("./native/NativeStart"));
+const ShopHome = lazy(() => import("./screens/shop/Home"));
+const ShopSearch = lazy(() => import("./screens/shop/Search"));
+const ProductPage = lazy(() => import("./screens/shop/ProductPage"));
+const CartPage = lazy(() => import("./screens/shop/Cart"));
+const Checkout = lazy(() => import("./screens/shop/Checkout"));
+const ShopOrders = lazy(() => import("./screens/shop/Orders"));
+const ShopOrderDetail = lazy(() => import("./screens/shop/OrderDetail"));
+const Account = lazy(() => import("./screens/shop/Account"));
+const Custom = lazy(() => import("./screens/shop/Custom"));
+const StaffOrders = lazy(() => import("./screens/shop/StaffOrders"));
+
+const buyer = (el: ReactNode) => <RequireRole roles={["buyer"]}>{el}</RequireRole>;
 
 /** Move focus to the main landmark on navigation so screen readers announce the new page. */
 function FocusOnNavigate() {
@@ -38,7 +50,17 @@ export function App() {
       <FocusOnNavigate />
       <Suspense fallback={<RouteFallback />}>
         <Routes>
-          <Route path="/" element={isNative ? <NativeStart /> : <Landing />} />
+          <Route path="/" element={isNative ? <NativeStart /> : <ShopHome />} />
+          <Route path="/about" element={<Landing />} />
+          <Route path="/search" element={<ShopSearch />} />
+          <Route path="/item/:productId" element={<ProductPage />} />
+          <Route path="/cart" element={<CartPage />} />
+          <Route path="/custom" element={<Custom />} />
+          <Route path="/account" element={<Account />} />
+          <Route path="/checkout" element={buyer(<Checkout />)} />
+          <Route path="/orders" element={buyer(<ShopOrders />)} />
+          <Route path="/orders/:orderId" element={buyer(<ShopOrderDetail />)} />
+          <Route path="/custom/new" element={buyer(<BuyerWizard />)} />
           <Route path="/signin" element={<SignIn />} />
           <Route path="/privacy" element={<PrivacyPolicy />} />
           <Route path="/passport/:passportId" element={<Passport />} />
@@ -81,6 +103,14 @@ export function App() {
             element={
               <RequireRole roles={["coordinator"]}>
                 <Kanban />
+              </RequireRole>
+            }
+          />
+          <Route
+            path="/coordinator/shop"
+            element={
+              <RequireRole roles={["coordinator"]}>
+                <StaffOrders />
               </RequireRole>
             }
           />

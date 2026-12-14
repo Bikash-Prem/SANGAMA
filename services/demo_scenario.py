@@ -43,11 +43,12 @@ def seed_world(svc, makers: int = 4, buyer: bool = False, phones: bool = True) -
     from db.seed import seed_catalog
 
     seed_catalog(svc)
+    svc.seed_products()  # the shop's starting catalog (once)
     coord = Actor(Role.COORDINATOR, "coord1", CLUSTER)
     ready = svc.clock.now().date() + timedelta(days=20)
     for i in range(1, makers + 1):
         mid = f"maker{i}"
-        svc.register_maker(coord, mid, f"Synthetic maker {i}", CLUSTER, language="kn",
+        svc.register_maker(coord, mid, f"Artisan {i}", CLUSTER, language="kn",
                            consents={"mandate": True, "phone": True, "photo": True, "story_public": True,
                                      "voice_public": True},
                            phone=f"+9190000000{i:02d}" if phones else None, evidence="synthetic seed",
@@ -157,7 +158,7 @@ class DemoScenario:
 
     def fifth_maker_signs(self) -> list[tuple[str, str]]:  # 3
         self.call("POST", "/v1/makers", "coordinator", "coord1", {
-            "maker_id": "maker5", "display_name": "Synthetic maker 5", "cluster": "channapatna", "language": "kn",
+            "maker_id": "maker5", "display_name": "Artisan 5", "cluster": "channapatna", "language": "kn",
             "phone": self.phone, "consents": {"phone": True, "photo": True, "story_public": True},
             "evidence": "registered at cluster visit (synthetic)"})
         ref = "demo-call-1"
@@ -237,7 +238,7 @@ class DemoScenario:
                         "lines": [(l["maker_id"], l["qty"]) for l in board["lines"]]}
             raise DemoStepFailed(f"nothing to re-plan: order is {board['state']} and nobody has withdrawn")
         r = self.c.request("POST", "/v1/makers", headers=self.h("coordinator", "coord1"), json={
-            "maker_id": "maker6", "display_name": "Synthetic maker 6", "cluster": "channapatna",
+            "maker_id": "maker6", "display_name": "Artisan 6", "cluster": "channapatna",
             "consents": {"mandate": True}, "evidence": "synthetic"})
         if r.status_code in (200, 201):  # new maker: give her a mandate
             d = self.call("POST", "/v1/mandates/drafts", "maker", "maker6", {

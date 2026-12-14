@@ -15,4 +15,4 @@ function detect(): boolean {
 export const isNative: boolean = detect();
 
 /** Screens where the Android back button leaves the app instead of going back. */
-export const ROOT_PATHS = new Set(["/", "/signin", "/maker", "/buyer", "/coordinator", "/admin"]);
+export const ROOT_PATHS = new Set(["/", "/signin", "/maker", "/buyer", "/orders", "/cart", "/account", "/coordinator", "/admin"]);

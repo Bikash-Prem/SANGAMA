@@ -74,7 +74,7 @@ def test_demo_reset_and_every_step_runs_the_story(demo_client):
     # The story is visible through the new read routes too (G4, G6, G7).
     assert c.get(f"/v1/orders/{oid}/passport", headers=H("buyer", "buyer1")).json()["passport_id"] == pid
     names = c.get(f"/v1/orders/{oid}/makers", headers=H("buyer", "buyer1")).json()
-    assert {"first_name": "Synthetic", "initials": "SM", "village": "Channapatna"} in names
+    assert {"first_name": "Artisan", "initials": "A1", "village": "Channapatna"} in names
     earn = c.get("/v1/makers/maker1/earnings", headers=H("maker", "maker1")).json()
     assert earn["paid_paise"] > 0 and earn["pending_paise"] == 0
 

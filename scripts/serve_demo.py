@@ -123,6 +123,7 @@ def build(makers: int = 6):
     if cfg.sms_provider == "mock":
         ad.sms.delivers_email = False  # nobody can read a mock mailbox on a hosted demo: phone sign-in only
     seeded = seed_if_empty(svc, makers)
+    svc.seed_products()  # databases created before the shop get its catalog too (no-op when present)
     made = bootstrap_staff(svc, os.environ.get("SANGAMA_BOOTSTRAP_STAFF", ""))
     where = "in-memory database" if cfg.database_url == "sqlite://" else "PostgreSQL"
     data = f"seeded {makers} synthetic makers" if seeded else "existing data kept"

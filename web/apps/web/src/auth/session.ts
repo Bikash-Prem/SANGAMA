@@ -195,7 +195,7 @@ export function useSession<T>(sel: (s: SessionState) => T): T {
 }
 
 export function homeFor(role: Role): string {
-  return `/${role}`;
+  return role === "buyer" ? "/" : `/${role}`; // buyers land in the shop
 }
 
 /** Decode the role/subject from a JWT without verifying it (the server verifies). */
