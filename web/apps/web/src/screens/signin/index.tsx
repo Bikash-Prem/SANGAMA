@@ -40,7 +40,11 @@ export default function SignIn() {
   const [challenge, setChallenge] = useState<{ id: string; channel: string; minutes: number } | null>(null);
 
   const signedIn = useSession((s) => s.provider);
-  const landingFor = (role: Role) => (next && next.startsWith(`/${role}`) ? next : homeFor(role));
+  // Buyers return to where they were in the shop (cart, checkout); staff only to their own area.
+  const safe = next && next.startsWith("/") && !next.startsWith("//") ? next : null;
+  const staffArea = (p: string) => ["/maker", "/coordinator", "/admin"].some((a) => p.startsWith(a));
+  const landingFor = (role: Role) =>
+    safe && (role === "buyer" ? !staffArea(safe) : safe.startsWith(`/${role}`)) ? safe : homeFor(role);
   const go = (role: Role) => nav(landingFor(role), { replace: true });
 
   const send = useAction<void, Awaited<ReturnType<typeof requestOtp>>>({
@@ -81,11 +85,6 @@ export default function SignIn() {
         <div>
           <h1 className="font-display text-h1 font-semibold text-brand">{t("signin.title")}</h1>
           <p className="mt-3 max-w-md text-ink-muted">{t(phoneOnly ? "signin.hintPhone" : "signin.hint")}</p>
-          {meta.data?.test_codes && (
-            <Banner variant="synthetic" className="mt-5">
-              {t("signin.simulated")}
-            </Banner>
-          )}
           <Card className="mt-8">
             <form
               noValidate

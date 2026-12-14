@@ -1,5 +1,5 @@
 {
-  "nav": { "orders": "Orders", "new": "New request" },
+  "nav": { "orders": "Custom orders", "new": "New custom order" },
   "home": {
     "eyebrow": "Buyer",
     "title": "Your orders",

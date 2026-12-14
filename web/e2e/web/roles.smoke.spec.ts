@@ -347,7 +347,7 @@ test("role guards: signed out and wrong role are redirected", async ({ page, wat
   await signInUi(page, "buyer");
   for (const p of ["/admin", "/coordinator", "/maker"]) {
     await page.goto(p);
-    await expect(page).toHaveURL(/\/buyer$/);
+    await expect(page).toHaveURL(/:\d+\/$/); // a buyer's home is the shop
   }
 });
 

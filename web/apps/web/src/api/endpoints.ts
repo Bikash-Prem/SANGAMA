@@ -124,3 +124,24 @@ export const getPassport = (pid: string, signal?: AbortSignal) =>
   call("GET", `/p/${enc(pid)}.json`, { signal }).then((r) => r.data as Record<string, unknown>);
 export const passportQrUrl = (pid: string) => `${API_BASE}/p/${enc(pid)}/qr.svg`;
 export const passportVoiceUrl = (pid: string, n: number) => `${API_BASE}/p/${enc(pid)}/voice/${n}`;
+
+// ---------------------------------------------------------------- shop
+export const listProducts = (params: { q?: string; category?: string } = {}, signal?: AbortSignal) => {
+  const qs = new URLSearchParams();
+  if (params.q) qs.set("q", params.q);
+  if (params.category) qs.set("category", params.category);
+  const tail = qs.toString();
+  return get(`/v1/public/products${tail ? `?${tail}` : ""}`, S.ProductList, signal);
+};
+export const getProduct = (id: string, signal?: AbortSignal) => get(`/v1/public/products/${enc(id)}`, S.Product, signal);
+export type NewShopOrder = { items: { product_id: string; qty: number }[]; address: S.ShopAddress; payment: "cod" };
+export const placeShopOrder = (body: NewShopOrder, key: string) =>
+  call("POST", "/v1/shop/orders", { body, idempotencyKey: key }).then((r) => parse(S.ShopOrder, r.data, "shop order"));
+export const listShopOrders = (signal?: AbortSignal) => get("/v1/shop/orders", S.ShopOrderList, signal);
+export const getShopOrder = (id: string, signal?: AbortSignal) => get(`/v1/shop/orders/${enc(id)}`, S.ShopOrder, signal);
+export const cancelShopOrder = (id: string, key: string) =>
+  call("POST", `/v1/shop/orders/${enc(id)}/cancel`, { idempotencyKey: key }).then((r) => parse(S.ShopOrder, r.data, "cancel"));
+export const advanceShopOrder = (id: string, to: string, key: string) =>
+  call("POST", `/v1/shop/orders/${enc(id)}/advance`, { body: { to }, idempotencyKey: key }).then((r) =>
+    parse(S.ShopOrder, r.data, "advance"),
+  );

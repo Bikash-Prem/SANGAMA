@@ -94,5 +94,6 @@ export async function signInUi(page: Page, role: Role) {
   await page.goto("/signin");
   const label = { buyer: /buyer1/, maker: /maker1/, coordinator: /coord1/, admin: /admin1/ }[role];
   await page.getByRole("button", { name: label }).click();
-  await expect(page).toHaveURL(new RegExp(`/${role}`));
+  // buyers land in the shop ("/"); staff and makers in their own area
+  await expect(page).toHaveURL(role === "buyer" ? /:\d+\/$/ : new RegExp(`/${role}`));
 }

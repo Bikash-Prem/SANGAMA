@@ -1,0 +1,16 @@
+{
+  "search": { "label": "SANGAMA ಹುಡುಕಿ", "placeholder": "[needs-review] ಆಟಿಕೆಗಳು, ಸೀರೆಗಳು, ಅಲಂಕಾರ ಹುಡುಕಿ", "go": "ಹುಡುಕಿ", "sortBy": "[needs-review] ವಿಂಗಡಿಸಿ", "emptyTitle": "[needs-review] ಹೊಂದುವ ವಸ್ತುಗಳಿಲ್ಲ" },
+  "nav": { "cart": "[needs-review] ಕಾರ್ಟ್", "hello": "[needs-review] ನಮಸ್ಕಾರ", "helloSignIn": "[needs-review] ನಮಸ್ಕಾರ, ಸೈನ್ ಇನ್ ಮಾಡಿ", "account": "[needs-review] ಖಾತೆ", "returns": "[needs-review] ಹಿಂತಿರುಗಿಸುವಿಕೆ", "orders": "[needs-review] ಮತ್ತು ಆರ್ಡರ್‌ಗಳು", "categories": "[needs-review] ವರ್ಗಗಳು" },
+  "tab": { "home": "[needs-review] ಮುಖಪುಟ", "custom": "[needs-review] ಕಸ್ಟಮ್", "orders": "[needs-review] ಆರ್ಡರ್‌ಗಳು", "cart": "[needs-review] ಕಾರ್ಟ್", "account": "[needs-review] ನೀವು" },
+  "cat": { "all": "[needs-review] ಎಲ್ಲಾ", "toys": "[needs-review] ಆಟಿಕೆಗಳು", "decor": "[needs-review] ಗೃಹಾಲಂಕಾರ", "sarees": "[needs-review] ಸೀರೆಗಳು", "custom": "[needs-review] ಕಸ್ಟಮ್ ಆರ್ಡರ್‌ಗಳು", "deals": "[needs-review] ಇಂದಿನ ಆಫರ್‌ಗಳು" },
+  "promise": { "cod": "[needs-review] ಡೆಲಿವರಿ ವೇಳೆ ನಗದು", "delivery": "[needs-review] ಉಚಿತ ಡೆಲಿವರಿ", "direct": "[needs-review] ಕುಶಲಕರ್ಮಿಗಳಿಂದ ನೇರವಾಗಿ" },
+  "home": { "shopByCategory": "[needs-review] ವರ್ಗದ ಪ್ರಕಾರ ಖರೀದಿಸಿ", "seeAll": "[needs-review] ಎಲ್ಲಾ ನೋಡಿ", "deals": "[needs-review] ಇಂದಿನ ಆಫರ್‌ಗಳು", "toys": "[needs-review] ಚನ್ನಪಟ್ಟಣ ಆಟಿಕೆಗಳು", "sarees": "[needs-review] ಇಳಕಲ್ ಸೀರೆಗಳು", "all": "[needs-review] ಎಲ್ಲಾ ವಸ್ತುಗಳು" },
+  "hero": { "cta": "[needs-review] ಈಗ ಖರೀದಿಸಿ" },
+  "custom": { "cta": "[needs-review] ಕಸ್ಟಮ್ ಆರ್ಡರ್ ಆರಂಭಿಸಿ" },
+  "product": { "addToCart": "[needs-review] ಕಾರ್ಟ್‌ಗೆ ಸೇರಿಸಿ", "buyNow": "[needs-review] ಈಗ ಖರೀದಿಸಿ", "inStock": "[needs-review] ಸ್ಟಾಕ್‌ನಲ್ಲಿದೆ", "qty": "[needs-review] ಪ್ರಮಾಣ", "cod": "[needs-review] ಡೆಲಿವರಿ ವೇಳೆ ನಗದು", "freeDelivery": "[needs-review] ಉಚಿತ ಡೆಲಿವರಿ", "handmade": "[needs-review] ಕೈಯಿಂದ ಮಾಡಿದ್ದು", "similar": "[needs-review] ಇದೇ ರೀತಿಯ ವಸ್ತುಗಳು" },
+  "cart": { "title": "[needs-review] ಶಾಪಿಂಗ್ ಕಾರ್ಟ್", "emptyTitle": "[needs-review] ನಿಮ್ಮ ಕಾರ್ಟ್ ಖಾಲಿಯಾಗಿದೆ", "continue": "[needs-review] ಖರೀದಿ ಮುಂದುವರಿಸಿ", "delete": "[needs-review] ಅಳಿಸಿ" },
+  "checkout": { "title": "[needs-review] ಚೆಕ್‌ಔಟ್", "address": "[needs-review] ಡೆಲಿವರಿ ವಿಳಾಸ", "payment": "[needs-review] ಪಾವತಿ ವಿಧಾನ", "cod": "[needs-review] ಡೆಲಿವರಿ ವೇಳೆ ನಗದು", "soon": "[needs-review] ಶೀಘ್ರದಲ್ಲೇ", "place": "[needs-review] ಆರ್ಡರ್ ಮಾಡಿ", "total": "[needs-review] ಒಟ್ಟು ಮೊತ್ತ:", "free": "[needs-review] ಉಚಿತ" },
+  "orders": { "title": "[needs-review] ನಿಮ್ಮ ಆರ್ಡರ್‌ಗಳು", "tab": { "shop": "[needs-review] ಆರ್ಡರ್‌ಗಳು", "custom": "[needs-review] ಕಸ್ಟಮ್ ಆರ್ಡರ್‌ಗಳು" }, "thanks": "[needs-review] ಆರ್ಡರ್ ಆಗಿದೆ, ಧನ್ಯವಾದಗಳು!", "cancel": "[needs-review] ಆರ್ಡರ್ ರದ್ದುಮಾಡಿ" },
+  "status": { "PLACED": "[needs-review] ಆರ್ಡರ್ ಆಗಿದೆ", "PACKED": "[needs-review] ಪ್ಯಾಕ್ ಆಗಿದೆ", "SHIPPED": "[needs-review] ಕಳುಹಿಸಲಾಗಿದೆ", "OUT_FOR_DELIVERY": "[needs-review] ಡೆಲಿವರಿಗೆ ಹೊರಟಿದೆ", "DELIVERED": "[needs-review] ತಲುಪಿದೆ", "CANCELLED": "[needs-review] ರದ್ದಾಗಿದೆ" },
+  "account": { "title": "[needs-review] ನಿಮ್ಮ ಖಾತೆ" }
+}

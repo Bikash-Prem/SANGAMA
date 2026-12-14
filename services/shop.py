@@ -47,10 +47,12 @@ class ShopMixin(ServiceBase):
             if s.execute(select(func.count()).select_from(ProductRecord)).scalar_one():
                 return 0
             now = self.clock.now()
-            for pid, title, cat, craft, cluster, price, mrp, imgs, stock, desc, hl in PRODUCTS:
+            for i, (pid, title, cat, craft, cluster, price, mrp, imgs, stock, desc, hl) in enumerate(PRODUCTS):
+                # one microsecond apart, so "newest first / catalog order" is stable and matches the list
                 s.add(ProductRecord(product_id=pid, title=title, category=cat, craft_id=craft, cluster_id=cluster,
                                     price_paise=price * 100, mrp_paise=mrp * 100 if mrp else None, images=imgs,
-                                    description=desc, highlights=hl, stock=stock, active=True, created_at=now))
+                                    description=desc, highlights=hl, stock=stock, active=True,
+                                    created_at=now + timedelta(microseconds=i)))
             s.info["wrote"] = True
             return len(PRODUCTS)
 
