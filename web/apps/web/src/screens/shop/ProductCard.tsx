@@ -15,7 +15,9 @@ export function Price({ p, size = "md" }: { p: Product; size?: "md" | "lg" }) {
   return (
     <div className="flex flex-wrap items-baseline gap-x-2">
       {pct > 0 && <span className={cn("font-medium text-danger", size === "lg" ? "text-h3" : "text-sm")}>-{pct}%</span>}
-      <span className={cn("font-semibold text-ink", size === "lg" ? "text-[28px] leading-tight" : "text-[19px]")}>{rupees(p.price_paise, i18n.language)}</span>
+      <span className={cn("font-semibold text-ink", size === "lg" ? "text-[28px] leading-tight" : "text-[19px]")}>
+        {rupees(p.price_paise, i18n.language)}
+      </span>
       {pct > 0 && (
         <span className="text-sm text-ink-muted">
           {t("shop.mrp")} <s>{rupees(p.mrp_paise, i18n.language)}</s>
@@ -28,7 +30,12 @@ export function Price({ p, size = "md" }: { p: Product; size?: "md" | "lg" }) {
 export function ProductCard({ p, compact = false }: { p: Product; compact?: boolean }) {
   const { t } = useTranslation();
   return (
-    <li className={cn("group relative flex flex-col overflow-hidden rounded-lg border border-line bg-surface", compact ? "w-40 shrink-0 sm:w-48" : "")}>
+    <li
+      className={cn(
+        "group relative flex flex-col overflow-hidden rounded-lg border border-line bg-surface",
+        compact ? "w-40 shrink-0 sm:w-48" : "",
+      )}
+    >
       <div className="aspect-square overflow-hidden bg-surface-sunken">
         <img
           src={p.images[0]}
@@ -42,7 +49,10 @@ export function ProductCard({ p, compact = false }: { p: Product; compact?: bool
       </div>
       <div className="flex flex-1 flex-col gap-1 p-3">
         <h3 className="line-clamp-2 text-sm font-medium text-ink">
-          <Link to={`/item/${encodeURIComponent(p.product_id)}`} className="after:absolute after:inset-0 after:content-[''] hover:text-brand">
+          <Link
+            to={`/item/${encodeURIComponent(p.product_id)}`}
+            className="after:absolute after:inset-0 after:content-[''] hover:text-brand"
+          >
             {p.title}
           </Link>
         </h3>
