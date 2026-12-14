@@ -40,7 +40,14 @@ test.beforeAll(async ({ request }) => {
 
 type Screen = { name: string; role: Role | null; path: () => string; ready?: RegExp };
 const SCREENS: Screen[] = [
-  { name: "landing", role: null, path: () => "/" },
+  { name: "shop-home", role: null, path: () => "/" },
+  { name: "landing", role: null, path: () => "/about" },
+  { name: "shop-search", role: null, path: () => "/search?category=toys" },
+  { name: "shop-product", role: null, path: () => "/item/gift-set-five" },
+  { name: "shop-cart", role: null, path: () => "/cart" },
+  { name: "shop-custom", role: null, path: () => "/custom" },
+  { name: "shop-account", role: null, path: () => "/account" },
+  { name: "shop-orders", role: "buyer", path: () => "/orders" },
   { name: "signin", role: null, path: () => "/signin" },
   { name: "privacy", role: null, path: () => "/privacy" },
   { name: "demo", role: null, path: () => "/demo" },

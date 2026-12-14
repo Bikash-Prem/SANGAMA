@@ -291,9 +291,7 @@ export const ShopOrder = z.looseObject({
   order_id: z.string(),
   status: ShopStatus,
   payment: z.string(),
-  items: z.array(
-    z.looseObject({ product_id: z.string(), title: z.string(), image: z.string(), qty: z.number(), price_paise: z.number() }),
-  ),
+  items: z.array(z.looseObject({ product_id: z.string(), title: z.string(), image: z.string(), qty: z.number(), price_paise: z.number() })),
   total_paise: z.number(),
   history: z.array(z.looseObject({ status: ShopStatus, at: z.string() })),
   created_at: z.string(),
