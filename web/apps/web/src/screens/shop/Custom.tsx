@@ -1,3 +1,4 @@
+import "./strings";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { ArrowRight, CalendarCheck, ClipboardList, Users } from "lucide-react";

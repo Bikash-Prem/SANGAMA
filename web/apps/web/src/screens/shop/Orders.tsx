@@ -1,9 +1,11 @@
+import "./strings";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { ChevronRight, Package, Sparkles } from "lucide-react";
-import { listBuyerOrders, listShopOrders } from "../../api/endpoints";
-import type { ShopOrder } from "../../api/schemas";
+import { listBuyerOrders } from "../../api/endpoints";
+import { listShopOrders } from "./api";
+import type { ShopOrder } from "./api";
 import { EmptyState, ErrorState } from "../../components/EmptyState";
 import { CardSkeleton } from "../../components/Skeleton";
 import { StatusPill } from "../../components/StatusPill";

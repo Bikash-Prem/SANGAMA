@@ -1,3 +1,4 @@
+import "./strings";
 import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Minus, Plus, ShoppingCart, Trash2 } from "lucide-react";

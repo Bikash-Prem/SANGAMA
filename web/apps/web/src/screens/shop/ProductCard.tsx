@@ -1,6 +1,7 @@
+import "./strings";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import type { Product } from "../../api/schemas";
+import type { Product } from "./api";
 import { rupees } from "../../lib/format";
 import { cn } from "../../lib/cn";
 import { Skeleton } from "../../components/Skeleton";

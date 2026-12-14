@@ -1,8 +1,9 @@
+import "./strings";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { SearchX } from "lucide-react";
-import { listProducts } from "../../api/endpoints";
+import { listProducts } from "./api";
 import { EmptyState, ErrorState } from "../../components/EmptyState";
 import { cn } from "../../lib/cn";
 import { CATEGORIES, ShopShell } from "./ShopShell";

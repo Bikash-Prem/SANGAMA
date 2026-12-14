@@ -1,9 +1,10 @@
+import "./strings";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Banknote, Check, MapPin, PackageX, ShieldCheck, Truck } from "lucide-react";
-import { getProduct, listProducts } from "../../api/endpoints";
+import { getProduct, listProducts } from "./api";
 import { EmptyState, ErrorState } from "../../components/EmptyState";
 import { Skeleton } from "../../components/Skeleton";
 import { notify } from "../../api/query";

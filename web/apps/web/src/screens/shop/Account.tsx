@@ -1,3 +1,4 @@
+import "./strings";
 import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { ChevronRight, LogOut, MapPin, Package, Sparkles, Store } from "lucide-react";

@@ -1,5 +1,5 @@
 {
-  "nav": { "orders": "[needs-review] ಆರ್ಡರ್‌ಗಳು", "new": "[needs-review] ಹೊಸ ವಿನಂತಿ" },
+  "nav": { "home": "[needs-review] ಮುಖಪುಟ", "orders": "[needs-review] ಆರ್ಡರ್‌ಗಳು", "new": "[needs-review] ಹೊಸ ವಿನಂತಿ" },
   "home": {
     "eyebrow": "[needs-review] ಖರೀದಿದಾರ",
     "title": "[needs-review] ನಿಮ್ಮ ಆರ್ಡರ್‌ಗಳು",

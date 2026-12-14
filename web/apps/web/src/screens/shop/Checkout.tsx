@@ -1,9 +1,10 @@
+import "./strings";
 import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Banknote, CreditCard, Smartphone } from "lucide-react";
-import { placeShopOrder } from "../../api/endpoints";
-import type { ShopAddress } from "../../api/schemas";
+import { placeShopOrder } from "./api";
+import type { ShopAddress } from "./api";
 import { useAction } from "../../api/useAction";
 import { Banner } from "../../components/Banner";
 import { Button } from "../../components/Button";

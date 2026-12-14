@@ -1,9 +1,10 @@
+import "./strings";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { ArrowRight, Banknote, Hand, Truck } from "lucide-react";
-import { listProducts } from "../../api/endpoints";
-import type { Product } from "../../api/schemas";
+import { listProducts } from "./api";
+import type { Product } from "./api";
 import { ErrorState } from "../../components/EmptyState";
 import { CATEGORIES, ShopShell } from "./ShopShell";
 import { CardSkeletons, GRID, ProductCard, off } from "./ProductCard";

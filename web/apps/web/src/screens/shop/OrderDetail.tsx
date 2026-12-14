@@ -1,9 +1,10 @@
+import "./strings";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Check, CheckCircle2, PackageX } from "lucide-react";
-import { cancelShopOrder, getShopOrder } from "../../api/endpoints";
-import type { ShopOrder } from "../../api/schemas";
+import { cancelShopOrder, getShopOrder } from "./api";
+import type { ShopOrder } from "./api";
 import { useAction } from "../../api/useAction";
 import { Banner } from "../../components/Banner";
 import { Button } from "../../components/Button";
