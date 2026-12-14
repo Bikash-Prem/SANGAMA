@@ -1,9 +1,11 @@
+import "./strings";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { ChevronRight, Package, Sparkles } from "lucide-react";
-import { listBuyerOrders, listShopOrders } from "../../api/endpoints";
-import type { ShopOrder } from "../../api/schemas";
+import { listBuyerOrders } from "../../api/endpoints";
+import { listShopOrders } from "./api";
+import type { ShopOrder } from "./api";
 import { EmptyState, ErrorState } from "../../components/EmptyState";
 import { CardSkeleton } from "../../components/Skeleton";
 import { StatusPill } from "../../components/StatusPill";
@@ -112,7 +114,8 @@ function CustomList() {
               {o.design_name ?? o.design_class}
             </Link>
             <p className="text-sm text-ink-muted">
-              {t("shop.orders.pieces", { n: num(o.qty, i18n.language) })} · {t("shop.orders.neededBy", { date: day(o.deadline, i18n.language) })}
+              {t("shop.orders.pieces", { n: num(o.qty, i18n.language) })} ·{" "}
+              {t("shop.orders.neededBy", { date: day(o.deadline, i18n.language) })}
             </p>
           </div>
           <ChevronRight aria-hidden className="size-5 text-ink-muted" />

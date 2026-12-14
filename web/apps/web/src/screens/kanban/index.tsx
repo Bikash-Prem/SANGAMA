@@ -211,7 +211,14 @@ export default function KanbanScreen() {
   }, [shown, pending]);
 
   return (
-    <AppShell wide nav={[{ to: "/coordinator", label: t("kanban.nav"), end: true }, { to: "/coordinator/shop", label: t("shop.staff.nav") }]} right={<LiveIndicator status={live} />}>
+    <AppShell
+      wide
+      nav={[
+        { to: "/coordinator", label: t("kanban.nav"), end: true },
+        { to: "/coordinator/shop", label: t("kanban.shopNav") },
+      ]}
+      right={<LiveIndicator status={live} />}
+    >
       <div className="w-full">
         <header className="flex flex-wrap items-end justify-between gap-6">
           <div>

@@ -1,9 +1,10 @@
+import "./strings";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Check, CheckCircle2, PackageX } from "lucide-react";
-import { cancelShopOrder, getShopOrder } from "../../api/endpoints";
-import type { ShopOrder } from "../../api/schemas";
+import { cancelShopOrder, getShopOrder } from "./api";
+import type { ShopOrder } from "./api";
 import { useAction } from "../../api/useAction";
 import { Banner } from "../../components/Banner";
 import { Button } from "../../components/Button";
@@ -37,7 +38,10 @@ export function DeliverySteps({ o }: { o: ShopOrder }) {
         return (
           <li key={s} className="relative flex gap-3 pb-5 last:pb-0" aria-current={i === current ? "step" : undefined}>
             {i < FLOW.length - 1 && (
-              <span aria-hidden className={cn("absolute left-[11px] top-6 h-[calc(100%-1.25rem)] w-0.5", i < current ? "bg-live" : "bg-line")} />
+              <span
+                aria-hidden
+                className={cn("absolute left-[11px] top-6 h-[calc(100%-1.25rem)] w-0.5", i < current ? "bg-live" : "bg-line")}
+              />
             )}
             <span
               aria-hidden

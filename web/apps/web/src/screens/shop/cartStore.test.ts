@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import type { Product } from "../../api/schemas";
+import type { Product } from "./api";
 import { cart, cartCount, cartTotal, MAX_QTY } from "./cartStore";
 
 const P = (id: string, price: number): Product => ({

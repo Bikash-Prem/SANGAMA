@@ -3,7 +3,7 @@
  * works before sign-in. Prices here are for display only; the server prices every order itself.
  */
 import { createStore, useStore } from "zustand";
-import type { Product, ShopAddress } from "../../api/schemas";
+import type { Product, ShopAddress } from "./api";
 
 export type CartLine = { product_id: string; title: string; image: string; price_paise: number; qty: number };
 type CartState = {

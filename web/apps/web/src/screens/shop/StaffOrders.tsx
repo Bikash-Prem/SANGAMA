@@ -1,8 +1,9 @@
+import "./strings";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { Package } from "lucide-react";
-import { advanceShopOrder, listShopOrders } from "../../api/endpoints";
-import type { ShopOrder } from "../../api/schemas";
+import { advanceShopOrder, listShopOrders } from "./api";
+import type { ShopOrder } from "./api";
 import { useAction } from "../../api/useAction";
 import { AppShell } from "../../components/AppShell";
 import { Button } from "../../components/Button";

@@ -6,7 +6,11 @@ import kn from "./kn.json";
 // Each screen owns src/screens/<screen>/i18n.en.json and i18n.kn.json, merged here under its namespace
 // (the folder name), so builders never edit the same file.
 type Dict = Record<string, unknown>;
-const screenFiles = import.meta.glob<Dict>("../screens/*/i18n.*.json", { eager: true, import: "default" });
+// The shop's strings load with the shop pages (screens/shop/strings.ts), not in the entry bundle.
+const screenFiles = import.meta.glob<Dict>(["../screens/*/i18n.*.json", "!../screens/shop/*"], {
+  eager: true,
+  import: "default",
+});
 for (const [path, dict] of Object.entries(screenFiles)) {
   const m = /screens\/([^/]+)\/i18n\.(en|kn)\.json$/.exec(path);
   if (!m) continue;

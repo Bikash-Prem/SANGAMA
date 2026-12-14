@@ -255,8 +255,8 @@ function assertReport(report: Report[]) {
   expect(dead, dead.join("\n")).toEqual([]);
 }
 
-async function suite(page: Page, w: Watch, routes: string[], role: Role | null) {
-  test.setTimeout(420_000);
+async function suite(page: Page, w: Watch, routes: string[], role: Role | null, budgetMs = 420_000) {
+  test.setTimeout(budgetMs);
   const report: Report[] = [];
   for (const r of routes) await exerciseRoute(page, w, r, role, report);
   assertReport(report);
@@ -264,7 +264,13 @@ async function suite(page: Page, w: Watch, routes: string[], role: Role | null) 
 
 test("landing (public)", async ({ page, watch }) => {
   const w = watch(page, "landing");
-  await suite(page, w, ["/"], null);
+  await suite(page, w, ["/about"], null);
+});
+
+test("shop home (public)", async ({ page, watch }) => {
+  const w = watch(page, "shop");
+  // the store home has many product links and buttons; each is exercised with two page loads
+  await suite(page, w, ["/"], null, 1_200_000);
 });
 
 test("signin (public)", async ({ page, watch }) => {
