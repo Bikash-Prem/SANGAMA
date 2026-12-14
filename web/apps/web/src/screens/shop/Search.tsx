@@ -24,7 +24,13 @@ export default function ShopSearch() {
   let items = res.data?.items ?? [];
   if (deals) items = items.filter((p) => off(p) > 0);
   items = [...items].sort((a, b) =>
-    sort === "low" ? a.price_paise - b.price_paise : sort === "high" ? b.price_paise - a.price_paise : sort === "discount" ? off(b) - off(a) : 0,
+    sort === "low"
+      ? a.price_paise - b.price_paise
+      : sort === "high"
+        ? b.price_paise - a.price_paise
+        : sort === "discount"
+          ? off(b) - off(a)
+          : 0,
   );
   const set = (k: string, v: string) => {
     const next = new URLSearchParams(params);
@@ -32,7 +38,13 @@ export default function ShopSearch() {
     else next.delete(k);
     setParams(next, { replace: true });
   };
-  const heading = q ? t("shop.search.resultsFor", { q }) : category ? t(`shop.cat.${category}`) : deals ? t("shop.cat.deals") : t("shop.cat.all");
+  const heading = q
+    ? t("shop.search.resultsFor", { q })
+    : category
+      ? t(`shop.cat.${category}`)
+      : deals
+        ? t("shop.cat.deals")
+        : t("shop.cat.all");
 
   return (
     <ShopShell>
@@ -68,7 +80,9 @@ export default function ShopSearch() {
               onClick={() => set("category", c.id)}
               className={cn(
                 "h-9 whitespace-nowrap rounded-full border px-4 text-sm font-medium",
-                category === c.id ? "border-brand bg-brand text-on-brand" : "border-line-strong bg-surface text-ink hover:bg-surface-sunken",
+                category === c.id
+                  ? "border-brand bg-brand text-on-brand"
+                  : "border-line-strong bg-surface text-ink hover:bg-surface-sunken",
               )}
             >
               {c.id ? t(`shop.cat.${c.id}`) : t("shop.cat.all")}

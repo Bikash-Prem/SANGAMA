@@ -112,7 +112,8 @@ function CustomList() {
               {o.design_name ?? o.design_class}
             </Link>
             <p className="text-sm text-ink-muted">
-              {t("shop.orders.pieces", { n: num(o.qty, i18n.language) })} · {t("shop.orders.neededBy", { date: day(o.deadline, i18n.language) })}
+              {t("shop.orders.pieces", { n: num(o.qty, i18n.language) })} ·{" "}
+              {t("shop.orders.neededBy", { date: day(o.deadline, i18n.language) })}
             </p>
           </div>
           <ChevronRight aria-hidden className="size-5 text-ink-muted" />

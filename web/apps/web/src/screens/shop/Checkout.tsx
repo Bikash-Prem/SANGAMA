@@ -39,7 +39,10 @@ function Input({
         onChange={(e) => onChange(e.target.value)}
         aria-invalid={!!error}
         aria-describedby={error ? `addr-${id}-err` : undefined}
-        className={cn("mt-1 h-11 w-full rounded-md border bg-surface px-3 text-body text-ink", error ? "border-danger" : "border-line-strong")}
+        className={cn(
+          "mt-1 h-11 w-full rounded-md border bg-surface px-3 text-body text-ink",
+          error ? "border-danger" : "border-line-strong",
+        )}
         {...rest}
       />
       {error && (
@@ -115,7 +118,14 @@ export default function Checkout() {
               1. {t("shop.checkout.address")}
             </h2>
             <div className="mt-3 grid gap-3 sm:grid-cols-2">
-              <Input id="name" label={t("shop.checkout.name")} value={a.name} onChange={set("name")} error={errors.name} autoComplete="name" />
+              <Input
+                id="name"
+                label={t("shop.checkout.name")}
+                value={a.name}
+                onChange={set("name")}
+                error={errors.name}
+                autoComplete="name"
+              />
               <Input
                 id="phone"
                 label={t("shop.checkout.phone")}
@@ -127,12 +137,32 @@ export default function Checkout() {
                 maxLength={10}
               />
               <div className="sm:col-span-2">
-                <Input id="line1" label={t("shop.checkout.line1")} value={a.line1} onChange={set("line1")} error={errors.line1} autoComplete="address-line1" />
+                <Input
+                  id="line1"
+                  label={t("shop.checkout.line1")}
+                  value={a.line1}
+                  onChange={set("line1")}
+                  error={errors.line1}
+                  autoComplete="address-line1"
+                />
               </div>
               <div className="sm:col-span-2">
-                <Input id="line2" label={t("shop.checkout.line2")} value={a.line2 ?? ""} onChange={set("line2")} autoComplete="address-line2" />
+                <Input
+                  id="line2"
+                  label={t("shop.checkout.line2")}
+                  value={a.line2 ?? ""}
+                  onChange={set("line2")}
+                  autoComplete="address-line2"
+                />
               </div>
-              <Input id="city" label={t("shop.checkout.city")} value={a.city} onChange={set("city")} error={errors.city} autoComplete="address-level2" />
+              <Input
+                id="city"
+                label={t("shop.checkout.city")}
+                value={a.city}
+                onChange={set("city")}
+                error={errors.city}
+                autoComplete="address-level2"
+              />
               <Input
                 id="pincode"
                 label={t("shop.checkout.pincode")}
@@ -143,7 +173,13 @@ export default function Checkout() {
                 autoComplete="postal-code"
                 maxLength={6}
               />
-              <Input id="state" label={t("shop.checkout.state")} value={a.state ?? ""} onChange={set("state")} autoComplete="address-level1" />
+              <Input
+                id="state"
+                label={t("shop.checkout.state")}
+                value={a.state ?? ""}
+                onChange={set("state")}
+                autoComplete="address-level1"
+              />
             </div>
           </section>
 
@@ -194,9 +230,7 @@ export default function Checkout() {
 
         <aside className="h-fit space-y-3 rounded-lg border border-line bg-surface p-4 lg:sticky lg:top-24">
           {place.error && (
-            <Banner variant="retry">
-              {place.error.kind === "network" ? t("shop.checkout.err.network") : place.error.message}
-            </Banner>
+            <Banner variant="retry">{place.error.kind === "network" ? t("shop.checkout.err.network") : place.error.message}</Banner>
           )}
           <Button type="submit" pending={place.pending} pendingLabel={t("shop.checkout.placing")} className="w-full rounded-full">
             {t("shop.checkout.place")}

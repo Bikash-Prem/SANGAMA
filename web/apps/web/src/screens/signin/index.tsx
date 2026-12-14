@@ -43,8 +43,7 @@ export default function SignIn() {
   // Buyers return to where they were in the shop (cart, checkout); staff only to their own area.
   const safe = next && next.startsWith("/") && !next.startsWith("//") ? next : null;
   const staffArea = (p: string) => ["/maker", "/coordinator", "/admin"].some((a) => p.startsWith(a));
-  const landingFor = (role: Role) =>
-    safe && (role === "buyer" ? !staffArea(safe) : safe.startsWith(`/${role}`)) ? safe : homeFor(role);
+  const landingFor = (role: Role) => (safe && (role === "buyer" ? !staffArea(safe) : safe.startsWith(`/${role}`)) ? safe : homeFor(role));
   const go = (role: Role) => nav(landingFor(role), { replace: true });
 
   const send = useAction<void, Awaited<ReturnType<typeof requestOtp>>>({
