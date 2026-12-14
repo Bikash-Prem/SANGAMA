@@ -74,6 +74,7 @@
   "cards": {
     "job": "Today's job",
     "earnings": "My earnings",
+    "sell": "Sell in the shop",
     "call": "Call coordinator",
     "noHelpline": "No helpline set for your cluster",
     "contactError": "Number did not load."

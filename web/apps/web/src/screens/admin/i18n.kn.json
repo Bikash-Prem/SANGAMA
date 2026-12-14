@@ -11,7 +11,8 @@
     "crafts": "[needs-review] ಕರಕುಶಲ ಸ್ಕೀಮಾಗಳು",
     "fees": "[needs-review] ಶುಲ್ಕಗಳು",
     "privacy": "[needs-review] ಸಮ್ಮತಿ ಮತ್ತು ಡೇಟಾ",
-    "audit": "[needs-review] ಲೆಕ್ಕಪರಿಶೋಧನೆ"
+    "audit": "[needs-review] ಲೆಕ್ಕಪರಿಶೋಧನೆ",
+    "products": "[needs-review] ಅಂಗಡಿ ವಸ್ತುಗಳು"
   },
   "clusters": { "title": "[needs-review] ಕ್ಲಸ್ಟರ್‌ಗಳು" },
   "pilot": { "title": "[needs-review] ಪೈಲಟ್ ನಿಲುಗಡೆ ಮಾನದಂಡಗಳು" },

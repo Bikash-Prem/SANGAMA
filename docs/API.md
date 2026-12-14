@@ -145,6 +145,17 @@ Signed Capacity Mandates for artisan clusters. Every offer passes a deterministi
 | `GET` | `/v1/public/clusters` | Clusters and k-anonymous village pins (no sign-in) |
 | `GET` | `/v1/stream/public` | SSE of capacity snapshots when they change (no sign-in) |
 
+## seller
+
+| Method | Path | Summary |
+|---|---|---|
+| `GET` | `/v1/public/product-photos/{photo_id}` | A seller's product photo (no sign-in) |
+| `GET` | `/v1/seller/orders` | Shop orders that include your products |
+| `POST` | `/v1/seller/photos` | Upload one product photo (raw JPEG, PNG or WebP body) |
+| `GET` | `/v1/seller/products` | Products you sell (coordinator: your cluster; admin: all) |
+| `POST` | `/v1/seller/products` | List a new product in the shop |
+| `PATCH` | `/v1/seller/products/{product_id}` | Change price, stock, details, or hide a product |
+
 ## shop
 
 | Method | Path | Summary |

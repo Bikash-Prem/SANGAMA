@@ -1,0 +1,61 @@
+{
+  "title": "Sell in the shop",
+  "lede": "List what you have ready. Buyers order it in the shop and pay cash on delivery; cluster staff pack and ship it.",
+  "nav": { "work": "My work", "sell": "Sell", "products": "Shop products" },
+  "tabs": { "label": "Products or orders", "products": "My products", "orders": "Orders" },
+  "category": { "toys": "Toys", "decor": "Home decor", "sarees": "Sarees" },
+  "list": {
+    "add": "Add a product",
+    "edit": "Edit",
+    "hide": "Hide",
+    "show": "Show in shop",
+    "hidden": "Hidden from the shop",
+    "inStock": "{{n}} in stock",
+    "soldOut": "Sold out",
+    "error": "Your products did not load",
+    "emptyTitle": "Nothing listed yet",
+    "emptyBody": "Add your first product with a photo, a price and how many you have."
+  },
+  "form": {
+    "newTitle": "New product",
+    "editTitle": "Edit product",
+    "photos": "Photos",
+    "photosHint": "1 to 6 photos. The first is the cover. Plain background, good light.",
+    "addPhoto": "Add photos",
+    "photoN": "Photo {{n}}",
+    "removePhoto": "Remove photo {{n}}",
+    "photoFailed": "The photo did not upload. Try again.",
+    "waitUpload": "Wait for the photos to finish uploading",
+    "title": "Product name",
+    "category": "Category",
+    "price": "Price (₹)",
+    "mrp": "M.R.P. (₹)",
+    "mrpHint": "Optional. Shown crossed out.",
+    "stock": "How many you have",
+    "description": "Description",
+    "highlights": "Highlights",
+    "highlightsHint": "One per line, up to 6. For example: Turned wood, lacquer finish",
+    "saving": "Saving…",
+    "publish": "Publish to shop",
+    "saveChanges": "Save changes",
+    "cancel": "Cancel",
+    "errTitle": "Enter a name of at least 3 letters",
+    "errPrice": "Enter a price of at least ₹1",
+    "errMrp": "M.R.P. cannot be lower than the price",
+    "errStock": "Enter how many you have (0 or more)",
+    "errPhotos": "Add at least one photo"
+  },
+  "orders": {
+    "error": "Orders did not load",
+    "emptyTitle": "No orders yet",
+    "emptyBody": "When a buyer orders one of your products, it shows here."
+  },
+  "status": {
+    "PLACED": "Ordered",
+    "PACKED": "Packed",
+    "SHIPPED": "Shipped",
+    "OUT_FOR_DELIVERY": "Out for delivery",
+    "DELIVERED": "Delivered",
+    "CANCELLED": "Cancelled"
+  }
+}

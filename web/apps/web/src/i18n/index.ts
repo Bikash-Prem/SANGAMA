@@ -6,8 +6,8 @@ import kn from "./kn.json";
 // Each screen owns src/screens/<screen>/i18n.en.json and i18n.kn.json, merged here under its namespace
 // (the folder name), so builders never edit the same file.
 type Dict = Record<string, unknown>;
-// The shop's strings load with the shop pages (screens/shop/strings.ts), not in the entry bundle.
-const screenFiles = import.meta.glob<Dict>(["../screens/*/i18n.*.json", "!../screens/shop/*"], {
+// The shop's and seller's strings load with their pages (screens/{shop,seller}/strings.ts), not in the entry bundle.
+const screenFiles = import.meta.glob<Dict>(["../screens/*/i18n.*.json", "!../screens/shop/*", "!../screens/seller/*"], {
   eager: true,
   import: "default",
 });

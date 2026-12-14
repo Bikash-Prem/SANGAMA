@@ -6,6 +6,7 @@ import { EmptyState } from "../../components/EmptyState";
 import { rupees } from "../../lib/format";
 import { ShopShell } from "./ShopShell";
 import { cart, cartCount, cartTotal, MAX_QTY, useCart } from "./cartStore";
+import { mediaUrl } from "../../lib/media";
 
 export default function CartPage() {
   const { t, i18n } = useTranslation();
@@ -60,7 +61,7 @@ export default function CartPage() {
                 to={`/item/${encodeURIComponent(l.product_id)}`}
                 className="size-24 shrink-0 overflow-hidden rounded-md bg-surface-sunken sm:size-32"
               >
-                <img src={l.image} alt="" className="size-full object-cover" />
+                <img src={mediaUrl(l.image)} alt="" className="size-full object-cover" />
               </Link>
               <div className="min-w-0 flex-1">
                 <Link to={`/item/${encodeURIComponent(l.product_id)}`} className="line-clamp-2 font-medium text-ink hover:text-brand">

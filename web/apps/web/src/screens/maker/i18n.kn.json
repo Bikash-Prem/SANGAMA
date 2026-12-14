@@ -74,6 +74,7 @@
   "cards": {
     "job": "[needs-review] ಇಂದಿನ ಕೆಲಸ",
     "earnings": "[needs-review] ನನ್ನ ಗಳಿಕೆ",
+    "sell": "[needs-review] ಅಂಗಡಿಯಲ್ಲಿ ಮಾರಾಟ ಮಾಡಿ",
     "call": "[needs-review] ಸಂಯೋಜಕರಿಗೆ ಕರೆ ಮಾಡಿ",
     "noHelpline": "[needs-review] ಸಹಾಯವಾಣಿ ಇನ್ನೂ ಇಲ್ಲ",
     "contactError": "[needs-review] ನಂಬರ್ ಬರಲಿಲ್ಲ."

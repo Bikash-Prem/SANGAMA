@@ -5,6 +5,7 @@ import type { Product } from "./api";
 import { rupees } from "../../lib/format";
 import { cn } from "../../lib/cn";
 import { Skeleton } from "../../components/Skeleton";
+import { mediaUrl } from "../../lib/media";
 
 export function off(p: { price_paise: number; mrp_paise: number | null }): number {
   return p.mrp_paise && p.mrp_paise > p.price_paise ? Math.round(((p.mrp_paise - p.price_paise) * 100) / p.mrp_paise) : 0;
@@ -39,7 +40,7 @@ export function ProductCard({ p, compact = false }: { p: Product; compact?: bool
     >
       <div className="aspect-square overflow-hidden bg-surface-sunken">
         <img
-          src={p.images[0]}
+          src={mediaUrl(p.images[0])}
           alt=""
           loading="lazy"
           decoding="async"

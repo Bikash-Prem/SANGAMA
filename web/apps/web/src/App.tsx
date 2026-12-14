@@ -30,6 +30,7 @@ const ShopOrderDetail = lazy(() => import("./screens/shop/OrderDetail"));
 const Account = lazy(() => import("./screens/shop/Account"));
 const Custom = lazy(() => import("./screens/shop/Custom"));
 const StaffOrders = lazy(() => import("./screens/shop/StaffOrders"));
+const Seller = lazy(() => import("./screens/seller"));
 
 const buyer = (el: ReactNode) => <RequireRole roles={["buyer"]}>{el}</RequireRole>;
 
@@ -103,6 +104,14 @@ export function App() {
             element={
               <RequireRole roles={["coordinator"]}>
                 <Kanban />
+              </RequireRole>
+            }
+          />
+          <Route
+            path="/sell"
+            element={
+              <RequireRole roles={["maker", "coordinator", "admin"]}>
+                <Seller />
               </RequireRole>
             }
           />

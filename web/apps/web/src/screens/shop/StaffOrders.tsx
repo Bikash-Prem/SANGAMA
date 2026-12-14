@@ -50,6 +50,7 @@ export default function StaffOrders() {
       nav={[
         { to: "/coordinator", label: t("kanban.nav"), end: true },
         { to: "/coordinator/shop", label: t("shop.staff.nav") },
+        { to: "/sell", label: t("kanban.productsNav") },
       ]}
     >
       <h1 className="font-display text-h1 font-semibold text-brand">{t("shop.staff.title")}</h1>

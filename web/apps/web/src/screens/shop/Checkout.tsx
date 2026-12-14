@@ -12,6 +12,7 @@ import { day, rupees } from "../../lib/format";
 import { cn } from "../../lib/cn";
 import { ShopShell } from "./ShopShell";
 import { cart, cartCount, cartTotal, deliveryBy, saveAddress, savedAddress, useCart } from "./cartStore";
+import { mediaUrl } from "../../lib/media";
 
 const EMPTY: ShopAddress = { name: "", phone: "", line1: "", line2: "", city: "", state: "Karnataka", pincode: "" };
 
@@ -217,7 +218,7 @@ export default function Checkout() {
             <ul className="mt-2 divide-y divide-line">
               {lines.map((l) => (
                 <li key={l.product_id} className="flex items-center gap-3 py-2">
-                  <img src={l.image} alt="" className="size-14 rounded-md object-cover" />
+                  <img src={mediaUrl(l.image)} alt="" className="size-14 rounded-md object-cover" />
                   <span className="min-w-0 flex-1 text-sm text-ink">
                     <span className="line-clamp-1">{l.title}</span>
                     <span className="text-ink-muted">{t("shop.checkout.qty", { n: l.qty })}</span>

@@ -21,6 +21,7 @@ from sqlalchemy import (
     ForeignKey,
     Index,
     Integer,
+    LargeBinary,
     String,
     Text,
     event,
@@ -487,10 +488,23 @@ class ProductRecord(Base):
     stock: Mapped[int] = mapped_column(Integer, default=0)
     active: Mapped[bool] = mapped_column(Boolean, default=True)
     created_at: Mapped[datetime] = mapped_column(UTCDateTime)
+    # The maker who sells it (None: the cluster's own starting catalog).
+    seller_id: Mapped[str | None] = mapped_column(String(64), nullable=True, index=True)
     __table_args__ = (
         CheckConstraint("price_paise > 0", name="ck_product_price"),
         CheckConstraint("stock >= 0", name="ck_product_stock"),
     )
+
+
+class ProductPhotoRecord(Base):
+    """A product photo a seller uploaded. Kept in the database: a free host's disk is wiped on restart."""
+
+    __tablename__ = "product_photos"
+    photo_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    owner: Mapped[str] = mapped_column(String(80), index=True)  # actor label of the uploader
+    content_type: Mapped[str] = mapped_column(String(32))
+    data: Mapped[bytes] = mapped_column(LargeBinary)
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime)
 
 
 class ShopOrderRecord(Base):

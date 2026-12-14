@@ -14,6 +14,7 @@ import { day, rupees, time } from "../../lib/format";
 import { cn } from "../../lib/cn";
 import { ShopShell } from "./ShopShell";
 import { statusTone } from "./Orders";
+import { mediaUrl } from "../../lib/media";
 
 export const FLOW = ["PLACED", "PACKED", "SHIPPED", "OUT_FOR_DELIVERY", "DELIVERED"] as const;
 
@@ -130,7 +131,7 @@ export default function OrderDetail() {
               <ul className="mt-2 divide-y divide-line">
                 {o.items.map((i) => (
                   <li key={i.product_id} className="flex items-center gap-3 py-2">
-                    <img src={i.image} alt="" className="size-16 rounded-md object-cover" />
+                    <img src={mediaUrl(i.image)} alt="" className="size-16 rounded-md object-cover" />
                     <span className="min-w-0 flex-1">
                       <Link to={`/item/${encodeURIComponent(i.product_id)}`} className="line-clamp-2 text-sm text-ink hover:text-brand">
                         {i.title}

@@ -59,6 +59,7 @@ const SCREENS: Screen[] = [
   { name: "tracker-open", role: "buyer", path: () => `/buyer/orders/${openId}` },
   { name: "tracker-settled", role: "buyer", path: () => `/buyer/orders/${settledId}` },
   { name: "maker-home", role: "maker", path: () => "/maker" },
+  { name: "seller", role: "maker", path: () => "/sell" },
   { name: "maker-earnings", role: "maker", path: () => "/maker/earnings" },
   { name: "kanban", role: "coordinator", path: () => "/coordinator" },
   { name: "kanban-drawer", role: "coordinator", path: () => `/coordinator/orders/${settledId}` },
