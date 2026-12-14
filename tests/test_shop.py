@@ -46,6 +46,18 @@ def test_seeding_products_runs_once(shop):
     assert w.svc.seed_products() == 0
 
 
+def test_seeding_adds_only_new_catalog_products_and_keeps_existing_stock(shop):
+    from db.models import ProductRecord
+
+    w, c = shop
+    with w.svc.tx() as s:
+        s.get(ProductRecord, "spinning-top").stock = 3  # sold down on a live database
+        s.delete(s.get(ProductRecord, "bear-stackers"))  # a database seeded before this product existed
+    assert w.svc.seed_products() == 1
+    assert c.get("/v1/public/products/bear-stackers").status_code == 200
+    assert c.get("/v1/public/products/spinning-top").json()["stock_left"] == 3
+
+
 def test_place_cod_order_takes_stock_and_prices_from_the_server(shop):
     _, c = shop
     before = c.get("/v1/public/products/spinning-top").json()["stock_left"]

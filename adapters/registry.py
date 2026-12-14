@@ -96,7 +96,7 @@ def build_adapters(cfg) -> Adapters:
     else:
         sms = MockSms()
 
-    if os.environ.get("SANGAMA_MAIL", "").lower() == "smtp":
+    if getattr(cfg, "mail_provider", "") == "smtp" or os.environ.get("SANGAMA_MAIL", "").lower() == "smtp":
         from adapters.mail import OtpRouter, SmtpMailer
 
         host, port, user, password, from_ = _env("SMTP_HOST", "SMTP_PORT", "SMTP_USER", "SMTP_PASSWORD", "SMTP_FROM")

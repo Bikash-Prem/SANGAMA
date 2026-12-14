@@ -16,6 +16,11 @@ PRODUCTS = [
      "A turned-wood tower of eleven lacquered rings with a little clown on top. Children sort the "
      "rings by size and colour; the rounded edges are smooth enough for small hands.",
      ["Turned wood, lacquer finish", "11 rings with a clown topper", "About 30 cm tall", TOY_CARE]),
+    ("bear-stackers", "Bear stacking toys, set of 3", "toys", "channapatna", "channapatna", 649, 799,
+     ["bear-stackers"], 12,
+     "Three wooden bear stackers: one in pastel rings, one in polka-dot browns and one in plain "
+     "natural wood. Each bear head sits on a peg over its stack of rings.",
+     ["Turned wood", "3 bears: pastel, polka-dot and natural wood", "Wipe with a dry cloth"]),
     ("teddy-stacker", "Teddy bear stacking toy", "toys", "channapatna", "channapatna", 399, None,
      ["teddy-stacker"], 18,
      "Six chunky rings stacked under a smiling teddy head. A first sorting toy that also stands on "

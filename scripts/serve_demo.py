@@ -84,6 +84,23 @@ def seed_if_empty(svc, makers: int) -> bool:
     return True
 
 
+def rename_old_designs(svc) -> int:
+    """Databases seeded by older code named the two starter designs "... (synthetic)". Drop that suffix;
+    nothing else about a design changes. Returns how many were renamed."""
+    from sqlalchemy import select
+
+    from db.models import DesignRecord
+
+    old = " (synthetic)"
+    with svc.tx() as s:
+        rows = s.execute(select(DesignRecord).where(DesignRecord.name.endswith(old))).scalars().all()
+        for d in rows:
+            d.name = d.name[: -len(old)]
+    if rows:
+        svc.__dict__.pop("_design_names", None)
+    return len(rows)
+
+
 def migrate(url: str) -> None:
     """Bring a PostgreSQL schema up to date (alembic upgrade head). In-memory SQLite is created
     from the models instead."""
@@ -120,9 +137,14 @@ def build(makers: int = 6):
                   refresh_ttl_s=cfg.refresh_token_ttl_s)
     svc.adapters = ad
     svc.demo_logins = dict(cfg.demo_logins)  # explicit demo phones only; validate() refused them outside demo
-    if cfg.sms_provider == "mock":
+    if cfg.sms_provider == "mock" and cfg.mail_provider == "smtp":
+        # Codes go out by email (free SMTP). A mock SMS reaches nobody, so phones are refused,
+        # except the explicit SANGAMA_DEMO_LOGINS phones with their fixed codes.
+        ad.sms.delivers_sms = False
+    elif cfg.sms_provider == "mock":
         ad.sms.delivers_email = False  # nobody can read a mock mailbox on a hosted demo: phone sign-in only
     seeded = seed_if_empty(svc, makers)
+    rename_old_designs(svc)
     svc.seed_products()  # databases created before the shop get its catalog too (no-op when present)
     made = bootstrap_staff(svc, os.environ.get("SANGAMA_BOOTSTRAP_STAFF", ""))
     where = "in-memory database" if cfg.database_url == "sqlite://" else "PostgreSQL"

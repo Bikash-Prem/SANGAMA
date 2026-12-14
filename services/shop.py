@@ -40,21 +40,24 @@ def _product_view(p: ProductRecord) -> dict:
 class ShopMixin(ServiceBase):
     # ------------------------------------------------------------------ catalog (public)
     def seed_products(self) -> int:
-        """Insert the starting catalog once. Returns how many products were added."""
+        """Insert catalog products the database does not have yet. Products already there (their stock,
+        price, edits) are never touched. Returns how many products were added."""
         from services.shop_catalog import PRODUCTS
 
         with self.tx() as s:
-            if s.execute(select(func.count()).select_from(ProductRecord)).scalar_one():
+            have = set(s.execute(select(ProductRecord.product_id)).scalars())
+            new = [p for p in PRODUCTS if p[0] not in have]
+            if not new:
                 return 0
             now = self.clock.now()
-            for i, (pid, title, cat, craft, cluster, price, mrp, imgs, stock, desc, hl) in enumerate(PRODUCTS):
+            for i, (pid, title, cat, craft, cluster, price, mrp, imgs, stock, desc, hl) in enumerate(new):
                 # one microsecond apart, so "newest first / catalog order" is stable and matches the list
                 s.add(ProductRecord(product_id=pid, title=title, category=cat, craft_id=craft, cluster_id=cluster,
                                     price_paise=price * 100, mrp_paise=mrp * 100 if mrp else None, images=imgs,
                                     description=desc, highlights=hl, stock=stock, active=True,
                                     created_at=now + timedelta(microseconds=i)))
             s.info["wrote"] = True
-            return len(PRODUCTS)
+            return len(new)
 
     def products(self, q: str = "", category: str = "") -> dict:
         with self.tx() as s:

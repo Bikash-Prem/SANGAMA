@@ -150,7 +150,8 @@ def create_app(service: Sangama | None = None, cfg: Settings | None = None, redi
                 # Fixed sign-in codes for configured test phones: nothing is texted, and the UI says so.
                 "test_codes": bool(cfg.demo_logins),
                 # How sign-in codes are delivered here: the sign-in page asks for the right thing.
-                "sign_in": ["phone", "email"] if getattr(svc.sms, "delivers_email", False) else ["phone"]}
+                "sign_in": [c for c, on in (("phone", getattr(svc.sms, "delivers_sms", True)),
+                                            ("email", getattr(svc.sms, "delivers_email", False))) if on]}
 
     @app.get("/healthz", tags=["ops"], summary="Liveness: the process is up")
     def healthz():

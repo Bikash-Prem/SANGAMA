@@ -11,6 +11,12 @@ import { cn } from "../../lib/cn";
 import { day, num } from "../../lib/format";
 import { attrLabel, attrValue } from "./shared";
 
+/** Photos of the starter designs (public/designs). Other designs show the placeholder. */
+const DESIGN_PHOTOS: Record<string, string> = {
+  "channapatna-rattle-v1": "/designs/channapatna-rattle-v1.jpg",
+  "ilkal-saree-v1": "/designs/ilkal-saree-v1.jpg",
+};
+
 type Crafts = Catalog["crafts"];
 
 export function labelText(l: unknown): string {
@@ -101,7 +107,18 @@ export function ProductStep({
                 onChange={() => onChange(d.design_class)}
                 className="sr-only"
               />
-              <PhotoPlaceholder ratio="4/3" className="max-sm:!aspect-auto max-sm:h-30" label={t("buyer-wizard.product.photo")} />
+              {DESIGN_PHOTOS[d.design_class] ? (
+                <img
+                  src={DESIGN_PHOTOS[d.design_class]}
+                  alt={d.name}
+                  loading="lazy"
+                  width={800}
+                  height={600}
+                  className="aspect-[4/3] w-full rounded-lg bg-white object-contain max-sm:h-30"
+                />
+              ) : (
+                <PhotoPlaceholder ratio="4/3" className="max-sm:!aspect-auto max-sm:h-30" label={t("buyer-wizard.product.photo")} />
+              )}
               <div className="p-2 pt-4">
                 <div className="flex items-start justify-between gap-3">
                   <span className="text-h3 font-semibold text-ink">{d.name}</span>
