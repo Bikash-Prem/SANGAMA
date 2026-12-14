@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { LogOut, WifiOff, AlertCircle, Check } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Route, Routes, useNavigate } from "react-router-dom";
@@ -10,6 +11,9 @@ import { MakerEarnings } from "./Earnings";
 import { MakerHome } from "./Home";
 import { OutboxProvider, useOutbox } from "./outbox";
 import { useMakerPwa } from "./pwa";
+import { RouteFallback } from "../../components/RouteFallback";
+
+const MandateForm = lazy(() => import("../mandate"));
 
 function Header() {
   const { t } = useTranslation();
@@ -87,6 +91,14 @@ export default function MakerScreen() {
           <Routes>
             <Route index element={<MakerHome makerId={makerId} />} />
             <Route path="earnings" element={<MakerEarnings makerId={makerId} />} />
+            <Route
+              path="mandate"
+              element={
+                <Suspense fallback={<RouteFallback />}>
+                  <MandateForm makerId={makerId} />
+                </Suspense>
+              }
+            />
             <Route path="*" element={<MakerHome makerId={makerId} />} />
           </Routes>
         </main>

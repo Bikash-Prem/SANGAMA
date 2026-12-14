@@ -1,0 +1,86 @@
+{
+  "back": "Back to my work",
+  "title": "Sign a mandate",
+  "lede": "Tell buyers what you can make, by when, and the lowest price you accept. Bulk orders are only offered to you at or above your price.",
+  "s1": "What will you make?",
+  "s2": "Wholesale: bulk orders",
+  "s2Hint": "Buyers order in bulk through the cluster. Your lowest price stays private: buyers and other makers never see it.",
+  "qty": "Pieces you can make",
+  "readyBy": "Ready by",
+  "floor": "Your lowest price per piece (₹)",
+  "floorHint": "You are never offered bulk work below this.",
+  "market": {
+    "title": "What the market shows",
+    "range": "Bulk orders for this design settled at {{low}} to {{high}} a piece (middle half of recent sales). Past sales, not advice.",
+    "noRange": "Not enough settled sales yet to show prices (needs at least 5 makers).",
+    "headroom": {
+      "NONE": "Signed makers already cover the open orders.",
+      "SOME": "Buyers want somewhat more than makers have signed for.",
+      "HIGH": "Buyers want much more than makers have signed for.",
+      "SUPPRESSED": ""
+    },
+    "mine": "Your last price for this design: {{price}}."
+  },
+  "helper": {
+    "toggle": "Work out my price",
+    "material": "Material cost per piece (₹)",
+    "perDay": "Pieces you make in a day",
+    "dayPay": "What you want to earn in a day (₹)",
+    "result": "Covers your costs: {{price}} a piece",
+    "days": "{{qty}} pieces take about {{days}} working days.",
+    "use": "Use this price"
+  },
+  "valid": "Offer open for",
+  "days": "{{n}} days",
+  "validHint": "Buyers can be matched to it until {{date}}. You can withdraw it before it is promised to an order.",
+  "s3": "Retail: sell in the shop (optional)",
+  "retail": {
+    "toggle": "Also sell some pieces one by one in the shop",
+    "price": "Shop price per piece (₹)",
+    "priceHint": "At least your bulk price ({{floor}}).",
+    "qty": "Pieces for the shop",
+    "shopRange": "{{n}} {{category}} in the shop now cost {{low}} to {{high}}."
+  },
+  "category": { "toys": "toys", "sarees": "sarees", "decor": "decor items" },
+  "s4": "Check and sign",
+  "readBack": "I will make {{qty}} × {{name}}, ready by {{date}}, for bulk orders at no less than {{price}} a piece. This offer is open until {{until}}.",
+  "readBackEmpty": "Fill in the steps above to see what you are signing.",
+  "readBackRetail": "I will also sell {{qty}} in the shop at {{price}} each (you add photos next).",
+  "agree": "I agree. Buyers can be matched to this offer, and the cluster coordinator will see the pieces and date (not my price).",
+  "sign": "Sign mandate",
+  "signing": "Signing…",
+  "privacy": "Signed and stored securely. Your price is encrypted and only you can see it.",
+  "noDesigns": "No designs for your cluster yet",
+  "noDesignsBody": "Ask your cluster coordinator to add the designs you make.",
+  "err": {
+    "catalog": "Designs did not load",
+    "design": "Choose what you will make",
+    "qty": "Enter how many pieces (1 or more)",
+    "readyBy": "Choose a date after today",
+    "floor": "Enter your lowest price (at least ₹1)",
+    "retailPrice": "Enter a shop price (at least ₹1)",
+    "retailBelow": "The shop price cannot be lower than your bulk price",
+    "retailQty": "Enter how many for the shop (1 or more)",
+    "agree": "Tick the box to agree before signing"
+  },
+  "done": {
+    "title": "Mandate signed",
+    "body": "{{qty}} × {{name}} at no less than {{price}} a piece, open until {{date}}.",
+    "sell": "Put {{qty}} in the shop at {{price}}",
+    "home": "Back to my work"
+  },
+  "mine": {
+    "title": "My mandates",
+    "empty": "You have not signed any yet.",
+    "error": "Your mandates did not load",
+    "active": "Open",
+    "ended": "Ended",
+    "withdrawn": "Withdrawn",
+    "pieces": "Pieces",
+    "promised": "{{qty}} ({{used}} promised to orders)",
+    "lowest": "Lowest price",
+    "readyBy": "Ready by",
+    "until": "Open until",
+    "withdraw": "Withdraw"
+  }
+}

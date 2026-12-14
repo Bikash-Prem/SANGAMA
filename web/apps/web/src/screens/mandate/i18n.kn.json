@@ -1,0 +1,86 @@
+{
+  "back": "[needs-review] ನನ್ನ ಕೆಲಸಕ್ಕೆ ಹಿಂದಕ್ಕೆ",
+  "title": "[needs-review] ಒಪ್ಪಂದಕ್ಕೆ ಸಹಿ ಮಾಡಿ",
+  "lede": "[needs-review] ನೀವು ಏನು, ಎಷ್ಟು, ಯಾವಾಗದೊಳಗೆ ಮಾಡಬಲ್ಲಿರಿ ಮತ್ತು ನೀವು ಒಪ್ಪುವ ಕನಿಷ್ಠ ಬೆಲೆ ತಿಳಿಸಿ. ನಿಮ್ಮ ಬೆಲೆಗಿಂತ ಕಡಿಮೆ ಬೃಹತ್ ಆರ್ಡರ್ ನಿಮಗೆ ಬರುವುದಿಲ್ಲ.",
+  "s1": "[needs-review] ನೀವು ಏನು ಮಾಡುತ್ತೀರಿ?",
+  "s2": "[needs-review] ಸಗಟು: ಬೃಹತ್ ಆರ್ಡರ್‌ಗಳು",
+  "s2Hint": "[needs-review] ನಿಮ್ಮ ಕನಿಷ್ಠ ಬೆಲೆ ಗುಟ್ಟಾಗಿರುತ್ತದೆ: ಖರೀದಿದಾರರು ಮತ್ತು ಇತರ ಕುಶಲಕರ್ಮಿಗಳು ನೋಡುವುದಿಲ್ಲ.",
+  "qty": "[needs-review] ಎಷ್ಟು ತುಂಡು ಮಾಡಬಲ್ಲಿರಿ",
+  "readyBy": "[needs-review] ಸಿದ್ಧವಾಗುವ ದಿನಾಂಕ",
+  "floor": "[needs-review] ಒಂದು ತುಂಡಿಗೆ ನಿಮ್ಮ ಕನಿಷ್ಠ ಬೆಲೆ (₹)",
+  "floorHint": "[needs-review] ಇದಕ್ಕಿಂತ ಕಡಿಮೆ ಬೆಲೆಯ ಕೆಲಸ ನಿಮಗೆ ಬರುವುದಿಲ್ಲ.",
+  "market": {
+    "title": "[needs-review] ಮಾರುಕಟ್ಟೆ ಮಾಹಿತಿ",
+    "range": "[needs-review] ಈ ವಿನ್ಯಾಸದ ಬೃಹತ್ ಆರ್ಡರ್‌ಗಳು ತುಂಡಿಗೆ {{low}} ರಿಂದ {{high}} ಗೆ ಮುಗಿದಿವೆ. ಇದು ಹಿಂದಿನ ಮಾರಾಟ, ಸಲಹೆ ಅಲ್ಲ.",
+    "noRange": "[needs-review] ಬೆಲೆ ತೋರಿಸಲು ಇನ್ನೂ ಸಾಕಷ್ಟು ಮಾರಾಟ ಆಗಿಲ್ಲ.",
+    "headroom": {
+      "NONE": "[needs-review] ಈಗಿರುವ ಆರ್ಡರ್‌ಗಳಿಗೆ ಸಾಕಷ್ಟು ಕುಶಲಕರ್ಮಿಗಳು ಸಹಿ ಮಾಡಿದ್ದಾರೆ.",
+      "SOME": "[needs-review] ಖರೀದಿದಾರರಿಗೆ ಸ್ವಲ್ಪ ಹೆಚ್ಚು ಬೇಕಿದೆ.",
+      "HIGH": "[needs-review] ಖರೀದಿದಾರರಿಗೆ ತುಂಬಾ ಹೆಚ್ಚು ಬೇಕಿದೆ.",
+      "SUPPRESSED": ""
+    },
+    "mine": "[needs-review] ಈ ವಿನ್ಯಾಸಕ್ಕೆ ನಿಮ್ಮ ಹಿಂದಿನ ಬೆಲೆ: {{price}}."
+  },
+  "helper": {
+    "toggle": "[needs-review] ನನ್ನ ಬೆಲೆ ಲೆಕ್ಕ ಹಾಕಿ",
+    "material": "[needs-review] ತುಂಡಿಗೆ ಸಾಮಗ್ರಿ ಖರ್ಚು (₹)",
+    "perDay": "[needs-review] ದಿನಕ್ಕೆ ಎಷ್ಟು ತುಂಡು",
+    "dayPay": "[needs-review] ದಿನಕ್ಕೆ ಬೇಕಾದ ಗಳಿಕೆ (₹)",
+    "result": "[needs-review] ನಿಮ್ಮ ಖರ್ಚು ಸರಿದೂಗಲು: ತುಂಡಿಗೆ {{price}}",
+    "days": "[needs-review] {{qty}} ತುಂಡಿಗೆ ಸುಮಾರು {{days}} ಕೆಲಸದ ದಿನ.",
+    "use": "[needs-review] ಈ ಬೆಲೆ ಬಳಸಿ"
+  },
+  "valid": "[needs-review] ಆಫರ್ ತೆರೆದಿರುವ ಅವಧಿ",
+  "days": "[needs-review] {{n}} ದಿನ",
+  "validHint": "[needs-review] {{date}} ವರೆಗೆ ಆರ್ಡರ್‌ಗಳಿಗೆ ಹೊಂದಿಸಬಹುದು. ಆರ್ಡರ್‌ಗೆ ನೀಡುವ ಮೊದಲು ಹಿಂಪಡೆಯಬಹುದು.",
+  "s3": "[needs-review] ಚಿಲ್ಲರೆ: ಅಂಗಡಿಯಲ್ಲಿ ಮಾರಾಟ (ಐಚ್ಛಿಕ)",
+  "retail": {
+    "toggle": "[needs-review] ಕೆಲವು ತುಂಡುಗಳನ್ನು ಅಂಗಡಿಯಲ್ಲೂ ಮಾರಾಟ ಮಾಡಿ",
+    "price": "[needs-review] ಅಂಗಡಿ ಬೆಲೆ ತುಂಡಿಗೆ (₹)",
+    "priceHint": "[needs-review] ಕನಿಷ್ಠ ನಿಮ್ಮ ಸಗಟು ಬೆಲೆ ({{floor}}).",
+    "qty": "[needs-review] ಅಂಗಡಿಗೆ ಎಷ್ಟು ತುಂಡು",
+    "shopRange": "[needs-review] ಅಂಗಡಿಯಲ್ಲಿರುವ {{n}} {{category}} ಬೆಲೆ {{low}} ರಿಂದ {{high}}."
+  },
+  "category": { "toys": "[needs-review] ಆಟಿಕೆಗಳು", "sarees": "[needs-review] ಸೀರೆಗಳು", "decor": "[needs-review] ಅಲಂಕಾರ ವಸ್ತುಗಳು" },
+  "s4": "[needs-review] ಪರಿಶೀಲಿಸಿ ಸಹಿ ಮಾಡಿ",
+  "readBack": "[needs-review] ನಾನು {{qty}} × {{name}} ಅನ್ನು {{date}} ಒಳಗೆ, ತುಂಡಿಗೆ ಕನಿಷ್ಠ {{price}} ಬೆಲೆಗೆ ಬೃಹತ್ ಆರ್ಡರ್‌ಗಳಿಗೆ ಮಾಡುತ್ತೇನೆ. ಈ ಆಫರ್ {{until}} ವರೆಗೆ ತೆರೆದಿರುತ್ತದೆ.",
+  "readBackEmpty": "[needs-review] ನೀವು ಏನಕ್ಕೆ ಸಹಿ ಮಾಡುತ್ತಿದ್ದೀರಿ ಎಂದು ನೋಡಲು ಮೇಲಿನ ಹಂತಗಳನ್ನು ತುಂಬಿ.",
+  "readBackRetail": "[needs-review] {{qty}} ತುಂಡುಗಳನ್ನು ಅಂಗಡಿಯಲ್ಲಿ ತಲಾ {{price}} ಗೆ ಮಾರುತ್ತೇನೆ (ಮುಂದೆ ಫೋಟೋ ಸೇರಿಸಿ).",
+  "agree": "[needs-review] ನಾನು ಒಪ್ಪುತ್ತೇನೆ. ಸಂಯೋಜಕರು ತುಂಡುಗಳು ಮತ್ತು ದಿನಾಂಕ ನೋಡುತ್ತಾರೆ (ನನ್ನ ಬೆಲೆ ಅಲ್ಲ).",
+  "sign": "[needs-review] ಒಪ್ಪಂದಕ್ಕೆ ಸಹಿ ಮಾಡಿ",
+  "signing": "[needs-review] ಸಹಿ ಆಗುತ್ತಿದೆ…",
+  "privacy": "[needs-review] ಸುರಕ್ಷಿತವಾಗಿ ಉಳಿಸಲಾಗಿದೆ. ನಿಮ್ಮ ಬೆಲೆ ನಿಮಗೆ ಮಾತ್ರ ಕಾಣುತ್ತದೆ.",
+  "noDesigns": "[needs-review] ನಿಮ್ಮ ಕ್ಲಸ್ಟರ್‌ಗೆ ಇನ್ನೂ ವಿನ್ಯಾಸಗಳಿಲ್ಲ",
+  "noDesignsBody": "[needs-review] ನೀವು ಮಾಡುವ ವಿನ್ಯಾಸ ಸೇರಿಸಲು ಸಂಯೋಜಕರನ್ನು ಕೇಳಿ.",
+  "err": {
+    "catalog": "[needs-review] ವಿನ್ಯಾಸಗಳು ಲೋಡ್ ಆಗಲಿಲ್ಲ",
+    "design": "[needs-review] ನೀವು ಏನು ಮಾಡುತ್ತೀರಿ ಎಂದು ಆರಿಸಿ",
+    "qty": "[needs-review] ಎಷ್ಟು ತುಂಡು ಎಂದು ನಮೂದಿಸಿ (1 ಅಥವಾ ಹೆಚ್ಚು)",
+    "readyBy": "[needs-review] ಇಂದಿನ ನಂತರದ ದಿನಾಂಕ ಆರಿಸಿ",
+    "floor": "[needs-review] ಕನಿಷ್ಠ ಬೆಲೆ ನಮೂದಿಸಿ (ಕನಿಷ್ಠ ₹1)",
+    "retailPrice": "[needs-review] ಅಂಗಡಿ ಬೆಲೆ ನಮೂದಿಸಿ (ಕನಿಷ್ಠ ₹1)",
+    "retailBelow": "[needs-review] ಅಂಗಡಿ ಬೆಲೆ ಸಗಟು ಬೆಲೆಗಿಂತ ಕಡಿಮೆ ಇರಬಾರದು",
+    "retailQty": "[needs-review] ಅಂಗಡಿಗೆ ಎಷ್ಟು ಎಂದು ನಮೂದಿಸಿ (1 ಅಥವಾ ಹೆಚ್ಚು)",
+    "agree": "[needs-review] ಸಹಿ ಮಾಡುವ ಮೊದಲು ಒಪ್ಪಿಗೆ ಗುರುತು ಹಾಕಿ"
+  },
+  "done": {
+    "title": "[needs-review] ಒಪ್ಪಂದಕ್ಕೆ ಸಹಿ ಆಯಿತು",
+    "body": "[needs-review] {{qty}} × {{name}}, ತುಂಡಿಗೆ ಕನಿಷ್ಠ {{price}}, {{date}} ವರೆಗೆ.",
+    "sell": "[needs-review] {{qty}} ತುಂಡು ಅಂಗಡಿಗೆ {{price}} ಗೆ ಸೇರಿಸಿ",
+    "home": "[needs-review] ನನ್ನ ಕೆಲಸಕ್ಕೆ ಹಿಂದಕ್ಕೆ"
+  },
+  "mine": {
+    "title": "[needs-review] ನನ್ನ ಒಪ್ಪಂದಗಳು",
+    "empty": "[needs-review] ಇನ್ನೂ ಯಾವುದಕ್ಕೂ ಸಹಿ ಮಾಡಿಲ್ಲ.",
+    "error": "[needs-review] ನಿಮ್ಮ ಒಪ್ಪಂದಗಳು ಲೋಡ್ ಆಗಲಿಲ್ಲ",
+    "active": "[needs-review] ತೆರೆದಿದೆ",
+    "ended": "[needs-review] ಮುಗಿದಿದೆ",
+    "withdrawn": "[needs-review] ಹಿಂಪಡೆಯಲಾಗಿದೆ",
+    "pieces": "[needs-review] ತುಂಡುಗಳು",
+    "promised": "[needs-review] {{qty}} ({{used}} ಆರ್ಡರ್‌ಗಳಿಗೆ ನೀಡಲಾಗಿದೆ)",
+    "lowest": "[needs-review] ಕನಿಷ್ಠ ಬೆಲೆ",
+    "readyBy": "[needs-review] ಸಿದ್ಧವಾಗುವ ದಿನಾಂಕ",
+    "until": "[needs-review] ತೆರೆದಿರುವುದು",
+    "withdraw": "[needs-review] ಹಿಂಪಡೆಯಿರಿ"
+  }
+}

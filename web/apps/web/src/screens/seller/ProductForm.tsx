@@ -17,13 +17,17 @@ const toPaise = (rupees: string) => Math.round(Number(rupees) * 100);
 const toRupees = (paise: number | null | undefined) => (paise == null ? "" : String(paise / 100));
 
 /** Add a product, or edit one (`product` given). Photos upload as soon as they are picked. */
-export function ProductForm({ product, onDone }: { product?: SellerProduct; onDone: () => void }) {
+export type Prefill = { title?: string; category?: string; price?: string; stock?: string };
+
+export function ProductForm({ product, prefill, onDone }: { product?: SellerProduct; prefill?: Prefill; onDone: () => void }) {
   const { t } = useTranslation();
-  const [title, setTitle] = useState(product?.title ?? "");
-  const [category, setCategory] = useState<Category>((product?.category as Category) ?? "toys");
-  const [price, setPrice] = useState(toRupees(product?.price_paise));
+  const [title, setTitle] = useState(product?.title ?? prefill?.title ?? "");
+  const [category, setCategory] = useState<Category>(
+    (product?.category as Category) ?? (CATEGORIES.includes(prefill?.category as Category) ? (prefill?.category as Category) : "toys"),
+  );
+  const [price, setPrice] = useState(product ? toRupees(product.price_paise) : (prefill?.price ?? ""));
   const [mrp, setMrp] = useState(toRupees(product?.mrp_paise));
-  const [stock, setStock] = useState(product ? String(product.stock) : "");
+  const [stock, setStock] = useState(product ? String(product.stock) : (prefill?.stock ?? ""));
   const [description, setDescription] = useState(product?.description ?? "");
   const [highlights, setHighlights] = useState((product?.highlights ?? []).join("\n"));
   const [photos, setPhotos] = useState<Photo[]>(product ? product.photo_ids.map((id, i) => ({ id, url: product.images[i] ?? "" })) : []);

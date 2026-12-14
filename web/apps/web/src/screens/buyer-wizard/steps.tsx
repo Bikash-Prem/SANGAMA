@@ -10,12 +10,7 @@ import type { Catalog, DesignRow } from "../../api/schemas";
 import { cn } from "../../lib/cn";
 import { day, num } from "../../lib/format";
 import { attrLabel, attrValue } from "./shared";
-
-/** Photos of the starter designs (public/designs). Other designs show the placeholder. */
-const DESIGN_PHOTOS: Record<string, string> = {
-  "channapatna-rattle-v1": "/designs/channapatna-rattle-v1.jpg",
-  "ilkal-saree-v1": "/designs/ilkal-saree-v1.jpg",
-};
+import { DESIGN_PHOTOS } from "../../lib/designPhotos";
 
 type Crafts = Catalog["crafts"];
 

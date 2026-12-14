@@ -2,6 +2,7 @@ import "./strings";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
+import { useSearchParams } from "react-router-dom";
 import { Package, Plus, Store } from "lucide-react";
 import { useSession } from "../../auth/session";
 import { useAction } from "../../api/useAction";
@@ -77,7 +78,16 @@ function ProductRow({ p, onEdit }: { p: SellerProduct; onEdit: () => void }) {
 
 function Products() {
   const { t } = useTranslation();
-  const [editing, setEditing] = useState<SellerProduct | "new" | null>(null);
+  const [params, setParams] = useSearchParams();
+  // Arriving from a signed mandate (/sell?new=1&title=...): open the new-product form already filled in.
+  const prefill = params.get("new")
+    ? Object.fromEntries(["title", "category", "price", "stock"].map((k) => [k, params.get(k) ?? ""]))
+    : undefined;
+  const [editing, setEditing] = useState<SellerProduct | "new" | null>(prefill ? "new" : null);
+  const done = () => {
+    setEditing(null);
+    if (prefill) setParams({}, { replace: true });
+  };
   const q = useQuery({ queryKey: SELLER_KEY, queryFn: ({ signal }) => listMyProducts(signal) });
 
   if (editing) {
@@ -87,7 +97,7 @@ function Products() {
           {editing === "new" ? t("seller.form.newTitle") : t("seller.form.editTitle")}
         </h2>
         <div className="mt-5">
-          <ProductForm product={editing === "new" ? undefined : editing} onDone={() => setEditing(null)} />
+          <ProductForm product={editing === "new" ? undefined : editing} prefill={editing === "new" ? prefill : undefined} onDone={done} />
         </div>
       </Card>
     );
