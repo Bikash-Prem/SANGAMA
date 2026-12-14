@@ -216,6 +216,7 @@ export default function KanbanScreen() {
       nav={[
         { to: "/coordinator", label: t("kanban.nav"), end: true },
         { to: "/coordinator/shop", label: t("kanban.shopNav") },
+        { to: "/sell", label: t("kanban.productsNav") },
       ]}
       right={<LiveIndicator status={live} />}
     >

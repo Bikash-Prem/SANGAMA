@@ -39,6 +39,21 @@ services:
       # "+91XXXXXXXXXX:NNNNNN,+91YYYYYYYYYY:MMMMMM" (phone:6-digit code). Pick your own codes; never commit them.
       - key: SANGAMA_DEMO_LOGINS
         sync: false
+      # Free sign-in codes by EMAIL through your own SMTP account (Gmail: an App Password, not your
+      # normal password). Set SANGAMA_MAIL=smtp and the SMTP_* values in the dashboard. Then any email
+      # address can sign in (new addresses become buyers); phones work only if listed in SANGAMA_DEMO_LOGINS.
+      - key: SANGAMA_MAIL
+        sync: false
+      - key: SMTP_HOST
+        value: smtp.gmail.com
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: SMTP_FROM
+        sync: false
       # For real SMS later: set SANGAMA_SMS=twilio (+ TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_SMS_FROM)
       # or SANGAMA_SMS=msg91 (+ MSG91_AUTH_KEY, MSG91_OTP_TEMPLATE_ID). See docs/DEPLOY_RENDER.md.
       # Who you are: "admin:+91XXXXXXXXXX" (comma-separate more; coordinator:+91...@channapatna).

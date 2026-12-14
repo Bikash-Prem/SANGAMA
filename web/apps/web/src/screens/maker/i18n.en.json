@@ -74,6 +74,9 @@
   "cards": {
     "job": "Today's job",
     "earnings": "My earnings",
+    "sell": "Sell in the shop",
+    "mandate": "Sign a mandate",
+    "mandateSub": "Your pieces, date and lowest price",
     "call": "Call coordinator",
     "noHelpline": "No helpline set for your cluster",
     "contactError": "Number did not load."

@@ -14,6 +14,7 @@ import { ShopShell } from "./ShopShell";
 import { PRODUCTS_KEY } from "./Home";
 import { Price, ProductCard } from "./ProductCard";
 import { cart, deliveryBy, MAX_QTY } from "./cartStore";
+import { mediaUrl } from "../../lib/media";
 
 const CLUSTER_NAME: Record<string, string> = { channapatna: "Channapatna", ilkal: "Ilkal" };
 
@@ -74,7 +75,7 @@ export default function ProductPage() {
       <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)_320px]">
         <div>
           <div className="aspect-square overflow-hidden rounded-lg border border-line bg-surface">
-            <img src={p.images[img]} alt={p.title} className="size-full object-contain" />
+            <img src={mediaUrl(p.images[img])} alt={p.title} className="size-full object-contain" />
           </div>
           {p.images.length > 1 && (
             <ul className="mt-2 flex gap-2 overflow-x-auto" aria-label={t("shop.product.photos")}>
@@ -87,7 +88,7 @@ export default function ProductPage() {
                     aria-current={i === img}
                     className={cn("size-16 overflow-hidden rounded-md border-2", i === img ? "border-brand" : "border-line")}
                   >
-                    <img src={src} alt="" className="size-full object-cover" />
+                    <img src={mediaUrl(src)} alt="" className="size-full object-cover" />
                   </button>
                 </li>
               ))}

@@ -67,7 +67,9 @@ export default function SignIn() {
   // Google refuses its sign-in inside embedded web views, so the Android app keeps phone sign-in only.
   const googleClientId = isNative ? null : meta.data?.google_client_id;
   const devOn = DEV_AUTH_ENABLED && meta.data?.dev_sign_in;
-  const phoneOnly = meta.data?.sign_in?.length === 1 && meta.data.sign_in[0] === "phone";
+  const only = meta.data?.sign_in?.length === 1 ? meta.data.sign_in[0] : undefined;
+  const phoneOnly = only === "phone";
+  const emailOnly = only === "email";
 
   if (signedIn) return <Navigate to={landingFor(signedIn.role)} replace />;
 
@@ -83,7 +85,9 @@ export default function SignIn() {
       <main id="main" tabIndex={-1} className="mx-auto grid max-w-5xl gap-6 px-4 py-10 sm:px-6 md:grid-cols-[1fr_1.1fr] md:py-16">
         <div>
           <h1 className="font-display text-h1 font-semibold text-brand">{t("signin.title")}</h1>
-          <p className="mt-3 max-w-md text-ink-muted">{t(phoneOnly ? "signin.hintPhone" : "signin.hint")}</p>
+          <p className="mt-3 max-w-md text-ink-muted">
+            {t(phoneOnly ? "signin.hintPhone" : emailOnly ? "signin.hintEmail" : "signin.hint")}
+          </p>
           <Card className="mt-8">
             <form
               noValidate
@@ -95,9 +99,9 @@ export default function SignIn() {
               className="space-y-4"
             >
               <Input
-                label={t(phoneOnly ? "signin.loginPhone" : "signin.login")}
-                autoComplete={phoneOnly ? "tel" : "username"}
-                inputMode={phoneOnly ? "tel" : undefined}
+                label={t(phoneOnly ? "signin.loginPhone" : emailOnly ? "signin.loginEmail" : "signin.login")}
+                autoComplete={phoneOnly ? "tel" : emailOnly ? "email" : "username"}
+                inputMode={phoneOnly ? "tel" : emailOnly ? "email" : undefined}
                 value={login}
                 onChange={(e) => setLogin(e.target.value)}
                 error={send.fieldErrors.login}

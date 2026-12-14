@@ -80,6 +80,34 @@ class ShopOrder(Strict):
     payment: Literal["cod"] = "cod"
 
 
+PhotoId = Field(min_length=1, max_length=64, pattern=r"^[a-z0-9_\-]+$")
+
+
+class SellerProduct(Strict):
+    title: str = Field(min_length=3, max_length=160)
+    category: Literal["toys", "decor", "sarees"]
+    price_paise: int = Field(ge=100, le=10_000_000)  # Rs 1 to Rs 1,00,000
+    mrp_paise: int | None = Field(default=None, ge=100, le=10_000_000)
+    stock: int = Field(ge=0, le=10_000)
+    description: str = Field(default="", max_length=2000)
+    highlights: list[str] = Field(default_factory=list, max_length=6)
+    photo_ids: list[str] = Field(min_length=1, max_length=6)
+    seller_id: str | None = Field(default=None, max_length=64)  # staff listing for a maker of their cluster
+    cluster_id: str | None = Field(default=None, max_length=40)  # admin listing for a cluster
+
+
+class SellerProductPatch(Strict):
+    title: str | None = Field(default=None, min_length=3, max_length=160)
+    category: Literal["toys", "decor", "sarees"] | None = None
+    price_paise: int | None = Field(default=None, ge=100, le=10_000_000)
+    mrp_paise: int | None = Field(default=None, ge=100, le=10_000_000)
+    stock: int | None = Field(default=None, ge=0, le=10_000)
+    description: str | None = Field(default=None, max_length=2000)
+    highlights: list[str] | None = Field(default=None, max_length=6)
+    photo_ids: list[str] | None = Field(default=None, min_length=1, max_length=6)
+    active: bool | None = None
+
+
 class ShopAdvance(Strict):
     to: Literal["PACKED", "SHIPPED", "OUT_FOR_DELIVERY", "DELIVERED"]
 

@@ -91,8 +91,9 @@ class ReportingMixin(ServiceBase):
             if actor.role is Role.MAKER:
                 mine = s.execute(select(MandateRecord).where(MandateRecord.maker_id == actor.actor_id,
                                                              MandateRecord.design_class == design_class,
-                                                             MandateRecord.revoked.is_(False))).scalars().all()
-                out["my_floor_paise"] = mine[-1].floor_paise if mine else None  # hers only
+                                                             MandateRecord.revoked.is_(False))
+                                     .order_by(MandateRecord.signed_at)).scalars().all()
+                out["my_floor_paise"] = mine[-1].floor_paise if mine else None  # hers only, latest signed
             return out
 
 

@@ -28,33 +28,42 @@ MAX_LINES = 20
 MAX_QTY = 20
 DELIVERY_DAYS = 6  # promised delivery window shown at checkout and on the order
 IMAGE_BASE = "/products/"
+PHOTO_BASE = "/v1/public/product-photos/"
+
+
+def image_url(ref: str) -> str:
+    """A seller's uploaded photo (ph_...) is served by the API; the starting catalog ships with the app."""
+    return PHOTO_BASE + ref if ref.startswith("ph_") else IMAGE_BASE + ref + ".jpg"
 
 
 def _product_view(p: ProductRecord) -> dict:
     return {"product_id": p.product_id, "title": p.title, "category": p.category, "craft_id": p.craft_id,
             "cluster_id": p.cluster_id, "price_paise": p.price_paise, "mrp_paise": p.mrp_paise,
-            "images": [IMAGE_BASE + i + ".jpg" for i in p.images], "description": p.description,
+            "images": [image_url(i) for i in p.images], "description": p.description,
             "highlights": list(p.highlights), "in_stock": p.stock > 0, "stock_left": min(p.stock, 10)}
 
 
 class ShopMixin(ServiceBase):
     # ------------------------------------------------------------------ catalog (public)
     def seed_products(self) -> int:
-        """Insert the starting catalog once. Returns how many products were added."""
+        """Insert catalog products the database does not have yet. Products already there (their stock,
+        price, edits) are never touched. Returns how many products were added."""
         from services.shop_catalog import PRODUCTS
 
         with self.tx() as s:
-            if s.execute(select(func.count()).select_from(ProductRecord)).scalar_one():
+            have = set(s.execute(select(ProductRecord.product_id)).scalars())
+            new = [p for p in PRODUCTS if p[0] not in have]
+            if not new:
                 return 0
             now = self.clock.now()
-            for i, (pid, title, cat, craft, cluster, price, mrp, imgs, stock, desc, hl) in enumerate(PRODUCTS):
+            for i, (pid, title, cat, craft, cluster, price, mrp, imgs, stock, desc, hl) in enumerate(new):
                 # one microsecond apart, so "newest first / catalog order" is stable and matches the list
                 s.add(ProductRecord(product_id=pid, title=title, category=cat, craft_id=craft, cluster_id=cluster,
                                     price_paise=price * 100, mrp_paise=mrp * 100 if mrp else None, images=imgs,
                                     description=desc, highlights=hl, stock=stock, active=True,
                                     created_at=now + timedelta(microseconds=i)))
             s.info["wrote"] = True
-            return len(PRODUCTS)
+            return len(new)
 
     def products(self, q: str = "", category: str = "") -> dict:
         with self.tx() as s:
@@ -111,7 +120,7 @@ class ShopMixin(ServiceBase):
                 if p.stock < qty:
                     raise Conflict(f"only {p.stock} left of {p.title}" if p.stock else f"{p.title} is out of stock")
                 p.stock -= qty
-                lines.append({"product_id": pid, "title": p.title, "image": IMAGE_BASE + p.images[0] + ".jpg",
+                lines.append({"product_id": pid, "title": p.title, "image": image_url(p.images[0]),
                               "qty": qty, "price_paise": p.price_paise})
                 total += qty * p.price_paise
             now = self.clock.now()

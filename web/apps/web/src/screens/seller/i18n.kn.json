@@ -1,0 +1,65 @@
+{
+  "title": "[needs-review] ಅಂಗಡಿಯಲ್ಲಿ ಮಾರಾಟ ಮಾಡಿ",
+  "lede": "[needs-review] ಸಿದ್ಧವಾಗಿರುವ ವಸ್ತುಗಳನ್ನು ಸೇರಿಸಿ. ಖರೀದಿದಾರರು ಅಂಗಡಿಯಲ್ಲಿ ಆರ್ಡರ್ ಮಾಡಿ ಡೆಲಿವರಿ ವೇಳೆ ಹಣ ಕೊಡುತ್ತಾರೆ; ಕ್ಲಸ್ಟರ್ ಸಿಬ್ಬಂದಿ ಪ್ಯಾಕ್ ಮಾಡಿ ಕಳುಹಿಸುತ್ತಾರೆ.",
+  "nav": { "work": "[needs-review] ನನ್ನ ಕೆಲಸ", "sell": "[needs-review] ಮಾರಾಟ", "products": "[needs-review] ಅಂಗಡಿ ವಸ್ತುಗಳು" },
+  "tabs": {
+    "label": "[needs-review] ವಸ್ತುಗಳು ಅಥವಾ ಆರ್ಡರ್‌ಗಳು",
+    "products": "[needs-review] ನನ್ನ ವಸ್ತುಗಳು",
+    "orders": "[needs-review] ಆರ್ಡರ್‌ಗಳು"
+  },
+  "category": { "toys": "[needs-review] ಆಟಿಕೆಗಳು", "decor": "[needs-review] ಮನೆ ಅಲಂಕಾರ", "sarees": "[needs-review] ಸೀರೆಗಳು" },
+  "list": {
+    "add": "[needs-review] ವಸ್ತು ಸೇರಿಸಿ",
+    "edit": "[needs-review] ಬದಲಿಸಿ",
+    "hide": "[needs-review] ಮರೆಮಾಡಿ",
+    "show": "[needs-review] ಅಂಗಡಿಯಲ್ಲಿ ತೋರಿಸಿ",
+    "hidden": "[needs-review] ಅಂಗಡಿಯಲ್ಲಿ ಕಾಣುವುದಿಲ್ಲ",
+    "inStock": "[needs-review] {{n}} ಲಭ್ಯ",
+    "soldOut": "[needs-review] ಮುಗಿದಿದೆ",
+    "error": "[needs-review] ನಿಮ್ಮ ವಸ್ತುಗಳು ಲೋಡ್ ಆಗಲಿಲ್ಲ",
+    "emptyTitle": "[needs-review] ಇನ್ನೂ ಏನೂ ಸೇರಿಸಿಲ್ಲ",
+    "emptyBody": "[needs-review] ಫೋಟೋ, ಬೆಲೆ ಮತ್ತು ಎಷ್ಟು ಇವೆ ಎಂದು ಮೊದಲ ವಸ್ತು ಸೇರಿಸಿ."
+  },
+  "form": {
+    "newTitle": "[needs-review] ಹೊಸ ವಸ್ತು",
+    "editTitle": "[needs-review] ವಸ್ತು ಬದಲಿಸಿ",
+    "photos": "[needs-review] ಫೋಟೋಗಳು",
+    "photosHint": "[needs-review] 1 ರಿಂದ 6 ಫೋಟೋ. ಮೊದಲನೆಯದು ಮುಖಪುಟ.",
+    "addPhoto": "[needs-review] ಫೋಟೋ ಸೇರಿಸಿ",
+    "photoN": "[needs-review] ಫೋಟೋ {{n}}",
+    "removePhoto": "[needs-review] ಫೋಟೋ {{n}} ತೆಗೆಯಿರಿ",
+    "photoFailed": "[needs-review] ಫೋಟೋ ಅಪ್‌ಲೋಡ್ ಆಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+    "waitUpload": "[needs-review] ಫೋಟೋ ಅಪ್‌ಲೋಡ್ ಮುಗಿಯುವವರೆಗೆ ಕಾಯಿರಿ",
+    "title": "[needs-review] ವಸ್ತುವಿನ ಹೆಸರು",
+    "category": "[needs-review] ವರ್ಗ",
+    "price": "[needs-review] ಬೆಲೆ (₹)",
+    "mrp": "[needs-review] ಎಂ.ಆರ್.ಪಿ. (₹)",
+    "mrpHint": "[needs-review] ಐಚ್ಛಿಕ.",
+    "stock": "[needs-review] ಎಷ್ಟು ಇವೆ",
+    "description": "[needs-review] ವಿವರಣೆ",
+    "highlights": "[needs-review] ಮುಖ್ಯ ಅಂಶಗಳು",
+    "highlightsHint": "[needs-review] ಸಾಲಿಗೆ ಒಂದು, 6 ರವರೆಗೆ.",
+    "saving": "[needs-review] ಉಳಿಸಲಾಗುತ್ತಿದೆ…",
+    "publish": "[needs-review] ಅಂಗಡಿಗೆ ಸೇರಿಸಿ",
+    "saveChanges": "[needs-review] ಬದಲಾವಣೆ ಉಳಿಸಿ",
+    "cancel": "[needs-review] ರದ್ದು",
+    "errTitle": "[needs-review] ಕನಿಷ್ಠ 3 ಅಕ್ಷರದ ಹೆಸರು ನಮೂದಿಸಿ",
+    "errPrice": "[needs-review] ಕನಿಷ್ಠ ₹1 ಬೆಲೆ ನಮೂದಿಸಿ",
+    "errMrp": "[needs-review] ಎಂ.ಆರ್.ಪಿ. ಬೆಲೆಗಿಂತ ಕಡಿಮೆ ಇರಬಾರದು",
+    "errStock": "[needs-review] ಎಷ್ಟು ಇವೆ ಎಂದು ನಮೂದಿಸಿ (0 ಅಥವಾ ಹೆಚ್ಚು)",
+    "errPhotos": "[needs-review] ಕನಿಷ್ಠ ಒಂದು ಫೋಟೋ ಸೇರಿಸಿ"
+  },
+  "orders": {
+    "error": "[needs-review] ಆರ್ಡರ್‌ಗಳು ಲೋಡ್ ಆಗಲಿಲ್ಲ",
+    "emptyTitle": "[needs-review] ಇನ್ನೂ ಆರ್ಡರ್ ಇಲ್ಲ",
+    "emptyBody": "[needs-review] ಖರೀದಿದಾರರು ನಿಮ್ಮ ವಸ್ತು ಆರ್ಡರ್ ಮಾಡಿದಾಗ ಇಲ್ಲಿ ಕಾಣುತ್ತದೆ."
+  },
+  "status": {
+    "PLACED": "[needs-review] ಆರ್ಡರ್ ಆಗಿದೆ",
+    "PACKED": "[needs-review] ಪ್ಯಾಕ್ ಆಗಿದೆ",
+    "SHIPPED": "[needs-review] ಕಳುಹಿಸಲಾಗಿದೆ",
+    "OUT_FOR_DELIVERY": "[needs-review] ಡೆಲಿವರಿಗೆ ಹೊರಟಿದೆ",
+    "DELIVERED": "[needs-review] ತಲುಪಿದೆ",
+    "CANCELLED": "[needs-review] ರದ್ದಾಗಿದೆ"
+  }
+}

@@ -282,7 +282,7 @@ def test_demo_server_boots_with_mock_sms_and_no_twilio_credentials(monkeypatch):
 
     from scripts.serve_demo import build
 
-    for k in ("TWILIO_ACCOUNT_SID", "TWILIO_AUTH_TOKEN", "TWILIO_SMS_FROM"):
+    for k in ("TWILIO_ACCOUNT_SID", "TWILIO_AUTH_TOKEN", "TWILIO_SMS_FROM", "SANGAMA_MAIL"):
         monkeypatch.delenv(k, raising=False)
     for k, v in {"SANGAMA_ENV": "demo", "DATABASE_URL": "sqlite://", "SANGAMA_SMS": "mock",
                  "SANGAMA_DEMO_LOGINS": "+919800000001:482910",
@@ -378,3 +378,43 @@ def test_demo_login_gives_the_role_of_the_account_never_more():
     ch = w.svc.request_otp("+919800000009")
     with pytest.raises(AuthError):
         w.svc.verify_otp(ch["challenge_id"], "482910", "+919800000009")
+
+
+
+# ------------------------------------------------------------------ email sign-in codes (free SMTP)
+def test_demo_with_mock_sms_validates_with_email_codes():
+    Settings(**{**DEMO, "sms_provider": "mock", "mail_provider": "smtp"}).validate()
+
+
+def test_email_demo_refuses_phones_except_demo_logins(monkeypatch):
+    from fastapi.testclient import TestClient
+
+    from scripts.serve_demo import build
+
+    for k, v in {"SANGAMA_ENV": "demo", "DATABASE_URL": "sqlite://", "SANGAMA_SMS": "mock", "SANGAMA_MAIL": "smtp",
+                 "SMTP_HOST": "smtp.example.org", "SMTP_PORT": "587", "SMTP_USER": "u", "SMTP_PASSWORD": "p",
+                 "SMTP_FROM": "SANGAMA <u@example.org>", "SANGAMA_DEMO_LOGINS": "+919800000001:482910",
+                 "SANGAMA_FIELD_KEY": "f" * 40, "SANGAMA_SIGNING_KEY": "s" * 40, "SANGAMA_PII_PEPPER": "p" * 40,
+                 "SANGAMA_JWT_SECRET": "j" * 40, "SANGAMA_CORS_ORIGINS": "https://sangama.onrender.com",
+                 "SANGAMA_ENV_FILE": "nonexistent.env"}.items():
+        monkeypatch.setenv(k, v)
+    c = TestClient(build(makers=2))
+    assert c.get("/v1/meta").json()["sign_in"] == ["email"]
+    r = c.post("/v1/auth/otp", json={"login": "+919811111111"}, headers={"Idempotency-Key": "k1"})
+    assert r.status_code == 422 and "email address" in r.text  # a mock SMS would reach nobody
+    r = c.post("/v1/auth/otp", json={"login": "+919800000001"}, headers={"Idempotency-Key": "k2"})
+    assert r.status_code == 200  # the explicit demo phone keeps its fixed code
+
+
+def test_old_synthetic_design_names_are_renamed_once():
+    from db.seed import ADMIN, seed_catalog
+    from scripts.serve_demo import rename_old_designs
+
+    w = World()
+    seed_catalog(w.svc)
+    w.svc.upsert_design(ADMIN, "ilkal-saree-v1", "ilkal", "ilkal", "Ilkal saree (synthetic)",
+                        {"length_m": 5.5, "border": "tope teni"})
+    assert rename_old_designs(w.svc) == 1
+    assert rename_old_designs(w.svc) == 0
+    names = {d["design_class"]: d["name"] for d in w.svc.catalog(ADMIN)["designs"]}
+    assert names["ilkal-saree-v1"] == "Ilkal saree" and names["channapatna-rattle-v1"] == "Lacquered rattle"

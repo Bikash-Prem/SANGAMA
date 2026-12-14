@@ -12,6 +12,7 @@ import { StatusPill } from "../../components/StatusPill";
 import { day, num, rupees } from "../../lib/format";
 import { cn } from "../../lib/cn";
 import { ShopShell } from "./ShopShell";
+import { mediaUrl } from "../../lib/media";
 
 export const SHOP_ORDERS_KEY = ["shop", "orders"] as const;
 
@@ -35,7 +36,7 @@ function ShopOrderCard({ o }: { o: ShopOrder }) {
         </span>
       </div>
       <div className="flex items-center gap-3 p-4">
-        <img src={o.items[0]?.image} alt="" className="size-16 rounded-md object-cover" />
+        <img src={mediaUrl(o.items[0]?.image)} alt="" className="size-16 rounded-md object-cover" />
         <div className="min-w-0 flex-1">
           <p className={cn("font-semibold", statusTone(o.status))}>
             {t(`shop.status.${o.status}`)}

@@ -31,6 +31,7 @@ PERMISSIONS: dict[str, frozenset[Role]] = {
     "order.request": frozenset({R.BUYER}),
     "shop.order": frozenset({R.BUYER}),
     "shop.manage": frozenset({R.COORDINATOR, R.ADMIN}),
+    "shop.sell": frozenset({R.MAKER, R.COORDINATOR, R.ADMIN}),
     "order.read_buyer": frozenset({R.BUYER}),
     "order.accept": frozenset({R.BUYER}),
     "order.revise": frozenset({R.BUYER}),

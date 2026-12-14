@@ -7,11 +7,13 @@ import {
   Check,
   CircleDot,
   Clock,
+  FileSignature,
   Hammer,
   IndianRupee,
   Pause,
   Phone,
   Play,
+  Store,
   Sun,
   Volume2,
   WifiOff,
@@ -492,6 +494,12 @@ export function MakerHome({ makerId }: { makerId: string }) {
         <ul className="space-y-3">
           <li>
             <MakerCard icon={<IndianRupee />} label={t("maker.cards.earnings")} to="/maker/earnings" />
+          </li>
+          <li>
+            <MakerCard icon={<FileSignature />} label={t("maker.cards.mandate")} sub={t("maker.cards.mandateSub")} to="/maker/mandate" />
+          </li>
+          <li>
+            <MakerCard icon={<Store />} label={t("maker.cards.sell")} to="/sell" />
           </li>
           <li>
             <ContactCard makerId={makerId} />

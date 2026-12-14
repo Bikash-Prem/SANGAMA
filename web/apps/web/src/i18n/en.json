@@ -62,6 +62,8 @@
     "hint": "Makers sign in by phone. Buyers and coordinators use the email their organisation registered.",
     "hintPhone": "Enter your mobile number. We will text you a 6-digit code. New numbers get a buyer account.",
     "loginPhone": "Mobile number",
+    "hintEmail": "Enter your email address. We will email you a 6-digit code. New addresses get a buyer account.",
+    "loginEmail": "Email address",
     "googleTitle": "Buying? Sign in with Google",
     "googleUnavailable": "Google sign-in could not load. Use your mobile number.",
     "privacy": "Privacy policy",

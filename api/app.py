@@ -26,7 +26,7 @@ from api.middleware import (
     TraceMiddleware,
 )
 from api.ratelimit import MemoryRateLimiter, RedisRateLimiter
-from api.routes import admin, dev, hooks, identity, live, makers, orders, portal, shop
+from api.routes import admin, dev, hooks, identity, live, makers, orders, portal, seller, shop
 from api.stream import Broadcaster
 from common import crypto
 from common.config import Settings
@@ -134,7 +134,7 @@ def create_app(service: Sangama | None = None, cfg: Settings | None = None, redi
     problems.install(app)
 
     for r in (identity.router, makers.router, orders.router, admin.router, hooks.router, portal.router,
-              live.router, shop.router):
+              live.router, shop.router, seller.router):
         app.include_router(r)
     if dev.enabled(cfg):  # dev/test with dev sign-in only; the paths do not exist anywhere else
         app.include_router(dev.router)
@@ -150,7 +150,8 @@ def create_app(service: Sangama | None = None, cfg: Settings | None = None, redi
                 # Fixed sign-in codes for configured test phones: nothing is texted, and the UI says so.
                 "test_codes": bool(cfg.demo_logins),
                 # How sign-in codes are delivered here: the sign-in page asks for the right thing.
-                "sign_in": ["phone", "email"] if getattr(svc.sms, "delivers_email", False) else ["phone"]}
+                "sign_in": [c for c, on in (("phone", getattr(svc.sms, "delivers_sms", True)),
+                                            ("email", getattr(svc.sms, "delivers_email", False))) if on]}
 
     @app.get("/healthz", tags=["ops"], summary="Liveness: the process is up")
     def healthz():
