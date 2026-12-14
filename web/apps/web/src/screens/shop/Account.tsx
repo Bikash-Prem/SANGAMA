@@ -25,7 +25,10 @@ export default function Account() {
       ) : (
         <div className="mt-3 rounded-lg border border-line bg-surface p-4">
           <p className="text-ink">{t("shop.account.signInPrompt")}</p>
-          <Link to="/signin?next=%2Faccount" className="mt-3 inline-flex h-11 items-center rounded-full bg-accent px-6 font-semibold text-ink">
+          <Link
+            to="/signin?next=%2Faccount"
+            className="mt-3 inline-flex h-11 items-center rounded-full bg-accent px-6 font-semibold text-ink"
+          >
             {t("common.signIn")}
           </Link>
         </div>

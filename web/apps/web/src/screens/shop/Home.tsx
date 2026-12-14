@@ -13,8 +13,18 @@ export const PRODUCTS_KEY = ["shop", "products"] as const;
 function Hero() {
   const { t } = useTranslation();
   const slides = [
-    { img: "/products/village-figurines.jpg", title: t("shop.hero.toysTitle"), body: t("shop.hero.toysBody"), to: "/search?category=decor" },
-    { img: "/products/ilkal-blue-green.jpg", title: t("shop.hero.sareesTitle"), body: t("shop.hero.sareesBody"), to: "/search?category=sarees" },
+    {
+      img: "/products/village-figurines.jpg",
+      title: t("shop.hero.toysTitle"),
+      body: t("shop.hero.toysBody"),
+      to: "/search?category=decor",
+    },
+    {
+      img: "/products/ilkal-blue-green.jpg",
+      title: t("shop.hero.sareesTitle"),
+      body: t("shop.hero.sareesBody"),
+      to: "/search?category=sarees",
+    },
     { img: "/products/classic-toy-box.jpg", title: t("shop.hero.customTitle"), body: t("shop.hero.customBody"), to: "/custom" },
   ];
   return (
@@ -27,7 +37,10 @@ function Hero() {
             <div className="absolute inset-0 flex max-w-md flex-col justify-end gap-2 p-5 text-on-brand sm:p-8">
               <h2 className="font-display text-[24px] font-semibold leading-tight !text-on-brand sm:text-[32px]">{s.title}</h2>
               <p className="text-sm opacity-90 sm:text-body">{s.body}</p>
-              <Link to={s.to} className="mt-1 inline-flex h-10 w-fit items-center gap-2 rounded-md bg-accent px-4 text-sm font-semibold text-ink">
+              <Link
+                to={s.to}
+                className="mt-1 inline-flex h-10 w-fit items-center gap-2 rounded-md bg-accent px-4 text-sm font-semibold text-ink"
+              >
                 {t("shop.hero.cta")} <ArrowRight aria-hidden className="size-4" />
               </Link>
             </div>
@@ -109,7 +122,10 @@ function CustomPromo() {
         <h2 className="mt-1 font-display text-h2 font-semibold text-ink">{t("shop.custom.title")}</h2>
         <p className="mt-1 text-sm text-ink-muted">{t("shop.custom.body")}</p>
       </div>
-      <Link to="/custom" className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-brand px-5 font-semibold text-on-brand hover:bg-brand-hover">
+      <Link
+        to="/custom"
+        className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-brand px-5 font-semibold text-on-brand hover:bg-brand-hover"
+      >
         {t("shop.custom.cta")} <ArrowRight aria-hidden className="size-4" />
       </Link>
     </section>

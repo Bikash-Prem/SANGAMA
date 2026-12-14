@@ -17,7 +17,9 @@ export default function Custom() {
         <img src="/products/classic-toy-box.jpg" alt="" className="h-56 w-full object-cover opacity-60 sm:h-72" />
         <div className="absolute inset-0 flex flex-col justify-end gap-2 p-5 text-on-brand sm:p-8">
           <p className="text-sm font-semibold opacity-90">{t("shop.custom.eyebrow")}</p>
-          <h1 className="max-w-xl font-display text-[26px] font-semibold leading-tight !text-on-brand sm:text-[36px]">{t("shop.customPage.title")}</h1>
+          <h1 className="max-w-xl font-display text-[26px] font-semibold leading-tight !text-on-brand sm:text-[36px]">
+            {t("shop.customPage.title")}
+          </h1>
           <p className="max-w-xl text-sm opacity-90 sm:text-body">{t("shop.customPage.body")}</p>
         </div>
       </section>
@@ -33,7 +35,10 @@ export default function Custom() {
         ))}
       </ol>
       <div className="mt-4 flex flex-wrap gap-3">
-        <Link to="/custom/new" className="inline-flex h-12 items-center gap-2 rounded-md bg-brand px-6 font-semibold text-on-brand hover:bg-brand-hover">
+        <Link
+          to="/custom/new"
+          className="inline-flex h-12 items-center gap-2 rounded-md bg-brand px-6 font-semibold text-on-brand hover:bg-brand-hover"
+        >
           {t("shop.custom.cta")} <ArrowRight aria-hidden className="size-4" />
         </Link>
         <Link
