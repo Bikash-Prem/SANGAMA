@@ -96,9 +96,7 @@ export default function ProductPage() {
 
         <div>
           <h1 className="text-h2 font-semibold leading-snug text-ink">{p.title}</h1>
-          <p className="mt-1 text-sm text-data">
-            {t("shop.product.from", { cluster: CLUSTER_NAME[p.cluster_id] ?? p.cluster_id })}
-          </p>
+          <p className="mt-1 text-sm text-data">{t("shop.product.from", { cluster: CLUSTER_NAME[p.cluster_id] ?? p.cluster_id })}</p>
           <hr className="my-3 border-line" />
           <Price p={p} size="lg" />
           <p className="text-sm text-ink-muted">{t("shop.product.taxes")}</p>
@@ -129,7 +127,10 @@ export default function ProductPage() {
           <p className="mt-4 text-body text-ink">{p.description}</p>
         </div>
 
-        <aside aria-label={t("shop.product.buyBox")} className="h-fit rounded-lg border border-line bg-surface p-4 md:col-span-2 lg:col-span-1">
+        <aside
+          aria-label={t("shop.product.buyBox")}
+          className="h-fit rounded-lg border border-line bg-surface p-4 md:col-span-2 lg:col-span-1"
+        >
           <Price p={p} />
           <p className="mt-2 text-sm text-ink">
             {t("shop.product.deliveryBy")}{" "}
@@ -163,7 +164,11 @@ export default function ProductPage() {
                   ))}
                 </select>
               </label>
-              <button type="button" onClick={add} className="mt-3 h-11 w-full rounded-full bg-accent font-semibold text-ink hover:brightness-95">
+              <button
+                type="button"
+                onClick={add}
+                className="mt-3 h-11 w-full rounded-full bg-accent font-semibold text-ink hover:brightness-95"
+              >
                 {t("shop.product.addToCart")}
               </button>
               <button

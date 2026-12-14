@@ -37,7 +37,11 @@ function SearchBar({ className }: { className?: string }) {
         maxLength={80}
         className="min-w-0 flex-1 bg-transparent px-3 text-body text-ink placeholder:text-ink-muted focus:outline-none"
       />
-      <button type="submit" aria-label={t("shop.search.go")} className="grid w-12 place-items-center bg-accent text-ink hover:brightness-95">
+      <button
+        type="submit"
+        aria-label={t("shop.search.go")}
+        className="grid w-12 place-items-center bg-accent text-ink hover:brightness-95"
+      >
         <Search aria-hidden className="size-5" />
       </button>
     </form>
@@ -65,7 +69,10 @@ function AccountLink() {
   const { t } = useTranslation();
   const provider = useSession((s) => s.provider);
   return (
-    <Link to={provider ? "/account" : "/signin?next=%2Faccount"} className="hidden h-11 flex-col justify-center rounded-md px-2 leading-tight sm:flex">
+    <Link
+      to={provider ? "/account" : "/signin?next=%2Faccount"}
+      className="hidden h-11 flex-col justify-center rounded-md px-2 leading-tight sm:flex"
+    >
       <span className="text-xs opacity-90">{provider ? t("shop.nav.hello") : t("shop.nav.helloSignIn")}</span>
       <span className="text-sm font-semibold">{t("shop.nav.account")}</span>
     </Link>
@@ -169,7 +176,10 @@ export function ShopShell({ children, bare = false }: { children: ReactNode; bar
                 to={to}
                 end={end}
                 className={({ isActive }) =>
-                  cn("relative flex h-14 flex-col items-center justify-center gap-0.5 text-[11px] font-medium", isActive ? "text-brand" : "text-ink-muted")
+                  cn(
+                    "relative flex h-14 flex-col items-center justify-center gap-0.5 text-[11px] font-medium",
+                    isActive ? "text-brand" : "text-ink-muted",
+                  )
                 }
               >
                 {({ isActive }) => (
@@ -178,7 +188,10 @@ export function ShopShell({ children, bare = false }: { children: ReactNode; bar
                     <Icon aria-hidden className="size-5" />
                     {t(`shop.tab.${key}`)}
                     {key === "cart" && n > 0 && (
-                      <span aria-hidden className="absolute right-[calc(50%-18px)] top-1.5 min-w-4 rounded-full bg-brand px-1 text-[10px] font-bold leading-4 text-on-brand">
+                      <span
+                        aria-hidden
+                        className="absolute right-[calc(50%-18px)] top-1.5 min-w-4 rounded-full bg-brand px-1 text-[10px] font-bold leading-4 text-on-brand"
+                      >
                         {n}
                       </span>
                     )}
