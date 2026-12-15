@@ -125,11 +125,19 @@ A short bulletin for the maker's own cluster, in Kannada first (English on a swi
 - **No AI, nothing stored.** Every sentence is a fixed template and every number comes from the app's own data (`core/radio.py`, `services/radio.py`). It is composed on each read for the current week, so there is no new table. It never recommends a price; it says it is past facts, not advice. Demo reviews are not counted.
 - **Limits:** Kannada wording is ASSUMED until a native speaker reviews it; design names are shown in English; a Kannada voice must exist on the phone (otherwise the English text is spoken and the page says so). Phone voices are UNVERIFIED on a real device. There is no recorded audio, no push notification and no editor's note (free text would need moderation).
 
+## Advance payment (simulated)
+
+After a quote exists, the buyer can pay an **advance** (25% of the quoted price, ASSUMED; `SANGAMA_ADVANCE_BPS`) from the order tracker. It is **test money**: a button and a made-up reference code, no card, bank or UPI detail is asked or stored. Details: `docs/ADVANCE_PAYMENT.md`.
+
+- **Fixed rules (`core/advance.py`).** The advance is held. It is **applied** to the price when the order is delivered and settled, and **refunded in full** when the order lapses, or when the buyer takes it back before the makers approve. Nothing else can happen to it, and it never reaches a maker early. The guard and every maker's pay are untouched; at approval the simulated balance collected is the price less the advance.
+- **Ledger.** An append-only table (`advance_entries`, database triggers block changes and deletes); the status is derived from it, never stored. Every entry is in the audit log with the amount and the made-up reference only.
+- **Who sees it.** The buyer who owns the order pays and takes it back; coordinators and admins (of that cluster) can see it; makers see nothing. Other buyers get 404.
+
 ## What is simulated
 
 Phone calls, WhatsApp, speech, the AI model, payments and SMS. Test phone numbers sign in with a fixed
 code and nothing is texted. All makers, orders and prices are synthetic; no real artisan or buyer has used it.
-Also simulated: the **signature** on an order agreement (HMAC plus read-back code, not a legal e-signature), the
+Also simulated: the **advance payment** (test money, no payment details), the **signature** on an order agreement (HMAC plus read-back code, not a legal e-signature), the
 **payment terms** printed in it (test money), and every **review seed** (labelled "Demo review (not a real customer)",
 never counted). No Aadhaar, PAN, bank or card details are collected anywhere in these features.
 

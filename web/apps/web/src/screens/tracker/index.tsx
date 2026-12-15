@@ -22,6 +22,7 @@ import { day, num } from "../../lib/format";
 import { StageProgress, useSteps } from "./Progress";
 import { QuotePanel } from "./QuotePanel";
 
+const OrderAdvance = lazy(() => import("../advance"));
 const BuyerMandates = lazy(() => import("../orderMandate/panels").then((m) => ({ default: m.BuyerMandates })));
 
 const linkCls = "inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand underline-offset-4 hover:underline";
@@ -236,6 +237,11 @@ function OrderView({ order, etag, offline }: { order: BuyerOrder; etag: string |
         </div>
         <aside className="min-w-0 space-y-6 lg:col-start-2 lg:row-start-2">
           {order.state !== "LAPSED" && <Makers id={order.order_id} />}
+          {order.state !== "REQUESTED" && (
+            <Suspense fallback={null}>
+              <OrderAdvance orderId={order.order_id} />
+            </Suspense>
+          )}
           {order.state !== "LAPSED" && order.state !== "REQUESTED" && order.state !== "SOURCING" && (
             <Suspense fallback={null}>
               <BuyerMandates orderId={order.order_id} />

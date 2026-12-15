@@ -155,6 +155,7 @@ def seed_order_mandate_demo(svc, buyer_id: str = "buyer1") -> dict:
                             notes="DEMO ORDER. Please make them bright red and yellow.")["order_id"]
     if not svc.quote(coord, oid, price, idem_key="demo-om-quote1")["ok"]:
         return {"seeded": False, "why": "the guard refused the demo quote"}
+    svc.pay_advance(buyer, oid, idem_key="demo-om-advance")  # simulated test money: held until delivery
     svc.accept_quote(buyer, oid, idem_key="demo-om-accept1")
     first = svc.order_mandates_of_order(coord, oid)["items"]
     decliner = first[0]

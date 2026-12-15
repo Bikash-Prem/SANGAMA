@@ -176,6 +176,7 @@ class ServiceBase:
         self._sync_reservations(s, view, hold_until)
         self._sync_projection(s, view)
         self._after_order_event(s, view, type_, data, actor)
+        self._advance_after_event(s, view, type_, actor)
         if self.notifier:
             # "_cluster" is routing metadata for stream scoping; api/stream.py strips "_" keys before sending.
             self.notifier({"order_id": order_id, "type": type_, "state": view.state.value, "version": view.version,
@@ -184,6 +185,9 @@ class ServiceBase:
 
     def _after_order_event(self, s: Session, view: OrderView, type_: str, data: dict, actor: Actor) -> None:
         """Extension point: services that react to order events (order mandates) override this."""
+
+    def _advance_after_event(self, s: Session, view: OrderView, type_: str, actor: Actor) -> None:
+        """Extension point: the advance payment (services/advance.py) settles itself when an order ends."""
 
     def move(self, s: Session, view: OrderView, target: OrderState, type_: str, data: dict, actor: Actor,
              hold_until: datetime | None = None) -> OrderView:

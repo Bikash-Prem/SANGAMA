@@ -87,6 +87,7 @@ export function OrderDrawer({ orderId, onClose, move, moving }: Props) {
   );
 }
 
+const StaffAdvance = lazy(() => import("../advance").then((m) => ({ default: m.StaffAdvance })));
 const StaffMandates = lazy(() => import("../orderMandate/panels").then((m) => ({ default: m.StaffMandates })));
 
 function DrawerSkeleton() {
@@ -249,6 +250,12 @@ function DrawerBody({ o, move, moving }: { o: BoardOrder; move: Props["move"]; m
       {["QUOTED", "APPROVED", "IN_PRODUCTION", "QUALITY_CHECK", "RE_PLANNING", "SETTLED"].includes(o.state) && o.buyer_accepted && (
         <Suspense fallback={null}>
           <StaffMandates orderId={o.order_id} canIssue />
+        </Suspense>
+      )}
+
+      {["QUOTED", "APPROVED", "IN_PRODUCTION", "QUALITY_CHECK", "RE_PLANNING", "SETTLED", "LAPSED"].includes(o.state) && (
+        <Suspense fallback={null}>
+          <StaffAdvance orderId={o.order_id} />
         </Suspense>
       )}
 

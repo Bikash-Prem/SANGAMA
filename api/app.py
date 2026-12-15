@@ -28,6 +28,7 @@ from api.middleware import (
 from api.ratelimit import MemoryRateLimiter, RedisRateLimiter
 from api.routes import (
     admin,
+    advance,
     dev,
     hooks,
     identity,
@@ -66,6 +67,7 @@ def default_service(cfg: Settings) -> Sangama:
                   refresh_ttl_s=cfg.refresh_token_ttl_s, quote_ttl=timedelta(seconds=cfg.quote_ttl_s))
     svc.order_mandate_ttl = timedelta(seconds=cfg.order_mandate_ttl_s)
     svc.review_edit_window = timedelta(days=cfg.review_edit_days)
+    svc.advance_bps = cfg.advance_bps
     svc.adapters = ad
     return svc
 
@@ -151,7 +153,7 @@ def create_app(service: Sangama | None = None, cfg: Settings | None = None, redi
     problems.install(app)
 
     for r in (identity.router, makers.router, orders.router, admin.router, hooks.router, portal.router,
-              live.router, shop.router, seller.router, sell.router, order_mandates.router, reviews.router, radio.router):
+              live.router, shop.router, seller.router, sell.router, order_mandates.router, reviews.router, radio.router, advance.router):
         app.include_router(r)
     if dev.enabled(cfg):  # dev/test with dev sign-in only; the paths do not exist anywhere else
         app.include_router(dev.router)

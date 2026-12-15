@@ -1,0 +1,25 @@
+{
+  "title": "Advance payment (test money)",
+  "demo": "Test money (simulated). Nothing is charged and no card or bank details are asked.",
+  "error": "Could not load the advance.",
+  "explain": "You can pay part of the price now to hold your place. It is kept safe until your order is delivered, then counted toward the price. If the order lapses, or you take it back before the makers approve, you get all of it back.",
+  "due": "Advance now: {{amount}} ({{pct}} of the price)",
+  "balance": "Left to pay after the advance: {{amount}}",
+  "pay": "Pay the advance (test money)",
+  "paying": "Paying",
+  "refund": "Take it back",
+  "refunding": "Taking it back",
+  "status": {
+    "NONE": "Not paid yet",
+    "HELD": "Advance held",
+    "APPLIED": "Counted toward the price",
+    "REFUNDED": "Refunded in full"
+  },
+  "paid": "Advance paid: {{amount}}",
+  "reference": "Reference {{ref}}",
+  "history": "Receipts",
+  "noPrice": "There is no price yet. You can pay an advance after the quote.",
+  "closed": "The advance can no longer be paid or taken back at this stage.",
+  "staffNote": "The buyer's simulated advance. It never reaches a maker early and changes nobody's pay.",
+  "failed": "That did not work: {{reason}}"
+}
