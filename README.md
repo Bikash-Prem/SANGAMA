@@ -117,6 +117,14 @@ Only a buyer with a **delivered order** for the product can review it (one revie
 - **Honest averages.** Computed from the rows on every read, from published, non-demo reviews only. Products are ranked by rating only after 3 real reviews.
 - **Moderation by people.** A fixed filter holds reviews with phone numbers, emails, links or a short list of abusive words for a coordinator. Reports never hide a review by themselves. A coordinator approves, hides (with a note), restores or dismisses at `/coordinator/reviews`; every action is audited (the audit holds no review text).
 
+## Weekly radio
+
+A short bulletin for the maker's own cluster, in Kannada first (English on a switch), that she can **listen to** (the phone's own voice reads it) or read. Open it from the maker home card **Weekly radio** (`/maker/radio`); coordinators and admins can check it at `/radio`.
+
+- **What it says:** market rates per design (the middle half of settled prices, from at least 5 makers, rounded, a week old; otherwise "not enough settled sales"), how much open demand there is compared with signed capacity (none / some / a lot / too few makers to say), how many products are on sale and how many real reviews came in this week, and, for a maker, how many order agreements wait for her signature.
+- **No AI, nothing stored.** Every sentence is a fixed template and every number comes from the app's own data (`core/radio.py`, `services/radio.py`). It is composed on each read for the current week, so there is no new table. It never recommends a price; it says it is past facts, not advice. Demo reviews are not counted.
+- **Limits:** Kannada wording is ASSUMED until a native speaker reviews it; design names are shown in English; a Kannada voice must exist on the phone (otherwise the English text is spoken and the page says so). Phone voices are UNVERIFIED on a real device. There is no recorded audio, no push notification and no editor's note (free text would need moderation).
+
 ## What is simulated
 
 Phone calls, WhatsApp, speech, the AI model, payments and SMS. Test phone numbers sign in with a fixed

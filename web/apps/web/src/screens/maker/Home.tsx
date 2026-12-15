@@ -13,6 +13,7 @@ import {
   Pause,
   Phone,
   Play,
+  Radio,
   Store,
   Sun,
   Volume2,
@@ -513,6 +514,9 @@ export function MakerHome({ makerId }: { makerId: string }) {
         <ul className="space-y-3">
           <li>
             <MakerCard icon={<IndianRupee />} label={t("maker.cards.earnings")} to="/maker/earnings" />
+          </li>
+          <li>
+            <MakerCard icon={<Radio />} label={t("maker.cards.radio")} sub={t("maker.cards.radioSub")} to="/maker/radio" />
           </li>
           <li>
             <MakerCard icon={<Store />} label={t("maker.cards.shop")} sub={t("maker.cards.shopSub")} to="/seller/shop" />

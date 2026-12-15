@@ -15,6 +15,7 @@ import { RouteFallback } from "../../components/RouteFallback";
 
 const MandateForm = lazy(() => import("../mandate"));
 const OrderMandates = lazy(() => import("../orderMandate"));
+const Radio = lazy(() => import("../radio"));
 
 function Header() {
   const { t } = useTranslation();
@@ -105,6 +106,14 @@ export default function MakerScreen() {
               element={
                 <Suspense fallback={<RouteFallback />}>
                   <OrderMandates />
+                </Suspense>
+              }
+            />
+            <Route
+              path="radio"
+              element={
+                <Suspense fallback={<RouteFallback />}>
+                  <Radio />
                 </Suspense>
               }
             />

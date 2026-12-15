@@ -236,6 +236,12 @@ Signed Capacity Mandates for artisan clusters. Every offer passes a deterministi
 | `POST` | `/v1/shop/orders/{order_id}/advance` | Cluster staff: next delivery step |
 | `POST` | `/v1/shop/orders/{order_id}/cancel` | Cancel before it ships |
 
+## radio
+
+| Method | Path | Summary |
+|---|---|---|
+| `GET` | `/v1/radio/weekly` | This week's radio bulletin for a cluster (maker: hers; admin: pick one) |
+
 ## voice
 
 | Method | Path | Summary |

@@ -83,7 +83,9 @@
     "noHelpline": "[needs-review] ಸಹಾಯವಾಣಿ ಇನ್ನೂ ಇಲ್ಲ",
     "contactError": "[needs-review] ನಂಬರ್ ಬರಲಿಲ್ಲ.",
     "agreements": "[needs-review] ಆರ್ಡರ್ ಒಪ್ಪಂದಗಳು",
-    "agreementsSub": "[needs-review] ಓದಿ, ಸಹಿ ಮಾಡಿ ಅಥವಾ ಬೇಡ ಎನ್ನಿ. ಡೆಮೊ ಸಹಿ."
+    "agreementsSub": "[needs-review] ಓದಿ, ಸಹಿ ಮಾಡಿ ಅಥವಾ ಬೇಡ ಎನ್ನಿ. ಡೆಮೊ ಸಹಿ.",
+    "radio": "[needs-review] ವಾರದ ರೇಡಿಯೋ",
+    "radioSub": "[needs-review] ಈ ವಾರದ ಸುದ್ದಿ ಮತ್ತು ಮಾರುಕಟ್ಟೆ ಬೆಲೆ. ಕೇಳಿ."
   },
   "signOut": "[needs-review] ಹೊರಗೆ ಹೋಗಿ",
   "signOutShort": "[needs-review] ಹೊರಗೆ",

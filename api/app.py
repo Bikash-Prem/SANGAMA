@@ -36,6 +36,7 @@ from api.routes import (
     order_mandates,
     orders,
     portal,
+    radio,
     reviews,
     sell,
     seller,
@@ -150,7 +151,7 @@ def create_app(service: Sangama | None = None, cfg: Settings | None = None, redi
     problems.install(app)
 
     for r in (identity.router, makers.router, orders.router, admin.router, hooks.router, portal.router,
-              live.router, shop.router, seller.router, sell.router, order_mandates.router, reviews.router):
+              live.router, shop.router, seller.router, sell.router, order_mandates.router, reviews.router, radio.router):
         app.include_router(r)
     if dev.enabled(cfg):  # dev/test with dev sign-in only; the paths do not exist anywhere else
         app.include_router(dev.router)

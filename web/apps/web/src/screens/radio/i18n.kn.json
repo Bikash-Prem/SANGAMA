@@ -1,0 +1,19 @@
+{
+  "title": "[needs-review] ವಾರದ ರೇಡಿಯೋ",
+  "back": "[needs-review] ನನ್ನ ಕೆಲಸಕ್ಕೆ ಹಿಂದೆ",
+  "week": "[needs-review] {{date}} ವಾರ",
+  "cluster": "[needs-review] {{name}} ಗಾಗಿ",
+  "hint": "[needs-review] ನಿಮ್ಮ ಕ್ಲಸ್ಟರ್‌ನ ಈ ವಾರದ ಸುದ್ದಿ ಕೇಳಿ. ಇದು ಹಿಂದೆ ನಡೆದದ್ದನ್ನು ಹೇಳುತ್ತದೆ. ಯಾವ ಬೆಲೆ ಇಡಬೇಕು ಎಂಬ ಸಲಹೆ ಅಲ್ಲ.",
+  "language": "[needs-review] ಭಾಷೆ",
+  "playAll": "[needs-review] ಎಲ್ಲವನ್ನೂ ಕೇಳಿ",
+  "stop": "[needs-review] ನಿಲ್ಲಿಸಿ",
+  "listen": "[needs-review] ಕೇಳಿ",
+  "reading": "[needs-review] ಓದುತ್ತಿದೆ: {{title}}",
+  "noKannada": "[needs-review] ಈ ಫೋನ್‌ನಲ್ಲಿ ಕನ್ನಡ ಧ್ವನಿ ಇಲ್ಲ, ಆದ್ದರಿಂದ ಇಂಗ್ಲಿಷ್ ಧ್ವನಿ ಓದುತ್ತದೆ. ಕೆಳಗಿನ ಪದಗಳನ್ನೂ ಓದಬಹುದು.",
+  "noVoice": "[needs-review] ಈ ಫೋನ್ ಮಾತನಾಡಲು ಸಾಧ್ಯವಿಲ್ಲ. ಕೆಳಗಿನ ಪದಗಳನ್ನು ಓದಿ.",
+  "failed": "[needs-review] ಶಬ್ದ ಪ್ಲೇ ಆಗಲಿಲ್ಲ. ಕೆಳಗಿನ ಪದಗಳನ್ನು ಓದಿ.",
+  "transcript": "[needs-review] ಪದಗಳನ್ನು ಓದಿ",
+  "loading": "[needs-review] ಈ ವಾರದ ರೇಡಿಯೋ ಲೋಡ್ ಆಗುತ್ತಿದೆ",
+  "error": "[needs-review] ರೇಡಿಯೋ ಲೋಡ್ ಆಗಲಿಲ್ಲ.",
+  "retry": "[needs-review] ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ"
+}

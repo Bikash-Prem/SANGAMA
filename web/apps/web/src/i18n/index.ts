@@ -16,6 +16,7 @@ const screenFiles = import.meta.glob<Dict>(
     "!../screens/sell/*",
     "!../screens/orderMandate/*",
     "!../screens/reviews/*",
+    "!../screens/radio/*",
   ],
   {
     eager: true,
