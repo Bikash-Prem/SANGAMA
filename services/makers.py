@@ -246,6 +246,7 @@ class MakersMixin(ServiceBase):
                 media.transcript = None
             for u in s.execute(select(UserRecord).where(UserRecord.maker_id == maker_id)).scalars():
                 u.active = False
+            self._erase_selling_data(s, maker_id)  # type: ignore[attr-defined]
             s.add(ConsentRecord(maker_id=maker_id, item="mandate", purpose="erased", granted=False, at=now,
                                 evidence="erasure"))
             s.add(DataRequest(request_id=new_id("dr"), maker_id=maker_id, kind="ERASE", status="DONE",

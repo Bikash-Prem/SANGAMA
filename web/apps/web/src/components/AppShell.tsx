@@ -1,3 +1,4 @@
+import { BellSlot } from "./BellSlot";
 import { useEffect, useState, type ReactNode } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -92,6 +93,7 @@ export function AppShell({
           </nav>
           <div className="ml-auto hidden items-center gap-3 lg:flex">
             {right}
+            <BellSlot />
             <LanguageSwitch />
             <DevRoleSwitcher />
             <CurrentUser />
@@ -114,6 +116,7 @@ export function AppShell({
         <div className="mt-6 flex flex-col items-start gap-3 border-t border-line pt-6">
           <CurrentUser />
           {right}
+          <BellSlot />
           <LanguageSwitch />
           <DevRoleSwitcher />
           <SignOutButton />

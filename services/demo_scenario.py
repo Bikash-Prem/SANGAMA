@@ -64,6 +64,63 @@ def seed_world(svc, makers: int = 4, buyer: bool = False, phones: bool = True) -
     return out
 
 
+DEMO_VERIFIED_LOGIN = "+919800000101"
+DEMO_SUBMITTED_LOGIN = "+919800000102"
+
+
+def seed_sell_demo(svc) -> bool:
+    """Two DEMO makers for showing "Sell on SANGAMA": one VERIFIED with a live listing and signed capacity,
+    one SUBMITTED and waiting for a coordinator. Skipped when any application exists. Everything is
+    labelled demo (names, story, description). Returns True when it seeded."""
+    from datetime import timedelta as _td
+
+    from sqlalchemy import func, select
+
+    from api.auth import Actor, Role
+    from db.models import MakerProfile
+    from db.seed import seed_catalog
+
+    with svc.tx() as s:
+        if s.execute(select(func.count()).select_from(MakerProfile)).scalar_one():
+            return False
+    seed_catalog(svc)  # crafts and clusters must exist (idempotent upserts)
+    coord = Actor(Role.COORDINATOR, "coord1", CLUSTER)
+
+    def applicant(login: str, name: str, story: str, maker_id: str | None) -> tuple[Actor, str]:
+        uid = svc.create_staff_user(None, "buyer", login)["user_id"]
+        me = Actor(Role.BUYER, uid)
+        svc.save_sell_profile(me, {"name": name, "village": SEED_VILLAGE, "cluster_id": CLUSTER, "craft_id": CLUSTER,
+                                   "years": 12, "language": "kn", "weekly_capacity": 120, "story": story,
+                                   "credential_ref": "DEMO-ARTISAN-0001", "reference_person": "Demo cluster office",
+                                   "id_type": "OTHER"}, 5)
+        svc.set_sell_consents(me, {"passport": True, "photos": True, "signals": True, "id_check": True})
+        for kind in ("WORK", "WORK", "ID"):  # demo pictures, not real documents
+            svc.upload_proof(me, kind, photo_png())
+        pid = svc.submit_sell_profile(me)["profile_id"]
+        if maker_id:  # a stable id so the dev role switcher and the docs can name it
+            with svc.tx() as s:
+                s.get(MakerProfile, pid).maker_id = maker_id
+        return me, pid
+
+    _, pid = applicant(DEMO_VERIFIED_LOGIN, "Demo maker (verified)", "DEMO ACCOUNT. A lacquer turner for twelve years.",
+                       "demo-verified")
+    svc.decide_maker(coord, pid, "VERIFIED", {"verified_in_person": True, "craft_matches_cluster": True,
+                                              "proof_checked": True, "photos_consented": True}, "DEMO: verified at seed time",
+                     idem_key="demo-verify")
+    maker = Actor(Role.MAKER, "demo-verified")
+    photo = svc.upload_listing_photo(maker, photo_png())["photo_id"]
+    ready = svc.clock.now().date() + _td(days=14)
+    lst = svc.create_listing(maker, {
+        "title": "Lacquered spinning top", "description": "DEMO LISTING. Hand-turned wood, natural lac colours.",
+        "materials": "Wood, lac", "size": "8 cm", "mode": "MTO", "capacity_per_week": 120, "lead_time_days": 10,
+        "min_order": 1, "qty": 240, "ready_by": ready, "floor_paise": 15_000, "photo_ids": [photo], "confirm": True,
+    }, "demo-listing")
+    svc.decide_photo(coord, photo, True)
+    svc.review_listing(coord, lst["listing_id"], True)
+    applicant(DEMO_SUBMITTED_LOGIN, "Demo maker (waiting for verification)", "DEMO ACCOUNT. Applied today.", None)
+    return True
+
+
 def wipe_in_memory(svc) -> None:
     """Drop and recreate every table of an IN-MEMORY SQLite database. Refuses anything else."""
     from db.models import Base
@@ -396,4 +453,5 @@ def run_step(d: DemoScenario, name: str) -> dict:
     return {"step": name, "ok": True, "result": result, "order_id": d.oid}
 
 
-__all__ = ["DemoScenario", "DemoStepFailed", "STEPS", "run_step", "seed_world", "wipe_in_memory", "photo_png"]
+__all__ = ["DemoScenario", "DemoStepFailed", "STEPS", "run_step", "seed_world", "seed_sell_demo", "wipe_in_memory",
+           "photo_png"]

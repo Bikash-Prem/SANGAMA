@@ -75,6 +75,8 @@
     "job": "Today's job",
     "earnings": "My earnings",
     "sell": "Sell in the shop",
+    "shop": "My shop",
+    "shopSub": "Products, signed capacity, what is reserved",
     "mandate": "Sign a mandate",
     "mandateSub": "Your pieces, date and lowest price",
     "call": "Call coordinator",

@@ -32,6 +32,12 @@ PERMISSIONS: dict[str, frozenset[Role]] = {
     "shop.order": frozenset({R.BUYER}),
     "shop.manage": frozenset({R.COORDINATOR, R.ADMIN}),
     "shop.sell": frozenset({R.MAKER, R.COORDINATOR, R.ADMIN}),
+    # Sell on SANGAMA: an applicant is a buyer account until a coordinator verifies them in person.
+    "sell.apply": frozenset({R.BUYER, R.MAKER}),
+    "sell.verify": frozenset({R.COORDINATOR}),
+    "sell.suspend": frozenset({R.ADMIN}),
+    "listing.own": frozenset({R.MAKER}),
+    "listing.review": frozenset({R.COORDINATOR}),
     "order.read_buyer": frozenset({R.BUYER}),
     "order.accept": frozenset({R.BUYER}),
     "order.revise": frozenset({R.BUYER}),

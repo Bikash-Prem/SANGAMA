@@ -42,6 +42,9 @@ export function LandingNav() {
       <a className={linkCls} href="#makers" onClick={close}>
         {t("landing.nav.makers")}
       </a>
+      <Link className={linkCls} to="/become-a-seller" onClick={close}>
+        {t("common.sellOnSangama")}
+      </Link>
       {DEV_AUTH_ENABLED && (
         <Link className={linkCls} to="/demo" onClick={close}>
           {t("landing.nav.demo")}

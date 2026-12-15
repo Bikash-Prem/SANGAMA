@@ -59,14 +59,47 @@ def bootstrap_staff(svc, spec: str) -> int:
     for item in (x.strip() for x in spec.split(",") if x.strip()):
         role, _, rest = item.partition(":")
         login, _, cluster = rest.partition("@")
+        if role == "maker":
+            made += link_maker_phone(svc, login, cluster)
+            continue
         if role not in ("admin", "coordinator"):
-            raise ValueError(f"bootstrap staff role must be admin or coordinator: {item!r}")
+            raise ValueError(f"bootstrap role must be admin, coordinator or maker: {item!r}")
         try:
             svc.create_staff_user(None, role, login, cluster=cluster or None, org="bootstrap")
             made += 1
         except Conflict:
             pass
     return made
+
+
+def link_maker_phone(svc, phone: str, cluster: str) -> int:
+    """Give a seeded maker (seeded without phones) this phone number, so its owner can sign in as that
+    maker. A number that already has an account or a maker is left alone. Returns 1 when linked."""
+    from sqlalchemy import select
+
+    from common import crypto
+    from db.models import ConsentRecord, MakerRecord, UserRecord
+    from services.makers import PURPOSES
+
+    norm = crypto.normalise_phone(phone)
+    lh = crypto.lookup_hash(norm)
+    with svc.tx() as s:
+        if s.execute(select(MakerRecord).where(MakerRecord.phone_hash == lh)).first():
+            return 0
+        if s.execute(select(UserRecord).where(UserRecord.login_hash == lh)).first():
+            print("SANGAMA demo: a maker number already has another account; use a number never signed in here")
+            return 0
+        free = select(MakerRecord).where(MakerRecord.phone_hash.is_(None), MakerRecord.erased_at.is_(None))
+        if cluster:
+            free = free.where(MakerRecord.cluster == cluster)
+        maker = s.execute(free.order_by(MakerRecord.maker_id).limit(1)).scalar_one_or_none()
+        if maker is None:
+            print("SANGAMA demo: no maker without a phone to link the number to")
+            return 0
+        maker.phone_hash, maker.phone_enc = lh, norm
+        s.add(ConsentRecord(maker_id=maker.maker_id, item="phone", purpose=PURPOSES["phone"], granted=True,
+                            at=svc.clock.now(), evidence="operator linked this number at deploy"))
+    return 1
 
 
 def seed_if_empty(svc, makers: int) -> bool:
@@ -144,6 +177,9 @@ def build(makers: int = 6):
     elif cfg.sms_provider == "mock":
         ad.sms.delivers_email = False  # nobody can read a mock mailbox on a hosted demo: phone sign-in only
     seeded = seed_if_empty(svc, makers)
+    from services.demo_scenario import seed_sell_demo
+
+    seed_sell_demo(svc)  # DEMO makers for "Sell on SANGAMA" (once; skipped when applications exist)
     rename_old_designs(svc)
     svc.seed_products()  # databases created before the shop get its catalog too (no-op when present)
     made = bootstrap_staff(svc, os.environ.get("SANGAMA_BOOTSTRAP_STAFF", ""))

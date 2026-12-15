@@ -15,6 +15,7 @@ export default function Admin() {
     { to: "/admin/fees", label: t("admin.nav.fees") },
     { to: "/admin/privacy", label: t("admin.nav.privacy") },
     { to: "/sell", label: t("admin.nav.products") },
+    { to: "/admin/sellers", label: t("admin.nav.sellers") },
     { to: "/admin/audit", label: t("admin.nav.audit") },
   ];
   return (

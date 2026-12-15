@@ -17,6 +17,11 @@ export default function Account() {
     { to: "/orders", Icon: Package, label: t("shop.account.orders") },
     { to: "/orders?tab=custom", Icon: Sparkles, label: t("shop.account.custom") },
     ...(provider && provider.role !== "buyer" ? [{ to: homeFor(provider.role), Icon: Store, label: t("shop.account.workspace") }] : []),
+    {
+      to: provider?.role === "maker" ? "/seller/shop" : "/become-a-seller",
+      Icon: Store,
+      label: provider?.role === "maker" ? t("maker.cards.shop") : t("common.sellOnSangama"),
+    },
   ];
   return (
     <ShopShell bare>

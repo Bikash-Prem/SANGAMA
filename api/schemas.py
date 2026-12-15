@@ -108,6 +108,76 @@ class SellerProductPatch(Strict):
     active: bool | None = None
 
 
+class SellProfile(Strict):
+    """Onboarding answers, saved step by step (every field optional until submit)."""
+
+    name: str | None = Field(default=None, max_length=80)
+    village: str | None = Field(default=None, max_length=80)
+    cluster_id: str | None = Field(default=None, max_length=40)
+    craft_id: str | None = Field(default=None, max_length=40)
+    years: int | None = Field(default=None, ge=0, le=80)
+    language: Literal["kn", "en"] | None = None
+    weekly_capacity: int | None = Field(default=None, ge=1, le=100_000)
+    story: str | None = Field(default=None, max_length=1500)
+    credential_ref: str | None = Field(default=None, max_length=60)
+    reference_person: str | None = Field(default=None, max_length=80)
+    id_type: Literal["AADHAAR", "PAN", "VOTER", "OTHER"] | None = None
+    step: int = Field(default=1, ge=1, le=5)
+
+
+class SellConsents(Strict):
+    id_check: bool | None = None  # a coordinator may look at my ID photo; it is deleted after the check
+    passport: bool | None = None  # show my name and story on my craft passport
+    photos: bool | None = None  # show my photos
+    signals: bool | None = None  # anonymised use in market signals
+
+
+class MakerDecision(Strict):
+    decision: Literal["VERIFIED", "REJECTED", "CHANGES"]
+    verified_in_person: bool = False
+    craft_matches_cluster: bool = False
+    proof_checked: bool = False
+    photos_consented: bool = False
+    note: str = Field(default="", max_length=500)
+
+
+class Reason(Strict):
+    reason: str = Field(default="", max_length=500)
+
+
+class ListingBody(Strict):
+    title: str = Field(min_length=3, max_length=120)
+    description: str = Field(default="", max_length=2000)
+    materials: str = Field(default="", max_length=200)
+    size: str = Field(default="", max_length=120)
+    mode: Literal["READY", "MTO"]
+    capacity_per_week: int | None = Field(default=None, ge=1, le=100_000)
+    lead_time_days: int = Field(ge=0, le=365)
+    min_order: int = Field(default=1, ge=1, le=100_000)
+    qty: int = Field(ge=1, le=100_000)
+    ready_by: date
+    floor_paise: int = Field(ge=100, le=10**9)
+    photo_ids: list[str] = Field(min_length=1, max_length=6)
+    confirm: bool = False
+
+
+class CapacityBody(Strict):
+    qty: int = Field(ge=1, le=100_000)
+    ready_by: date
+    floor_paise: int = Field(ge=100, le=10**9)
+    confirm: bool = False
+
+
+class ListingReview(Strict):
+    approve: bool
+    reason: str = Field(default="", max_length=500)
+
+
+class PhotoDecision(Strict):
+    approve: bool
+    reason: str = Field(default="", max_length=500)
+
+
 class ShopAdvance(Strict):
     to: Literal["PACKED", "SHIPPED", "OUT_FOR_DELIVERY", "DELIVERED"]
 
