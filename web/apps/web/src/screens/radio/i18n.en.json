@@ -1,0 +1,19 @@
+{
+  "title": "Weekly radio",
+  "back": "Back to my work",
+  "week": "Week of {{date}}",
+  "cluster": "For {{name}}",
+  "hint": "Listen to this week's news from your cluster. It tells you what already happened. It is not advice on what to charge.",
+  "language": "Language",
+  "playAll": "Listen to all",
+  "stop": "Stop",
+  "listen": "Listen",
+  "reading": "Reading: {{title}}",
+  "noKannada": "This phone has no Kannada voice, so the English voice will read it. You can also read the words below.",
+  "noVoice": "This phone cannot speak. Please read the words below.",
+  "failed": "Could not play the sound. Please read the words below.",
+  "transcript": "Read the words",
+  "loading": "Loading this week's radio",
+  "error": "Could not load the radio.",
+  "retry": "Try again"
+}

@@ -83,7 +83,9 @@
     "noHelpline": "No helpline set for your cluster",
     "contactError": "Number did not load.",
     "agreements": "Order agreements",
-    "agreementsSub": "Read, sign or say no. Demo signature."
+    "agreementsSub": "Read, sign or say no. Demo signature.",
+    "radio": "Weekly radio",
+    "radioSub": "This week's news and market rates. Listen."
   },
   "signOut": "Sign out",
   "signOutShort": "Exit",
