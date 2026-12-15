@@ -1,5 +1,5 @@
 import "./strings";
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -15,6 +15,9 @@ import { PRODUCTS_KEY } from "./Home";
 import { Price, ProductCard } from "./ProductCard";
 import { cart, deliveryBy, MAX_QTY } from "./cartStore";
 import { mediaUrl } from "../../lib/media";
+import { RatingLine } from "../reviews/Rating";
+
+const ReviewsSection = lazy(() => import("../reviews/Reviews").then((m) => ({ default: m.ReviewsSection })));
 
 const CLUSTER_NAME: Record<string, string> = { channapatna: "Channapatna", ilkal: "Ilkal" };
 
@@ -98,6 +101,7 @@ export default function ProductPage() {
 
         <div>
           <h1 className="text-h2 font-semibold leading-snug text-ink">{p.title}</h1>
+          <RatingLine summary={p.rating} href="#reviews" />
           <p className="mt-1 text-sm text-data">{t("shop.product.from", { cluster: CLUSTER_NAME[p.cluster_id] ?? p.cluster_id })}</p>
           <hr className="my-3 border-line" />
           <Price p={p} size="lg" />
@@ -191,6 +195,10 @@ export default function ProductPage() {
           </Link>
         </aside>
       </div>
+
+      <Suspense fallback={null}>
+        <ReviewsSection productId={p.product_id} />
+      </Suspense>
 
       {similar.length > 0 && (
         <section aria-labelledby="similar" className="mt-8">

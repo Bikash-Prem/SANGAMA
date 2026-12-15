@@ -224,6 +224,7 @@ export default function Staff() {
     { to: "/coordinator", label: t("kanban.nav"), end: true },
     { to: "/coordinator/shop", label: t("kanban.shopNav") },
     { to: "/coordinator/sellers", label: t("kanban.sellersNav") },
+    { to: "/coordinator/reviews", label: t("kanban.reviewsNav") },
   ];
   return (
     <AppShell nav={nav}>

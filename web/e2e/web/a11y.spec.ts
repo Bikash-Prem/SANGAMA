@@ -48,6 +48,8 @@ const SCREENS: Screen[] = [
   { name: "landing", role: null, path: () => "/about" },
   { name: "shop-search", role: null, path: () => "/search?category=toys" },
   { name: "shop-product", role: null, path: () => "/item/gift-set-five" },
+  { name: "shop-product-buyer", role: "buyer", path: () => "/item/gift-set-five" },
+  { name: "reviews-queue", role: "coordinator", path: () => "/coordinator/reviews" },
   { name: "shop-cart", role: null, path: () => "/cart" },
   { name: "shop-custom", role: null, path: () => "/custom" },
   { name: "shop-account", role: null, path: () => "/account" },

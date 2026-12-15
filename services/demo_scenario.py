@@ -121,6 +121,74 @@ def seed_sell_demo(svc) -> bool:
     return True
 
 
+DEMO_REVIEW_PRODUCT = "Lacquered rattle (DEMO product)"
+
+
+def seed_order_mandate_demo(svc, buyer_id: str = "buyer1") -> dict:
+    """Labelled DEMO data for the signed order agreement and for reviews. Skipped when it is already there.
+
+    ``buyer_id`` is the actor id of the buyer who owns the demo orders (the dev role switcher signs in as ``buyer1``).
+
+    1. A 180-piece order, every maker sent an agreement. One maker declines (kept on record as version 1), the plan
+       is made again, and then, in one order: one agreement SIGNED, the others still waiting (SENT), one DECLINED.
+    2. A delivered shop order with a review and the maker's public reply. The review is flagged as a demo review:
+       it is shown with "Demo review (not a real customer)" and is never counted in an average."""
+    from sqlalchemy import func, select
+
+    from api.auth import Actor, Role
+    from db.models import MakerRecord, OrderMandate, ProductRecord, Review
+
+    with svc.tx() as s:
+        if s.execute(select(func.count()).select_from(OrderMandate)).scalar_one() or \
+                s.execute(select(ProductRecord.product_id).where(ProductRecord.title == DEMO_REVIEW_PRODUCT)).first():
+            return {"seeded": False}
+        buyer = Actor(Role.BUYER, buyer_id)
+    with svc.tx() as s:
+        makers = sorted(m for (m,) in s.execute(select(MakerRecord.maker_id).where(MakerRecord.maker_id.like("maker%"))).all())
+    if len(makers) < 4:
+        return {"seeded": False, "why": "needs at least four synthetic makers"}
+    coord = Actor(Role.COORDINATOR, "coord1", CLUSTER)
+    today = svc.clock.now().date()
+    qty = 180
+    price = qty * FLOOR * 11 // 10 + 30_000  # floors, the 10% fee, and Rs 300 of headroom
+    oid = svc.request_order(buyer, DESIGN, qty, today + timedelta(days=30), idem_key="demo-om-order",
+                            notes="DEMO ORDER. Please make them bright red and yellow.")["order_id"]
+    if not svc.quote(coord, oid, price, idem_key="demo-om-quote1")["ok"]:
+        return {"seeded": False, "why": "the guard refused the demo quote"}
+    svc.accept_quote(buyer, oid, idem_key="demo-om-accept1")
+    first = svc.order_mandates_of_order(coord, oid)["items"]
+    decliner = first[0]
+    svc.decline_order_mandate(Actor(Role.MAKER, decliner["maker_id"]), decliner["id"], "BUSY", idem_key="demo-om-decline")
+    if svc.quote(coord, oid, price, idem_key="demo-om-quote2")["ok"]:
+        svc.accept_quote(buyer, oid, idem_key="demo-om-accept2")
+    live = [m for m in svc.order_mandates_of_order(coord, oid)["items"] if m["status"] == "SENT"]
+    signer = next((m for m in live if m["maker_id"] != decliner["maker_id"]), None)
+    if signer:
+        who = Actor(Role.MAKER, signer["maker_id"])
+        rb = svc.read_back(who, signer["id"], "en")  # the code is the last four digits of the read-back
+        code = "".join(rb["text"].rstrip(".").split()[-4:])
+        svc.sign_order_mandate(who, signer["id"], code, idem_key="demo-om-sign")
+
+    # 2. a delivered shop order, a review and the maker's reply
+    seller = Actor(Role.MAKER, makers[0])
+    photo = svc.upload_product_photo(seller, photo_png())["photo_id"]
+    prod = svc.create_product(seller, {"title": DEMO_REVIEW_PRODUCT, "category": "toys", "price_paise": 24_900, "stock": 20,
+                                       "photo_ids": [photo], "description": "DEMO PRODUCT for the reviews walkthrough."},
+                              idem_key="demo-rv-product")
+    addr = {"name": "Demo Buyer", "phone": "9812345678", "line1": "1 Demo Street", "city": "Mysuru", "pincode": "570001"}
+    o = svc.place_shop_order(buyer, [{"product_id": prod["product_id"], "qty": 1}], addr, "cod", idem_key="demo-rv-order")
+    for step in ("PACKED", "SHIPPED", "OUT_FOR_DELIVERY", "DELIVERED"):
+        svc.advance_shop_order(coord, o["order_id"], step, idem_key=f"demo-rv-{step}")
+    rv = svc.write_review(buyer, prod["product_id"], o["order_id"], 4,
+                          "DEMO REVIEW. The colours are bright and the wood is smooth.", ["as_described", "well_made"], [],
+                          False, False, idem_key="demo-rv-review")
+    svc.reply_to_review(seller, rv["id"], "DEMO REPLY. Thank you for the kind words!", idem_key="demo-rv-reply")
+    with svc.tx() as s:  # a demo review: shown with its label, never counted
+        s.get(Review, rv["id"]).is_demo = True
+        s.info["wrote"] = True
+    return {"seeded": True, "order_id": oid, "product_id": prod["product_id"]}
+
+
 def wipe_in_memory(svc) -> None:
     """Drop and recreate every table of an IN-MEMORY SQLite database. Refuses anything else."""
     from db.models import Base

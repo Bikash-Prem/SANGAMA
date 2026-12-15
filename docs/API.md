@@ -203,6 +203,7 @@ Signed Capacity Mandates for artisan clusters. Every offer passes a deterministi
 | `POST` | `/v1/reviews/{review_id}/moderate` | Coordinator or admin: approve, hide, restore or dismiss reports |
 | `POST` | `/v1/reviews/{review_id}/reply` | The maker who sells the product: one public reply |
 | `POST` | `/v1/reviews/{review_id}/report` | Report a review for a person to read |
+| `GET` | `/v1/seller/reviews` | The maker: reviews of the products you sell |
 
 ## live
 

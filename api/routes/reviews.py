@@ -28,6 +28,11 @@ def photo(photo_id: str, request: Request):
                     headers={"Cache-Control": "public, max-age=60", "X-Content-Type-Options": "nosniff"})
 
 
+@router.get("/v1/seller/reviews", summary="The maker: reviews of the products you sell")
+def seller(a: Actor = Depends(actor), s: Sangama = Depends(svc)):
+    return s.seller_reviews(a)
+
+
 @router.get("/v1/review-photos/{photo_id}", summary="A review photo before it is public: its buyer or a moderator",
             response_class=Response)
 def photo_preview(photo_id: str, a: Actor = Depends(actor), s: Sangama = Depends(svc)):

@@ -21,6 +21,7 @@ export const Product = z.looseObject({
   highlights: z.array(z.string()),
   in_stock: z.boolean(),
   stock_left: z.number(),
+  rating: z.optional(z.looseObject({ count: z.number(), average: z.nullable(z.number()) })),
 });
 export type Product = z.infer<typeof Product>;
 export const ProductList = z.looseObject({ items: z.array(Product) });

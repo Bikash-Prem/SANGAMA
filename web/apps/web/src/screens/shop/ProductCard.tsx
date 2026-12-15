@@ -6,6 +6,7 @@ import { rupees } from "../../lib/format";
 import { cn } from "../../lib/cn";
 import { Skeleton } from "../../components/Skeleton";
 import { mediaUrl } from "../../lib/media";
+import { RatingLine } from "../reviews/Rating";
 
 export function off(p: { price_paise: number; mrp_paise: number | null }): number {
   return p.mrp_paise && p.mrp_paise > p.price_paise ? Math.round(((p.mrp_paise - p.price_paise) * 100) / p.mrp_paise) : 0;
@@ -59,6 +60,7 @@ export function ProductCard({ p, compact = false }: { p: Product; compact?: bool
           </Link>
         </h3>
         <Price p={p} />
+        <RatingLine summary={p.rating} hideEmpty />
         {!compact && <p className="text-xs text-ink-muted">{t("shop.card.cod")}</p>}
         {p.in_stock ? (
           p.stock_left <= 5 && <p className="text-xs font-medium text-danger">{t("shop.card.onlyLeft", { count: p.stock_left })}</p>

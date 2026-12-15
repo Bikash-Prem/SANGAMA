@@ -252,6 +252,17 @@ def test_the_maker_who_sells_the_product_gets_one_public_reply(w):
         w.svc.reply_to_review(maker("maker1"), r["id"], "Another reply", idem_key=key(w))
 
 
+def test_a_maker_sees_only_reviews_of_her_own_products(w):
+    review(w, buyer(), delivered(w, buyer()), 3, "Fine.")
+    review(w, buyer(2), delivered(w, buyer(2), product="bear-stackers"), 5, "Lovely.", product="bear-stackers")
+    mine = w.svc.seller_reviews(maker("maker1"))["items"]
+    assert [i["product_id"] for i in mine] == [PID] and mine[0]["product_title"]
+    assert w.svc.seller_reviews(maker("maker2"))["items"] == []
+    for who in (buyer(), COORD):
+        with pytest.raises(Forbidden):
+            w.svc.seller_reviews(who)
+
+
 def test_another_maker_a_buyer_or_staff_cannot_reply(w):
     r = review(w, buyer(), delivered(w, buyer()))
     with pytest.raises(NotFound):
@@ -498,3 +509,18 @@ def test_http_flow_public_read_buyer_write_and_roles(w):
     assert c.get("/v1/reviews/queue", headers=H("coordinator", "coord1")).status_code == 200
     bad = c.post(f"/v1/products/{PID}/reviews", json={"order_id": oid, "stars": 9}, headers=H("buyer", "buyer1", "b3"))
     assert bad.status_code == 422
+
+
+def test_demo_seed_gives_one_signed_one_waiting_one_declined_and_a_labelled_demo_review():
+    from services.demo_scenario import seed_order_mandate_demo, seed_world
+    w = World()
+    seed_world(w.svc, makers=5)
+    out = seed_order_mandate_demo(w.svc)
+    assert out["seeded"]
+    coord = Actor(Role.COORDINATOR, "coord1", "channapatna")
+    states = [m["status"] for m in w.svc.order_mandates_of_order(coord, out["order_id"])["items"]]
+    assert "SIGNED" in states and "SENT" in states and "DECLINED" in states
+    got = w.svc.product_reviews(out["product_id"])
+    assert got["summary"]["count"] == 0  # a demo review is never counted
+    assert got["items"][0]["demo_label"] == "Demo review (not a real customer)"
+    assert w.svc.review_queue is not None and seed_order_mandate_demo(w.svc) == {"seeded": False}

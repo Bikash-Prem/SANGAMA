@@ -171,8 +171,9 @@ def test_demo_server_boots_with_real_settings(monkeypatch):
     c = TestClient(build(makers=5))
     meta = c.get("/v1/meta").json()
     assert meta["env"] == "demo" and meta["dev_sign_in"] is False
-    # five synthetic makers (60 each) plus the demo listing's signed 240
-    assert c.get("/v1/public/capacity").json()["firm_qty"] == 5 * 60 + 240
+    # five synthetic makers (60 each) plus the demo listing's signed 240, less the 180 pieces that the seeded
+    # DEMO order agreement (three makers x 60) has already promised
+    assert c.get("/v1/public/capacity").json()["firm_qty"] == 5 * 60 + 240 - 180
     assert c.get("/docs").status_code == 404
 
 

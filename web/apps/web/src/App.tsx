@@ -35,6 +35,7 @@ const Seller = lazy(() => import("./screens/seller"));
 const SellExplainer = lazy(() => import("./screens/sell/Explainer"));
 const SellApply = lazy(() => import("./screens/sell/Apply"));
 const SellShop = lazy(() => import("./screens/sell/Shop"));
+const ReviewModeration = lazy(() => import("./screens/reviews/Moderation"));
 const SellListingForm = lazy(() => import("./screens/sell/ListingForm"));
 const SellStaff = lazy(() => import("./screens/sell/Staff"));
 const SellAdmin = lazy(() => import("./screens/sell/AdminSellers"));
@@ -149,6 +150,14 @@ export function App() {
             element={
               <RequireRole roles={["maker"]}>
                 <SellListingForm />
+              </RequireRole>
+            }
+          />
+          <Route
+            path="/coordinator/reviews"
+            element={
+              <RequireRole roles={["coordinator", "admin"]}>
+                <ReviewModeration />
               </RequireRole>
             }
           />

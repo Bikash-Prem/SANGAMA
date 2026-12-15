@@ -85,7 +85,7 @@ class ReviewsMixin(ServiceBase):
         u = s.execute(select(UserRecord).where(UserRecord.maker_id == p.seller_id)).scalar_one_or_none()
         return u.user_id if u else p.seller_id
 
-    def _scope(self, actor: Actor, p: ProductRecord) -> None:
+    def _review_scope(self, actor: Actor, p: ProductRecord) -> None:
         if actor.role is Role.COORDINATOR and actor.cluster and p.cluster_id != actor.cluster:
             raise NotFound("no such review")  # another cluster's reviews are not theirs to moderate
 
@@ -155,7 +155,7 @@ class ReviewsMixin(ServiceBase):
             rv = s.get(Review, ph.review_id) if ph.review_id else None
             if rv is None:
                 raise NotFound("no such photo")
-            self._scope(actor, s.get(ProductRecord, rv.product_id))
+            self._review_scope(actor, s.get(ProductRecord, rv.product_id))
             return ph.data, ph.content_type
 
     # ------------------------------------------------------------------ the buyer
@@ -250,7 +250,7 @@ class ReviewsMixin(ServiceBase):
                         {"p": product_id, "o": order_id, "s": stars, "t": text, "g": tags, "ph": photo_ids,
                          "c": photo_consent, "n": show_name}, fn)
 
-    def _mine(self, s: Session, actor: Actor, review_id: str) -> Review:
+    def _my_review(self, s: Session, actor: Actor, review_id: str) -> Review:
         rv = s.get(Review, review_id)
         if rv is None or rv.buyer_id != actor.actor_id:
             raise NotFound("no such review")
@@ -265,7 +265,7 @@ class ReviewsMixin(ServiceBase):
             raise Invalid("stars must be a whole number from 1 to 5")
 
         def fn(s: Session) -> dict:
-            rv = self._mine(s, actor, review_id)
+            rv = self._my_review(s, actor, review_id)
             if not self._can_edit(rv):
                 raise Conflict(f"a review can be changed for {self.review_edit_window.days} days after it is written")
             s.add(ReviewEdit(review_id=rv.id, stars=rv.stars, text=rv.text, tags=list(rv.tags), edited_at=self.clock.now()))
@@ -284,7 +284,7 @@ class ReviewsMixin(ServiceBase):
         require(actor, "review.write")
 
         def fn(s: Session) -> dict:
-            rv = self._mine(s, actor, review_id)
+            rv = self._my_review(s, actor, review_id)
             if rv.status != "DELETED":
                 rv.status = "DELETED"  # the row stays so the order and product cannot be reviewed twice
                 self._r_audit(s, rv, "REVIEW_DELETED", actor.label)
@@ -293,6 +293,15 @@ class ReviewsMixin(ServiceBase):
         return self.run(actor, "review.delete", idem_key, {"r": review_id}, fn)
 
     # ------------------------------------------------------------------ the maker's reply
+    def seller_reviews(self, actor: Actor) -> dict:
+        """Shown reviews of the products this maker sells, newest first, so she can answer them. Demo ones are left out."""
+        require(actor, "review.reply")
+        with self.tx() as s:
+            rows = s.execute(select(Review, ProductRecord).join(ProductRecord, ProductRecord.product_id == Review.product_id)
+                             .where(ProductRecord.seller_id == actor.actor_id, Review.status == "PUBLISHED", Review.is_demo.is_(False))
+                             .order_by(Review.created_at.desc()).limit(100)).all()
+            return {"items": [{**self._view(s, rv), "product_title": p.title} for rv, p in rows]}
+
     def reply_to_review(self, actor: Actor, review_id: str, text: str, idem_key: str | None = None) -> dict:
         require(actor, "review.reply")
         text = (text or "").strip()
@@ -364,7 +373,7 @@ class ReviewsMixin(ServiceBase):
             rv = s.get(Review, review_id)
             if rv is None:
                 raise NotFound("no such review")
-            self._scope(actor, s.get(ProductRecord, rv.product_id))
+            self._review_scope(actor, s.get(ProductRecord, rv.product_id))
             edits = s.execute(select(ReviewEdit).where(ReviewEdit.review_id == rv.id).order_by(ReviewEdit.id)).scalars()
             return {"review": self._view(s, rv, staff=True),
                     "edits": [{"stars": e.stars, "text": e.text, "tags": list(e.tags), "edited_at": e.edited_at.isoformat()}
@@ -385,7 +394,7 @@ class ReviewsMixin(ServiceBase):
             if rv is None:
                 raise NotFound("no such review")
             p = s.get(ProductRecord, rv.product_id)
-            self._scope(actor, p)
+            self._review_scope(actor, p)
             before = rv.status
             if action == "approve":
                 if rv.status != "HELD":
