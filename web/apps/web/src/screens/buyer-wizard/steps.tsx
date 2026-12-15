@@ -11,6 +11,7 @@ import { cn } from "../../lib/cn";
 import { day, num } from "../../lib/format";
 import { attrLabel, attrValue } from "./shared";
 import { DESIGN_PHOTOS } from "../../lib/designPhotos";
+import { mediaUrl } from "../../lib/media";
 
 type Crafts = Catalog["crafts"];
 
@@ -102,9 +103,9 @@ export function ProductStep({
                 onChange={() => onChange(d.design_class)}
                 className="sr-only"
               />
-              {DESIGN_PHOTOS[d.design_class] ? (
+              {d.photo || DESIGN_PHOTOS[d.design_class] ? (
                 <img
-                  src={DESIGN_PHOTOS[d.design_class]}
+                  src={mediaUrl(d.photo) ?? DESIGN_PHOTOS[d.design_class]}
                   alt={d.name}
                   loading="lazy"
                   width={800}

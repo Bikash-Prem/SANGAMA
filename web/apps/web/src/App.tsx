@@ -31,6 +31,13 @@ const Account = lazy(() => import("./screens/shop/Account"));
 const Custom = lazy(() => import("./screens/shop/Custom"));
 const StaffOrders = lazy(() => import("./screens/shop/StaffOrders"));
 const Seller = lazy(() => import("./screens/seller"));
+const SellExplainer = lazy(() => import("./screens/sell/Explainer"));
+const SellApply = lazy(() => import("./screens/sell/Apply"));
+const SellShop = lazy(() => import("./screens/sell/Shop"));
+const SellListingForm = lazy(() => import("./screens/sell/ListingForm"));
+const SellStaff = lazy(() => import("./screens/sell/Staff"));
+const SellAdmin = lazy(() => import("./screens/sell/AdminSellers"));
+const Notifications = lazy(() => import("./screens/sell/Notifications"));
 
 const buyer = (el: ReactNode) => <RequireRole roles={["buyer"]}>{el}</RequireRole>;
 
@@ -104,6 +111,55 @@ export function App() {
             element={
               <RequireRole roles={["coordinator"]}>
                 <Kanban />
+              </RequireRole>
+            }
+          />
+          <Route path="/become-a-seller" element={<SellExplainer />} />
+          <Route
+            path="/seller/apply"
+            element={
+              <RequireRole roles={["buyer", "maker"]}>
+                <SellApply />
+              </RequireRole>
+            }
+          />
+          <Route
+            path="/seller/shop"
+            element={
+              <RequireRole roles={["maker"]}>
+                <SellShop />
+              </RequireRole>
+            }
+          />
+          <Route
+            path="/seller/listing/new"
+            element={
+              <RequireRole roles={["maker"]}>
+                <SellListingForm />
+              </RequireRole>
+            }
+          />
+          <Route
+            path="/coordinator/sellers"
+            element={
+              <RequireRole roles={["coordinator"]}>
+                <SellStaff />
+              </RequireRole>
+            }
+          />
+          <Route
+            path="/admin/sellers"
+            element={
+              <RequireRole roles={["admin"]}>
+                <SellAdmin />
+              </RequireRole>
+            }
+          />
+          <Route
+            path="/notifications"
+            element={
+              <RequireRole roles={["buyer", "maker", "coordinator", "admin"]}>
+                <Notifications />
               </RequireRole>
             }
           />

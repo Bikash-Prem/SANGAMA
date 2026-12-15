@@ -496,6 +496,9 @@ export function MakerHome({ makerId }: { makerId: string }) {
             <MakerCard icon={<IndianRupee />} label={t("maker.cards.earnings")} to="/maker/earnings" />
           </li>
           <li>
+            <MakerCard icon={<Store />} label={t("maker.cards.shop")} sub={t("maker.cards.shopSub")} to="/seller/shop" />
+          </li>
+          <li>
             <MakerCard icon={<FileSignature />} label={t("maker.cards.mandate")} sub={t("maker.cards.mandateSub")} to="/maker/mandate" />
           </li>
           <li>

@@ -1,3 +1,4 @@
+import { BellSlot } from "../../components/BellSlot";
 import "./strings";
 import { useState, type FormEvent, type ReactNode } from "react";
 import { Link, NavLink, useNavigate, useSearchParams } from "react-router-dom";
@@ -107,6 +108,7 @@ export function ShopShell({ children, bare = false }: { children: ReactNode; bar
             <div className="hidden lg:block">
               <LanguageSwitch />
             </div>
+            <BellSlot />
             <AccountLink />
             <Link to="/orders" className="hidden h-11 flex-col justify-center rounded-md px-2 leading-tight sm:flex">
               <span className="text-xs opacity-90">{t("shop.nav.returns")}</span>
@@ -143,6 +145,11 @@ export function ShopShell({ children, bare = false }: { children: ReactNode; bar
                   {t("shop.cat.deals")}
                 </Link>
               </li>
+              <li className="ml-auto">
+                <Link to="/become-a-seller" className="block whitespace-nowrap rounded px-2.5 py-1.5 font-semibold hover:bg-on-brand/15">
+                  {t("common.sellOnSangama")}
+                </Link>
+              </li>
             </ul>
           </nav>
         )}
@@ -156,6 +163,9 @@ export function ShopShell({ children, bare = false }: { children: ReactNode; bar
             <span className="font-display font-semibold text-brand">SANGAMA</span> · {t("shop.footer.tagline")}
           </p>
           <nav aria-label={t("shop.footer.links")} className="flex gap-4">
+            <Link to="/become-a-seller" className="hover:underline">
+              {t("common.sellOnSangama")}
+            </Link>
             <Link to="/about" className="hover:underline">
               {t("shop.footer.about")}
             </Link>

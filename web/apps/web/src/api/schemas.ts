@@ -53,6 +53,8 @@ export const DesignRow = z.looseObject({
   name: z.string(),
   attributes: z._default(z.record(z.string(), z.unknown()), {}),
   labels: z._default(z.array(z.unknown()), []),
+  /** First approved photo of a seller's listing (only when its maker consented to show photos). */
+  photo: z.optional(z.nullable(z.string())),
 });
 export const Catalog = z.looseObject({ crafts: z.array(Craft), clusters: z.array(ClusterRow), designs: z.array(DesignRow) });
 export type Catalog = z.infer<typeof Catalog>;

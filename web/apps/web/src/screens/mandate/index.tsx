@@ -16,6 +16,7 @@ import { PhotoPlaceholder } from "../../components/PhotoPlaceholder";
 import { SegmentedControl } from "../../components/SegmentedControl";
 import { CardSkeleton } from "../../components/Skeleton";
 import { DESIGN_PHOTOS } from "../../lib/designPhotos";
+import { mediaUrl } from "../../lib/media";
 import { day, rupees } from "../../lib/format";
 import { cn } from "../../lib/cn";
 import { getSignals, revokeMandate, signMandate } from "./api";
@@ -296,9 +297,9 @@ export default function MandateForm({ makerId }: { makerId: string }) {
                         onChange={() => setDesign(d.design_class)}
                         className="sr-only"
                       />
-                      {DESIGN_PHOTOS[d.design_class] ? (
+                      {d.photo || DESIGN_PHOTOS[d.design_class] ? (
                         <img
-                          src={DESIGN_PHOTOS[d.design_class]}
+                          src={mediaUrl(d.photo) ?? DESIGN_PHOTOS[d.design_class]}
                           alt=""
                           className="aspect-[4/3] w-full rounded-md bg-white object-contain"
                         />

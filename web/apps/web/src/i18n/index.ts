@@ -6,9 +6,9 @@ import kn from "./kn.json";
 // Each screen owns src/screens/<screen>/i18n.en.json and i18n.kn.json, merged here under its namespace
 // (the folder name), so builders never edit the same file.
 type Dict = Record<string, unknown>;
-// The shop's and seller's strings load with their pages (screens/{shop,seller,mandate}/strings.ts), not in the entry bundle.
+// The shop's and seller's strings load with their pages (screens/{shop,seller,mandate,sell}/strings.ts), not in the entry bundle.
 const screenFiles = import.meta.glob<Dict>(
-  ["../screens/*/i18n.*.json", "!../screens/shop/*", "!../screens/seller/*", "!../screens/mandate/*"],
+  ["../screens/*/i18n.*.json", "!../screens/shop/*", "!../screens/seller/*", "!../screens/mandate/*", "!../screens/sell/*"],
   {
     eager: true,
     import: "default",
@@ -37,7 +37,7 @@ function initial(): Lang {
     /* no storage */
   }
   // The maker surface starts in Kannada; everything else in English.
-  return location.pathname.startsWith("/maker") ? "kn" : "en";
+  return location.pathname.startsWith("/maker") || location.pathname.startsWith("/seller") ? "kn" : "en";
 }
 
 /** Strings still waiting for a native-speaker check carry this prefix in kn.json; it is not shown. */
