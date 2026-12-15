@@ -22,8 +22,9 @@ class AdvanceMixin(ServiceBase):
 
     # ---------------------------------------------------------------- ledger helpers
     def _adv_entries(self, s: Session, order_id: str) -> list[AdvanceEntry]:
-        return list(s.execute(select(AdvanceEntry).where(AdvanceEntry.order_id == order_id)
-                              .order_by(AdvanceEntry.created_at, AdvanceEntry.id)).scalars())
+        rows = s.execute(select(AdvanceEntry).where(AdvanceEntry.order_id == order_id)).scalars()
+        # PAID always comes first, then what closed it (two entries can share one timestamp)
+        return sorted(rows, key=lambda e: (e.kind != "PAID", e.created_at))
 
     def _advance_held(self, s: Session, order_id: str) -> int:
         """Paise of a held advance (0 when none): the balance collected at approval is the price minus this."""
