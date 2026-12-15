@@ -29,7 +29,8 @@ class ProductionMixin(ServiceBase):
     def maybe_advance(self, s: Session, v: OrderView, actor: Actor) -> OrderView:
         if v.state is S.QUOTED and v.buyer_accepted and v.all_lines_approved():
             # Money moves only now: every piece covered, buyer and every maker approved.
-            pay = self.payments.create_collect(v.order_id, v.price_paise, f"collect:{v.order_id}")
+            # The balance: the price less a held advance (test money paid earlier). Without an advance it is the whole price.
+            pay = self.payments.create_collect(v.order_id, v.price_paise - self._advance_held(s, v.order_id), f"collect:{v.order_id}")
             self.track(s, "order_approved", makers=len(v.active_makers()))
             return self.move(s, v, S.APPROVED, "APPROVED", {"payment_ref": pay.ref, "payment_status": pay.status}, actor)
         if v.state is S.RE_PLANNING and v.gap_qty() == 0 and v.all_lines_approved():

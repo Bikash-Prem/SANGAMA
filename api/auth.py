@@ -70,6 +70,8 @@ PERMISSIONS: dict[str, frozenset[Role]] = {
     "maker.read_profile": frozenset({R.COORDINATOR, R.ADMIN}),
     "privacy.manage": frozenset({R.ADMIN}),
     "admin.catalog": frozenset({R.ADMIN}),
+    "advance.pay": frozenset({R.BUYER}),
+    "advance.read": frozenset({R.BUYER, R.COORDINATOR, R.ADMIN}),
     "radio.read": frozenset({R.MAKER, R.COORDINATOR, R.ADMIN}),
     "signals.read": frozenset({R.MAKER, R.COORDINATOR, R.ADMIN}),
     "quality.submit": frozenset({R.MAKER, R.SYSTEM}),

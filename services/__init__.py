@@ -8,6 +8,7 @@ the IVR/WhatsApp workers and the agents. Modules share plumbing through
 import secrets
 
 from adapters.sms import MockSms
+from services.advance import AdvanceMixin
 from services.base import ServiceBase
 from services.buyers import BuyersMixin
 from services.catalog import CatalogMixin, FlagsMixin
@@ -29,7 +30,7 @@ from services.seller import SellerMixin
 from services.shop import ShopMixin
 
 
-class Sangama(RadioMixin, ReviewsMixin, OrderMandatesMixin, ListingsMixin, OnboardingMixin, SellerMixin, ShopMixin, BuyersMixin, PortalMixin, IdentityMixin, ReportingMixin, JobsMixin, ProductionMixin, OrdersMixin, MandatesMixin, MakersMixin,
+class Sangama(AdvanceMixin, RadioMixin, ReviewsMixin, OrderMandatesMixin, ListingsMixin, OnboardingMixin, SellerMixin, ShopMixin, BuyersMixin, PortalMixin, IdentityMixin, ReportingMixin, JobsMixin, ProductionMixin, OrdersMixin, MandatesMixin, MakersMixin,
               CatalogMixin, FlagsMixin, ServiceBase):
     """The modular monolith's application facade."""
 

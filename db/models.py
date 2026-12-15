@@ -31,7 +31,7 @@ from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 from sqlalchemy.types import TypeDecorator
 
 from common import crypto
-from db import order_mandate_triggers
+from db import advance_triggers, order_mandate_triggers
 
 
 class UTCDateTime(TypeDecorator):
@@ -816,3 +816,27 @@ def _no_update(mapper, connection, target):
 @event.listens_for(EventRecord, "before_delete")
 def _no_delete(mapper, connection, target):
     raise AppendOnlyViolation("events are append-only; deletes are refused")
+
+
+# --------------------------------------------------------------------------- advance payment (migration 0009)
+class AdvanceEntry(Base):
+    """One line of the SIMULATED (test money) advance ledger. Append-only (database triggers). The status of an
+    advance is derived from these rows, never stored. At most one PAID, one APPLIED and one REFUNDED per order."""
+
+    __tablename__ = "advance_entries"
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    order_id: Mapped[str] = mapped_column(String(64), index=True)
+    buyer_id: Mapped[str] = mapped_column(String(64), index=True)
+    kind: Mapped[str] = mapped_column(String(10))  # PAID | APPLIED | REFUNDED
+    amount_paise: Mapped[int] = mapped_column(Integer)
+    reference: Mapped[str] = mapped_column(String(40))  # a made-up code; the only "payment detail" there is
+    note: Mapped[str] = mapped_column(String(160), default="")
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime)
+    __table_args__ = (
+        UniqueConstraint("order_id", "kind", name="uq_advance_order_kind"),
+        CheckConstraint("kind IN ('PAID','APPLIED','REFUNDED')", name="ck_advance_kind"),
+        CheckConstraint("amount_paise > 0", name="ck_advance_amount"),
+    )
+
+
+advance_triggers.attach(AdvanceEntry.__table__)

@@ -46,6 +46,7 @@ class Settings:
     rate_limit_per_min: int = 120
     request_timeout_s: float = 10.0
     quote_ttl_s: int = 72 * 3600        # ASSUMED: held capacity lapses after 72 h
+    advance_bps: int = 2500  # ASSUMED: the simulated advance is 25% of the quoted price
     review_edit_days: int = 7  # ASSUMED: how long a buyer can change their review
     order_mandate_ttl_s: int = 48 * 3600  # ASSUMED: an unsigned order mandate expires after 48 h
     otel_endpoint: str | None = None
@@ -213,6 +214,7 @@ def load_settings() -> Settings:
         quote_ttl_s=_int("SANGAMA_QUOTE_TTL_S", 72 * 3600),
         order_mandate_ttl_s=_int("SANGAMA_ORDER_MANDATE_TTL_S", 48 * 3600),
         review_edit_days=_int("SANGAMA_REVIEW_EDIT_DAYS", 7),
+        advance_bps=_int("SANGAMA_ADVANCE_BPS", 2500),
         otel_endpoint=os.environ.get("OTEL_EXPORTER_OTLP_ENDPOINT"),
         llm_provider=os.environ.get("SANGAMA_LLM", "mock"),
         telephony_provider=os.environ.get("SANGAMA_TELEPHONY", "mock"),

@@ -179,6 +179,14 @@ Signed Capacity Mandates for artisan clusters. Every offer passes a deterministi
 | `GET` | `/v1/orders/{order_id}/order-mandates` | Coordinator or admin: all versions. Buyer: counts and dates only |
 | `POST` | `/v1/orders/{order_id}/order-mandates/issue` | Coordinator: send a maker's mandate again |
 
+## advance
+
+| Method | Path | Summary |
+|---|---|---|
+| `GET` | `/v1/orders/{order_id}/advance` | The advance for an order (buyer who owns it; staff of its cluster) |
+| `POST` | `/v1/orders/{order_id}/advance/pay` | Pay the advance (test money; no card or bank details) |
+| `POST` | `/v1/orders/{order_id}/advance/refund` | Take the advance back in full (before approval) |
+
 ## quality
 
 | Method | Path | Summary |

@@ -44,6 +44,7 @@ BUYER_B_READS = [
     "/v1/orders/{oid}/passport",
     "/v1/orders/{oid}/makers",
     "/v1/orders/{oid}/discovery",
+    "/v1/orders/{oid}/advance",
 ]
 
 
@@ -56,6 +57,8 @@ def test_other_buyer_cannot_read_order(setup, path):
 
 @pytest.mark.parametrize("path,body", [
     ("/v1/orders/{oid}/accept", None),
+    ("/v1/orders/{oid}/advance/pay", None),
+    ("/v1/orders/{oid}/advance/refund", None),
     ("/v1/orders/{oid}/revise", {"qty": 200}),
     ("/v1/orders/{oid}/dialogue", {"text": "lower the price"}),
 ])
