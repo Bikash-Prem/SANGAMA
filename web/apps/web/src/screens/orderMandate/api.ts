@@ -1,6 +1,6 @@
 /** Order mandates: the maker's signed share of an order. Every call is the server's answer; the UI never computes a term. */
 import { z } from "zod/mini";
-import { call } from "../../api/client";
+import { API_BASE, authHeaders, call } from "../../api/client";
 import { get, parse } from "../../api/endpoints";
 
 const enc = encodeURIComponent;
@@ -97,3 +97,10 @@ export const issue = (orderId: string, makerId: string, key: string) =>
   call("POST", `/v1/orders/${enc(orderId)}/order-mandates/issue`, { body: { maker_id: makerId }, idempotencyKey: key }).then(
     (r) => r.data as Record<string, unknown>,
   );
+
+/** The PDF is made on the server from the stored terms; this only fetches it with the signed-in headers. */
+export async function fetchPdf(id: string): Promise<Blob> {
+  const res = await fetch(`${API_BASE}/v1/order-mandates/${enc(id)}/pdf`, { headers: authHeaders() });
+  if (!res.ok) throw new Error(String(res.status));
+  return res.blob();
+}

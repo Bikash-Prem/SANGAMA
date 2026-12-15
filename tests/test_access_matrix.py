@@ -275,7 +275,7 @@ def sent():
 
 
 @pytest.mark.parametrize("path", ["/v1/order-mandates/{mid}", "/v1/order-mandates/{mid}/check",
-                                  "/v1/order-mandates/{mid}/verify"])
+                                  "/v1/order-mandates/{mid}/verify", "/v1/order-mandates/{mid}/pdf"])
 def test_other_maker_and_buyer_cannot_read_a_mandate(sent, path):
     _, c, _, mid = sent
     for who in (H("maker", "maker2"), H("buyer", "buyer1")):
@@ -306,3 +306,10 @@ def test_only_the_coordinator_issues_and_a_buyer_sees_counts_only(sent):
     assert set(b) == {"order_id", "makers", "signed", "waiting", "deliver_by"}
     staff = c.get(f"/v1/orders/{oid}/order-mandates", headers=H("coordinator", "coord1")).json()["items"]
     assert len(staff) == 5 and "money" not in str(staff)
+
+
+def test_the_pdf_route_serves_a_pdf_to_its_maker_only(sent):
+    _, c, _, mid = sent
+    r = c.get(f"/v1/order-mandates/{mid}/pdf", headers=H("maker", "maker1"))
+    assert r.status_code == 200 and r.headers["content-type"] == "application/pdf" and r.content.startswith(b"%PDF")
+    assert c.get(f"/v1/order-mandates/{mid}/pdf", headers=H("coordinator", "coord1")).status_code == 200

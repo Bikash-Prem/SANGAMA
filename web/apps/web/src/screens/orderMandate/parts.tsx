@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { AlertCircle, Check, FlaskConical, ShieldCheck } from "lucide-react";
+import { AlertCircle, Check, FileDown, FlaskConical, ShieldCheck } from "lucide-react";
 import { Button } from "../../components/Button";
 import { cn } from "../../lib/cn";
-import { getVerify } from "./api";
+import { fetchPdf, getVerify } from "./api";
 
 const PILL: Record<string, string> = {
   SENT: "bg-accent-soft text-ink",
@@ -54,3 +54,37 @@ export function VerifyBox({ id, signed }: { id: string; signed: boolean }) {
   );
 }
 
+
+export function PdfButton({ id }: { id: string }) {
+  const { t } = useTranslation();
+  const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
+  async function go() {
+    setBusy(true);
+    setFailed(false);
+    try {
+      const url = URL.createObjectURL(await fetchPdf(id));
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `agreement-${id}.pdf`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 10_000);
+    } catch {
+      setFailed(true);
+    } finally {
+      setBusy(false);
+    }
+  }
+  return (
+    <div className="mt-3">
+      <Button variant="secondary" size="md" icon={<FileDown aria-hidden className="size-5" />} pending={busy} pendingLabel={t("omandate.loading")} onClick={() => void go()}>
+        {t("omandate.pdf.button")}
+      </Button>
+      {failed && (
+        <p role="alert" className="mt-2 text-danger">
+          {t("omandate.pdf.failed")}
+        </p>
+      )}
+    </div>
+  );
+}

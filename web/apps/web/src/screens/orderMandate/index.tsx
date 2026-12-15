@@ -15,7 +15,7 @@ import { day, num, rupees } from "../../lib/format";
 import { isNative } from "../../native/platform";
 import { DECLINE_REASONS, ask, decline, getOne, listMine, readBack, sign, withdraw, type Detail, type Summary } from "./api";
 
-import { DemoBanner, StatusChip, VerifyBox } from "./parts";
+import { DemoBanner, PdfButton, StatusChip, VerifyBox } from "./parts";
 
 function List() {
   const { t, i18n } = useTranslation();
@@ -532,6 +532,7 @@ function Detail_({ staff = false }: { staff?: boolean }) {
             {t("omandate.verify.hash")}: <span className="font-mono">{d.terms_hash.slice(0, 16)}</span>
           </p>
           <VerifyBox id={d.id} signed />
+          <PdfButton id={d.id} />
           {!staff && <AskStep d={d} />}
           {staff ? null : panel === "withdraw" ? (
             <div className="mt-4 rounded-md border border-line p-4">
@@ -552,7 +553,12 @@ function Detail_({ staff = false }: { staff?: boolean }) {
           )}
         </section>
       )}
-      {d.status !== "SENT" && d.status !== "SIGNED" && <VerifyBox id={d.id} signed={!!d.signed_at} />}
+      {d.status !== "SENT" && d.status !== "SIGNED" && (
+        <>
+          <VerifyBox id={d.id} signed={!!d.signed_at} />
+          <PdfButton id={d.id} />
+        </>
+      )}
     </article>
   );
 }

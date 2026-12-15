@@ -6,7 +6,7 @@ mandates; another maker's id answers 404. Coordinators and admins see them witho
 
 from __future__ import annotations
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Response
 
 from api import schemas as sc
 from api.auth import Actor
@@ -35,6 +35,13 @@ def check(mandate_id: str, a: Actor = Depends(actor), s: Sangama = Depends(svc))
 @router.get("/order-mandates/{mandate_id}/verify", summary="Recompute the hash and check the signature")
 def verify(mandate_id: str, a: Actor = Depends(actor), s: Sangama = Depends(svc)):
     return s.verify_order_mandate(a, mandate_id)
+
+
+@router.get("/order-mandates/{mandate_id}/pdf", summary="The agreement as a PDF (maker: full; staff: without money)")
+def pdf(mandate_id: str, a: Actor = Depends(actor), s: Sangama = Depends(svc)):
+    body = s.order_mandate_pdf(a, mandate_id)
+    return Response(body, media_type="application/pdf",
+                    headers={"Content-Disposition": f'attachment; filename="agreement-{mandate_id}.pdf"', "Cache-Control": "no-store"})
 
 
 @router.post("/order-mandates/{mandate_id}/read-back", summary="The terms as fixed-template text to read aloud")

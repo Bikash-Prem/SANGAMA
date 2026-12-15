@@ -445,3 +445,12 @@ class OrderMandatesMixin(ServiceBase):
             return {"mandate_id": om.id, "status": om.status, "terms_unchanged": unchanged,
                     "signature_valid": sig if om.signature else None, "ok": ok, "message": msg,
                     "label": om_rules.LABEL_EN if om.signature else ""}
+
+    def order_mandate_pdf(self, actor: Actor, mandate_id: str) -> bytes:
+        """The PDF of one mandate for the maker it belongs to, or for staff (without pay, minimum prices or capacity)."""
+        from core import order_mandate_pdf
+
+        with self.tx() as s:
+            om, own = self._staff_or_own(s, actor, mandate_id)
+            return order_mandate_pdf.build(self._full(om, own))
+

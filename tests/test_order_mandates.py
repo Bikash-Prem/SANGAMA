@@ -378,3 +378,37 @@ def test_mandates_and_signatures_survive_a_restart_of_the_service(w):
     again = Sangama(w.svc.sm, KEY, w.payments, w.clock)  # a new process on the same database
     out = again.order_mandate(maker("maker1"), ids["maker1"])
     assert out["status"] == "SIGNED" and again.verify_order_mandate(maker("maker1"), ids["maker1"])["ok"]
+
+
+# ---------------------------------------------------------------- the PDF
+def _pdf_text(data: bytes) -> str:
+    import io
+
+    from pypdf import PdfReader
+
+    return "\n".join(p.extract_text() for p in PdfReader(io.BytesIO(data)).pages)
+
+
+def test_pdf_has_the_demo_label_the_hash_and_the_method_and_staff_copy_has_no_money(w):
+    oid, ids = accepted(w)
+    sign(w, "maker1", ids["maker1"])
+    own = w.svc.order_mandate_pdf(maker("maker1"), ids["maker1"])
+    assert own.startswith(b"%PDF")
+    text = _pdf_text(own)
+    assert "Demo signature (simulated)" in text and "not a legally binding e-signature" in text.replace("\n", " ")
+    assert row(w, ids["maker1"]).terms_hash in text.replace("\n", "")
+    assert "read-back code" in text and "Pay for one piece" in text and "₹" in text
+    staff = _pdf_text(w.svc.order_mandate_pdf(COORD, ids["maker1"]))
+    assert "Demo signature (simulated)" in staff
+    assert "₹" not in staff and "Pay for one piece" not in staff and "Capacity check" not in staff
+
+
+def test_pdf_follows_the_same_ownership_rules_as_the_page(w):
+    oid, ids = accepted(w)
+    with pytest.raises(NotFound):
+        w.svc.order_mandate_pdf(maker("maker2"), ids["maker1"])
+    with pytest.raises(Forbidden):
+        w.svc.order_mandate_pdf(BUYER, ids["maker1"])
+    outsider = Actor(Role.COORDINATOR, "c2", cluster="somewhere-else")
+    with pytest.raises(NotFound):
+        w.svc.order_mandate_pdf(outsider, ids["maker1"])
