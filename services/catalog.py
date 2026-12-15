@@ -109,6 +109,7 @@ class CatalogMixin(ServiceBase):
 
     def catalog(self, actor: Actor) -> dict:
         with self.tx() as s:
+            photos = self.listing_photo_urls(s)  # type: ignore[attr-defined]
             return {
                 "crafts": [{"craft_id": c.craft_id, "name": c.name, "medium": c.medium, "stages": c.stages,
                             "attributes": c.attributes, "credential_types": c.credential_types}
@@ -117,7 +118,8 @@ class CatalogMixin(ServiceBase):
                               "fee_bps": c.fee_bps, "max_share_bps": c.max_share_bps}
                              for c in s.execute(select(ClusterRecord)).scalars()],
                 "designs": [{"design_class": d.design_class, "craft_id": d.craft_id, "cluster_id": d.cluster_id,
-                             "name": d.name, "attributes": d.attributes, "labels": self.labels_for(s, d.design_class)}
+                             "name": d.name, "attributes": d.attributes, "labels": self.labels_for(s, d.design_class),
+                             "photo": photos.get(d.design_class)}
                             for d in s.execute(select(DesignRecord).where(DesignRecord.active.is_(True))).scalars()],
             }
 

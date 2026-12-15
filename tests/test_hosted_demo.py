@@ -171,7 +171,8 @@ def test_demo_server_boots_with_real_settings(monkeypatch):
     c = TestClient(build(makers=5))
     meta = c.get("/v1/meta").json()
     assert meta["env"] == "demo" and meta["dev_sign_in"] is False
-    assert c.get("/v1/public/capacity").json()["firm_qty"] == 5 * 60
+    # five synthetic makers (60 each) plus the demo listing's signed 240
+    assert c.get("/v1/public/capacity").json()["firm_qty"] == 5 * 60 + 240
     assert c.get("/docs").status_code == 404
 
 
@@ -418,3 +419,15 @@ def test_old_synthetic_design_names_are_renamed_once():
     assert rename_old_designs(w.svc) == 0
     names = {d["design_class"]: d["name"] for d in w.svc.catalog(ADMIN)["designs"]}
     assert names["ilkal-saree-v1"] == "Ilkal saree" and names["channapatna-rattle-v1"] == "Lacquered rattle"
+
+
+def test_bootstrap_maker_number_signs_in_as_a_seeded_maker():
+    from scripts.serve_demo import bootstrap_staff, seed_if_empty
+
+    w = World()
+    seed_if_empty(w.svc, makers=2)  # seeded without phones, like the hosted demo
+    spec = "maker:+919800000077@channapatna"
+    assert bootstrap_staff(w.svc, spec) == 1
+    assert bootstrap_staff(w.svc, spec) == 0  # a restart links nothing new
+    a = w.svc.actor_from_token(_sign_in(w, "+919800000077")["access_token"])
+    assert a.role is Role.MAKER and a.actor_id == "maker1"

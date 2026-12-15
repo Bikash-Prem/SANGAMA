@@ -41,7 +41,7 @@ class MandatesMixin(ServiceBase):
             if ready_by < now.date():
                 raise Invalid("ready-by date is in the past")
             d = self.design(s, design_class)
-            if d is not None and not d.active:
+            if d is not None and not d.active and not self._is_listing_design(s, design_class):  # type: ignore[attr-defined]
                 raise Invalid("design is not active")
             draft = MandateDraft(
                 draft_id=new_id("drf"), maker_id=maker_id, design_class=design_class, qty=qty,

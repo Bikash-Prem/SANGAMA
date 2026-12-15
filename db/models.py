@@ -507,6 +507,133 @@ class ProductPhotoRecord(Base):
     created_at: Mapped[datetime] = mapped_column(UTCDateTime)
 
 
+PROFILE_STATUSES = ("DRAFT", "SUBMITTED", "VERIFIED", "REJECTED", "SUSPENDED")
+LISTING_STATUSES = ("DRAFT", "PENDING_REVIEW", "LIVE", "PAUSED", "REJECTED", "ARCHIVED")
+
+
+class MakerProfile(Base):
+    """A person applying to sell. Their account is a buyer until a coordinator verifies them in person;
+    verification creates the maker record and turns the account into a maker (maker_id set)."""
+
+    __tablename__ = "maker_profiles"
+    profile_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.user_id"), unique=True)
+    maker_id: Mapped[str | None] = mapped_column(String(64), nullable=True, index=True)
+    status: Mapped[str] = mapped_column(String(16), default="DRAFT", index=True)
+    step: Mapped[int] = mapped_column(Integer, default=1)  # save and resume
+    name: Mapped[str] = mapped_column(EncryptedStr, default="")
+    village: Mapped[str] = mapped_column(String(80), default="")
+    cluster_id: Mapped[str | None] = mapped_column(String(40), nullable=True, index=True)
+    craft_id: Mapped[str | None] = mapped_column(String(40), nullable=True)
+    years: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    language: Mapped[str] = mapped_column(String(16), default="kn")
+    weekly_capacity: Mapped[int | None] = mapped_column(Integer, nullable=True)  # pieces she can make a week
+    story: Mapped[str] = mapped_column(Text, default="")
+    status_reason: Mapped[str] = mapped_column(Text, default="")  # why rejected / suspended / changes asked
+    submitted_at: Mapped[datetime | None] = mapped_column(UTCDateTime, nullable=True)
+    decided_at: Mapped[datetime | None] = mapped_column(UTCDateTime, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime)
+    __table_args__ = (
+        CheckConstraint("status IN ('DRAFT','SUBMITTED','VERIFIED','REJECTED','SUSPENDED')", name="ck_profile_status"),
+        CheckConstraint("weekly_capacity IS NULL OR weekly_capacity > 0", name="ck_profile_weekly"),
+    )
+
+
+class MakerConsentRecord(Base):
+    """Onboarding consents, timestamped, one row per change (history kept). Copied to `consents` on verify."""
+
+    __tablename__ = "maker_consents"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    profile_id: Mapped[str] = mapped_column(ForeignKey("maker_profiles.profile_id"), index=True)
+    item: Mapped[str] = mapped_column(String(24))  # passport | photos | signals
+    granted: Mapped[bool] = mapped_column(Boolean)
+    at: Mapped[datetime] = mapped_column(UTCDateTime)
+
+
+class MakerVerification(Base):
+    """Every coordinator or admin decision about a maker (the audit log has it too)."""
+
+    __tablename__ = "maker_verifications"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    profile_id: Mapped[str] = mapped_column(ForeignKey("maker_profiles.profile_id"), index=True)
+    decision: Mapped[str] = mapped_column(String(16))  # VERIFIED | REJECTED | CHANGES | SUSPENDED | REINSTATED
+    checklist: Mapped[dict] = mapped_column(JSON, default=dict)
+    note: Mapped[str] = mapped_column(Text, default="")
+    by: Mapped[str] = mapped_column(String(80))
+    at: Mapped[datetime] = mapped_column(UTCDateTime)
+
+
+class Listing(Base):
+    """A product a verified maker offers, backed by a signed capacity (a mandate) through its design."""
+
+    __tablename__ = "listings"
+    listing_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    maker_id: Mapped[str] = mapped_column(ForeignKey("makers.maker_id"), index=True)
+    design_class: Mapped[str] = mapped_column(ForeignKey("designs.design_class"), unique=True)
+    title: Mapped[str] = mapped_column(String(120))
+    craft_id: Mapped[str] = mapped_column(ForeignKey("crafts.craft_id"))
+    cluster_id: Mapped[str] = mapped_column(ForeignKey("clusters.cluster_id"), index=True)
+    description: Mapped[str] = mapped_column(Text, default="")
+    materials: Mapped[str] = mapped_column(String(200), default="")
+    size: Mapped[str] = mapped_column(String(120), default="")
+    lead_time_days: Mapped[int] = mapped_column(Integer)
+    min_order: Mapped[int] = mapped_column(Integer, default=1)
+    mode: Mapped[str] = mapped_column(String(8))  # READY | MTO
+    capacity_per_week: Mapped[int | None] = mapped_column(Integer, nullable=True)  # MTO
+    status: Mapped[str] = mapped_column(String(16), default="DRAFT", index=True)
+    status_reason: Mapped[str] = mapped_column(Text, default="")
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime)
+    __table_args__ = (
+        CheckConstraint("status IN ('DRAFT','PENDING_REVIEW','LIVE','PAUSED','REJECTED','ARCHIVED')", name="ck_listing_status"),
+        CheckConstraint("mode IN ('READY','MTO')", name="ck_listing_mode"),
+        CheckConstraint("lead_time_days >= 0 AND min_order >= 1", name="ck_listing_numbers"),
+    )
+
+
+class ListingVersion(Base):
+    """One signed capacity per version. Editing capacity makes a new version; old ones are never changed."""
+
+    __tablename__ = "listing_versions"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    listing_id: Mapped[str] = mapped_column(ForeignKey("listings.listing_id"), index=True)
+    version: Mapped[int] = mapped_column(Integer)
+    qty: Mapped[int] = mapped_column(Integer)
+    ready_by = mapped_column(Date)
+    floor_paise: Mapped[int] = mapped_column(EncryptedInt)  # her minimum price per piece, private
+    mandate_id: Mapped[str] = mapped_column(String(64))
+    superseded: Mapped[bool] = mapped_column(Boolean, default=False)
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime)
+    __table_args__ = (CheckConstraint("qty > 0", name="ck_lv_qty"),)
+
+
+class ListingPhoto(Base):
+    """A listing photo. Public only once a coordinator approves it; EXIF is stripped before storing."""
+
+    __tablename__ = "listing_photos"
+    photo_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    listing_id: Mapped[str | None] = mapped_column(ForeignKey("listings.listing_id"), nullable=True, index=True)
+    owner_maker_id: Mapped[str] = mapped_column(String(64), index=True)
+    content_type: Mapped[str] = mapped_column(String(32))
+    data: Mapped[bytes] = mapped_column(LargeBinary)
+    status: Mapped[str] = mapped_column(String(10), default="PENDING")  # PENDING | APPROVED | REJECTED
+    position: Mapped[int] = mapped_column(Integer, default=0)
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime)
+    __table_args__ = (CheckConstraint("status IN ('PENDING','APPROVED','REJECTED')", name="ck_lphoto_status"),)
+
+
+class NotificationRecord(Base):
+    """In-app messages. WhatsApp and calls stay simulated."""
+
+    __tablename__ = "notifications"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    user_id: Mapped[str] = mapped_column(String(64), index=True)
+    kind: Mapped[str] = mapped_column(String(32))
+    text: Mapped[str] = mapped_column(String(300))
+    link: Mapped[str] = mapped_column(String(120), default="")
+    read: Mapped[bool] = mapped_column(Boolean, default=False)
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime)
+
+
 class ShopOrderRecord(Base):
     """A shop purchase: fixed items at list price, cash on delivery, status with dated history."""
 

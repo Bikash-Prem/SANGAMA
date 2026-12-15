@@ -14,8 +14,10 @@ from services.catalog import CatalogMixin, FlagsMixin
 from services.errors import Clock, Conflict, FakeClock, Invalid, NotFound, PreconditionFailed, ServiceError
 from services.identity import IdentityMixin, OidcVerifier
 from services.jobs import JobsMixin
+from services.listings import ListingsMixin
 from services.makers import MakersMixin
 from services.mandates import MandatesMixin
+from services.onboarding import OnboardingMixin
 from services.orders import OrdersMixin
 from services.portal import PortalMixin
 from services.production import ProductionMixin
@@ -24,7 +26,7 @@ from services.seller import SellerMixin
 from services.shop import ShopMixin
 
 
-class Sangama(SellerMixin, ShopMixin, BuyersMixin, PortalMixin, IdentityMixin, ReportingMixin, JobsMixin, ProductionMixin, OrdersMixin, MandatesMixin, MakersMixin,
+class Sangama(ListingsMixin, OnboardingMixin, SellerMixin, ShopMixin, BuyersMixin, PortalMixin, IdentityMixin, ReportingMixin, JobsMixin, ProductionMixin, OrdersMixin, MandatesMixin, MakersMixin,
               CatalogMixin, FlagsMixin, ServiceBase):
     """The modular monolith's application facade."""
 

@@ -371,7 +371,13 @@ class ServiceBase:
         c = s.get(ClusterRecord, d.cluster_id)
         if c is None:
             return self.config
-        return GuardConfig(fee_bps=c.fee_bps, max_share=c.max_share_bps / 10000, min_lot=self.config.min_lot)
+        share = c.max_share_bps / 10000
+        if self._is_listing_design(s, design_class):  # type: ignore[attr-defined]
+            # DECISION (flagged in the README): a listing is ONE maker's product the buyer chose, so the
+            # "no maker above X% of an order" cap, which spreads a bulk order across makers, is lifted for it.
+            # Signed, unreserved capacity and every price rule still apply unchanged.
+            share = 1.0
+        return GuardConfig(fee_bps=c.fee_bps, max_share=share, min_lot=self.config.min_lot)
 
     def stages(self, s: Session, design_class: str) -> tuple[tuple[str, int], ...]:
         d = s.get(DesignRecord, design_class)

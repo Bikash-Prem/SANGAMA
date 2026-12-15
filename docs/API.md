@@ -121,6 +121,34 @@ Signed Capacity Mandates for artisan clusters. Every offer passes a deterministi
 | `POST` | `/v1/mandates/{mandate_id}/revoke` | Revoke |
 | `GET` | `/v1/signals/{design_class}` | Market signals: settled only, k>=5, rounded, delayed |
 
+## sell
+
+| Method | Path | Summary |
+|---|---|---|
+| `GET` | `/v1/listings` | My shop: my listings with signed, reserved and remaining capacity |
+| `POST` | `/v1/listings` | Create a listing and sign its capacity |
+| `POST` | `/v1/listings/photos` | Upload one photo (raw JPEG, PNG or WebP body) |
+| `POST` | `/v1/listings/photos/{photo_id}/decide` | Coordinator: approve or reject a photo |
+| `POST` | `/v1/listings/{listing_id}/archive` | Close the listing |
+| `POST` | `/v1/listings/{listing_id}/capacity` | Sign a new capacity version (the old one is never edited) |
+| `POST` | `/v1/listings/{listing_id}/pause` | I'm full: hide the listing from buyers |
+| `POST` | `/v1/listings/{listing_id}/resume` | Show the listing to buyers again |
+| `POST` | `/v1/listings/{listing_id}/review` | Coordinator: approve or reject a listing |
+| `GET` | `/v1/notifications` | My messages |
+| `POST` | `/v1/notifications/read` | Mark all my messages read |
+| `GET` | `/v1/public/listing-photos/{photo_id}` | An approved listing photo (no sign-in) |
+| `GET` | `/v1/sell/admin/listings` | Admin: every listing |
+| `GET` | `/v1/sell/admin/makers` | Admin: every applicant and maker |
+| `GET` | `/v1/sell/admin/makers/{profile_id}/export` | Admin: export what we hold about a maker |
+| `PUT` | `/v1/sell/consents` | Set your consents (each one separately; change them any time) |
+| `POST` | `/v1/sell/makers/{profile_id}/decide` | Verify, reject (with reason) or ask for changes |
+| `POST` | `/v1/sell/makers/{profile_id}/reinstate` | Admin: reinstate a suspended maker |
+| `POST` | `/v1/sell/makers/{profile_id}/suspend` | Admin: suspend a maker |
+| `GET` | `/v1/sell/me` | Your application (or none yet) and the clusters and crafts to choose from |
+| `PUT` | `/v1/sell/profile` | Save your answers (any step; resume later) |
+| `GET` | `/v1/sell/queue` | Makers and listings waiting for a decision |
+| `POST` | `/v1/sell/submit` | Send your application for verification |
+
 ## portal
 
 | Method | Path | Summary |

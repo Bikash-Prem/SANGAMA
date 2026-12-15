@@ -54,6 +54,9 @@ def build(makers: int = 4, rate_limit: int = 100_000):
                   jwt_secret=cfg.jwt_secret)
     svc.adapters = ad
     seed_world(svc, makers, buyer=True)
+    from services.demo_scenario import seed_sell_demo
+
+    seed_sell_demo(svc)  # two labelled DEMO makers: one verified with a live listing, one waiting
     return create_app(svc, cfg)
 
 

@@ -29,7 +29,7 @@ You need:
 
    | Key | Value |
    |---|---|
-   | `SANGAMA_BOOTSTRAP_STAFF` | `admin:+91XXXXXXXXXX` (your phone). Add coordinators as `coordinator:+91XXXXXXXXXX@channapatna`, comma-separated. |
+   | `SANGAMA_BOOTSTRAP_STAFF` | `admin:+91XXXXXXXXXX` (your phone). Add coordinators as `coordinator:+91XXXXXXXXXX@channapatna`, comma-separated. To sign in as a maker, add `maker:+91XXXXXXXXXX@channapatna` (a number not used before; also list it in `SANGAMA_DEMO_LOGINS`). |
    | `SANGAMA_DEMO_LOGINS` | `+91XXXXXXXXXX:NNNNNN,+91YYYYYYYYYY:MMMMMM`: phone, colon, your own 6-digit code. Include your admin phone, and a second phone to show the buyer view. |
 
    Rules for `SANGAMA_DEMO_LOGINS`: only works with `SANGAMA_ENV=demo` (the app refuses to start

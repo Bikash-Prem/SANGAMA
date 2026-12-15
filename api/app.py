@@ -26,7 +26,7 @@ from api.middleware import (
     TraceMiddleware,
 )
 from api.ratelimit import MemoryRateLimiter, RedisRateLimiter
-from api.routes import admin, dev, hooks, identity, live, makers, orders, portal, seller, shop
+from api.routes import admin, dev, hooks, identity, live, makers, orders, portal, sell, seller, shop
 from api.stream import Broadcaster
 from common import crypto
 from common.config import Settings
@@ -134,7 +134,7 @@ def create_app(service: Sangama | None = None, cfg: Settings | None = None, redi
     problems.install(app)
 
     for r in (identity.router, makers.router, orders.router, admin.router, hooks.router, portal.router,
-              live.router, shop.router, seller.router):
+              live.router, shop.router, seller.router, sell.router):
         app.include_router(r)
     if dev.enabled(cfg):  # dev/test with dev sign-in only; the paths do not exist anywhere else
         app.include_router(dev.router)
