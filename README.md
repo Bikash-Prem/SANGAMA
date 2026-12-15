@@ -79,6 +79,26 @@ Check each against the provider's current terms.
 - Render free web service: sleeps after about 15 minutes idle and has a monthly allowance of instance hours.
 - GitHub scheduled workflows can run late, and stop after 60 days without repository activity.
 
+## Sell on SANGAMA
+
+A maker onboarding and listing flow, like a marketplace's "sell with us", under SANGAMA's rules. Nothing about the guard changes: only fixed code approves or refuses offers.
+
+**The flow.** Landing page, shop header and footer, and the Account page have **Sell on SANGAMA** (`/become-a-seller`: who can sell, how it works, what is simulated). Sign in, then `/seller/apply`: four short steps (about you, story, three separate consents, send), Kannada first, saved at each step so you can leave and resume. A coordinator verifies you at `/coordinator/sellers`. Then **My shop** (`/seller/shop`): add a product with 1 to 6 photos, sign capacity, pause with "I'm full". A coordinator approves each listing and each photo. Buyers see LIVE listings in the custom-order picker with the guard's signed, unreserved capacity.
+
+**States.** Maker: `DRAFT, SUBMITTED, VERIFIED, REJECTED (reason shown, can reapply), SUSPENDED`. Listing: `DRAFT, PENDING_REVIEW, LIVE, PAUSED, REJECTED, ARCHIVED`. Photo: `PENDING, APPROVED, REJECTED` (public only when approved and the maker agreed to show photos; otherwise the "Photo not licensed for display" placeholder stays).
+
+**Rules (fixed code, plain-language refusals).** Pieces 1 to 100000; ready-by date in the future and within 90 days; lowest price at least Rs 1; made-to-order pieces cannot exceed pieces a week times weeks; two listings cannot sell the same pieces twice (sum of signed pieces by each date must fit the maker's weekly capacity); a maker must be VERIFIED; the maker must confirm a plain read-back. Editing capacity signs a new version and retires the old one (refused while part of it is promised to an order). Roles are enforced on the server, with 404 for other people's records. Every change is in the hash-chained audit log. Uploads: JPEG, PNG or WebP only, 2 MB, structure checked, EXIF/XMP/IPTC/text chunks stripped, rate limited (30 photos and 10 listings an hour).
+
+**What is simulated (labelled on screen).** Verification: a coordinator ticks "met in person" and writes a note. No Aadhaar, PAN, bank account, card or ID document is collected or stored. Payments are test money. Calls and WhatsApp are simulated. In-app messages are real. Speaking the story uses the phone browser's speech-to-text; no audio is sent to or kept by us.
+
+**Demo (local).** `python scripts/dev_server.py` seeds two labelled demo makers: **Demo maker (verified)** with a live listing and signed capacity (dev id `demo-verified`), and **Demo maker (waiting for verification)**. Use the dev role switcher: coordinator opens *Seller approvals* and verifies or rejects; maker opens *My shop*. To walk the whole flow: sign in with a new email address as a buyer, open *Sell on SANGAMA*, apply, switch to coordinator and verify (tick the two boxes), sign in again as that maker, add a product, switch to coordinator and approve the photo and the listing, then open *New custom order* as a buyer.
+
+**Hosted demo.** Demo logins `+919800000101` (verified) and `+919800000102` (waiting) are seeded; add them to `SANGAMA_DEMO_LOGINS` with codes of your choice to sign in. With free email codes (`SANGAMA_MAIL=smtp`) any email address can apply.
+
+**Decision to review.** The "no maker above 40% of an order" cap is lifted for listing designs only, because a listing is one maker's product the buyer chose (otherwise one maker could never cover more than 40% of an order). Signed capacity and every price rule are unchanged. To restore the cap, remove the `_is_listing_design` branch in `guard_config` (`services/base.py`).
+
+See `docs/SELL_TEST_REPORT.md` for what was tested and what is UNVERIFIED.
+
 ## What is simulated
 
 Phone calls, WhatsApp, speech, the AI model, payments and SMS. Test phone numbers sign in with a fixed

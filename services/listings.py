@@ -276,6 +276,21 @@ class ListingsMixin(ServiceBase):
                 out[lst.design_class] = f"/v1/public/listing-photos/{ph.photo_id}"
         return out
 
+    def photo_preview(self, actor: Actor, photo_id: str) -> tuple[bytes, str]:
+        """A photo that is not public yet: the maker who uploaded it, or the coordinator who reviews it."""
+        with self.tx() as s:
+            ph = s.get(ListingPhoto, photo_id)
+            if ph is None:
+                raise NotFound("no such photo")
+            if actor.role is Role.MAKER and ph.owner_maker_id == actor.actor_id:
+                return ph.data, ph.content_type
+            require(actor, "listing.review")
+            lst = s.get(Listing, ph.listing_id) if ph.listing_id else None
+            if lst is None:
+                raise NotFound("no such photo")
+            self._scope_listing(actor, lst)
+            return ph.data, ph.content_type
+
     def decide_photo(self, actor: Actor, photo_id: str, approve: bool, reason: str = "") -> dict:
         require(actor, "listing.review")
         if not approve and not reason.strip():

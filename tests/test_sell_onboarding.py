@@ -408,3 +408,31 @@ def test_demo_seed_has_one_verified_maker_with_a_live_listing_and_one_waiting(w)
     live = [x for x in w.svc.admin_listings(ADMIN)["items"] if x["status"] == "LIVE"]
     assert len(live) == 1 and live[0]["qty"] == 240
     assert len(w.svc.sell_queue(COORD)["makers"]) == 1
+
+
+def test_only_the_owner_and_the_cluster_coordinator_can_preview_a_pending_photo(w):
+    _, maker, _ = onboard(w)
+    _, other, _ = onboard(w, "+919811110002", "Meena")
+    lid = w.svc.create_listing(maker, listing_body(w, maker), w.key())["listing_id"]
+    pid = w.svc.my_shop(maker)["listings"][0]["photos"][0]["photo_id"]
+    assert w.svc.photo_preview(maker, pid)[1] == "image/jpeg"
+    assert w.svc.photo_preview(COORD, pid)[0].startswith(b"\xff\xd8")
+    for who in (other, OTHER_COORD, Actor(Role.BUYER, "b1")):
+        with pytest.raises((NotFound, Forbidden)):
+            w.svc.photo_preview(who, pid)
+    assert lid
+
+
+def test_a_rejected_applicant_can_fix_and_apply_again(w):
+    me, _, pid = onboard(w, verify=False)
+    w.svc.decide_maker(COORD, pid, "REJECTED", TICKS, "Please add your village name", idem_key=w.key())
+    w.svc.save_sell_profile(me, {"village": "Channapatna"}, 1)
+    assert w.svc.my_sell_profile(me)["profile"]["status"] == "DRAFT"
+    assert w.svc.submit_sell_profile(me)["status"] == "SUBMITTED"
+
+
+def test_a_maker_without_an_account_has_no_messages_instead_of_an_error(w):
+    w.add_maker("maker9")
+    m = Actor(Role.MAKER, "maker9")
+    assert w.svc.notifications(m) == {"unread": 0, "items": []}
+    assert w.svc.read_notifications(m) == {"ok": True}

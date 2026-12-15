@@ -39,7 +39,7 @@ from services.errors import Conflict, Invalid, NotFound
 CONSENT_ITEMS = ("passport", "photos", "signals")
 # onboarding consent -> the existing per-item consent it becomes when the maker record is created
 CONSENT_MAP = {"passport": "story_public", "photos": "photo"}
-EDITABLE = ("DRAFT",)
+EDITABLE = ("DRAFT", "REJECTED")  # a rejected applicant may fix the answers and apply again
 LANGS = ("kn", "en")
 
 
@@ -127,6 +127,8 @@ class OnboardingMixin(ServiceBase):
                 if k in ("name", "village", "cluster_id", "craft_id", "years", "language", "weekly_capacity", "story"):
                     setattr(p, k, v.strip() if isinstance(v, str) else v)
             p.step = max(1, min(4, step))
+            if p.status == "REJECTED":
+                p.status = "DRAFT"  # reapplying; the earlier decision stays in the audit log
             s.info["wrote"] = True
             return self._profile_view(s, p)
 
@@ -338,7 +340,10 @@ class OnboardingMixin(ServiceBase):
     # ------------------------------------------------------------------ notifications
     def notifications(self, actor: Actor) -> dict:
         with self.tx() as s:
-            uid = self._user_id_of(s, actor)
+            try:
+                uid = self._user_id_of(s, actor)
+            except NotFound:  # a maker registered by a coordinator has no account yet: no messages
+                return {"unread": 0, "items": []}
             rows = s.execute(select(NotificationRecord).where(NotificationRecord.user_id == uid)
                              .order_by(NotificationRecord.id.desc()).limit(50)).scalars().all()
             return {"unread": sum(1 for r in rows if not r.read),
@@ -347,7 +352,10 @@ class OnboardingMixin(ServiceBase):
 
     def read_notifications(self, actor: Actor) -> dict:
         with self.tx() as s:
-            uid = self._user_id_of(s, actor)
+            try:
+                uid = self._user_id_of(s, actor)
+            except NotFound:
+                return {"ok": True}
             for r in s.execute(select(NotificationRecord).where(NotificationRecord.user_id == uid,
                                                                 NotificationRecord.read.is_(False))).scalars():
                 r.read = True

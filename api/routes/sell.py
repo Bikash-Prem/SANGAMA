@@ -118,6 +118,14 @@ def review(listing_id: str, body: sc.ListingReview, a: Actor = Depends(actor), s
     return s.review_listing(a, listing_id, body.approve, body.reason)
 
 
+@router.get("/v1/listings/photos/{photo_id}/preview", summary="A photo before it is public (its maker or a reviewer)",
+            response_class=Response)
+def preview(photo_id: str, a: Actor = Depends(actor), s: Sangama = Depends(svc)):
+    data, ctype = s.photo_preview(a, photo_id)
+    return Response(content=data, media_type=ctype, headers={"Cache-Control": "private, no-store",
+                                                              "X-Content-Type-Options": "nosniff"})
+
+
 @router.post("/v1/listings/photos/{photo_id}/decide", summary="Coordinator: approve or reject a photo")
 def decide_photo(photo_id: str, body: sc.PhotoDecision, a: Actor = Depends(actor), s: Sangama = Depends(svc)):
     return s.decide_photo(a, photo_id, body.approve, body.reason)
