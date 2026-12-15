@@ -13,6 +13,7 @@ Size budgets raised by measured amounts (reasons in `.size-limit.cjs`): maker fi
 
 ## UNVERIFIED
 - Kannada wording is machine-written and marked `[needs-review]`; staff and admin screens are English only.
+- Real identity checking is not done: the coordinator compares the ID photo with the person by eye. There is no automated document or Aadhaar verification.
 - Speech-to-text for the story depends on the phone browser; only the typed fallback was exercised.
 - Not exercised: PostgreSQL migration of `0005` on a real database (the parity test uses SQLite), the Android app, real email delivery, upload of very large phone photos on a slow link.
 - The guard rule change for listing designs (no per-maker share cap) is a product decision, see README.

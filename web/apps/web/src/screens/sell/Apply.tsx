@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
-import { Check, Mic, MicOff } from "lucide-react";
+import { Check, ImagePlus, Loader2, Mic, MicOff, X } from "lucide-react";
 import { session } from "../../auth/session";
 import { ApiError } from "../../api/errors";
 import { useAction } from "../../api/useAction";
@@ -17,7 +17,18 @@ import { SegmentedControl } from "../../components/SegmentedControl";
 import { CardSkeleton } from "../../components/Skeleton";
 import { WizardStepper } from "../../components/Stepper";
 import { cn } from "../../lib/cn";
-import { CONSENTS, getMySell, saveConsents, saveProfile, submitProfile, type ConsentItem, type Profile } from "./api";
+import { shrinkPhoto } from "../seller/api";
+import {
+  CONSENTS,
+  deleteProof,
+  getMySell,
+  saveConsents,
+  saveProfile,
+  submitProfile,
+  uploadProof,
+  type ConsentItem,
+  type Profile,
+} from "./api";
 
 const KEY = ["sell", "me"];
 
@@ -100,7 +111,7 @@ function YesNo({ label, value, onChange }: { label: string; value: boolean | nul
 function Wizard({ initial, clusters }: { initial: Profile | null; clusters: { cluster_id: string; name: string; craft_id: string }[] }) {
   const { t, i18n } = useTranslation();
   const qc = useQueryClient();
-  const [step, setStep] = useState(Math.max(0, Math.min(3, (initial?.step ?? 1) - 1)));
+  const [step, setStep] = useState(Math.max(0, Math.min(4, (initial?.step ?? 1) - 1)));
   const [name, setName] = useState(initial?.name ?? "");
   const [village, setVillage] = useState(initial?.village ?? "");
   const [cluster, setCluster] = useState(initial?.cluster_id ?? "");
@@ -109,7 +120,14 @@ function Wizard({ initial, clusters }: { initial: Profile | null; clusters: { cl
   const [weekly, setWeekly] = useState(initial?.weekly_capacity != null ? String(initial.weekly_capacity) : "");
   const [story, setStory] = useState(initial?.story ?? "");
   const [consent, setConsent] = useState<Record<string, boolean | null | undefined>>(initial?.consents ?? {});
-  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [refPerson, setRefPerson] = useState(initial?.reference_person ?? "");
+  const [credential, setCredential] = useState(initial?.credential_ref ?? "");
+  const [idType, setIdType] = useState(initial?.id_type ?? "");
+  const [work, setWork] = useState<{ id: string; url?: string }[]>((initial?.proof?.work ?? []).map((id) => ({ id })));
+  const [idPhoto, setIdPhoto] = useState<{ id: string; url?: string } | null>(initial?.proof?.id ? { id: initial.proof.id } : null);
+  const [busy, setBusy] = useState(0);
+  const [upErr, setUpErr] = useState<string | null>(null);
+  const [tried, setTried] = useState(false); // errors show after the first Save press, then update as she types
   const [listening, setListening] = useState(false);
   const rec = useRef<Recognition | null>(null);
   const Speech = speechCtor();
@@ -124,28 +142,35 @@ function Wizard({ initial, clusters }: { initial: Profile | null; clusters: { cl
     ...(cluster ? { cluster_id: cluster, craft_id: clusterRow?.craft_id } : {}),
     ...(years.trim() ? { years: Number(years) } : {}),
     language: lang,
+    credential_ref: credential.trim(),
+    reference_person: refPerson.trim(),
+    ...(idType ? { id_type: idType as "AADHAAR" | "PAN" | "VOTER" | "OTHER" } : {}),
     ...(weekly.trim() ? { weekly_capacity: Number(weekly) } : {}),
     story: story.trim(),
   });
 
   const save = useAction({
     run: async (to: number) => {
-      if (step === 2) await saveConsents(Object.fromEntries(CONSENTS.filter((c) => consent[c] != null).map((c) => [c, consent[c]])));
+      if (step === 2 && consent.id_check != null) await saveConsents({ id_check: consent.id_check });
+      if (step === 3) await saveConsents(Object.fromEntries(CONSENTS.filter((c) => consent[c] != null).map((c) => [c, consent[c]])));
       return saveProfile(fields(), to + 1);
     },
     invalidate: [KEY],
-    onSuccess: (_, to) => setStep(to),
+    onSuccess: (_, to) => {
+      setStep(to);
+      setTried(false);
+    },
   });
   const submit = useAction({
     run: async () => {
-      await saveProfile(fields(), 4);
+      await saveProfile(fields(), 5);
       return submitProfile();
     },
     invalidate: [KEY],
     onSuccess: () => void qc.invalidateQueries({ queryKey: KEY }),
   });
 
-  function next() {
+  function check(): Record<string, string> {
     const e: Record<string, string> = {};
     if (step === 0) {
       if (name.trim().length < 2) e.name = t("sell.apply.missing", { what: t("sell.apply.name") });
@@ -154,9 +179,48 @@ function Wizard({ initial, clusters }: { initial: Profile | null; clusters: { cl
       if (!/^\d+$/.test(weekly) || Number(weekly) < 1) e.weekly = t("sell.apply.missing", { what: t("sell.apply.weekly") });
       if (years.trim() && !/^\d{1,2}$/.test(years)) e.years = t("sell.apply.missing", { what: t("sell.apply.years") });
     }
-    if (step === 2 && CONSENTS.some((c) => consent[c] == null)) e.consent = t("sell.apply.consentLede");
-    setErrors(e);
-    if (!Object.keys(e).length) void save.run(step + 1);
+    if (step === 2) {
+      if (!refPerson.trim()) e.ref = t("sell.apply.proof.errRef");
+      if (work.length < 2) e.work = t("sell.apply.proof.errWork");
+      if (!idPhoto || !idType) e.id = t("sell.apply.proof.errId");
+      if (consent.id_check !== true) e.idConsent = t("sell.apply.proof.errConsent");
+    }
+    if (step === 3 && CONSENTS.some((c) => consent[c] == null)) e.consent = t("sell.apply.consentLede");
+    return e;
+  }
+  const errors = tried ? check() : {};
+
+  function next() {
+    setTried(true);
+    if (!Object.keys(check()).length) void save.run(step + 1);
+  }
+
+  async function addProof(kind: "WORK" | "ID", files: FileList | null) {
+    if (!files?.length) return;
+    setUpErr(null);
+    for (const f of Array.from(files).slice(0, kind === "WORK" ? 4 - work.length : 1)) {
+      setBusy((n) => n + 1);
+      try {
+        const blob = await shrinkPhoto(f);
+        const up = await uploadProof(kind, blob);
+        const item = { id: up.proof_id, url: URL.createObjectURL(blob) };
+        if (kind === "WORK") setWork((w) => [...w, item]);
+        else setIdPhoto(item);
+      } catch (e) {
+        setUpErr(e instanceof ApiError ? e.message : t("sell.apply.proof.uploadFailed"));
+      } finally {
+        setBusy((n) => n - 1);
+      }
+    }
+  }
+  async function removeProof(kind: "WORK" | "ID", id: string) {
+    try {
+      await deleteProof(id);
+      if (kind === "WORK") setWork((w) => w.filter((x) => x.id !== id));
+      else setIdPhoto(null);
+    } catch (e) {
+      setUpErr(e instanceof ApiError ? e.message : t("sell.apply.proof.uploadFailed"));
+    }
   }
 
   function toggleVoice() {
@@ -279,6 +343,130 @@ function Wizard({ initial, clusters }: { initial: Profile | null; clusters: { cl
         )}
         {step === 2 && (
           <>
+            <h2 className="text-[20px] font-semibold text-ink">{t("sell.apply.proof.title")}</h2>
+            <p className="text-ink-muted">{t("sell.apply.proof.lede")}</p>
+            <Input
+              label={t("sell.apply.proof.refPerson")}
+              helper={t("sell.apply.proof.refHint")}
+              value={refPerson}
+              onChange={(e) => setRefPerson(e.target.value)}
+              error={errors.ref}
+              required
+            />
+            <Input
+              label={t("sell.apply.proof.credential")}
+              value={credential}
+              onChange={(e) => setCredential(e.target.value)}
+              maxLength={60}
+            />
+            <fieldset>
+              <legend className="text-sm font-semibold text-ink">{t("sell.apply.proof.workTitle")}</legend>
+              <ul className="mt-3 flex flex-wrap gap-3">
+                {work.map((w, i) => (
+                  <li key={w.id} className="relative">
+                    {w.url ? (
+                      <img src={w.url} alt={t("sell.apply.proof.workN", { n: i + 1 })} className="size-24 rounded-md object-cover" />
+                    ) : (
+                      <span className="grid size-24 place-items-center rounded-md bg-surface-sunken text-sm text-ink-muted">
+                        <Check aria-hidden className="size-5" /> {i + 1}
+                      </span>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => void removeProof("WORK", w.id)}
+                      aria-label={t("sell.apply.proof.removeWork", { n: i + 1 })}
+                      className="absolute right-1 top-1 grid size-8 place-items-center rounded-full bg-ink/80 text-on-brand"
+                    >
+                      <X aria-hidden className="size-4" />
+                    </button>
+                  </li>
+                ))}
+                {work.length < 4 && (
+                  <li>
+                    <label className="grid size-24 cursor-pointer place-items-center rounded-md border-2 border-dashed border-line-strong text-ink-muted has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-accent">
+                      {busy ? <Loader2 aria-hidden className="size-6 animate-spin" /> : <ImagePlus aria-hidden className="size-7" />}
+                      <span className="sr-only">{t("sell.apply.proof.addWork")}</span>
+                      <input
+                        type="file"
+                        accept="image/jpeg,image/png,image/webp"
+                        multiple
+                        className="sr-only"
+                        onChange={(e) => {
+                          void addProof("WORK", e.target.files);
+                          e.target.value = "";
+                        }}
+                      />
+                    </label>
+                  </li>
+                )}
+              </ul>
+              {errors.work && (
+                <p role="alert" className="mt-2 text-sm text-danger">
+                  {errors.work}
+                </p>
+              )}
+            </fieldset>
+            <fieldset className="space-y-3 rounded-lg border border-line p-4">
+              <legend className="px-1 text-sm font-semibold text-ink">{t("sell.apply.proof.idTitle")}</legend>
+              <p className="text-sm text-ink-muted">{t("sell.apply.proof.idHint")}</p>
+              <Select
+                label={t("sell.apply.proof.idType")}
+                value={idType}
+                onValueChange={setIdType}
+                placeholder={t("sell.apply.pick")}
+                options={["AADHAAR", "PAN", "VOTER", "OTHER"].map((k) => ({ value: k, label: t(`sell.apply.proof.${k}`) }))}
+              />
+              {idPhoto ? (
+                <div className="flex items-center gap-3">
+                  <span className="flex items-center gap-2 font-semibold text-live-ink">
+                    <Check aria-hidden className="size-5" />
+                    {t("sell.apply.proof.idDone")}
+                  </span>
+                  <Button type="button" size="sm" variant="ghost" onClick={() => void removeProof("ID", idPhoto.id)}>
+                    {t("sell.apply.proof.removeId")}
+                  </Button>
+                </div>
+              ) : (
+                <label className="inline-flex min-h-14 cursor-pointer items-center gap-2 rounded-lg border-2 border-dashed border-line-strong px-4 font-semibold text-brand has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-accent">
+                  {busy ? <Loader2 aria-hidden className="size-5 animate-spin" /> : <ImagePlus aria-hidden className="size-5" />}
+                  {t("sell.apply.proof.addId")}
+                  <input
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp"
+                    className="sr-only"
+                    onChange={(e) => {
+                      void addProof("ID", e.target.files);
+                      e.target.value = "";
+                    }}
+                  />
+                </label>
+              )}
+              {errors.id && (
+                <p role="alert" className="text-sm text-danger">
+                  {errors.id}
+                </p>
+              )}
+              <YesNo
+                label={t("sell.apply.proof.consent")}
+                value={consent.id_check}
+                onChange={(v) => setConsent((s) => ({ ...s, id_check: v }))}
+              />
+              {errors.idConsent && (
+                <p role="alert" className="text-sm text-danger">
+                  {errors.idConsent}
+                </p>
+              )}
+              <p className="text-sm text-ink-muted">{t("sell.apply.proof.stored")}</p>
+            </fieldset>
+            {upErr && (
+              <p role="alert" className="text-sm text-danger">
+                {upErr}
+              </p>
+            )}
+          </>
+        )}
+        {step === 3 && (
+          <>
             <h2 className="text-[20px] font-semibold text-ink">{t("sell.apply.s3")}</h2>
             <p className="text-ink-muted">{t("sell.apply.consentLede")}</p>
             {CONSENTS.map((c: ConsentItem) => (
@@ -291,7 +479,7 @@ function Wizard({ initial, clusters }: { initial: Profile | null; clusters: { cl
             )}
           </>
         )}
-        {step === 3 && (
+        {step === 4 && (
           <>
             <h2 className="text-[20px] font-semibold text-ink">{t("sell.apply.s4")}</h2>
             <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-[17px]">
@@ -326,8 +514,16 @@ function Wizard({ initial, clusters }: { initial: Profile | null; clusters: { cl
               {t("sell.apply.back")}
             </Button>
           )}
-          {step < 3 ? (
-            <Button type="button" size="lg" className="flex-1" pending={save.pending} pendingLabel={t("sell.apply.saving")} onClick={next}>
+          {step < 4 ? (
+            <Button
+              type="button"
+              size="lg"
+              className="flex-1"
+              pending={save.pending}
+              pendingLabel={t("sell.apply.saving")}
+              disabledReason={busy > 0 ? t("sell.listing.waitUpload") : null}
+              onClick={next}
+            >
               {t("sell.apply.next")}
             </Button>
           ) : (

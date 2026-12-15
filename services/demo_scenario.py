@@ -90,8 +90,12 @@ def seed_sell_demo(svc) -> bool:
         uid = svc.create_staff_user(None, "buyer", login)["user_id"]
         me = Actor(Role.BUYER, uid)
         svc.save_sell_profile(me, {"name": name, "village": SEED_VILLAGE, "cluster_id": CLUSTER, "craft_id": CLUSTER,
-                                   "years": 12, "language": "kn", "weekly_capacity": 120, "story": story}, 4)
-        svc.set_sell_consents(me, {"passport": True, "photos": True, "signals": True})
+                                   "years": 12, "language": "kn", "weekly_capacity": 120, "story": story,
+                                   "credential_ref": "DEMO-ARTISAN-0001", "reference_person": "Demo cluster office",
+                                   "id_type": "OTHER"}, 5)
+        svc.set_sell_consents(me, {"passport": True, "photos": True, "signals": True, "id_check": True})
+        for kind in ("WORK", "WORK", "ID"):  # demo pictures, not real documents
+            svc.upload_proof(me, kind, photo_png())
         pid = svc.submit_sell_profile(me)["profile_id"]
         if maker_id:  # a stable id so the dev role switcher and the docs can name it
             with svc.tx() as s:
@@ -101,7 +105,7 @@ def seed_sell_demo(svc) -> bool:
     _, pid = applicant(DEMO_VERIFIED_LOGIN, "Demo maker (verified)", "DEMO ACCOUNT. A lacquer turner for twelve years.",
                        "demo-verified")
     svc.decide_maker(coord, pid, "VERIFIED", {"verified_in_person": True, "craft_matches_cluster": True,
-                                              "photos_consented": True}, "DEMO: verified at seed time",
+                                              "proof_checked": True, "photos_consented": True}, "DEMO: verified at seed time",
                      idem_key="demo-verify")
     maker = Actor(Role.MAKER, "demo-verified")
     photo = svc.upload_listing_photo(maker, photo_png())["photo_id"]

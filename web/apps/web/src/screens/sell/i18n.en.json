@@ -12,15 +12,14 @@
     "howTitle": "How it works",
     "how": [
       "Sign in with your phone and tell us about yourself",
-      "A coordinator meets you and verifies you",
+      "You add photos of your work and an ID photo; a coordinator checks them and meets you",
       "Add a product with photos and sign how many you can make",
       "Buyers order within what you signed. Your price is never shown to them"
     ],
-    "simTitle": "What is a demo here",
+    "simTitle": "How we check you",
     "sim": [
-      "Verification is simulated: the coordinator ticks 'met in person'. We never ask for Aadhaar, PAN, bank or card details",
-      "Payments are test money; calls and WhatsApp are simulated",
-      "Messages inside the app are real"
+      "You upload photos of your work and one photo of an ID. A coordinator checks them and meets you. The ID photo is stored encrypted, seen only by that coordinator, and deleted when they decide. We never ask for bank or card details",
+      "Payments are test money; calls and WhatsApp are simulated here. Messages inside the app are real"
     ],
     "cta": "Sign in and start selling",
     "ctaIn": "Continue",
@@ -31,7 +30,7 @@
     "back": "Back",
     "next": "Save and continue",
     "saving": "Saving…",
-    "steps": ["About you", "Your story", "Your choices", "Send"],
+    "steps": ["About you", "Your story", "Your proof", "Your choices", "Send"],
     "s1": "About you",
     "name": "Your name",
     "village": "Village or town",
@@ -58,11 +57,17 @@
     "c_photos": "Show my photos to buyers",
     "c_signals": "Use my sales (without my name) to show market prices",
     "s4": "Check and send",
-    "kyc": "A coordinator will meet you and verify you in person. This is simulated: we do not ask for Aadhaar, PAN, bank or any ID.",
+    "kyc": "A coordinator checks your proof and meets you in person. They see your ID photo only to check who you are; it is deleted when they decide. Verification itself is a demo check: no bank or card details are ever asked.",
     "submit": "Send for verification",
     "sending": "Sending…",
     "missing": "Please fill in: {{what}}",
-    "reviewRow": { "name": "Name", "place": "Place", "cluster": "Cluster", "weekly": "Pieces a week", "consents": "Your choices" },
+    "reviewRow": {
+      "name": "Name",
+      "place": "Place",
+      "cluster": "Cluster",
+      "weekly": "Pieces a week",
+      "consents": "Your choices"
+    },
     "weeklyUnit": "{{n}} a week",
     "status": {
       "SUBMITTED": "Sent. Waiting for the coordinator.",
@@ -76,7 +81,35 @@
     "reasonLabel": "What the coordinator wrote",
     "edit": "Change my answers",
     "openShop": "Open my shop",
-    "signAgain": "Sign in again"
+    "signAgain": "Sign in again",
+    "proof": {
+      "title": "Show us you are a maker",
+      "lede": "A coordinator checks this and meets you in person before you can sell. Nobody else sees your ID photo, and it is deleted as soon as the coordinator decides.",
+      "refPerson": "A person in your cluster who knows your work",
+      "refHint": "For example someone at the cluster office. The coordinator may call them.",
+      "credential": "Artisan card or craft registration number (if you have one)",
+      "workTitle": "Photos of your workshop or work in progress (2 to 4)",
+      "addWork": "Add photos",
+      "workN": "Work photo {{n}}",
+      "removeWork": "Remove work photo {{n}}",
+      "idTitle": "A photo of an identity document",
+      "idType": "Which document",
+      "idHint": "Aadhaar, PAN, voter ID or another. Cover nothing you do not want us to keep: we only keep it until the coordinator decides.",
+      "AADHAAR": "Aadhaar",
+      "PAN": "PAN",
+      "VOTER": "Voter ID",
+      "OTHER": "Other ID",
+      "addId": "Add ID photo",
+      "idDone": "ID photo added",
+      "removeId": "Remove ID photo",
+      "consent": "A coordinator may look at my ID photo to check who I am. It is deleted after the check.",
+      "uploadFailed": "The photo did not upload. Try again.",
+      "errRef": "Name a person who knows your work",
+      "errWork": "Add at least 2 photos of your work",
+      "errId": "Add an ID photo and choose the document",
+      "errConsent": "Answer yes to continue, or go back and stop here",
+      "stored": "Stored encrypted. Only the coordinator verifying you can open it."
+    }
   },
   "shop": {
     "title": "My shop",
@@ -107,7 +140,11 @@
     "photoWait": "Photo waiting for approval",
     "photoOk": "Photo approved",
     "photoNo": "Photo not approved",
-    "links": { "orders": "Order shares to accept", "earn": "My earnings (test money)", "mandate": "Sign a wholesale mandate" },
+    "links": {
+      "orders": "Order shares to accept",
+      "earn": "My earnings (test money)",
+      "mandate": "Sign a wholesale mandate"
+    },
     "cap": {
       "title": "New signed capacity",
       "qty": "Pieces",
@@ -180,9 +217,17 @@
     "rejectListing": "Reject listing",
     "approvePhoto": "Approve photo",
     "rejectPhoto": "Reject photo",
-    "kycNote": "Verification is simulated. Never ask for Aadhaar, PAN, bank or card details.",
+    "kycNote": "Check the work photos, open the ID photo only to compare it with the person (each open is logged), and meet them. The ID photo is deleted when you decide. Never ask for bank or card details.",
     "listing": "{{qty}} pieces by {{date}} · {{mode}} · lead time {{days}} days",
-    "error": "The queue did not load"
+    "error": "The queue did not load",
+    "c_proof_checked": "I looked at the proof photos and the ID matches the person",
+    "proof": "Proof",
+    "refPerson": "Reference person",
+    "credential": "Craft credential no.",
+    "idType": "ID document",
+    "workPhotos": "Work photos",
+    "showId": "Show ID photo (this is logged)",
+    "idDeleted": "The ID photo is deleted when you decide."
   },
   "admin": {
     "nav": "Sellers",

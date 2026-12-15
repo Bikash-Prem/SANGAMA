@@ -119,10 +119,14 @@ class SellProfile(Strict):
     language: Literal["kn", "en"] | None = None
     weekly_capacity: int | None = Field(default=None, ge=1, le=100_000)
     story: str | None = Field(default=None, max_length=1500)
-    step: int = Field(default=1, ge=1, le=4)
+    credential_ref: str | None = Field(default=None, max_length=60)
+    reference_person: str | None = Field(default=None, max_length=80)
+    id_type: Literal["AADHAAR", "PAN", "VOTER", "OTHER"] | None = None
+    step: int = Field(default=1, ge=1, le=5)
 
 
 class SellConsents(Strict):
+    id_check: bool | None = None  # a coordinator may look at my ID photo; it is deleted after the check
     passport: bool | None = None  # show my name and story on my craft passport
     photos: bool | None = None  # show my photos
     signals: bool | None = None  # anonymised use in market signals
@@ -132,6 +136,7 @@ class MakerDecision(Strict):
     decision: Literal["VERIFIED", "REJECTED", "CHANGES"]
     verified_in_person: bool = False
     craft_matches_cluster: bool = False
+    proof_checked: bool = False
     photos_consented: bool = False
     note: str = Field(default="", max_length=500)
 

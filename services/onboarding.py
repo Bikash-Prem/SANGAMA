@@ -14,7 +14,9 @@ person" and leaves a note. Nothing here approves, prices or commits an offer: th
 
 from __future__ import annotations
 
-from sqlalchemy import select
+from datetime import timedelta
+
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from api.auth import Actor, Forbidden, Role, require
@@ -28,6 +30,7 @@ from db.models import (
     Listing,
     MakerConsentRecord,
     MakerProfile,
+    MakerProof,
     MakerRecord,
     MakerVerification,
     NotificationRecord,
@@ -37,6 +40,10 @@ from services.base import ServiceBase, new_id
 from services.errors import Conflict, Invalid, NotFound
 
 CONSENT_ITEMS = ("passport", "photos", "signals")
+ID_CONSENT = "id_check"  # a separate, required yes: "a coordinator may look at my ID photo; it is deleted after"
+ID_TYPES = ("AADHAAR", "PAN", "VOTER", "OTHER")
+MIN_WORK_PHOTOS, MAX_WORK_PHOTOS = 2, 4
+PROOFS_PER_HOUR = 12
 # onboarding consent -> the existing per-item consent it becomes when the maker record is created
 CONSENT_MAP = {"passport": "story_public", "photos": "photo"}
 EDITABLE = ("DRAFT", "REJECTED")  # a rejected applicant may fix the answers and apply again
@@ -80,18 +87,25 @@ class OnboardingMixin(ServiceBase):
         return p
 
     def _consents_of(self, s: Session, profile_id: str) -> dict[str, bool | None]:
-        out: dict[str, bool | None] = dict.fromkeys(CONSENT_ITEMS)
+        out: dict[str, bool | None] = dict.fromkeys((*CONSENT_ITEMS, ID_CONSENT))
         rows = s.execute(select(MakerConsentRecord).where(MakerConsentRecord.profile_id == profile_id)
                          .order_by(MakerConsentRecord.id)).scalars()
         for r in rows:
             out[r.item] = r.granted
         return out
 
+    def _proof_summary(self, s: Session, profile_id: str) -> dict:
+        rows = list(s.execute(select(MakerProof.proof_id, MakerProof.kind).where(MakerProof.profile_id == profile_id)
+                              .order_by(MakerProof.created_at)))
+        return {"work": [r[0] for r in rows if r[1] == "WORK"], "id": next((r[0] for r in rows if r[1] == "ID"), None)}
+
     def _profile_view(self, s: Session, p: MakerProfile, staff: bool = False) -> dict:
         out = {"profile_id": p.profile_id, "status": p.status, "step": p.step, "name": p.name, "village": p.village,
                "cluster_id": p.cluster_id, "craft_id": p.craft_id, "years": p.years, "language": p.language,
                "weekly_capacity": p.weekly_capacity, "story": p.story, "status_reason": p.status_reason,
                "maker_id": p.maker_id, "consents": self._consents_of(s, p.profile_id),
+               "credential_ref": p.credential_ref, "reference_person": p.reference_person, "id_type": p.id_type,
+               "proof": self._proof_summary(s, p.profile_id),
                "submitted_at": p.submitted_at.isoformat() if p.submitted_at else None}
         if staff:
             u = s.get(UserRecord, p.user_id)
@@ -124,9 +138,12 @@ class OnboardingMixin(ServiceBase):
             for k, v in fields.items():
                 if k == "language" and v not in LANGS:
                     raise Invalid("language must be kn or en")
-                if k in ("name", "village", "cluster_id", "craft_id", "years", "language", "weekly_capacity", "story"):
+                if k == "id_type" and v and v not in ID_TYPES:
+                    raise Invalid(f"ID type must be one of {', '.join(ID_TYPES)}")
+                if k in ("name", "village", "cluster_id", "craft_id", "years", "language", "weekly_capacity", "story",
+                         "credential_ref", "reference_person", "id_type"):
                     setattr(p, k, v.strip() if isinstance(v, str) else v)
-            p.step = max(1, min(4, step))
+            p.step = max(1, min(5, step))
             if p.status == "REJECTED":
                 p.status = "DRAFT"  # reapplying; the earlier decision stays in the audit log
             s.info["wrote"] = True
@@ -135,8 +152,8 @@ class OnboardingMixin(ServiceBase):
     def set_sell_consents(self, actor: Actor, items: dict[str, bool]) -> dict:
         """Each consent is separate and can be changed later; every change is a new timestamped row."""
         require(actor, "sell.apply")
-        if not items or set(items) - set(CONSENT_ITEMS):
-            raise Invalid(f"consent items are {', '.join(CONSENT_ITEMS)}")
+        if not items or set(items) - set(CONSENT_ITEMS) - {ID_CONSENT}:
+            raise Invalid(f"consent items are {', '.join((*CONSENT_ITEMS, ID_CONSENT))}")
         with self.tx() as s:
             p = self._profile_of(s, actor, create=True)
             now = self.clock.now()
@@ -165,11 +182,21 @@ class OnboardingMixin(ServiceBase):
                                       ("craft", p.craft_id), ("pieces per week", p.weekly_capacity)) if not v]
             if missing:
                 raise Invalid(f"please fill in: {', '.join(missing)}")
-            if any(v is None for v in self._consents_of(s, p.profile_id).values()):
+            have = self._consents_of(s, p.profile_id)
+            if any(have[k] is None for k in CONSENT_ITEMS):
                 raise Invalid("answer all three consent questions (yes or no)")
             cl = s.get(ClusterRecord, p.cluster_id)
             if cl is None or cl.craft_id != p.craft_id:
                 raise Invalid("the craft you chose is not made in that cluster")
+            proof = self._proof_summary(s, p.profile_id)
+            if len(proof["work"]) < MIN_WORK_PHOTOS:
+                raise Invalid(f"add at least {MIN_WORK_PHOTOS} photos of your workshop or work in progress")
+            if not proof["id"] or not p.id_type:
+                raise Invalid("add a photo of an identity document and say which one it is")
+            if have[ID_CONSENT] is not True:
+                raise Invalid("agree that a coordinator may look at your ID photo (it is deleted after the check)")
+            if not p.reference_person.strip():
+                raise Invalid("name a person in your cluster who knows your work")
             p.status, p.status_reason, p.submitted_at = "SUBMITTED", "", self.clock.now()
             self._audit(s, f"maker_profile:{p.profile_id}", "SELL_SUBMITTED", {"cluster": p.cluster_id, "craft": p.craft_id}, actor)
             self._notify_staff(s, p.cluster_id, "maker_submitted", "A maker applied to sell and waits for verification.",
@@ -211,8 +238,9 @@ class OnboardingMixin(ServiceBase):
                 raise Conflict(f"this application is {p.status.lower()}, not waiting for a decision")
             now = self.clock.now()
             if decision == "VERIFIED":
-                if not (checklist.get("verified_in_person") and checklist.get("craft_matches_cluster")):
-                    raise Invalid("tick 'verified in person' and 'craft matches cluster' before approving")
+                if not (checklist.get("verified_in_person") and checklist.get("craft_matches_cluster")
+                        and checklist.get("proof_checked")):
+                    raise Invalid("tick 'verified in person', 'craft matches cluster' and 'proof checked' before approving")
                 self._make_maker(s, p, actor)
                 p.status, p.status_reason = "VERIFIED", ""
                 self.notify(s, p.user_id, "verified", "You are verified. Sign in again to open your shop and add your first listing.", "/seller/shop")
@@ -223,6 +251,8 @@ class OnboardingMixin(ServiceBase):
                 p.status, p.status_reason = "DRAFT", note.strip()
                 self.notify(s, p.user_id, "changes", "Please change your application: " + note.strip(), "/seller/apply")
             p.decided_at = now
+            if self._purge_id_photo(s, p.profile_id):  # the ID photo is deleted as soon as a decision is made
+                self._audit(s, f"maker_profile:{p.profile_id}", "SELL_ID_DELETED", {}, actor)
             s.add(MakerVerification(profile_id=p.profile_id, decision=decision, checklist=checklist,
                                     note=note.strip(), by=actor.label, at=now))
             self._audit(s, f"maker_profile:{p.profile_id}", f"SELL_{decision}",
@@ -232,6 +262,80 @@ class OnboardingMixin(ServiceBase):
 
         return self.run(actor, "sell.decide", idem_key, {"profile_id": profile_id, "decision": decision,
                                                          "checklist": checklist, "note": note}, fn)
+
+    def _purge_id_photo(self, s: Session, profile_id: str) -> bool:
+        rows = list(s.execute(select(MakerProof).where(MakerProof.profile_id == profile_id, MakerProof.kind == "ID")).scalars())
+        for r in rows:
+            s.delete(r)
+        return bool(rows)
+
+    # ------------------------------------------------------------------ proof
+    def upload_proof(self, actor: Actor, kind: str, data: bytes) -> dict:
+        """kind WORK (2 to 4 photos of the workshop or work in progress) or ID (one identity document photo)."""
+        import base64
+
+        from services.listings import strip_metadata
+        from services.seller import sniff_photo
+
+        require(actor, "sell.apply")
+        if kind not in ("WORK", "ID"):
+            raise Invalid("proof kind is WORK or ID")
+        if not data:
+            raise Invalid("the photo is empty")
+        if len(data) > 2_000_000:
+            raise Invalid("the photo is larger than 2 MB")
+        ctype = sniff_photo(data)
+        clean = strip_metadata(data, ctype)
+        with self.tx() as s:
+            p = self._profile_of(s, actor, create=True)
+            if p.status not in EDITABLE:
+                raise Conflict(f"your application is {p.status.lower()}; it cannot be changed now")
+            since = self.clock.now() - timedelta(hours=1)
+            recent = s.execute(select(func.count()).select_from(MakerProof)
+                               .where(MakerProof.profile_id == p.profile_id, MakerProof.created_at > since)).scalar_one()
+            if recent >= PROOFS_PER_HOUR:
+                raise Conflict("too many uploads in the last hour; wait a little")
+            if kind == "ID":
+                self._purge_id_photo(s, p.profile_id)  # one ID photo: a new one replaces the old
+            elif len(self._proof_summary(s, p.profile_id)["work"]) >= MAX_WORK_PHOTOS:
+                raise Invalid(f"at most {MAX_WORK_PHOTOS} work photos")
+            pid = new_id("prf")
+            s.add(MakerProof(proof_id=pid, profile_id=p.profile_id, kind=kind, content_type=ctype,
+                             data=base64.b64encode(clean).decode("ascii"), created_at=self.clock.now()))
+            s.info["wrote"] = True
+            return {"proof_id": pid, "kind": kind}
+
+    def delete_proof(self, actor: Actor, proof_id: str) -> dict:
+        require(actor, "sell.apply")
+        with self.tx() as s:
+            p = self._profile_of(s, actor)
+            row = s.get(MakerProof, proof_id)
+            if p is None or row is None or row.profile_id != p.profile_id:
+                raise NotFound("no such photo")
+            if p.status not in EDITABLE:
+                raise Conflict(f"your application is {p.status.lower()}; it cannot be changed now")
+            s.delete(row)
+            s.info["wrote"] = True
+            return {"deleted": proof_id}
+
+    def view_proof(self, actor: Actor, proof_id: str) -> tuple[bytes, str]:
+        """The verifying coordinator of the applicant's cluster, while the application waits. Every view is audited."""
+        import base64
+
+        require(actor, "sell.verify")
+        with self.tx() as s:
+            row = s.get(MakerProof, proof_id)
+            p = s.get(MakerProfile, row.profile_id) if row else None
+            if row is None or p is None or p.status != "SUBMITTED":
+                raise NotFound("no such photo")
+            self._scope(actor, p.cluster_id)
+            self._audit(s, f"maker_profile:{p.profile_id}", "SELL_PROOF_VIEWED", {"proof_id": proof_id, "kind": row.kind}, actor)
+            s.info["wrote"] = True
+            return base64.b64decode(row.data), row.content_type
+
+    def _purge_all_proof(self, s: Session, profile_id: str) -> None:
+        for r in s.execute(select(MakerProof).where(MakerProof.profile_id == profile_id)).scalars():
+            s.delete(r)
 
     def _make_maker(self, s: Session, p: MakerProfile, actor: Actor) -> None:
         """Create the maker record and turn the account into a maker. Same row coordinators always created."""

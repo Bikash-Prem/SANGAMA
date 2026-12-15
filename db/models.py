@@ -529,6 +529,11 @@ class MakerProfile(Base):
     language: Mapped[str] = mapped_column(String(16), default="kn")
     weekly_capacity: Mapped[int | None] = mapped_column(Integer, nullable=True)  # pieces she can make a week
     story: Mapped[str] = mapped_column(Text, default="")
+    # Proof for the in-person check. Credential number and reference person are plain references; the ID
+    # photo itself lives encrypted in maker_proofs and is deleted when the coordinator decides.
+    credential_ref: Mapped[str] = mapped_column(String(60), default="")
+    reference_person: Mapped[str] = mapped_column(String(80), default="")
+    id_type: Mapped[str | None] = mapped_column(String(16), nullable=True)  # AADHAAR | PAN | VOTER | OTHER
     status_reason: Mapped[str] = mapped_column(Text, default="")  # why rejected / suspended / changes asked
     submitted_at: Mapped[datetime | None] = mapped_column(UTCDateTime, nullable=True)
     decided_at: Mapped[datetime | None] = mapped_column(UTCDateTime, nullable=True)
@@ -537,6 +542,21 @@ class MakerProfile(Base):
         CheckConstraint("status IN ('DRAFT','SUBMITTED','VERIFIED','REJECTED','SUSPENDED')", name="ck_profile_status"),
         CheckConstraint("weekly_capacity IS NULL OR weekly_capacity > 0", name="ck_profile_weekly"),
     )
+
+
+class MakerProof(Base):
+    """A proof photo: WORK (workshop, work in progress) or ID (an identity document). Stored encrypted
+    (base64 under field encryption), EXIF removed. An ID photo is seen only by the verifying coordinator
+    and is deleted when that coordinator decides."""
+
+    __tablename__ = "maker_proofs"
+    proof_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    profile_id: Mapped[str] = mapped_column(ForeignKey("maker_profiles.profile_id"), index=True)
+    kind: Mapped[str] = mapped_column(String(6))
+    content_type: Mapped[str] = mapped_column(String(32))
+    data: Mapped[str] = mapped_column(EncryptedStr)
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime)
+    __table_args__ = (CheckConstraint("kind IN ('WORK','ID')", name="ck_proof_kind"),)
 
 
 class MakerConsentRecord(Base):

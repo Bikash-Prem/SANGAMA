@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from fastapi import APIRouter, Depends, Request, Response
+from fastapi import APIRouter, Depends, Query, Request, Response
 
 from api import schemas as sc
 from api.auth import Actor
@@ -35,6 +35,27 @@ def submit(a: Actor = Depends(actor), s: Sangama = Depends(svc)):
     return s.submit_sell_profile(a)
 
 
+@router.post("/v1/sell/proof", status_code=201, summary="Upload one proof photo (raw JPEG, PNG or WebP body): kind WORK or ID")
+async def upload_proof(request: Request, kind: str = Query("WORK", pattern="^(WORK|ID)$"), a: Actor = Depends(actor),
+                       s: Sangama = Depends(svc)):
+    from starlette.concurrency import run_in_threadpool
+
+    return await run_in_threadpool(s.upload_proof, a, kind, await request.body())
+
+
+@router.delete("/v1/sell/proof/{proof_id}", summary="Remove one of your proof photos (before you send)")
+def delete_proof(proof_id: str, a: Actor = Depends(actor), s: Sangama = Depends(svc)):
+    return s.delete_proof(a, proof_id)
+
+
+@router.get("/v1/sell/proof/{proof_id}/view", summary="Coordinator: look at a proof photo (audited; ID is deleted after the decision)",
+            response_class=Response)
+def view_proof(proof_id: str, a: Actor = Depends(actor), s: Sangama = Depends(svc)):
+    data, ctype = s.view_proof(a, proof_id)
+    return Response(content=data, media_type=ctype, headers={"Cache-Control": "private, no-store",
+                                                              "X-Content-Type-Options": "nosniff"})
+
+
 # ---- coordinator / admin
 @router.get("/v1/sell/queue", summary="Makers and listings waiting for a decision")
 def queue(a: Actor = Depends(actor), s: Sangama = Depends(svc)):
@@ -45,7 +66,7 @@ def queue(a: Actor = Depends(actor), s: Sangama = Depends(svc)):
 def decide(profile_id: str, body: sc.MakerDecision, a: Actor = Depends(actor), k: str = Depends(idem),
            s: Sangama = Depends(svc)):
     checklist = {"verified_in_person": body.verified_in_person, "craft_matches_cluster": body.craft_matches_cluster,
-                 "photos_consented": body.photos_consented}
+                 "proof_checked": body.proof_checked, "photos_consented": body.photos_consented}
     return s.decide_maker(a, profile_id, body.decision, checklist, body.note, idem_key=k)
 
 

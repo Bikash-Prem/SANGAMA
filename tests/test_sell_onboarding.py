@@ -22,7 +22,7 @@ COORD = Actor(Role.COORDINATOR, "coord1", "channapatna")
 OTHER_COORD = Actor(Role.COORDINATOR, "coord2", "ilkal")
 ADMIN = Actor(Role.ADMIN, "admin1")
 READY = date(2026, 12, 15)  # two weeks after the test clock's start
-TICKS = {"verified_in_person": True, "craft_matches_cluster": True, "photos_consented": True}
+TICKS = {"verified_in_person": True, "craft_matches_cluster": True, "proof_checked": True, "photos_consented": True}
 
 
 def _jpeg(exif: bool = True) -> bytes:
@@ -49,8 +49,12 @@ def onboard(w: World, phone: str = "+919811110001", name: str = "Lakshmi", weekl
     me = Actor(Role.BUYER, uid)
     w.svc.save_sell_profile(me, {"name": name, "village": "Channapatna", "cluster_id": "channapatna",
                                  "craft_id": "channapatna", "language": "kn", "weekly_capacity": weekly,
-                                 "story": "Third generation lacquer turner."}, 2)
-    w.svc.set_sell_consents(me, {"passport": True, "photos": True, "signals": True})
+                                 "story": "Third generation lacquer turner.", "credential_ref": "ARTISAN-123",
+                                 "reference_person": "Ramesh, cluster office", "id_type": "AADHAAR"}, 2)
+    w.svc.set_sell_consents(me, {"passport": True, "photos": True, "signals": True, "id_check": True})
+    for _ in range(2):
+        w.svc.upload_proof(me, "WORK", _jpeg())
+    w.svc.upload_proof(me, "ID", _jpeg())
     prof = w.svc.submit_sell_profile(me)
     if not verify:
         return me, me, prof["profile_id"]
@@ -87,6 +91,8 @@ def test_verification_needs_the_in_person_ticks_and_a_reason_for_no(w):
     _, _, pid = onboard(w, verify=False)
     with pytest.raises(Invalid):
         w.svc.decide_maker(COORD, pid, "VERIFIED", {"verified_in_person": False, "craft_matches_cluster": True}, "", idem_key=w.key())
+    with pytest.raises(Invalid, match="proof checked"):
+        w.svc.decide_maker(COORD, pid, "VERIFIED", {"verified_in_person": True, "craft_matches_cluster": True}, "", idem_key=w.key())
     with pytest.raises(Invalid):
         w.svc.decide_maker(COORD, pid, "REJECTED", TICKS, "  ", idem_key=w.key())
     r = w.svc.decide_maker(COORD, pid, "REJECTED", TICKS, "Craft does not match this cluster", idem_key=w.key())
@@ -99,6 +105,9 @@ def test_changes_requested_reopens_the_draft_with_the_reason(w):
     p = w.svc.my_sell_profile(me)["profile"]
     assert p["status"] == "DRAFT" and p["status_reason"] == "Add your village"
     w.svc.save_sell_profile(me, {"village": "Channapatna town"}, 1)
+    with pytest.raises(Invalid, match="identity document"):  # the ID photo was deleted with the decision
+        w.svc.submit_sell_profile(me)
+    w.svc.upload_proof(me, "ID", _jpeg())
     assert w.svc.submit_sell_profile(me)["status"] == "SUBMITTED"
 
 
@@ -129,7 +138,8 @@ def test_consents_are_kept_as_timestamped_history_and_become_maker_consents(w):
     with w.svc.tx() as s:
         assert w.svc.has_consent(s, maker.actor_id, "photo") is False
         assert w.svc.has_consent(s, maker.actor_id, "story_public") is True
-    assert w.svc.my_sell_profile(me)["profile"]["consents"] == {"passport": True, "photos": False, "signals": True}
+    assert w.svc.my_sell_profile(me)["profile"]["consents"] == {"passport": True, "photos": False, "signals": True,
+                                                                   "id_check": True}
 
 
 # ------------------------------------------------------------------ roles, enforced on the server
@@ -138,7 +148,7 @@ def test_roles_on_the_http_api(w):
     _, maker, pid = onboard(w, verify=False)
     h = lambda role, who, key=None: {"X-Role": role, "X-Actor-Id": who, **({"Idempotency-Key": key} if key else {})}  # noqa: E731
     assert c.post("/v1/listings", json={}, headers=h("buyer", "b1", "x")).status_code in (403, 422)
-    body = {"decision": "VERIFIED", "verified_in_person": True, "craft_matches_cluster": True}
+    body = {"decision": "VERIFIED", "verified_in_person": True, "craft_matches_cluster": True, "proof_checked": True}
     for role in ("buyer", "maker", "admin"):  # only a coordinator verifies
         assert c.post(f"/v1/sell/makers/{pid}/decide", json=body, headers=h(role, "x1", f"k-{role}")).status_code == 403
     r = c.post(f"/v1/sell/makers/{pid}/decide", json=body, headers={**h("coordinator", "coord1", "k-ok")})
@@ -428,6 +438,7 @@ def test_a_rejected_applicant_can_fix_and_apply_again(w):
     w.svc.decide_maker(COORD, pid, "REJECTED", TICKS, "Please add your village name", idem_key=w.key())
     w.svc.save_sell_profile(me, {"village": "Channapatna"}, 1)
     assert w.svc.my_sell_profile(me)["profile"]["status"] == "DRAFT"
+    w.svc.upload_proof(me, "ID", _jpeg())  # deleted when she was rejected
     assert w.svc.submit_sell_profile(me)["status"] == "SUBMITTED"
 
 
@@ -436,3 +447,98 @@ def test_a_maker_without_an_account_has_no_messages_instead_of_an_error(w):
     m = Actor(Role.MAKER, "maker9")
     assert w.svc.notifications(m) == {"unread": 0, "items": []}
     assert w.svc.read_notifications(m) == {"ok": True}
+
+
+# ------------------------------------------------------------------ proof before selling
+def _applicant(w, phone="+919811110055"):
+    uid = w.svc.create_staff_user(None, "buyer", phone)["user_id"]
+    me = Actor(Role.BUYER, uid)
+    w.svc.save_sell_profile(me, {"name": "Geeta", "village": "Ilkal", "cluster_id": "channapatna", "craft_id": "channapatna",
+                                 "weekly_capacity": 50, "reference_person": "Ramesh", "id_type": "PAN"}, 3)
+    w.svc.set_sell_consents(me, {"passport": True, "photos": True, "signals": False})
+    return me
+
+
+def test_cannot_submit_without_proof_and_the_id_consent(w):
+    me = _applicant(w)
+    with pytest.raises(Invalid, match="2 photos"):
+        w.svc.submit_sell_profile(me)
+    w.svc.upload_proof(me, "WORK", _jpeg())
+    w.svc.upload_proof(me, "WORK", _jpeg())
+    with pytest.raises(Invalid, match="identity document"):
+        w.svc.submit_sell_profile(me)
+    w.svc.upload_proof(me, "ID", _jpeg())
+    with pytest.raises(Invalid, match="ID photo"):
+        w.svc.submit_sell_profile(me)
+    w.svc.set_sell_consents(me, {"id_check": True})
+    assert w.svc.submit_sell_profile(me)["status"] == "SUBMITTED"
+
+
+def test_proof_photos_are_cleaned_checked_and_limited(w):
+    me = _applicant(w)
+    with pytest.raises(Invalid):
+        w.svc.upload_proof(me, "ID", b"GIF89a....")
+    with pytest.raises(Invalid):
+        w.svc.upload_proof(me, "ID", b"\xff\xd8\xff<script>")
+    for _ in range(4):
+        w.svc.upload_proof(me, "WORK", _jpeg())
+    with pytest.raises(Invalid, match="at most 4"):
+        w.svc.upload_proof(me, "WORK", _jpeg())
+    first = w.svc.upload_proof(me, "ID", _jpeg())["proof_id"]
+    second = w.svc.upload_proof(me, "ID", _jpeg())["proof_id"]  # replaces the first
+    assert w.svc.my_sell_profile(me)["profile"]["proof"]["id"] == second != first
+
+
+def test_id_photo_is_encrypted_and_only_the_clusters_coordinator_can_open_it(w):
+    me, _, pid = onboard(w, verify=False)
+    proof = w.svc.my_sell_profile(me)["profile"]["proof"]
+    with w.svc.tx() as s:
+        from sqlalchemy import text
+
+        raw = s.execute(text("select data from maker_proofs where proof_id = :p"), {"p": proof["id"]}).scalar_one()
+    assert "/9j/" not in raw and "GPS" not in raw  # not the plain base64 of a JPEG
+    data, ctype = w.svc.view_proof(COORD, proof["id"])
+    assert ctype == "image/jpeg" and data.startswith(b"\xff\xd8") and b"GPS" not in data
+    for who in (OTHER_COORD, Actor(Role.BUYER, "b1"), ADMIN, Actor(Role.MAKER, "m1")):
+        with pytest.raises((NotFound, Forbidden)):
+            w.svc.view_proof(who, proof["id"])
+    with w.svc.tx() as s:
+        types = [e.type for e in s.execute(select(EventRecord)).scalars()]
+    assert "SELL_PROOF_VIEWED" in types
+
+
+def test_the_id_photo_is_deleted_when_the_coordinator_decides_but_work_photos_stay(w):
+    for decision, note in (("VERIFIED", ""), ("REJECTED", "does not match")):
+        w2 = World()
+        seed_catalog(w2.svc)
+        me, _, pid = onboard(w2, verify=False)
+        before = w2.svc.my_sell_profile(me)["profile"]["proof"]
+        assert before["id"] and len(before["work"]) == 2
+        w2.svc.decide_maker(COORD, pid, decision, TICKS, note, idem_key=w2.key())
+        after = w2.svc.my_sell_profile(me)["profile"]["proof"]
+        assert after["id"] is None and len(after["work"]) == 2
+        with w2.svc.tx() as s:
+            assert "SELL_ID_DELETED" in [e.type for e in s.execute(select(EventRecord)).scalars()]
+    with pytest.raises(NotFound):  # and a decided application can no longer be opened by the coordinator
+        w2.svc.view_proof(COORD, before["id"])
+
+
+def test_proof_cannot_be_changed_after_sending_and_erasure_removes_it(w):
+    me, maker, pid = onboard(w)
+    with pytest.raises(Conflict):
+        w.svc.upload_proof(me, "WORK", _jpeg())
+    w.svc.erase_my_data(maker, maker.actor_id, idem_key=w.key())
+    with w.svc.tx() as s:
+        from db.models import MakerProof
+
+        assert s.execute(select(MakerProof)).first() is None
+
+
+def test_proof_http_roles(w):
+    c = client(w)
+    me = _applicant(w, "+919811110056")
+    h = {"X-Role": "buyer", "X-Actor-Id": me.actor_id}
+    r = c.post("/v1/sell/proof?kind=WORK", content=_jpeg(), headers={**h, "Content-Type": "image/jpeg"})
+    assert r.status_code == 201, r.text
+    assert c.post("/v1/sell/proof?kind=ID", content=_jpeg(), headers={"X-Role": "coordinator", "X-Actor-Id": "c1"}).status_code == 403
+    assert c.get(f"/v1/sell/proof/{r.json()['proof_id']}/view", headers=h).status_code == 403

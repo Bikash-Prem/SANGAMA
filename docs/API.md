@@ -129,6 +129,7 @@ Signed Capacity Mandates for artisan clusters. Every offer passes a deterministi
 | `POST` | `/v1/listings` | Create a listing and sign its capacity |
 | `POST` | `/v1/listings/photos` | Upload one photo (raw JPEG, PNG or WebP body) |
 | `POST` | `/v1/listings/photos/{photo_id}/decide` | Coordinator: approve or reject a photo |
+| `GET` | `/v1/listings/photos/{photo_id}/preview` | A photo before it is public (its maker or a reviewer) |
 | `POST` | `/v1/listings/{listing_id}/archive` | Close the listing |
 | `POST` | `/v1/listings/{listing_id}/capacity` | Sign a new capacity version (the old one is never edited) |
 | `POST` | `/v1/listings/{listing_id}/pause` | I'm full: hide the listing from buyers |
@@ -146,6 +147,9 @@ Signed Capacity Mandates for artisan clusters. Every offer passes a deterministi
 | `POST` | `/v1/sell/makers/{profile_id}/suspend` | Admin: suspend a maker |
 | `GET` | `/v1/sell/me` | Your application (or none yet) and the clusters and crafts to choose from |
 | `PUT` | `/v1/sell/profile` | Save your answers (any step; resume later) |
+| `POST` | `/v1/sell/proof` | Upload one proof photo (raw JPEG, PNG or WebP body): kind WORK or ID |
+| `DELETE` | `/v1/sell/proof/{proof_id}` | Remove one of your proof photos (before you send) |
+| `GET` | `/v1/sell/proof/{proof_id}/view` | Coordinator: look at a proof photo (audited; ID is deleted after the decision) |
 | `GET` | `/v1/sell/queue` | Makers and listings waiting for a decision |
 | `POST` | `/v1/sell/submit` | Send your application for verification |
 

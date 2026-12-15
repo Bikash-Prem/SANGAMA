@@ -12,11 +12,23 @@ import { EmptyState, ErrorState } from "../../components/EmptyState";
 import { Textarea } from "../../components/Field";
 import { CardSkeleton } from "../../components/Skeleton";
 import { day } from "../../lib/format";
-import { decideMaker, decidePhoto, getQueue, reviewListing, type Profile, type Queue } from "./api";
+import { decideMaker, decidePhoto, getQueue, reviewListing, viewProof, type Profile, type Queue } from "./api";
 import { PhotoThumb } from "./PhotoThumb";
 
 const KEY = ["sell", "queue"];
-const CHECKS = ["verified_in_person", "craft_matches_cluster", "photos_consented"] as const;
+const CHECKS = ["verified_in_person", "craft_matches_cluster", "proof_checked", "photos_consented"] as const;
+
+/** A proof photo, opened on demand (opening is logged on the server). */
+function ProofImage({ id, alt, label }: { id: string; alt: string; label?: string }) {
+  const [src, setSrc] = useState<string | null>(null);
+  const [err, setErr] = useState(false);
+  if (src) return <img src={src} alt={alt} className="max-h-64 rounded-md border border-line bg-white object-contain" />;
+  return (
+    <Button type="button" size="sm" variant="secondary" onClick={() => void viewProof(id).then(setSrc, () => setErr(true))}>
+      {err ? "!" : (label ?? alt)}
+    </Button>
+  );
+}
 
 function MakerCard({ p }: { p: Profile }) {
   const { t } = useTranslation();
@@ -58,7 +70,28 @@ function MakerCard({ p }: { p: Profile }) {
             <dd className="text-ink">{p.story}</dd>
           </>
         )}
+        <dt className="text-ink-muted">{t("sell.staff.refPerson")}</dt>
+        <dd className="text-ink">{p.reference_person || "—"}</dd>
+        <dt className="text-ink-muted">{t("sell.staff.credential")}</dt>
+        <dd className="text-ink">{p.credential_ref || "—"}</dd>
       </dl>
+      <div className="space-y-2">
+        <p className="text-sm font-semibold text-ink">{t("sell.staff.workPhotos")}</p>
+        <div className="flex flex-wrap gap-2">
+          {(p.proof?.work ?? []).map((id, i) => (
+            <ProofImage key={id} id={id} alt={`${t("sell.staff.workPhotos")} ${i + 1}`} />
+          ))}
+        </div>
+        {p.proof?.id && (
+          <div>
+            <p className="text-sm font-semibold text-ink">
+              {t("sell.staff.idType")}: {p.id_type}
+            </p>
+            <ProofImage id={p.proof.id} alt={`${t("sell.staff.idType")} ${p.id_type ?? ""}`} label={t("sell.staff.showId")} />
+            <p className="mt-1 text-xs text-ink-muted">{t("sell.staff.idDeleted")}</p>
+          </div>
+        )}
+      </div>
       <fieldset className="space-y-1">
         <legend className="text-sm font-semibold text-ink">{t("sell.staff.checks")}</legend>
         {CHECKS.map((c) => (

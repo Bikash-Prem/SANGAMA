@@ -322,7 +322,8 @@ class ListingsMixin(ServiceBase):
         """Part of the existing erasure: clear the application text, delete photos, close the listings."""
         for p in s.execute(select(MakerProfile).where(MakerProfile.maker_id == maker_id)).scalars():
             p.name, p.village, p.story, p.years = "", "", "", None
-            p.status_reason = ""
+            p.status_reason, p.credential_ref, p.reference_person, p.id_type = "", "", "", None
+            self._purge_all_proof(s, p.profile_id)  # type: ignore[attr-defined]
         for ph in s.execute(select(ListingPhoto).where(ListingPhoto.owner_maker_id == maker_id)).scalars():
             ph.data, ph.status = b"", "REJECTED"
         for lst in s.execute(select(Listing).where(Listing.maker_id == maker_id, Listing.status != "ARCHIVED")).scalars():

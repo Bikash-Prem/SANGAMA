@@ -6,7 +6,7 @@ import { get, parse } from "../../api/endpoints";
 
 const enc = encodeURIComponent;
 export const CONSENTS = ["passport", "photos", "signals"] as const;
-export type ConsentItem = (typeof CONSENTS)[number];
+export type ConsentItem = (typeof CONSENTS)[number] | "id_check";
 
 export const Profile = z.looseObject({
   profile_id: z.string(),
@@ -23,6 +23,10 @@ export const Profile = z.looseObject({
   status_reason: z.string(),
   maker_id: z.nullable(z.string()),
   consents: z.record(z.string(), z.nullable(z.boolean())),
+  credential_ref: z.optional(z.string()),
+  reference_person: z.optional(z.string()),
+  id_type: z.optional(z.nullable(z.string())),
+  proof: z.optional(z.looseObject({ work: z.array(z.string()), id: z.nullable(z.string()) })),
   phone_masked: z.optional(z.nullable(z.string())),
 });
 export type Profile = z.infer<typeof Profile>;
@@ -112,6 +116,9 @@ export type ProfileFields = Partial<{
   language: "kn" | "en";
   weekly_capacity: number;
   story: string;
+  credential_ref: string;
+  reference_person: string;
+  id_type: "AADHAAR" | "PAN" | "VOTER" | "OTHER";
 }>;
 export type ListingInput = {
   title: string;
@@ -178,6 +185,26 @@ export async function uploadListingPhoto(blob: Blob): Promise<z.infer<typeof Upl
 /** A photo that is not public yet: fetched with the sign-in headers and shown from a blob URL. */
 export async function previewPhoto(id: string): Promise<string> {
   const res = await fetch(API_BASE + `/v1/listings/photos/${enc(id)}/preview`, { headers: authHeaders(), credentials: "include" });
+  if (!res.ok) throw await errorFromResponse(res);
+  return URL.createObjectURL(await res.blob());
+}
+
+/** Proof photos for the in-person check. WORK: the workshop; ID: one identity document (deleted after the decision). */
+export async function uploadProof(kind: "WORK" | "ID", blob: Blob): Promise<{ proof_id: string }> {
+  const res = await fetch(API_BASE + `/v1/sell/proof?kind=${kind}`, {
+    method: "POST",
+    headers: { "X-Request-Id": requestId(), "Content-Type": blob.type || "image/jpeg", ...authHeaders() },
+    body: blob,
+    credentials: "include",
+  });
+  if (!res.ok) throw await errorFromResponse(res);
+  return (await res.json()) as { proof_id: string };
+}
+export const deleteProof = (id: string) => call("DELETE", `/v1/sell/proof/${enc(id)}`);
+
+/** The coordinator opens a proof photo (each open is logged on the server). */
+export async function viewProof(id: string): Promise<string> {
+  const res = await fetch(API_BASE + `/v1/sell/proof/${enc(id)}/view`, { headers: authHeaders(), credentials: "include" });
   if (!res.ok) throw await errorFromResponse(res);
   return URL.createObjectURL(await res.blob());
 }
