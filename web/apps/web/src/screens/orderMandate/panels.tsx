@@ -16,7 +16,11 @@ import { DemoBanner, StatusChip, VerifyBox } from "./parts";
 export function StaffMandates({ orderId, canIssue }: { orderId: string; canIssue: boolean }) {
   const { t, i18n } = useTranslation();
   const lang = i18n.language;
-  const q = useQuery({ queryKey: ["omandate", "order", orderId], queryFn: ({ signal }) => getOfOrder(orderId, signal), refetchInterval: 30_000 });
+  const q = useQuery({
+    queryKey: ["omandate", "order", orderId],
+    queryFn: ({ signal }) => getOfOrder(orderId, signal),
+    refetchInterval: 30_000,
+  });
   const [sent, setSent] = useState<string | null>(null);
   const act = useAction<string, unknown>({
     run: (makerId, key) => issue(orderId, makerId, key),
@@ -50,7 +54,8 @@ export function StaffMandates({ orderId, canIssue }: { orderId: string; canIssue
                 <span className="text-sm text-ink-muted">{t("omandate.version", { n: m.version })}</span>
               </div>
               <p className="mt-1 text-sm text-ink-muted">
-                {t("omandate.ofTotal", { qty: num(m.qty, lang), of: num(m.of, lang) })} · {t("omandate.expiresBy", { date: day(m.expires_at, lang) })}
+                {t("omandate.ofTotal", { qty: num(m.qty, lang), of: num(m.of, lang) })} ·{" "}
+                {t("omandate.expiresBy", { date: day(m.expires_at, lang) })}
               </p>
               {m.status_note && <p className="text-sm text-ink-muted">{m.status_note}</p>}
               <div className="mt-1 flex flex-wrap items-center gap-3">
@@ -58,7 +63,14 @@ export function StaffMandates({ orderId, canIssue }: { orderId: string; canIssue
                   {t("omandate.open")}
                 </Link>
                 {canIssue && m.maker_id && m.version === latest.get(m.maker_id) && m.status !== "SIGNED" && m.status !== "SENT" && (
-                  <Button size="sm" variant="secondary" icon={<RefreshCw aria-hidden className="size-4" />} pending={act.pending} pendingLabel={t("omandate.staff.sending")} onClick={() => void act.run(m.maker_id!)}>
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    icon={<RefreshCw aria-hidden className="size-4" />}
+                    pending={act.pending}
+                    pendingLabel={t("omandate.staff.sending")}
+                    onClick={() => void act.run(m.maker_id!)}
+                  >
                     {t("omandate.staff.send")}
                   </Button>
                 )}
@@ -87,7 +99,11 @@ export function StaffMandates({ orderId, canIssue }: { orderId: string; canIssue
 /** The buyer sees how many makers signed and nothing else: no names, no phones, no pay. */
 export function BuyerMandates({ orderId }: { orderId: string }) {
   const { t } = useTranslation();
-  const q = useQuery({ queryKey: ["omandate", "buyer", orderId], queryFn: ({ signal }) => getBuyerCounts(orderId, signal), refetchInterval: 30_000 });
+  const q = useQuery({
+    queryKey: ["omandate", "buyer", orderId],
+    queryFn: ({ signal }) => getBuyerCounts(orderId, signal),
+    refetchInterval: 30_000,
+  });
   if (q.isPending || q.isError) return null;
   const s = q.data;
   return (
@@ -95,7 +111,11 @@ export function BuyerMandates({ orderId }: { orderId: string }) {
       <h2 id="bm-h" className="font-display text-h3 font-semibold text-ink">
         {t("omandate.buyer.title")}
       </h2>
-      <p className="mt-1 text-ink">{s.makers === 0 ? t("omandate.buyer.none") : t("omandate.buyer.summary", { signed: s.signed, makers: s.makers, waiting: s.waiting })}</p>
+      <p className="mt-1 text-ink">
+        {s.makers === 0
+          ? t("omandate.buyer.none")
+          : t("omandate.buyer.summary", { signed: s.signed, makers: s.makers, waiting: s.waiting })}
+      </p>
       {s.makers > 0 && <p className="mt-1 text-sm text-ink-muted">{t("omandate.demoBanner")}</p>}
     </section>
   );

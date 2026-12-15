@@ -27,7 +27,7 @@ from core.lifecycle import OrderState
 from core.mandates import verify
 from core.order import OrderView
 from db import eventstore
-from db.models import ClusterRecord, MakerRecord, MandateRecord, OrderMandate, OrderMandateMessage, UserRecord
+from db.models import ClusterRecord, MandateRecord, OrderMandate, OrderMandateMessage, UserRecord
 from services.base import ServiceBase, new_id, to_mandate
 from services.errors import Conflict, Invalid, NotFound
 

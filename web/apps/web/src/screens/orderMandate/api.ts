@@ -69,28 +69,47 @@ export type Detail = z.infer<typeof Detail>;
 
 const List = z.looseObject({ items: z.array(Summary) });
 const ReadBack = z.looseObject({ text: z.string(), label: z.string(), lang: z.string() });
-export const Check = z.looseObject({ ok: z.boolean(), reasons: z.array(z.looseObject({ code: z.string(), en: z.string(), kn: z.string() })) });
+export const Check = z.looseObject({
+  ok: z.boolean(),
+  reasons: z.array(z.looseObject({ code: z.string(), en: z.string(), kn: z.string() })),
+});
 export const Verify = z.looseObject({ ok: z.boolean(), terms_unchanged: z.boolean(), message: z.string() });
 export type Verify = z.infer<typeof Verify>;
 
-const BuyerCounts = z.looseObject({ order_id: z.string(), makers: z.number(), signed: z.number(), waiting: z.number(), deliver_by: z.nullable(z.string()) });
+const BuyerCounts = z.looseObject({
+  order_id: z.string(),
+  makers: z.number(),
+  signed: z.number(),
+  waiting: z.number(),
+  deliver_by: z.nullable(z.string()),
+});
 
 export const DECLINE_REASONS = ["PRICE", "QTY", "DATE", "BUSY", "OTHER"] as const;
 
 export const listMine = (signal?: AbortSignal) => get("/v1/order-mandates", List, signal).then((r) => r.items);
 export const getOne = (id: string, signal?: AbortSignal) => get(`/v1/order-mandates/${enc(id)}`, Detail, signal);
 export const getVerify = (id: string, signal?: AbortSignal) => get(`/v1/order-mandates/${enc(id)}/verify`, Verify, signal);
-export const getOfOrder = (orderId: string, signal?: AbortSignal) => get(`/v1/orders/${enc(orderId)}/order-mandates`, List, signal).then((r) => r.items);
-export const getBuyerCounts = (orderId: string, signal?: AbortSignal) => get(`/v1/orders/${enc(orderId)}/order-mandates`, BuyerCounts, signal);
+export const getOfOrder = (orderId: string, signal?: AbortSignal) =>
+  get(`/v1/orders/${enc(orderId)}/order-mandates`, List, signal).then((r) => r.items);
+export const getBuyerCounts = (orderId: string, signal?: AbortSignal) =>
+  get(`/v1/orders/${enc(orderId)}/order-mandates`, BuyerCounts, signal);
 
 export const readBack = (id: string, lang: "kn" | "en", key: string) =>
-  call("POST", `/v1/order-mandates/${enc(id)}/read-back`, { body: { lang }, idempotencyKey: key }).then((r) => parse(ReadBack, r.data, "read-back"));
+  call("POST", `/v1/order-mandates/${enc(id)}/read-back`, { body: { lang }, idempotencyKey: key }).then((r) =>
+    parse(ReadBack, r.data, "read-back"),
+  );
 export const sign = (id: string, code: string, key: string) =>
-  call("POST", `/v1/order-mandates/${enc(id)}/sign`, { body: { code }, idempotencyKey: key }).then((r) => r.data as Record<string, unknown>);
+  call("POST", `/v1/order-mandates/${enc(id)}/sign`, { body: { code }, idempotencyKey: key }).then(
+    (r) => r.data as Record<string, unknown>,
+  );
 export const decline = (id: string, reason: string, key: string) =>
-  call("POST", `/v1/order-mandates/${enc(id)}/decline`, { body: { reason }, idempotencyKey: key }).then((r) => r.data as Record<string, unknown>);
+  call("POST", `/v1/order-mandates/${enc(id)}/decline`, { body: { reason }, idempotencyKey: key }).then(
+    (r) => r.data as Record<string, unknown>,
+  );
 export const ask = (id: string, text: string, key: string) =>
-  call("POST", `/v1/order-mandates/${enc(id)}/question`, { body: { text }, idempotencyKey: key }).then((r) => r.data as Record<string, unknown>);
+  call("POST", `/v1/order-mandates/${enc(id)}/question`, { body: { text }, idempotencyKey: key }).then(
+    (r) => r.data as Record<string, unknown>,
+  );
 export const withdraw = (id: string, key: string) =>
   call("POST", `/v1/order-mandates/${enc(id)}/withdraw`, { idempotencyKey: key }).then((r) => r.data as Record<string, unknown>);
 export const issue = (orderId: string, makerId: string, key: string) =>

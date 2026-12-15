@@ -227,9 +227,19 @@ test("maker approves a pending line on /maker (state built by demo API up to buy
     const mine = (await api(request, "maker", "/v1/order-mandates", { actor: l.maker_id })).body.items.find(
       (m: any) => m.order_id === orderId && m.status === "SENT",
     );
-    const rb = await api(request, "maker", `/v1/order-mandates/${mine.id}/read-back`, { method: "POST", data: { lang: "en" }, actor: l.maker_id, key: key() });
+    const rb = await api(request, "maker", `/v1/order-mandates/${mine.id}/read-back`, {
+      method: "POST",
+      data: { lang: "en" },
+      actor: l.maker_id,
+      key: key(),
+    });
     const c = rb.body.text.replace(/\.$/, "").split(" ").slice(-4).join("");
-    const r = await api(request, "maker", `/v1/order-mandates/${mine.id}/sign`, { method: "POST", data: { code: c }, actor: l.maker_id, key: key() });
+    const r = await api(request, "maker", `/v1/order-mandates/${mine.id}/sign`, {
+      method: "POST",
+      data: { code: c },
+      actor: l.maker_id,
+      key: key(),
+    });
     expect(r.status, `${l.maker_id}: ${JSON.stringify(r.body)}`).toBe(200);
   }
   b = (await api(request, "coordinator", `/v1/board/${orderId}`)).body;

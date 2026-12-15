@@ -177,7 +177,7 @@ def build(makers: int = 6):
     elif cfg.sms_provider == "mock":
         ad.sms.delivers_email = False  # nobody can read a mock mailbox on a hosted demo: phone sign-in only
     seeded = seed_if_empty(svc, makers)
-    from services.demo_scenario import seed_sell_demo, seed_order_mandate_demo
+    from services.demo_scenario import seed_order_mandate_demo, seed_sell_demo
 
     seed_sell_demo(svc)  # DEMO makers for "Sell on SANGAMA" (once; skipped when applications exist)
     seed_order_mandate_demo(svc)  # DEMO agreements and a demo review (once; skipped when they exist)

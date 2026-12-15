@@ -27,14 +27,23 @@ function AuthImage({ src, alt }: { src: string; alt: string }) {
     staleTime: Infinity,
     gcTime: Infinity,
   });
-  return q.data ? <img src={q.data} alt={alt} className="size-20 rounded-md object-cover" /> : <span role="img" aria-label={alt} className="block size-20 rounded-md bg-surface-sunken" />;
+  return q.data ? (
+    <img src={q.data} alt={alt} className="size-20 rounded-md object-cover" />
+  ) : (
+    <span role="img" aria-label={alt} className="block size-20 rounded-md bg-surface-sunken" />
+  );
 }
 
 function History_({ id }: { id: string }) {
   const { t, i18n } = useTranslation();
   const q = useQuery({ queryKey: ["reviews", "history", id], queryFn: ({ signal }) => getHistory(id, signal) });
   if (q.isPending) return <CardSkeleton lines={2} />;
-  if (q.isError) return <p role="alert" className="text-danger">{t("reviews.error")}</p>;
+  if (q.isError)
+    return (
+      <p role="alert" className="text-danger">
+        {t("reviews.error")}
+      </p>
+    );
   if (!q.data.edits.length) return <p className="text-sm text-ink-muted">{t("reviews.mod.noEdits")}</p>;
   return (
     <ol className="space-y-2 text-sm">
@@ -57,7 +66,10 @@ function Item({ r }: { r: Review }) {
   const [note, setNote] = useState("");
   const [showHistory, setShowHistory] = useState(false);
   const refresh = () => void qc.invalidateQueries({ queryKey: ["reviews", "queue"] });
-  const act = useAction<"approve" | "hide" | "restore" | "dismiss", unknown>({ run: (a, key) => moderate(r.id, a, note, key), onSuccess: refresh });
+  const act = useAction<"approve" | "hide" | "restore" | "dismiss", unknown>({
+    run: (a, key) => moderate(r.id, a, note, key),
+    onSuccess: refresh,
+  });
   const held = r.status === "HELD";
   return (
     <li className="rounded-lg border border-line bg-surface p-4 shadow-sm">
@@ -84,22 +96,56 @@ function Item({ r }: { r: Review }) {
         {held ? `${t("reviews.mod.held")} ${r.hold_reason ?? ""}` : t("reviews.mod.reported", { count: r.reports ?? 0 })}
         {r.report_reasons?.length ? ` (${r.report_reasons.map((x) => t(`reviews.report.reason.${x}`, x)).join(", ")})` : ""}
       </p>
-      <Textarea label={t("reviews.mod.note")} helper={t("reviews.mod.noteHelp")} maxLength={300} value={note} onChange={(e) => setNote(e.target.value)} className="mt-3" />
+      <Textarea
+        label={t("reviews.mod.note")}
+        helper={t("reviews.mod.noteHelp")}
+        maxLength={300}
+        value={note}
+        onChange={(e) => setNote(e.target.value)}
+        className="mt-3"
+      />
       <div className="mt-2 flex flex-wrap gap-2">
         {held && (
-          <Button size="sm" icon={<Check aria-hidden className="size-4" />} pending={act.pending} pendingLabel={t("reviews.sending")} onClick={() => void act.run("approve")}>
+          <Button
+            size="sm"
+            icon={<Check aria-hidden className="size-4" />}
+            pending={act.pending}
+            pendingLabel={t("reviews.sending")}
+            onClick={() => void act.run("approve")}
+          >
             {t("reviews.mod.approve")}
           </Button>
         )}
-        <Button size="sm" variant="danger" icon={<EyeOff aria-hidden className="size-4" />} pending={act.pending} pendingLabel={t("reviews.sending")} disabledReason={note.trim() ? null : t("reviews.mod.needNote")} onClick={() => void act.run("hide")}>
+        <Button
+          size="sm"
+          variant="danger"
+          icon={<EyeOff aria-hidden className="size-4" />}
+          pending={act.pending}
+          pendingLabel={t("reviews.sending")}
+          disabledReason={note.trim() ? null : t("reviews.mod.needNote")}
+          onClick={() => void act.run("hide")}
+        >
           {t("reviews.mod.hide")}
         </Button>
         {!held && (
-          <Button size="sm" variant="secondary" icon={<X aria-hidden className="size-4" />} pending={act.pending} pendingLabel={t("reviews.sending")} onClick={() => void act.run("dismiss")}>
+          <Button
+            size="sm"
+            variant="secondary"
+            icon={<X aria-hidden className="size-4" />}
+            pending={act.pending}
+            pendingLabel={t("reviews.sending")}
+            onClick={() => void act.run("dismiss")}
+          >
             {t("reviews.mod.dismiss")}
           </Button>
         )}
-        <Button size="sm" variant="ghost" icon={<History aria-hidden className="size-4" />} aria-expanded={showHistory} onClick={() => setShowHistory(!showHistory)}>
+        <Button
+          size="sm"
+          variant="ghost"
+          icon={<History aria-hidden className="size-4" />}
+          aria-expanded={showHistory}
+          onClick={() => setShowHistory(!showHistory)}
+        >
           {t("reviews.mod.history")}
         </Button>
       </div>

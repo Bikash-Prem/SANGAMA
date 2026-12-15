@@ -47,7 +47,7 @@ def build(d: dict, lang_note: bool = True) -> bytes:
     try:
         pdf.set_text_shaping(True)
         shaped = True
-    except Exception:  # uharfbuzz missing: English only
+    except (ImportError, OSError, RuntimeError):  # uharfbuzz missing: English only
         shaped = False
     pdf.alias_nb_pages()
     pdf.add_page()

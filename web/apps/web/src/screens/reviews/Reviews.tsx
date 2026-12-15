@@ -70,12 +70,26 @@ function ReportForm({ id, onDone }: { id: string; onDone: () => void }) {
       <div className="space-y-1">
         {REPORT_REASONS.map((r) => (
           <label key={r} className="flex min-h-9 items-center gap-2 text-sm">
-            <input type="radio" name={`rr-${id}`} checked={reason === r} onChange={() => setReason(r)} className="size-4 accent-[var(--color-brand)]" />
+            <input
+              type="radio"
+              name={`rr-${id}`}
+              checked={reason === r}
+              onChange={() => setReason(r)}
+              className="size-4 accent-[var(--color-brand)]"
+            />
             {t(`reviews.report.reason.${r}`)}
           </label>
         ))}
       </div>
-      <Button size="sm" variant="secondary" className="mt-2" pending={act.pending} pendingLabel={t("reviews.sending")} disabledReason={reason ? null : t("reviews.report.pick")} onClick={() => void act.run()}>
+      <Button
+        size="sm"
+        variant="secondary"
+        className="mt-2"
+        pending={act.pending}
+        pendingLabel={t("reviews.sending")}
+        disabledReason={reason ? null : t("reviews.report.pick")}
+        onClick={() => void act.run()}
+      >
         {t("reviews.report.send")}
       </Button>
       {act.error && (
@@ -119,7 +133,12 @@ export function ReviewCard({ r, canReport }: { r: Review; canReport: boolean }) 
         <ul className="mt-2 flex gap-2">
           {r.photos.map((p, i) => (
             <li key={p}>
-              <img src={mediaUrl(p)} alt={t("reviews.photoAlt", { n: i + 1, name: r.label })} loading="lazy" className="size-20 rounded-md object-cover" />
+              <img
+                src={mediaUrl(p)}
+                alt={t("reviews.photoAlt", { n: i + 1, name: r.label })}
+                loading="lazy"
+                className="size-20 rounded-md object-cover"
+              />
             </li>
           ))}
         </ul>
@@ -140,7 +159,11 @@ export function ReviewCard({ r, canReport }: { r: Review; canReport: boolean }) 
           ) : reporting ? (
             <ReportForm id={r.id} onDone={() => (setReported(true), setReporting(false))} />
           ) : (
-            <button type="button" onClick={() => setReporting(true)} className="inline-flex min-h-8 items-center gap-1.5 text-sm text-ink-muted underline-offset-4 hover:text-ink hover:underline">
+            <button
+              type="button"
+              onClick={() => setReporting(true)}
+              className="inline-flex min-h-8 items-center gap-1.5 text-sm text-ink-muted underline-offset-4 hover:text-ink hover:underline"
+            >
               <Flag aria-hidden className="size-4" />
               {t("reviews.report.open")}
             </button>
@@ -159,7 +182,12 @@ function Tags({ value, onChange }: { value: string[]; onChange: (v: string[]) =>
       <div className="mt-1 flex flex-wrap gap-x-4">
         {TAGS.map((g) => (
           <label key={g} className="flex min-h-9 items-center gap-2 text-sm">
-            <input type="checkbox" checked={value.includes(g)} onChange={(e) => onChange(e.target.checked ? [...value, g] : value.filter((x) => x !== g))} className="size-4 accent-[var(--color-brand)]" />
+            <input
+              type="checkbox"
+              checked={value.includes(g)}
+              onChange={(e) => onChange(e.target.checked ? [...value, g] : value.filter((x) => x !== g))}
+              className="size-4 accent-[var(--color-brand)]"
+            />
             {t(`reviews.tag.${g}`)}
           </label>
         ))}
@@ -181,7 +209,12 @@ function WriteForm({ productId, orderIds, onDone }: { productId: string; orderId
   const [uploading, setUploading] = useState(false);
   const file = useRef<HTMLInputElement>(null);
   const act = useAction<void, Review>({
-    run: (_a, key) => writeReview(productId, { order_id: orderId, stars, text, tags, photo_ids: photos.map((p) => p.id), photo_consent: consent, show_name: showName }, key),
+    run: (_a, key) =>
+      writeReview(
+        productId,
+        { order_id: orderId, stars, text, tags, photo_ids: photos.map((p) => p.id), photo_consent: consent, show_name: showName },
+        key,
+      ),
     onSuccess: onDone,
   });
   async function pick(files: FileList | null) {
@@ -215,7 +248,12 @@ function WriteForm({ productId, orderIds, onDone }: { productId: string; orderId
           <label htmlFor="rv-order" className="text-sm font-semibold">
             {t("reviews.form.order")}
           </label>
-          <select id="rv-order" value={orderId} onChange={(e) => setOrderId(e.target.value)} className="mt-1 h-11 w-full rounded-sm border border-line-strong bg-surface px-3">
+          <select
+            id="rv-order"
+            value={orderId}
+            onChange={(e) => setOrderId(e.target.value)}
+            className="mt-1 h-11 w-full rounded-sm border border-line-strong bg-surface px-3"
+          >
             {orderIds.map((o) => (
               <option key={o} value={o}>
                 {o}
@@ -225,7 +263,13 @@ function WriteForm({ productId, orderIds, onDone }: { productId: string; orderId
         </div>
       )}
       <StarInput value={stars} onChange={setStars} label={t("reviews.form.stars")} />
-      <Textarea label={t("reviews.form.text")} helper={t("reviews.form.textHelp")} maxLength={1000} value={text} onChange={(e) => setText(e.target.value)} />
+      <Textarea
+        label={t("reviews.form.text")}
+        helper={t("reviews.form.textHelp")}
+        maxLength={1000}
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+      />
       <Tags value={tags} onChange={setTags} />
       <div>
         <p className="text-sm font-semibold text-ink">{t("reviews.form.photos")}</p>
@@ -233,7 +277,12 @@ function WriteForm({ productId, orderIds, onDone }: { productId: string; orderId
           {photos.map((p, i) => (
             <li key={p.id} className="relative">
               <img src={p.url} alt={t("reviews.form.photoN", { n: i + 1 })} className="size-20 rounded-md object-cover" />
-              <button type="button" aria-label={t("reviews.form.removePhoto", { n: i + 1 })} onClick={() => setPhotos(photos.filter((x) => x.id !== p.id))} className="absolute -right-2 -top-2 grid size-7 place-items-center rounded-full bg-surface shadow-sm ring-1 ring-line">
+              <button
+                type="button"
+                aria-label={t("reviews.form.removePhoto", { n: i + 1 })}
+                onClick={() => setPhotos(photos.filter((x) => x.id !== p.id))}
+                className="absolute -right-2 -top-2 grid size-7 place-items-center rounded-full bg-surface shadow-sm ring-1 ring-line"
+              >
                 <Trash2 aria-hidden className="size-4" />
               </button>
             </li>
@@ -241,8 +290,19 @@ function WriteForm({ productId, orderIds, onDone }: { productId: string; orderId
         </ul>
         {photos.length < 3 && (
           <>
-            <input ref={file} id="rv-photo" type="file" accept="image/jpeg,image/png,image/webp" multiple className="sr-only" onChange={(e) => void pick(e.target.files)} />
-            <label htmlFor="rv-photo" className="mt-2 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-md border border-line-strong px-3 font-semibold text-brand focus-within:outline">
+            <input
+              ref={file}
+              id="rv-photo"
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              multiple
+              className="sr-only"
+              onChange={(e) => void pick(e.target.files)}
+            />
+            <label
+              htmlFor="rv-photo"
+              className="mt-2 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-md border border-line-strong px-3 font-semibold text-brand focus-within:outline"
+            >
               <Camera aria-hidden className="size-5" />
               {uploading ? t("reviews.sending") : t("reviews.form.addPhoto", { left: 3 - photos.length })}
             </label>
@@ -256,13 +316,23 @@ function WriteForm({ productId, orderIds, onDone }: { productId: string; orderId
         <p className="mt-1 text-sm text-ink-muted">{t("reviews.form.exif")}</p>
         {photos.length > 0 && (
           <label className="mt-2 flex items-start gap-2 text-sm">
-            <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 size-4 accent-[var(--color-brand)]" />
+            <input
+              type="checkbox"
+              checked={consent}
+              onChange={(e) => setConsent(e.target.checked)}
+              className="mt-0.5 size-4 accent-[var(--color-brand)]"
+            />
             {t("reviews.form.consent")}
           </label>
         )}
       </div>
       <label className="flex items-start gap-2 text-sm">
-        <input type="checkbox" checked={showName} onChange={(e) => setShowName(e.target.checked)} className="mt-0.5 size-4 accent-[var(--color-brand)]" />
+        <input
+          type="checkbox"
+          checked={showName}
+          onChange={(e) => setShowName(e.target.checked)}
+          className="mt-0.5 size-4 accent-[var(--color-brand)]"
+        />
         {t("reviews.form.showName")}
       </label>
       <Button type="submit" size="lg" pending={act.pending} pendingLabel={t("reviews.sending")} disabledReason={reason}>
@@ -286,7 +356,10 @@ function MineCard({ r, productId }: { r: Review; productId: string }) {
   const [text, setText] = useState(r.text);
   const [tags, setTags] = useState(r.tags);
   const done = () => void qc.invalidateQueries({ queryKey: ["reviews", productId] });
-  const save = useAction<void, Review>({ run: (_a, key) => editReview(r.id, { stars, text, tags }, key), onSuccess: () => (setEditing(false), done()) });
+  const save = useAction<void, Review>({
+    run: (_a, key) => editReview(r.id, { stars, text, tags }, key),
+    onSuccess: () => (setEditing(false), done()),
+  });
   const del = useAction<void, unknown>({ run: (_a, key) => deleteReview(r.id, key), onSuccess: done });
   const [confirm, setConfirm] = useState(false);
   if (r.status === "DELETED") return null;
@@ -334,7 +407,9 @@ function MineCard({ r, productId }: { r: Review; productId: string }) {
               {t("reviews.mine.edit")}
             </Button>
           )}
-          {r.can_edit && r.edit_until && <span className="text-sm text-ink-muted">{t("reviews.mine.until", { date: day(r.edit_until, i18n.language) })}</span>}
+          {r.can_edit && r.edit_until && (
+            <span className="text-sm text-ink-muted">{t("reviews.mine.until", { date: day(r.edit_until, i18n.language) })}</span>
+          )}
           {!confirm ? (
             <Button variant="ghost" size="sm" icon={<Trash2 aria-hidden className="size-4" />} onClick={() => setConfirm(true)}>
               {t("reviews.mine.delete")}
@@ -362,7 +437,11 @@ export function ReviewsSection({ productId }: { productId: string }) {
   const role = useSession((s) => s.provider?.role);
   const qc = useQueryClient();
   const q = useQuery({ queryKey: ["reviews", productId, "public"], queryFn: ({ signal }) => getReviews(productId, signal) });
-  const mine = useQuery({ queryKey: ["reviews", productId, "mine"], queryFn: ({ signal }) => getMine(productId, signal), enabled: role === "buyer" });
+  const mine = useQuery({
+    queryKey: ["reviews", productId, "mine"],
+    queryFn: ({ signal }) => getMine(productId, signal),
+    enabled: role === "buyer",
+  });
   const [thanks, setThanks] = useState(false);
   const refresh = () => void qc.invalidateQueries({ queryKey: ["reviews", productId] });
   return (
@@ -394,14 +473,18 @@ export function ReviewsSection({ productId }: { productId: string }) {
                 <Breakdown summary={q.data.summary} />
               </>
             )}
-            {role === "buyer" && mine.data && mine.data.can_review && !thanks && <WriteForm productId={productId} orderIds={mine.data.order_ids} onDone={() => (setThanks(true), refresh())} />}
+            {role === "buyer" && mine.data && mine.data.can_review && !thanks && (
+              <WriteForm productId={productId} orderIds={mine.data.order_ids} onDone={() => (setThanks(true), refresh())} />
+            )}
             {thanks && (
               <p role="status" className="mt-4 flex items-center gap-2 rounded-md bg-live-soft p-3 text-live-ink">
                 <Check aria-hidden className="size-5" />
                 {t("reviews.thanks")}
               </p>
             )}
-            {role === "buyer" && mine.data && !mine.data.can_review && mine.data.reviews.length === 0 && <p className="mt-4 text-sm text-ink-muted">{t("reviews.needDelivered")}</p>}
+            {role === "buyer" && mine.data && !mine.data.can_review && mine.data.reviews.length === 0 && (
+              <p className="mt-4 text-sm text-ink-muted">{t("reviews.needDelivered")}</p>
+            )}
             {!role && (
               <p className="mt-4 text-sm text-ink-muted">
                 <Link to="/signin" className="text-brand underline">
@@ -411,7 +494,9 @@ export function ReviewsSection({ productId }: { productId: string }) {
             )}
           </div>
           <div>
-            {mine.data?.reviews.map((r) => <MineCard key={r.id} r={r} productId={productId} />)}
+            {mine.data?.reviews.map((r) => (
+              <MineCard key={r.id} r={r} productId={productId} />
+            ))}
             {q.data.items.length > 0 && (
               <ul className="divide-y divide-line" aria-label={t("reviews.latest")}>
                 {q.data.items

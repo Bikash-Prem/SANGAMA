@@ -82,7 +82,11 @@ export const moderate = (id: string, action: "approve" | "hide" | "restore" | "d
 
 /** One photo at a time, as the raw file; the server removes EXIF and checks it is a real image. */
 export async function uploadPhoto(file: File): Promise<string> {
-  const res = await fetch(`${API_BASE}/v1/review-photos`, { method: "POST", headers: { ...authHeaders(), "Content-Type": file.type }, body: file });
+  const res = await fetch(`${API_BASE}/v1/review-photos`, {
+    method: "POST",
+    headers: { ...authHeaders(), "Content-Type": file.type },
+    body: file,
+  });
   if (!res.ok) throw new Error((await res.json().catch(() => ({ detail: "" }))).detail || String(res.status));
   return parse(Photo, await res.json(), "photo").photo_id;
 }

@@ -50,7 +50,8 @@ function List() {
                   <span className="min-w-0 flex-1">
                     <span className="block font-semibold text-ink">{m.product}</span>
                     <span className="block text-ink-muted">
-                      {t("omandate.ofTotal", { qty: num(m.qty, i18n.language), of: num(m.of, i18n.language) })} · {t("omandate.version", { n: m.version })}
+                      {t("omandate.ofTotal", { qty: num(m.qty, i18n.language), of: num(m.of, i18n.language) })} ·{" "}
+                      {t("omandate.version", { n: m.version })}
                     </span>
                     <span className="mt-1 block">
                       <StatusChip status={m.status} />
@@ -104,7 +105,9 @@ function Terms({ d, lang, staff }: { d: Detail; lang: string; staff: boolean }) 
           {staff ? t("omandate.s.makerShare") : t("omandate.s.share")}
         </h2>
         <dl className="divide-y divide-line">
-          <Row k={staff ? t("omandate.f.makerQty") : t("omandate.f.yourQty")}>{t("omandate.ofTotal", { qty: num(x.share.qty, lang), of: num(x.share.of, lang) })}</Row>
+          <Row k={staff ? t("omandate.f.makerQty") : t("omandate.f.yourQty")}>
+            {t("omandate.ofTotal", { qty: num(x.share.qty, lang), of: num(x.share.of, lang) })}
+          </Row>
         </dl>
       </section>
       {x.money && (
@@ -307,7 +310,13 @@ function SignStep({ d, heard, onSigned }: { d: Detail; heard: boolean; onSigned:
     onSuccess: onSigned,
     onConflict: "show", // a wrong code is the maker's to retry; the screen says so, with no "this changed" toast
   });
-  const reason = !heard ? t("omandate.sign.needListen") : !/^\d{4}$/.test(code.trim()) ? t("omandate.sign.needCode") : !agree ? t("omandate.sign.needAgree") : null;
+  const reason = !heard
+    ? t("omandate.sign.needListen")
+    : !/^\d{4}$/.test(code.trim())
+      ? t("omandate.sign.needCode")
+      : !agree
+        ? t("omandate.sign.needAgree")
+        : null;
   return (
     <section aria-labelledby="sg-h" className="mt-6 rounded-lg border border-line bg-surface p-4 shadow-sm">
       <h2 id="sg-h" className="font-display text-h3 font-semibold text-ink">
@@ -331,7 +340,12 @@ function SignStep({ d, heard, onSigned }: { d: Detail; heard: boolean; onSigned:
         {t("omandate.sign.codeHint")}
       </p>
       <label className="mt-4 flex min-h-12 items-start gap-3 text-ink">
-        <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-1 size-6 shrink-0 accent-[var(--color-brand)]" />
+        <input
+          type="checkbox"
+          checked={agree}
+          onChange={(e) => setAgree(e.target.checked)}
+          className="mt-1 size-6 shrink-0 accent-[var(--color-brand)]"
+        />
         <span>{t("omandate.sign.agree")}</span>
       </label>
       <Button
@@ -370,7 +384,14 @@ function DeclineStep({ d, onDone }: { d: Detail; onDone: () => void }) {
       <div className="mt-2 space-y-1">
         {DECLINE_REASONS.map((r) => (
           <label key={r} className="flex min-h-12 items-center gap-3 text-ink">
-            <input type="radio" name="om-reason" value={r} checked={reason === r} onChange={() => setReason(r)} className="size-6 accent-[var(--color-brand)]" />
+            <input
+              type="radio"
+              name="om-reason"
+              value={r}
+              checked={reason === r}
+              onChange={() => setReason(r)}
+              className="size-6 accent-[var(--color-brand)]"
+            />
             {t(`omandate.decline.reason.${r}`)}
           </label>
         ))}
@@ -473,7 +494,13 @@ function Detail_({ staff = false }: { staff?: boolean }) {
         <CardSkeleton lines={5} />
       </div>
     );
-  if (q.isError) return <div className="pt-4">{back}<ErrorState error={q.error} onRetry={() => void q.refetch()} title={t("omandate.error")} /></div>;
+  if (q.isError)
+    return (
+      <div className="pt-4">
+        {back}
+        <ErrorState error={q.error} onRetry={() => void q.refetch()} title={t("omandate.error")} />
+      </div>
+    );
   const d = q.data;
   const open = !staff && d.status === "SENT";
   const done = (msg: string) => {
@@ -510,9 +537,21 @@ function Detail_({ staff = false }: { staff?: boolean }) {
           <SignStep d={d} heard={heard || d.read_back_heard} onSigned={() => done(t("omandate.sign.done"))} />
           <div className="mt-6">
             {panel === "decline" ? (
-              <DeclineStep d={d} onDone={() => { setPanel("none"); done(t("omandate.decline.done")); }} />
+              <DeclineStep
+                d={d}
+                onDone={() => {
+                  setPanel("none");
+                  done(t("omandate.decline.done"));
+                }}
+              />
             ) : (
-              <Button size="maker" variant="ghost" className="border border-line-strong" icon={<X aria-hidden className="size-6" />} onClick={() => setPanel("decline")}>
+              <Button
+                size="maker"
+                variant="ghost"
+                className="border border-line-strong"
+                icon={<X aria-hidden className="size-6" />}
+                onClick={() => setPanel("decline")}
+              >
                 {t("omandate.decline.open")}
               </Button>
             )}
@@ -538,16 +577,33 @@ function Detail_({ staff = false }: { staff?: boolean }) {
             <div className="mt-4 rounded-md border border-line p-4">
               <h3 className="font-display text-h3 font-semibold">{t("omandate.withdraw.title")}</h3>
               <p className="mt-1 text-ink-muted">{t("omandate.withdraw.lines")}</p>
-              <Button size="maker" variant="danger" className="mt-3" pending={wd.pending} pendingLabel={t("omandate.withdraw.pending")} onClick={() => void wd.run()}>
+              <Button
+                size="maker"
+                variant="danger"
+                className="mt-3"
+                pending={wd.pending}
+                pendingLabel={t("omandate.withdraw.pending")}
+                onClick={() => void wd.run()}
+              >
                 {t("omandate.withdraw.button")}
               </Button>
               <Button size="maker" variant="ghost" className="mt-2" onClick={() => setPanel("none")}>
                 {t("maker.goBack")}
               </Button>
-              {wd.error && <p role="alert" className="mt-2 text-danger">{t("omandate.withdraw.failed", { reason: wd.error.message })}</p>}
+              {wd.error && (
+                <p role="alert" className="mt-2 text-danger">
+                  {t("omandate.withdraw.failed", { reason: wd.error.message })}
+                </p>
+              )}
             </div>
           ) : (
-            <Button size="maker" variant="ghost" className="mt-4 border border-line-strong text-danger" icon={<X aria-hidden className="size-6" />} onClick={() => setPanel("withdraw")}>
+            <Button
+              size="maker"
+              variant="ghost"
+              className="mt-4 border border-line-strong text-danger"
+              icon={<X aria-hidden className="size-6" />}
+              onClick={() => setPanel("withdraw")}
+            >
               {t("omandate.withdraw.open")}
             </Button>
           )}

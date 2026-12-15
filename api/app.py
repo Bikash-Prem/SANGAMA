@@ -26,7 +26,21 @@ from api.middleware import (
     TraceMiddleware,
 )
 from api.ratelimit import MemoryRateLimiter, RedisRateLimiter
-from api.routes import admin, dev, hooks, identity, live, makers, order_mandates, orders, portal, reviews, sell, seller, shop
+from api.routes import (
+    admin,
+    dev,
+    hooks,
+    identity,
+    live,
+    makers,
+    order_mandates,
+    orders,
+    portal,
+    reviews,
+    sell,
+    seller,
+    shop,
+)
 from api.stream import Broadcaster
 from common import crypto
 from common.config import Settings

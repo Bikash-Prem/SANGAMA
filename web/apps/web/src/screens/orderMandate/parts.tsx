@@ -18,7 +18,11 @@ const PILL: Record<string, string> = {
 
 export function StatusChip({ status }: { status: string }) {
   const { t } = useTranslation();
-  return <span className={cn("inline-block rounded-full px-3 py-1 text-sm font-semibold", PILL[status] ?? PILL.DRAFT)}>{t(`omandate.status.${status}`, status)}</span>;
+  return (
+    <span className={cn("inline-block rounded-full px-3 py-1 text-sm font-semibold", PILL[status] ?? PILL.DRAFT)}>
+      {t(`omandate.status.${status}`, status)}
+    </span>
+  );
 }
 
 /** Said and shown on every screen of the flow: this signature is a practice one. */
@@ -35,16 +39,35 @@ export function DemoBanner() {
 export function VerifyBox({ id, signed }: { id: string; signed: boolean }) {
   const { t } = useTranslation();
   const [on, setOn] = useState(false);
-  const q = useQuery({ queryKey: ["omandate", "verify", id], queryFn: ({ signal }) => getVerify(id, signal), enabled: on, staleTime: 0, gcTime: 0 });
+  const q = useQuery({
+    queryKey: ["omandate", "verify", id],
+    queryFn: ({ signal }) => getVerify(id, signal),
+    enabled: on,
+    staleTime: 0,
+    gcTime: 0,
+  });
   return (
     <div className="mt-4">
-      <Button variant="secondary" size="md" icon={<ShieldCheck aria-hidden className="size-5" />} pending={on && q.isFetching} pendingLabel={t("omandate.verify.checking")} onClick={() => (on ? void q.refetch() : setOn(true))}>
+      <Button
+        variant="secondary"
+        size="md"
+        icon={<ShieldCheck aria-hidden className="size-5" />}
+        pending={on && q.isFetching}
+        pendingLabel={t("omandate.verify.checking")}
+        onClick={() => (on ? void q.refetch() : setOn(true))}
+      >
         {t("omandate.verify.button")}
       </Button>
       <div aria-live="polite" className="mt-2">
         {q.data && (
-          <p className={cn("flex items-start gap-2 rounded-md p-3", q.data.ok ? "bg-live-soft text-live-ink" : "bg-danger-soft text-danger")}>
-            {q.data.ok ? <Check aria-hidden className="mt-1 size-5 shrink-0" /> : <AlertCircle aria-hidden className="mt-1 size-5 shrink-0" />}
+          <p
+            className={cn("flex items-start gap-2 rounded-md p-3", q.data.ok ? "bg-live-soft text-live-ink" : "bg-danger-soft text-danger")}
+          >
+            {q.data.ok ? (
+              <Check aria-hidden className="mt-1 size-5 shrink-0" />
+            ) : (
+              <AlertCircle aria-hidden className="mt-1 size-5 shrink-0" />
+            )}
             {q.data.ok ? (signed ? t("omandate.verify.ok") : t("omandate.verify.okSent")) : t("omandate.verify.bad")}
           </p>
         )}
@@ -53,7 +76,6 @@ export function VerifyBox({ id, signed }: { id: string; signed: boolean }) {
     </div>
   );
 }
-
 
 export function PdfButton({ id }: { id: string }) {
   const { t } = useTranslation();
@@ -77,7 +99,14 @@ export function PdfButton({ id }: { id: string }) {
   }
   return (
     <div className="mt-3">
-      <Button variant="secondary" size="md" icon={<FileDown aria-hidden className="size-5" />} pending={busy} pendingLabel={t("omandate.loading")} onClick={() => void go()}>
+      <Button
+        variant="secondary"
+        size="md"
+        icon={<FileDown aria-hidden className="size-5" />}
+        pending={busy}
+        pendingLabel={t("omandate.loading")}
+        onClick={() => void go()}
+      >
         {t("omandate.pdf.button")}
       </Button>
       {failed && (

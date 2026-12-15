@@ -14,12 +14,28 @@ function Reply({ r }: { r: Review }) {
   const { t } = useTranslation();
   const qc = useQueryClient();
   const [text, setText] = useState("");
-  const act = useAction<void, unknown>({ run: (_a, key) => replyReview(r.id, text.trim(), key), onSuccess: () => void qc.invalidateQueries({ queryKey: ["reviews", "seller"] }) });
+  const act = useAction<void, unknown>({
+    run: (_a, key) => replyReview(r.id, text.trim(), key),
+    onSuccess: () => void qc.invalidateQueries({ queryKey: ["reviews", "seller"] }),
+  });
   if (r.reply) return null;
   return (
     <div className="mb-3 rounded-md bg-surface-sunken p-3">
-      <Textarea label={t("reviews.reply.label")} helper={t("reviews.reply.help")} maxLength={500} value={text} onChange={(e) => setText(e.target.value)} />
-      <Button size="sm" className="mt-2" pending={act.pending} pendingLabel={t("reviews.sending")} disabledReason={text.trim().length >= 2 ? null : t("reviews.reply.label")} onClick={() => void act.run()}>
+      <Textarea
+        label={t("reviews.reply.label")}
+        helper={t("reviews.reply.help")}
+        maxLength={500}
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+      />
+      <Button
+        size="sm"
+        className="mt-2"
+        pending={act.pending}
+        pendingLabel={t("reviews.sending")}
+        disabledReason={text.trim().length >= 2 ? null : t("reviews.reply.label")}
+        onClick={() => void act.run()}
+      >
         {t("reviews.reply.send")}
       </Button>
       {act.error && (

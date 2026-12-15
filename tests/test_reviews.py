@@ -3,8 +3,6 @@ reports and moderation, photos, and the proof that reviews never touch prices, s
 
 from __future__ import annotations
 
-from datetime import timedelta
-
 import pytest
 from sqlalchemy import select, update
 
