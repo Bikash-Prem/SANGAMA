@@ -1,4 +1,4 @@
-import { useState, type FormEvent, type ReactNode } from "react";
+import { lazy, Suspense, useState, type FormEvent, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import {
@@ -86,6 +86,8 @@ export function OrderDrawer({ orderId, onClose, move, moving }: Props) {
     </Drawer>
   );
 }
+
+const StaffMandates = lazy(() => import("../orderMandate/panels").then((m) => ({ default: m.StaffMandates })));
 
 function DrawerSkeleton() {
   const { t } = useTranslation();
@@ -242,6 +244,12 @@ function DrawerBody({ o, move, moving }: { o: BoardOrder; move: Props["move"]; m
             ))}
           </ul>
         </Section>
+      )}
+
+      {["QUOTED", "APPROVED", "IN_PRODUCTION", "QUALITY_CHECK", "RE_PLANNING", "SETTLED"].includes(o.state) && o.buyer_accepted && (
+        <Suspense fallback={null}>
+          <StaffMandates orderId={o.order_id} canIssue />
+        </Suspense>
       )}
 
       <Section title={t("kanban.drawer.events")}>

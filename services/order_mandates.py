@@ -84,7 +84,8 @@ class OrderMandatesMixin(ServiceBase):
             "schema": om_rules.SCHEMA,
             "order": {
                 "order_id": v.order_id, "design_class": v.design_class, "product": self.design_name(s, v.design_class),
-                "spec": {str(k): str(val) for k, val in sorted((design.attributes if design else {}).items())},
+                "spec": {str(k): (", ".join(map(str, val)) if isinstance(val, (list, tuple)) else str(val))
+                     for k, val in sorted((design.attributes if design else {}).items())},
                 "notes": v.notes, "order_qty": v.qty,
                 # Accounts hold a login, not a name, so no first name is available. Place is the cluster.
                 "buyer": {"first_name": "", "place": cluster.name if cluster else ""},

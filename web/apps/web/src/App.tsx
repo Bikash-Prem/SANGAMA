@@ -13,6 +13,7 @@ const BuyerHome = lazy(() => import("./screens/buyer-wizard/BuyerHome"));
 const BuyerWizard = lazy(() => import("./screens/buyer-wizard"));
 const Tracker = lazy(() => import("./screens/tracker"));
 const Maker = lazy(() => import("./screens/maker"));
+const StaffAgreement = lazy(() => import("./screens/orderMandate").then((m) => ({ default: m.StaffAgreement })));
 const Kanban = lazy(() => import("./screens/kanban"));
 const Passport = lazy(() => import("./screens/passport"));
 const PrivacyPolicy = lazy(() => import("./screens/privacy"));
@@ -103,6 +104,18 @@ export function App() {
             element={
               <RequireRole roles={["maker"]}>
                 <Maker />
+              </RequireRole>
+            }
+          />
+          <Route
+            path="/agreements/:id"
+            element={
+              <RequireRole roles={["coordinator", "admin"]}>
+                <div data-surface="staff" className="mx-auto max-w-[720px] px-4 pb-10">
+                  <main id="main" tabIndex={-1} className="outline-none">
+                    <StaffAgreement />
+                  </main>
+                </div>
               </RequireRole>
             }
           />

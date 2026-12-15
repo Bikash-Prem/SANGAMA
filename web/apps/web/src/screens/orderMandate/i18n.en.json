@@ -1,0 +1,148 @@
+{
+  "title": "Order agreement",
+  "listTitle": "Your order agreements",
+  "back": "Back to my work",
+  "backList": "All agreements",
+  "demoBanner": "Demo signature (simulated). This is a practice signature with test money. It is not a legally binding e-signature.",
+  "empty": "No agreements yet. When a buyer accepts an order, your share arrives here to read and sign.",
+  "loading": "Loading your agreement",
+  "error": "Could not load the agreement.",
+  "retry": "Try again",
+  "open": "Open",
+  "version": "Version {{n}}",
+  "ofTotal": "{{qty}} of {{of}} pieces",
+  "status": {
+    "SENT": "Waiting for your signature",
+    "SIGNED": "Signed",
+    "DECLINED": "You said no",
+    "EXPIRED": "Expired",
+    "SUPERSEDED": "Replaced by a newer version",
+    "WITHDRAWN": "Withdrawn",
+    "DRAFT": "Draft"
+  },
+  "expiresBy": "Sign before {{date}}",
+  "signedOn": "Signed on {{date}}",
+  "s": {
+    "order": "The order",
+    "share": "Your share",
+    "money": "Money (test money)",
+    "time": "Dates",
+    "terms": "Other terms",
+    "capacity": "Capacity check",
+    "makerShare": "Maker's share"
+  },
+  "f": {
+    "product": "Product",
+    "spec": "Details",
+    "notes": "Buyer's note",
+    "place": "Buyer from",
+    "orderQty": "Whole order",
+    "yourQty": "Your share",
+    "perPiece": "Pay for one piece",
+    "total": "Total for your share",
+    "minimumOk": "At or above your minimum price",
+    "testMoney": "Test money. No real money moves.",
+    "readyBy": "Ready by",
+    "startBy": "Start by",
+    "deliverBy": "Delivered to buyer by",
+    "payment": "When you are paid",
+    "withdrawal": "If you must stop",
+    "quality": "Quality check",
+    "packaging": "Packing",
+    "contact": "Questions",
+    "fee": "The platform fee is paid by the buyer. It is not taken from your pay.",
+    "capacityText": "Your signed capacity is {{signed}}. This share is {{share}}. You will still have {{left}} free.",
+    "makerQty": "Maker's share"
+  },
+  "readback": {
+    "title": "Step 1. Listen to the terms",
+    "hint": "Listen to the whole message. The four numbers at the end are your code.",
+    "listen": "Listen",
+    "stop": "Stop",
+    "language": "Language",
+    "noKannada": "This phone has no Kannada voice, so the English voice will read it. You can also read the words below.",
+    "noVoice": "This phone cannot speak. Please read the words below. The four numbers at the end are your code.",
+    "failed": "Could not play sound. Read the words below.",
+    "textLabel": "What is read aloud",
+    "heard": "I listened. Next, type the code."
+  },
+  "sign": {
+    "title": "Step 2. Type the code and sign",
+    "code": "The four numbers from the end",
+    "codeHint": "Four digits",
+    "agree": "I listened to all of it and I agree to these terms.",
+    "button": "Sign",
+    "signing": "Signing",
+    "needListen": "Listen first. The code is at the end.",
+    "needAgree": "Tick the box to agree.",
+    "needCode": "Type the four numbers.",
+    "done": "Signed. Thank you.",
+    "wrong": "That code is not right. Listen to the end again.",
+    "failed": "Could not sign: {{reason}}",
+    "label": "Demo signature (simulated)"
+  },
+  "decline": {
+    "open": "Say no",
+    "title": "Why are you saying no?",
+    "hint": "Choose one. Saying no is safe. There is no penalty.",
+    "button": "Send my no",
+    "sending": "Sending",
+    "done": "You said no. The coordinator will find another way.",
+    "reason": {
+      "PRICE": "The price is too low",
+      "QTY": "Too many pieces",
+      "DATE": "The date is too early",
+      "BUSY": "I am busy with other work",
+      "OTHER": "Another reason"
+    },
+    "failed": "Could not send: {{reason}}"
+  },
+  "ask": {
+    "open": "Ask a question",
+    "title": "Ask the coordinator",
+    "hint": "You cannot change the numbers here. The coordinator can send a new agreement.",
+    "label": "Your question",
+    "send": "Send",
+    "sending": "Sending",
+    "done": "Sent. The coordinator will answer.",
+    "failed": "Could not send: {{reason}}"
+  },
+  "withdraw": {
+    "open": "Withdraw from this share",
+    "title": "Withdraw from this share?",
+    "lines": "The order will be planned again with other makers. There is no penalty.",
+    "button": "Yes, withdraw",
+    "pending": "Withdrawing",
+    "done": "You withdrew. The order is being planned again.",
+    "failed": "Could not withdraw: {{reason}}"
+  },
+  "verify": {
+    "button": "Verify",
+    "checking": "Checking",
+    "title": "Verify these terms",
+    "ok": "Terms unchanged since signing.",
+    "okSent": "Terms unchanged since sending.",
+    "bad": "WARNING: the stored terms or signature do not match. Do not rely on this agreement.",
+    "hash": "Fingerprint of the terms",
+    "method": "How it was signed: demo signature with a read-back code (simulated)."
+  },
+  "pdf": {
+    "button": "Download as PDF",
+    "failed": "Could not make the PDF."
+  },
+  "staff": {
+    "title": "Order agreements",
+    "none": "No agreements yet for this order.",
+    "maker": "Maker",
+    "send": "Send again",
+    "sending": "Sending",
+    "sent": "Sent again as a new version.",
+    "note": "Pay, minimum prices and capacity are private to each maker. You see the terms without them.",
+    "failed": "Could not send: {{reason}}"
+  },
+  "buyer": {
+    "title": "Makers' agreements",
+    "summary": "{{signed}} of {{makers}} makers have signed. {{waiting}} still to sign.",
+    "none": "Makers will sign their share once you accept the price."
+  }
+}

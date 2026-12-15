@@ -1,3 +1,4 @@
+import AxeBuilder from "@axe-core/playwright";
 import { api, expect, resetApi, signInUi, test } from "./helpers";
 
 const STEPS = [
@@ -83,7 +84,8 @@ test("demo full story: UI + backend state, buyer / coordinator / maker UIs", asy
   await expect(card(4)).toContainText("5 makers now approve their lines");
 
   // Buyer UI: tracker for the same order, stepper present.
-  const buyer = await ctx.newPage();
+  const bctx = await browser.newContext({ viewport: { width: 360, height: 740 } }); // a separate sign-in from the maker's
+  const buyer = await bctx.newPage();
   watch(buyer, "buyer");
   await signInUi(buyer, "buyer");
   await buyer.goto(`/buyer/orders/${orderId}`);
@@ -188,36 +190,58 @@ test("maker approves a pending line on /maker (state built by demo API up to buy
 
   const ctx = await browser.newContext({ viewport: { width: 360, height: 740 } });
   const maker = await ctx.newPage();
-  watch(maker, "maker");
+  watch(maker, "maker").permit(409, /\/order-mandates\/[^/]+\/sign$/); // the wrong code below is refused on purpose
   await signInUi(maker, "maker");
-  await expect(maker.getByText("Will you make this?")).toBeVisible();
-  const apr = maker.waitForResponse((r) => /\/makers\/maker1\/approve$/.test(r.url()));
-  await maker.getByRole("button", { name: /^Yes/ }).click();
-  expect((await apr).status()).toBe(200);
-  await expect(maker.getByText("You said yes.")).toBeVisible();
+  // The order agreement replaces the plain Yes: she opens it, listens, types the code and signs.
+  const card = maker.getByRole("link", { name: /Read and sign your agreement|ನಿಮ್ಮ ಒಪ್ಪಂದ ಓದಿ/ });
+  await expect(card).toBeVisible();
+  await card.click();
+  await expect(maker).toHaveURL(/\/maker\/agreements\/om_/);
+  await expect(maker.getByText(/Demo signature \(simulated\)|ಡೆಮೊ ಸಹಿ/).first()).toBeVisible();
+  await maker.getByRole("radio", { name: "English" }).click();
+  const sign = maker.getByRole("button", { name: /^(Sign(?! out)|ಸಹಿ ಮಾಡಿ)/ });
+  await expect(sign).toHaveAttribute("aria-disabled", "true"); // not listened, no code, not agreed
+  await maker.getByRole("button", { name: /^(Listen|ಕೇಳಿ)$/ }).click();
+  const spoken = maker.locator("blockquote");
+  await expect(spoken).toBeVisible();
+  const code = ((await spoken.innerText()).match(/((?:\d ){3}\d)\.?\s*$/) ?? [])[1]?.replace(/ /g, "");
+  expect(code, "the read-back ends with the four-digit code").toMatch(/^\d{4}$/);
+  const axe = await new AxeBuilder({ page: maker }).include("article").withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
+  const bad = axe.violations.filter((v) => v.impact === "critical" || v.impact === "serious");
+  expect(bad.map((v) => `${v.id}: ${v.nodes.map((n) => n.html.slice(0, 160)).join(" | ")}`)).toEqual([]);
+  await maker.getByLabel(/four numbers|ನಾಲ್ಕು ಸಂಖ್ಯೆ/i).fill("0000" === code ? "1111" : "0000");
+  await maker.getByRole("checkbox").check();
+  await sign.click();
+  await expect(maker.getByRole("alert")).toBeVisible(); // a wrong code is refused by the server
+  await maker.getByLabel(/four numbers|ನಾಲ್ಕು ಸಂಖ್ಯೆ/i).fill(code!);
+  await sign.click();
+  await expect(maker.getByText(/^Signed\. Thank you\.|ಸಹಿ ಆಯಿತು/)).toBeVisible();
+  await expect(maker.getByRole("button", { name: /Verify|ಪರಿಶೀಲಿಸಿ/ })).toBeVisible();
   b = (await api(request, "coordinator", `/v1/board/${orderId}`)).body;
   expect(b.lines.find((l: any) => l.maker_id === "maker1").approved).toBe(true);
   expect(b.lines.filter((l: any) => l.approved).length).toBe(1);
   expect(b.state).toBe("QUOTED");
-  await maker.reload();
-  await expect(maker.getByText("Will you make this?")).toHaveCount(0);
 
-  // The remaining makers approve by API; the order becomes APPROVED and the buyer tracker says so.
+  // The remaining makers sign by API (read-back, then the code); the order becomes APPROVED and the buyer tracker says so.
   for (const l of b.lines.filter((l: any) => !l.approved)) {
-    const r = await api(request, "maker", `/v1/orders/${orderId}/makers/${l.maker_id}/approve`, {
-      method: "POST",
-      data: {},
-      key: key(),
-      actor: l.maker_id,
-    });
+    const mine = (await api(request, "maker", "/v1/order-mandates", { actor: l.maker_id })).body.items.find(
+      (m: any) => m.order_id === orderId && m.status === "SENT",
+    );
+    const rb = await api(request, "maker", `/v1/order-mandates/${mine.id}/read-back`, { method: "POST", data: { lang: "en" }, actor: l.maker_id, key: key() });
+    const c = rb.body.text.replace(/\.$/, "").split(" ").slice(-4).join("");
+    const r = await api(request, "maker", `/v1/order-mandates/${mine.id}/sign`, { method: "POST", data: { code: c }, actor: l.maker_id, key: key() });
     expect(r.status, `${l.maker_id}: ${JSON.stringify(r.body)}`).toBe(200);
   }
   b = (await api(request, "coordinator", `/v1/board/${orderId}`)).body;
   expect(b.state).toBe("APPROVED");
-  const buyer = await ctx.newPage();
+  const bctx = await browser.newContext({ viewport: { width: 360, height: 740 } }); // a separate sign-in from the maker's
+  const buyer = await bctx.newPage();
   watch(buyer, "buyer");
   await signInUi(buyer, "buyer");
   await buyer.goto(`/buyer/orders/${orderId}`);
   await expect(buyer.getByText("Makers approved their share. Production starts next.").first()).toBeVisible();
+  // The buyer sees only how many makers signed: no names, phone numbers or pay.
+  await expect(buyer.getByText(/\d+ of \d+ makers have signed/)).toBeVisible();
   await ctx.close();
+  await bctx.close();
 });

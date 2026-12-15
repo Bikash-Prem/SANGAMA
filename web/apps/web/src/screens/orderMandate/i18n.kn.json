@@ -1,0 +1,148 @@
+{
+  "title": "[needs-review] ಆರ್ಡರ್ ಒಪ್ಪಂದ",
+  "listTitle": "[needs-review] ನಿಮ್ಮ ಆರ್ಡರ್ ಒಪ್ಪಂದಗಳು",
+  "back": "[needs-review] ನನ್ನ ಕೆಲಸಕ್ಕೆ ಹಿಂದಕ್ಕೆ",
+  "backList": "[needs-review] ಎಲ್ಲಾ ಒಪ್ಪಂದಗಳು",
+  "demoBanner": "[needs-review] ಡೆಮೊ ಸಹಿ (ಅಣಕು). ಇದು ಪರೀಕ್ಷಾ ಹಣದ ಅಭ್ಯಾಸ ಸಹಿ. ಇದು ಕಾನೂನುಬದ್ಧ ಇ-ಸಹಿ ಅಲ್ಲ.",
+  "empty": "[needs-review] ಇನ್ನೂ ಒಪ್ಪಂದಗಳಿಲ್ಲ. ಖರೀದಿದಾರರು ಆರ್ಡರ್ ಒಪ್ಪಿದಾಗ ನಿಮ್ಮ ಪಾಲು ಇಲ್ಲಿಗೆ ಬರುತ್ತದೆ.",
+  "loading": "[needs-review] ಒಪ್ಪಂದ ಬರುತ್ತಿದೆ",
+  "error": "[needs-review] ಒಪ್ಪಂದ ತೆರೆಯಲಾಗಲಿಲ್ಲ.",
+  "retry": "[needs-review] ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ",
+  "open": "[needs-review] ತೆರೆಯಿರಿ",
+  "version": "[needs-review] ಆವೃತ್ತಿ {{n}}",
+  "ofTotal": "[needs-review] {{of}} ರಲ್ಲಿ {{qty}} ತುಂಡು",
+  "status": {
+    "SENT": "[needs-review] ನಿಮ್ಮ ಸಹಿಗಾಗಿ ಕಾಯುತ್ತಿದೆ",
+    "SIGNED": "[needs-review] ಸಹಿ ಆಗಿದೆ",
+    "DECLINED": "[needs-review] ನೀವು ಬೇಡ ಎಂದಿರಿ",
+    "EXPIRED": "[needs-review] ಅವಧಿ ಮುಗಿದಿದೆ",
+    "SUPERSEDED": "[needs-review] ಹೊಸ ಆವೃತ್ತಿ ಬಂದಿದೆ",
+    "WITHDRAWN": "[needs-review] ಹಿಂದೆ ಸರಿದಿದ್ದೀರಿ",
+    "DRAFT": "[needs-review] ಕರಡು"
+  },
+  "expiresBy": "[needs-review] {{date}} ಒಳಗೆ ಸಹಿ ಮಾಡಿ",
+  "signedOn": "[needs-review] {{date}} ರಂದು ಸಹಿ ಆಗಿದೆ",
+  "s": {
+    "order": "[needs-review] ಆರ್ಡರ್",
+    "share": "[needs-review] ನಿಮ್ಮ ಪಾಲು",
+    "money": "[needs-review] ಹಣ (ಪರೀಕ್ಷಾ ಹಣ)",
+    "time": "[needs-review] ದಿನಾಂಕಗಳು",
+    "terms": "[needs-review] ಇತರ ಷರತ್ತುಗಳು",
+    "capacity": "[needs-review] ಸಾಮರ್ಥ್ಯ ಪರಿಶೀಲನೆ",
+    "makerShare": "[needs-review] ಕುಶಲಕರ್ಮಿಯ ಪಾಲು"
+  },
+  "f": {
+    "product": "[needs-review] ಉತ್ಪನ್ನ",
+    "spec": "[needs-review] ವಿವರಗಳು",
+    "notes": "[needs-review] ಖರೀದಿದಾರರ ಟಿಪ್ಪಣಿ",
+    "place": "[needs-review] ಖರೀದಿದಾರರ ಊರು",
+    "orderQty": "[needs-review] ಇಡೀ ಆರ್ಡರ್",
+    "yourQty": "[needs-review] ನಿಮ್ಮ ಪಾಲು",
+    "perPiece": "[needs-review] ಒಂದು ತುಂಡಿಗೆ ಹಣ",
+    "total": "[needs-review] ನಿಮ್ಮ ಪಾಲಿನ ಒಟ್ಟು",
+    "minimumOk": "[needs-review] ನಿಮ್ಮ ಕನಿಷ್ಠ ಬೆಲೆಗಿಂತ ಕಡಿಮೆ ಇಲ್ಲ",
+    "testMoney": "[needs-review] ಪರೀಕ್ಷಾ ಹಣ. ನಿಜವಾದ ಹಣ ಹೋಗುವುದಿಲ್ಲ.",
+    "readyBy": "[needs-review] ಸಿದ್ಧವಾಗುವ ದಿನ",
+    "startBy": "[needs-review] ಶುರು ಮಾಡುವ ದಿನ",
+    "deliverBy": "[needs-review] ಖರೀದಿದಾರರಿಗೆ ತಲುಪುವ ದಿನ",
+    "payment": "[needs-review] ಹಣ ಯಾವಾಗ ಸಿಗುತ್ತದೆ",
+    "withdrawal": "[needs-review] ನೀವು ನಿಲ್ಲಿಸಬೇಕಾದರೆ",
+    "quality": "[needs-review] ಗುಣಮಟ್ಟ ಪರಿಶೀಲನೆ",
+    "packaging": "[needs-review] ಪ್ಯಾಕಿಂಗ್",
+    "contact": "[needs-review] ಪ್ರಶ್ನೆಗಳು",
+    "fee": "[needs-review] ವೇದಿಕೆಯ ಶುಲ್ಕವನ್ನು ಖರೀದಿದಾರರು ಕೊಡುತ್ತಾರೆ. ಅದು ನಿಮ್ಮ ಹಣದಿಂದ ಕಡಿತ ಆಗುವುದಿಲ್ಲ.",
+    "capacityText": "[needs-review] ನಿಮ್ಮ ಸಹಿ ಮಾಡಿದ ಸಾಮರ್ಥ್ಯ {{signed}}. ಈ ಪಾಲು {{share}}. ಇನ್ನೂ {{left}} ಉಳಿಯುತ್ತದೆ.",
+    "makerQty": "[needs-review] ಕುಶಲಕರ್ಮಿಯ ಪಾಲು"
+  },
+  "readback": {
+    "title": "[needs-review] ಹಂತ 1. ಷರತ್ತುಗಳನ್ನು ಕೇಳಿ",
+    "hint": "[needs-review] ಇಡೀ ಸಂದೇಶ ಕೇಳಿ. ಕೊನೆಯ ನಾಲ್ಕು ಸಂಖ್ಯೆಗಳು ನಿಮ್ಮ ಕೋಡ್.",
+    "listen": "[needs-review] ಕೇಳಿ",
+    "stop": "[needs-review] ನಿಲ್ಲಿಸಿ",
+    "language": "[needs-review] ಭಾಷೆ",
+    "noKannada": "[needs-review] ಈ ಫೋನ್‌ನಲ್ಲಿ ಕನ್ನಡ ಧ್ವನಿ ಇಲ್ಲ, ಆದ್ದರಿಂದ ಇಂಗ್ಲಿಷ್ ಧ್ವನಿ ಓದುತ್ತದೆ. ಕೆಳಗಿನ ಪಠ್ಯವನ್ನೂ ಓದಬಹುದು.",
+    "noVoice": "[needs-review] ಈ ಫೋನ್ ಮಾತನಾಡಲು ಸಾಧ್ಯವಿಲ್ಲ. ಕೆಳಗಿನ ಪಠ್ಯ ಓದಿ. ಕೊನೆಯ ನಾಲ್ಕು ಸಂಖ್ಯೆಗಳು ಕೋಡ್.",
+    "failed": "[needs-review] ಧ್ವನಿ ಬರಲಿಲ್ಲ. ಕೆಳಗಿನ ಪಠ್ಯ ಓದಿ.",
+    "textLabel": "[needs-review] ಓದಿ ಹೇಳುವ ಮಾತು",
+    "heard": "[needs-review] ಕೇಳಿದೆ. ಈಗ ಕೋಡ್ ಬರೆಯಿರಿ."
+  },
+  "sign": {
+    "title": "[needs-review] ಹಂತ 2. ಕೋಡ್ ಬರೆದು ಸಹಿ ಮಾಡಿ",
+    "code": "[needs-review] ಕೊನೆಯ ನಾಲ್ಕು ಸಂಖ್ಯೆಗಳು",
+    "codeHint": "[needs-review] ನಾಲ್ಕು ಅಂಕೆಗಳು",
+    "agree": "[needs-review] ನಾನು ಎಲ್ಲವನ್ನೂ ಕೇಳಿದೆ ಮತ್ತು ಈ ಷರತ್ತುಗಳಿಗೆ ಒಪ್ಪುತ್ತೇನೆ.",
+    "button": "[needs-review] ಸಹಿ ಮಾಡಿ",
+    "signing": "[needs-review] ಸಹಿ ಆಗುತ್ತಿದೆ",
+    "needListen": "[needs-review] ಮೊದಲು ಕೇಳಿ. ಕೋಡ್ ಕೊನೆಯಲ್ಲಿ ಇದೆ.",
+    "needAgree": "[needs-review] ಒಪ್ಪಲು ಪೆಟ್ಟಿಗೆಯನ್ನು ಟಿಕ್ ಮಾಡಿ.",
+    "needCode": "[needs-review] ನಾಲ್ಕು ಸಂಖ್ಯೆ ಬರೆಯಿರಿ.",
+    "done": "[needs-review] ಸಹಿ ಆಯಿತು. ಧನ್ಯವಾದ.",
+    "wrong": "[needs-review] ಕೋಡ್ ಸರಿಯಿಲ್ಲ. ಕೊನೆಯವರೆಗೆ ಮತ್ತೆ ಕೇಳಿ.",
+    "failed": "[needs-review] ಸಹಿ ಆಗಲಿಲ್ಲ: {{reason}}",
+    "label": "[needs-review] ಡೆಮೊ ಸಹಿ (ಅಣಕು)"
+  },
+  "decline": {
+    "open": "[needs-review] ಬೇಡ ಎನ್ನಿ",
+    "title": "[needs-review] ಏಕೆ ಬೇಡ ಎನ್ನುತ್ತೀರಿ?",
+    "hint": "[needs-review] ಒಂದು ಆರಿಸಿ. ಬೇಡ ಎನ್ನುವುದು ಸುರಕ್ಷಿತ. ದಂಡ ಇಲ್ಲ.",
+    "button": "[needs-review] ನನ್ನ ಉತ್ತರ ಕಳುಹಿಸಿ",
+    "sending": "[needs-review] ಕಳುಹಿಸುತ್ತಿದೆ",
+    "done": "[needs-review] ನೀವು ಬೇಡ ಎಂದಿರಿ. ಸಂಯೋಜಕರು ಬೇರೆ ದಾರಿ ನೋಡುತ್ತಾರೆ.",
+    "reason": {
+      "PRICE": "[needs-review] ಬೆಲೆ ಕಡಿಮೆ ಇದೆ",
+      "QTY": "[needs-review] ತುಂಡುಗಳು ಹೆಚ್ಚು",
+      "DATE": "[needs-review] ದಿನಾಂಕ ತುಂಬಾ ಬೇಗ",
+      "BUSY": "[needs-review] ನನಗೆ ಬೇರೆ ಕೆಲಸ ಇದೆ",
+      "OTHER": "[needs-review] ಬೇರೆ ಕಾರಣ"
+    },
+    "failed": "[needs-review] ಕಳುಹಿಸಲಾಗಲಿಲ್ಲ: {{reason}}"
+  },
+  "ask": {
+    "open": "[needs-review] ಪ್ರಶ್ನೆ ಕೇಳಿ",
+    "title": "[needs-review] ಸಂಯೋಜಕರನ್ನು ಕೇಳಿ",
+    "hint": "[needs-review] ಇಲ್ಲಿ ಸಂಖ್ಯೆಗಳನ್ನು ಬದಲಿಸಲಾಗುವುದಿಲ್ಲ. ಸಂಯೋಜಕರು ಹೊಸ ಒಪ್ಪಂದ ಕಳುಹಿಸಬಹುದು.",
+    "label": "[needs-review] ನಿಮ್ಮ ಪ್ರಶ್ನೆ",
+    "send": "[needs-review] ಕಳುಹಿಸಿ",
+    "sending": "[needs-review] ಕಳುಹಿಸುತ್ತಿದೆ",
+    "done": "[needs-review] ಕಳುಹಿಸಿದೆ. ಸಂಯೋಜಕರು ಉತ್ತರಿಸುತ್ತಾರೆ.",
+    "failed": "[needs-review] ಕಳುಹಿಸಲಾಗಲಿಲ್ಲ: {{reason}}"
+  },
+  "withdraw": {
+    "open": "[needs-review] ಈ ಪಾಲಿನಿಂದ ಹಿಂದೆ ಸರಿಯಿರಿ",
+    "title": "[needs-review] ಈ ಪಾಲಿನಿಂದ ಹಿಂದೆ ಸರಿಯುವಿರಾ?",
+    "lines": "[needs-review] ಆರ್ಡರ್ ಅನ್ನು ಬೇರೆ ಕುಶಲಕರ್ಮಿಗಳೊಂದಿಗೆ ಮತ್ತೆ ಯೋಜಿಸಲಾಗುತ್ತದೆ. ದಂಡ ಇಲ್ಲ.",
+    "button": "[needs-review] ಹೌದು, ಹಿಂದೆ ಸರಿಯುತ್ತೇನೆ",
+    "pending": "[needs-review] ಹಿಂದೆ ಸರಿಯುತ್ತಿದೆ",
+    "done": "[needs-review] ನೀವು ಹಿಂದೆ ಸರಿದಿರಿ. ಆರ್ಡರ್ ಮತ್ತೆ ಯೋಜನೆ ಆಗುತ್ತಿದೆ.",
+    "failed": "[needs-review] ಹಿಂದೆ ಸರಿಯಲಾಗಲಿಲ್ಲ: {{reason}}"
+  },
+  "verify": {
+    "button": "[needs-review] ಪರಿಶೀಲಿಸಿ",
+    "checking": "[needs-review] ಪರಿಶೀಲಿಸುತ್ತಿದೆ",
+    "title": "[needs-review] ಈ ಷರತ್ತುಗಳನ್ನು ಪರಿಶೀಲಿಸಿ",
+    "ok": "[needs-review] ಸಹಿ ಆದ ಮೇಲೆ ಷರತ್ತುಗಳು ಬದಲಾಗಿಲ್ಲ.",
+    "okSent": "[needs-review] ಕಳುಹಿಸಿದ ಮೇಲೆ ಷರತ್ತುಗಳು ಬದಲಾಗಿಲ್ಲ.",
+    "bad": "[needs-review] ಎಚ್ಚರಿಕೆ: ಷರತ್ತುಗಳು ಅಥವಾ ಸಹಿ ಹೊಂದುತ್ತಿಲ್ಲ. ಈ ಒಪ್ಪಂದ ನಂಬಬೇಡಿ.",
+    "hash": "[needs-review] ಷರತ್ತುಗಳ ಬೆರಳಚ್ಚು",
+    "method": "[needs-review] ಸಹಿ ಹೇಗೆ: ಕೇಳಿ-ಕೋಡ್‌ನೊಂದಿಗೆ ಡೆಮೊ ಸಹಿ (ಅಣಕು)."
+  },
+  "pdf": {
+    "button": "[needs-review] PDF ಆಗಿ ಡೌನ್‌ಲೋಡ್",
+    "failed": "[needs-review] PDF ಮಾಡಲಾಗಲಿಲ್ಲ."
+  },
+  "staff": {
+    "title": "[needs-review] ಆರ್ಡರ್ ಒಪ್ಪಂದಗಳು",
+    "none": "[needs-review] ಈ ಆರ್ಡರ್‌ಗೆ ಇನ್ನೂ ಒಪ್ಪಂದಗಳಿಲ್ಲ.",
+    "maker": "[needs-review] ಕುಶಲಕರ್ಮಿ",
+    "send": "[needs-review] ಮತ್ತೆ ಕಳುಹಿಸಿ",
+    "sending": "[needs-review] ಕಳುಹಿಸುತ್ತಿದೆ",
+    "sent": "[needs-review] ಹೊಸ ಆವೃತ್ತಿಯಾಗಿ ಮತ್ತೆ ಕಳುಹಿಸಲಾಗಿದೆ.",
+    "note": "[needs-review] ಹಣ, ಕನಿಷ್ಠ ಬೆಲೆ ಮತ್ತು ಸಾಮರ್ಥ್ಯ ಪ್ರತಿ ಕುಶಲಕರ್ಮಿಗೆ ಖಾಸಗಿ. ನಿಮಗೆ ಅವುಗಳಿಲ್ಲದೆ ಷರತ್ತುಗಳು ಕಾಣುತ್ತವೆ.",
+    "failed": "[needs-review] ಕಳುಹಿಸಲಾಗಲಿಲ್ಲ: {{reason}}"
+  },
+  "buyer": {
+    "title": "[needs-review] ಕುಶಲಕರ್ಮಿಗಳ ಒಪ್ಪಂದಗಳು",
+    "summary": "[needs-review] {{makers}} ರಲ್ಲಿ {{signed}} ಮಂದಿ ಸಹಿ ಮಾಡಿದ್ದಾರೆ. {{waiting}} ಮಂದಿ ಬಾಕಿ.",
+    "none": "[needs-review] ನೀವು ಬೆಲೆ ಒಪ್ಪಿದ ಮೇಲೆ ಕುಶಲಕರ್ಮಿಗಳು ತಮ್ಮ ಪಾಲಿಗೆ ಸಹಿ ಮಾಡುತ್ತಾರೆ."
+  }
+}

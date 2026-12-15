@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -20,6 +21,8 @@ import { Timeline } from "../../components/Timeline";
 import { day, num } from "../../lib/format";
 import { StageProgress, useSteps } from "./Progress";
 import { QuotePanel } from "./QuotePanel";
+
+const BuyerMandates = lazy(() => import("../orderMandate/panels").then((m) => ({ default: m.BuyerMandates })));
 
 const linkCls = "inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand underline-offset-4 hover:underline";
 
@@ -233,6 +236,11 @@ function OrderView({ order, etag, offline }: { order: BuyerOrder; etag: string |
         </div>
         <aside className="min-w-0 space-y-6 lg:col-start-2 lg:row-start-2">
           {order.state !== "LAPSED" && <Makers id={order.order_id} />}
+          {order.state !== "LAPSED" && order.state !== "REQUESTED" && order.state !== "SOURCING" && (
+            <Suspense fallback={null}>
+              <BuyerMandates orderId={order.order_id} />
+            </Suspense>
+          )}
           {order.state === "SETTLED" && <PassportLink id={order.order_id} settled />}
           <Related order={order} />
         </aside>

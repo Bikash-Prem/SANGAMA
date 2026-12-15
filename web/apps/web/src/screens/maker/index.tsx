@@ -14,6 +14,7 @@ import { useMakerPwa } from "./pwa";
 import { RouteFallback } from "../../components/RouteFallback";
 
 const MandateForm = lazy(() => import("../mandate"));
+const OrderMandates = lazy(() => import("../orderMandate"));
 
 function Header() {
   const { t } = useTranslation();
@@ -96,6 +97,14 @@ export default function MakerScreen() {
               element={
                 <Suspense fallback={<RouteFallback />}>
                   <MandateForm makerId={makerId} />
+                </Suspense>
+              }
+            />
+            <Route
+              path="agreements/*"
+              element={
+                <Suspense fallback={<RouteFallback />}>
+                  <OrderMandates />
                 </Suspense>
               }
             />
