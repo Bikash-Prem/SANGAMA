@@ -31,6 +31,7 @@ import { MakerCard } from "../../components/maker/MakerCard";
 import { SpeakNumber } from "../../components/maker/SpeakNumber";
 import { YesNoBar } from "../../components/maker/YesNoBar";
 import { speak } from "../../components/maker/speech";
+import { listAgreements } from "../orderMandate/pending";
 import { num, rupees } from "../../lib/format";
 import { day } from "./job";
 import { CheckIn } from "./CheckIn";
@@ -234,10 +235,18 @@ export function MakerHome({ makerId }: { makerId: string }) {
     refetchInterval: 30_000,
   });
 
+  const agreements = useQuery({
+    queryKey: ["omandate", "waiting", makerId],
+    queryFn: ({ signal }) => listAgreements(signal),
+    refetchInterval: 30_000,
+  });
+
   const lines = (q.data?.lines ?? []).map((r) => toJob(r, true)).filter((j): j is Job => !!j);
   const active = (q.data?.active ?? []).map((r) => toJob(r, false)).filter((j): j is Job => !!j);
   const job = lines[0] ?? active[0] ?? null;
   const more = lines.length + active.length - (job ? 1 : 0);
+  // While an order agreement waits for her signature, signing it IS her answer: the server closes the plain yes route.
+  const waitingAgreement = job ? agreements.data?.find((m) => m.order_id === job.orderId && m.status === "SENT") : undefined;
   const queuedForJob = job
     ? items.find((i) => i.path.includes(`/orders/${encodeURIComponent(job.orderId)}/`) && i.kind !== "checkin")
     : undefined;
@@ -308,7 +317,7 @@ export function MakerHome({ makerId }: { makerId: string }) {
       />
     );
 
-  const showBar = !!job && job.awaiting && !queuedForJob && !(decided && decided.orderId === job.orderId);
+  const showBar = !!job && job.awaiting && !waitingAgreement && !queuedForJob && !(decided && decided.orderId === job.orderId);
 
   return (
     <div className={showBar ? "pb-[160px]" : "pb-8"}>
@@ -440,6 +449,16 @@ export function MakerHome({ makerId }: { makerId: string }) {
                 </dd>
               </div>
             </dl>
+            {waitingAgreement && job?.awaiting && (
+              <div className="mt-5">
+                <MakerCard
+                  icon={<FileSignature />}
+                  label={t("maker.agreement.open")}
+                  sub={t("maker.agreement.sub")}
+                  to={`/maker/agreements/${waitingAgreement.id}`}
+                />
+              </div>
+            )}
             {showBar && (
               <p id="question" className="mt-5 text-center font-display text-h3 font-semibold text-ink">
                 {t("maker.question")}
@@ -497,6 +516,14 @@ export function MakerHome({ makerId }: { makerId: string }) {
           </li>
           <li>
             <MakerCard icon={<Store />} label={t("maker.cards.shop")} sub={t("maker.cards.shopSub")} to="/seller/shop" />
+          </li>
+          <li>
+            <MakerCard
+              icon={<FileSignature />}
+              label={t("maker.cards.agreements")}
+              sub={t("maker.cards.agreementsSub")}
+              to="/maker/agreements"
+            />
           </li>
           <li>
             <MakerCard icon={<FileSignature />} label={t("maker.cards.mandate")} sub={t("maker.cards.mandateSub")} to="/maker/mandate" />

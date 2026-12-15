@@ -42,13 +42,18 @@ def decode_cursor(cursor: str) -> tuple[datetime, str]:
 class OrdersMixin(ServiceBase):
     # ---------------------------------------------------------------- buyer
     def request_order(self, actor: Actor, design_class: str, qty: int, deadline: date,
-                      sourcing_days: int = 7, idem_key: str | None = None) -> dict:
+                      sourcing_days: int = 7, idem_key: str | None = None, notes: str = "") -> dict:
         require(actor, "order.request")
+        notes = (notes or "").strip()
         req = {"design_class": design_class, "qty": qty, "deadline": deadline, "sourcing_days": sourcing_days}
+        if notes:
+            req["notes"] = notes  # only when given, so earlier idempotency keys still replay
 
         def fn(s: Session) -> dict:
             if qty <= 0:
                 raise Invalid("qty must be positive")
+            if len(notes) > 500:
+                raise Invalid("notes can be 500 characters at most")
             now = self.clock.now()
             if deadline <= now.date():
                 raise Invalid("deadline must be in the future")
@@ -56,16 +61,17 @@ class OrdersMixin(ServiceBase):
             if d is not None and not d.active:
                 raise Invalid("design is not active")
             order_id = new_id("ord")
-            self._create_order(s, actor, order_id, design_class, qty, deadline, now + timedelta(days=sourcing_days), None)
+            self._create_order(s, actor, order_id, design_class, qty, deadline, now + timedelta(days=sourcing_days), None, notes)
             self.track(s, "order_requested", qty_band=_band(qty), design_class=design_class)
             return self.buyer_dict(s, self.order(s, order_id, actor))
 
         return self.run(actor, "order.request", idem_key, req, fn)
 
-    def _create_order(self, s, actor, order_id, design_class, qty, deadline, sourcing_deadline, parent_id):
+    def _create_order(self, s, actor, order_id, design_class, qty, deadline, sourcing_deadline, parent_id, notes=""):
         self.emit(s, order_id, "ORDER_REQUESTED", {
             "buyer_id": actor.actor_id, "design_class": design_class, "qty": qty, "deadline": deadline,
             "sourcing_deadline": sourcing_deadline, "parent_id": parent_id, "to_state": S.REQUESTED.value,
+            **({"notes": notes} if notes else {}),
         }, actor)
         self.move(s, self.order(s, order_id), S.SOURCING, "SOURCING_STARTED", {}, actor)
 

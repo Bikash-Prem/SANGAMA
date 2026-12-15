@@ -14,7 +14,12 @@ export default defineConfig({
   reporter: [["list"], ["html", { open: "never", outputFolder: "playwright-report" }]],
   use: { trace: "retain-on-failure" },
   webServer: [
-    { command: `${py} ${server} --port 8000`, url: "http://127.0.0.1:8000/healthz", reuseExistingServer: false, timeout: 60_000 },
+    {
+      command: `${py} ${server} --port 8000 --no-order-demo`,
+      url: "http://127.0.0.1:8000/healthz",
+      reuseExistingServer: false,
+      timeout: 60_000,
+    },
     {
       command: "npm run preview -w @sangama/portal -- --host 127.0.0.1 --port 4173 --strictPort",
       url: "http://127.0.0.1:4173",

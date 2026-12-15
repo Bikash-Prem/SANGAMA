@@ -187,6 +187,7 @@ class RequestOrder(Strict):
     qty: int = Field(gt=0, le=100_000)
     deadline: date
     sourcing_days: int = Field(default=7, ge=1, le=60)
+    notes: str = Field(default="", max_length=500)  # for the makers; plain text
 
 
 class Revise(Strict):
@@ -285,3 +286,53 @@ class Flag(Strict):
 class AdvanceClock(Strict):
     days: float = Field(default=0, ge=0, le=365)
     hours: float = Field(default=0, ge=0, le=24 * 365)
+
+
+class ReadBack(Strict):
+    lang: str = Field(default="kn", pattern="^(kn|en)$")
+
+
+class SignMandate(Strict):
+    code: str = Field(min_length=4, max_length=4, pattern="^[0-9]{4}$")
+
+
+class DeclineMandate(Strict):
+    reason: str = Field(min_length=1, max_length=20)
+
+
+class MandateQuestion(Strict):
+    text: str = Field(min_length=1, max_length=500)
+
+
+class IssueMandate(Strict):
+    maker_id: str = Field(min_length=1, max_length=64)
+
+
+class WriteReview(Strict):
+    order_id: str = Field(min_length=1, max_length=64)
+    stars: int = Field(ge=1, le=5)
+    text: str = Field(default="", max_length=1000)
+    tags: list[str] = Field(default_factory=list, max_length=5)
+    photo_ids: list[str] = Field(default_factory=list, max_length=3)
+    photo_consent: bool = False
+    show_name: bool = False
+
+
+class EditReview(Strict):
+    stars: int = Field(ge=1, le=5)
+    text: str = Field(default="", max_length=1000)
+    tags: list[str] = Field(default_factory=list, max_length=5)
+
+
+class ReviewReply(Strict):
+    text: str = Field(min_length=2, max_length=500)
+
+
+class ReportReview(Strict):
+    reason: str = Field(min_length=1, max_length=40)
+    note: str = Field(default="", max_length=300)
+
+
+class ModerateReview(Strict):
+    action: Literal["approve", "hide", "restore", "dismiss"]
+    note: str = Field(default="", max_length=300)

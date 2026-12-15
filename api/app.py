@@ -26,7 +26,21 @@ from api.middleware import (
     TraceMiddleware,
 )
 from api.ratelimit import MemoryRateLimiter, RedisRateLimiter
-from api.routes import admin, dev, hooks, identity, live, makers, orders, portal, sell, seller, shop
+from api.routes import (
+    admin,
+    dev,
+    hooks,
+    identity,
+    live,
+    makers,
+    order_mandates,
+    orders,
+    portal,
+    reviews,
+    sell,
+    seller,
+    shop,
+)
 from api.stream import Broadcaster
 from common import crypto
 from common.config import Settings
@@ -49,6 +63,8 @@ def default_service(cfg: Settings) -> Sangama:
     svc = Sangama(make_sessionmaker(cfg.database_url), cfg.signing_key, ad.payments, clock, sms=ad.sms,
                   jwt_secret=cfg.jwt_secret, access_ttl_s=cfg.access_token_ttl_s,
                   refresh_ttl_s=cfg.refresh_token_ttl_s, quote_ttl=timedelta(seconds=cfg.quote_ttl_s))
+    svc.order_mandate_ttl = timedelta(seconds=cfg.order_mandate_ttl_s)
+    svc.review_edit_window = timedelta(days=cfg.review_edit_days)
     svc.adapters = ad
     return svc
 
@@ -134,7 +150,7 @@ def create_app(service: Sangama | None = None, cfg: Settings | None = None, redi
     problems.install(app)
 
     for r in (identity.router, makers.router, orders.router, admin.router, hooks.router, portal.router,
-              live.router, shop.router, seller.router, sell.router):
+              live.router, shop.router, seller.router, sell.router, order_mandates.router, reviews.router):
         app.include_router(r)
     if dev.enabled(cfg):  # dev/test with dev sign-in only; the paths do not exist anywhere else
         app.include_router(dev.router)

@@ -81,7 +81,9 @@
     "mandateSub": "[needs-review] ತುಂಡುಗಳು, ದಿನಾಂಕ ಮತ್ತು ಕನಿಷ್ಠ ಬೆಲೆ",
     "call": "[needs-review] ಸಂಯೋಜಕರಿಗೆ ಕರೆ ಮಾಡಿ",
     "noHelpline": "[needs-review] ಸಹಾಯವಾಣಿ ಇನ್ನೂ ಇಲ್ಲ",
-    "contactError": "[needs-review] ನಂಬರ್ ಬರಲಿಲ್ಲ."
+    "contactError": "[needs-review] ನಂಬರ್ ಬರಲಿಲ್ಲ.",
+    "agreements": "[needs-review] ಆರ್ಡರ್ ಒಪ್ಪಂದಗಳು",
+    "agreementsSub": "[needs-review] ಓದಿ, ಸಹಿ ಮಾಡಿ ಅಥವಾ ಬೇಡ ಎನ್ನಿ. ಡೆಮೊ ಸಹಿ."
   },
   "signOut": "[needs-review] ಹೊರಗೆ ಹೋಗಿ",
   "signOutShort": "[needs-review] ಹೊರಗೆ",
@@ -101,5 +103,9 @@
     "loading": "[needs-review] ಗಳಿಕೆ ತರುತ್ತಿದೆ",
     "errorTitle": "[needs-review] ಗಳಿಕೆ ಬರಲಿಲ್ಲ",
     "note": "[needs-review] ಮೊತ್ತಗಳು ಪ್ರತಿ ಕೆಲಸಕ್ಕೆ ದಾಖಲಾದ ಒಟ್ಟು ಮೊತ್ತ. ಕಡಿತಗಳು ಇದ್ದರೆ ಅವು ತುಂಡುಗಳು ಗುಣಿಸು ದರಕ್ಕಿಂತ ಕಡಿಮೆ ಇರಬಹುದು."
+  },
+  "agreement": {
+    "open": "[needs-review] ನಿಮ್ಮ ಒಪ್ಪಂದ ಓದಿ, ಸಹಿ ಮಾಡಿ",
+    "sub": "[needs-review] ಕೇಳಿ, ನಂತರ ಸಹಿ ಮಾಡಿ. ಅಥವಾ ಬೇಡ ಎನ್ನಿ."
   }
 }

@@ -67,6 +67,7 @@ class OrderView:
     adjustments: dict[str, Adjustment] = field(default_factory=dict)
     payouts: dict[str, int] = field(default_factory=dict)
     fee_paise: int | None = None
+    notes: str = ""  # the buyer's note for the makers
     version: int = 0
 
     # Derived -----------------------------------------------------------------
@@ -120,6 +121,7 @@ def apply(view: OrderView, type_: str, data: dict, at: datetime) -> OrderView:
         view.deadline = _d(data["deadline"])
         view.sourcing_deadline = _dt(data["sourcing_deadline"])
         view.parent_id = data.get("parent_id")
+        view.notes = data.get("notes", "")
     elif type_ == "QUOTE_REFUSED":
         view.firm_qty = data.get("firm_qty", 0)
         view.last_refusal = data.get("reason", "")

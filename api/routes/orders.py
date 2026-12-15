@@ -26,7 +26,7 @@ def _check_if_match(s: Sangama, order_id: str, if_match: str | None) -> None:
 
 @router.post("/orders", status_code=201)
 def request_order(body: sc.RequestOrder, a: Actor = Depends(actor), k: str = Depends(idem), s: Sangama = Depends(svc)):
-    return s.request_order(a, body.design_class, body.qty, body.deadline, body.sourcing_days, idem_key=k)
+    return s.request_order(a, body.design_class, body.qty, body.deadline, body.sourcing_days, idem_key=k, notes=body.notes)
 
 
 @router.get("/orders")
@@ -65,7 +65,7 @@ def quote(order_id: str, body: sc.Quote, a: Actor = Depends(actor), k: str = Dep
 
 @router.post("/orders/{order_id}/makers/{maker_id}/approve")
 def approve(order_id: str, maker_id: str, a: Actor = Depends(actor), k: str = Depends(idem), s: Sangama = Depends(svc)):
-    return s.maker_approve(a, order_id, maker_id, idem_key=k)
+    return s.maker_approve(a, order_id, maker_id, idem_key=k, require_signed=True)
 
 
 @router.post("/orders/{order_id}/makers/{maker_id}/decline")

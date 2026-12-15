@@ -8,7 +8,15 @@ import kn from "./kn.json";
 type Dict = Record<string, unknown>;
 // The shop's and seller's strings load with their pages (screens/{shop,seller,mandate,sell}/strings.ts), not in the entry bundle.
 const screenFiles = import.meta.glob<Dict>(
-  ["../screens/*/i18n.*.json", "!../screens/shop/*", "!../screens/seller/*", "!../screens/mandate/*", "!../screens/sell/*"],
+  [
+    "../screens/*/i18n.*.json",
+    "!../screens/shop/*",
+    "!../screens/seller/*",
+    "!../screens/mandate/*",
+    "!../screens/sell/*",
+    "!../screens/orderMandate/*",
+    "!../screens/reviews/*",
+  ],
   {
     eager: true,
     import: "default",

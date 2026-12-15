@@ -124,7 +124,15 @@ def test_end_to_end_over_http(env):
     assert r["ok"] and r["order"]["quote"]["p_on_time"] is not None
     c.post(f"/v1/orders/{oid}/accept", headers=H("buyer", "b1", "acc"))
     for i in range(1, 6):
-        c.post(f"/v1/orders/{oid}/makers/maker{i}/approve", headers=H("maker", f"maker{i}", f"ap{i}"))
+        who = f"maker{i}"
+        mine = [m for m in c.get("/v1/order-mandates", headers=H("maker", who)).json()["items"] if m["status"] == "SENT"]
+        assert len(mine) == 1
+        # the old approve route is closed while a mandate waits to be signed
+        assert c.post(f"/v1/orders/{oid}/makers/{who}/approve", headers=H("maker", who, f"no{i}")).status_code == 409
+        rb = c.post(f"/v1/order-mandates/{mine[0]['id']}/read-back", json={"lang": "en"}, headers=H("maker", who, f"rb{i}")).json()
+        code = "".join(rb["text"].rstrip(".").split()[-4:])
+        r = c.post(f"/v1/order-mandates/{mine[0]['id']}/sign", json={"code": code}, headers=H("maker", who, f"ap{i}"))
+        assert r.status_code == 200 and r.json()["status"] == "SIGNED"
     assert c.get(f"/v1/orders/{oid}", headers=H("buyer", "b1")).json()["state"] == "APPROVED"
     assert c.post(f"/v1/orders/{oid}/settle", headers=H("coordinator", "c1", "st")).status_code == 409
     assert c.get("/v1/admin/audit/verify", headers=H("admin", "a1")).json()["ok"]

@@ -30,6 +30,10 @@ PERMISSIONS: dict[str, frozenset[Role]] = {
     "mandate.revoke": frozenset({R.MAKER}),
     "order.request": frozenset({R.BUYER}),
     "shop.order": frozenset({R.BUYER}),
+    "review.write": frozenset({R.BUYER}),
+    "review.reply": frozenset({R.MAKER}),
+    "review.report": frozenset({R.BUYER, R.MAKER, R.COORDINATOR}),
+    "review.moderate": frozenset({R.COORDINATOR, R.ADMIN}),
     "shop.manage": frozenset({R.COORDINATOR, R.ADMIN}),
     "shop.sell": frozenset({R.MAKER, R.COORDINATOR, R.ADMIN}),
     # Sell on SANGAMA: an applicant is a buyer account until a coordinator verifies them in person.
@@ -38,6 +42,12 @@ PERMISSIONS: dict[str, frozenset[Role]] = {
     "sell.suspend": frozenset({R.ADMIN}),
     "listing.own": frozenset({R.MAKER}),
     "listing.review": frozenset({R.COORDINATOR}),
+    # Order mandates: one maker's agreement on one order.
+    "omandate.read_own": frozenset({R.MAKER}),
+    "omandate.sign": frozenset({R.MAKER}),
+    "omandate.issue": frozenset({R.COORDINATOR}),
+    "omandate.read_staff": frozenset({R.COORDINATOR, R.ADMIN}),
+    "omandate.read_buyer": frozenset({R.BUYER}),
     "order.read_buyer": frozenset({R.BUYER}),
     "order.accept": frozenset({R.BUYER}),
     "order.revise": frozenset({R.BUYER}),

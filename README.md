@@ -101,10 +101,37 @@ A maker onboarding and listing flow, like a marketplace's "sell with us", under 
 
 See `docs/SELL_TEST_REPORT.md` for what was tested and what is UNVERIFIED.
 
+## Signed mandate (order agreement)
+
+When a buyer accepts a quote, each maker in the plan gets an **order agreement**: a written, versioned copy of *their* share (pieces, delivery date, pay for one piece, quality checklist, packing, payment terms). Details and limits: `docs/ORDER_MANDATE.md`.
+
+- **Read, listen, sign.** The maker reads it in Kannada first (English on a switch), can listen to it, then types the 4-digit read-back code and ticks "I agree". Or declines with a reason, or asks the coordinator a question. Signing performs the existing approval of that line; the fixed-code guard is unchanged and nothing here lets AI fill in, sign or change a number.
+- **Immutable.** A signed agreement cannot be edited (database triggers block it). Any change is a **new version** that must be signed again; the old version stays on record. A decline, withdrawal or re-plan supersedes the live agreements.
+- **Who sees what.** The maker sees and downloads (PDF) only their own. Coordinators and admins see the terms and every version, but **not** the maker's pay, minimum price or capacity (a deliberate privacy choice). Buyers see only how many makers have signed and the dates. Anyone with the PDF can check its hash on the Verify box.
+- **Simulated.** The signature is an HMAC stand-in plus the read-back code. It is labelled "Demo signature (simulated)" on screen and in the PDF and is **not** a legally binding e-signature.
+
+## Reviews
+
+Only a buyer with a **delivered order** for the product can review it (one review per order and product): 1 to 5 stars, up to 1000 characters, up to 3 photos (metadata stripped), tags, and "show my first name" (default is "Buyer from <city>"). The maker can reply once, publicly. A buyer can edit for 7 days (history kept) and delete.
+
+- **Honest averages.** Computed from the rows on every read, from published, non-demo reviews only. Products are ranked by rating only after 3 real reviews.
+- **Moderation by people.** A fixed filter holds reviews with phone numbers, emails, links or a short list of abusive words for a coordinator. Reports never hide a review by themselves. A coordinator approves, hides (with a note), restores or dismisses at `/coordinator/reviews`; every action is audited (the audit holds no review text).
+
 ## What is simulated
 
 Phone calls, WhatsApp, speech, the AI model, payments and SMS. Test phone numbers sign in with a fixed
 code and nothing is texted. All makers, orders and prices are synthetic; no real artisan or buyer has used it.
+Also simulated: the **signature** on an order agreement (HMAC plus read-back code, not a legal e-signature), the
+**payment terms** printed in it (test money), and every **review seed** (labelled "Demo review (not a real customer)",
+never counted). No Aadhaar, PAN, bank or card details are collected anywhere in these features.
+
+**Demo walkthrough (local, `python scripts/dev_server.py`).** The seed adds a 180-piece order with three or more makers: one agreement SIGNED, others waiting (SENT), one DECLINED (version 1 stays on record), plus a delivered shop order with a demo review and the maker's reply.
+1. Sign in as a maker (with 5 synthetic makers, `maker2` has signed and `maker4` is waiting): *Order agreements*. Open the waiting one, read it, switch language, listen, type the code, sign. Try a wrong code to see the refusal.
+2. As `coord1` open *Kanban* then the order: every version and its status, with the pay hidden. Open the PDF and paste its hash into Verify.
+3. As `buyer1` open the order tracker: "N of M makers have signed".
+4. As `buyer1` open the product "Lacquered rattle (DEMO product)": the labelled demo review and reply; the star average stays "No reviews yet".
+5. As `coord1` open *Reviews* to see the moderation queue.
+The hosted `/demo` Reset wipes this seed along with the other demo data.
 
 ## Security notes
 

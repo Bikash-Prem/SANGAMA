@@ -1,5 +1,5 @@
 import "./strings";
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
@@ -16,6 +16,8 @@ import { cn } from "../../lib/cn";
 import { day, rupees } from "../../lib/format";
 import { getMyShop, listingAction, newCapacity, type Listing } from "./api";
 import { PhotoThumb } from "./PhotoThumb";
+
+const SellerReviews = lazy(() => import("../reviews/SellerReviews").then((m) => ({ default: m.SellerReviews })));
 
 export const SHOP_KEY = ["sell", "shop"];
 const isoIn = (d: number) => {
@@ -259,6 +261,11 @@ export default function Shop() {
                   <ListingCard key={l.listing_id} l={l} />
                 ))}
               </ul>
+            )}
+            {verified && (
+              <Suspense fallback={null}>
+                <SellerReviews />
+              </Suspense>
             )}
           </div>
         )}

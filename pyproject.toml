@@ -10,7 +10,7 @@ dependencies = [
     "redis>=5.0", "arq>=0.26",
     "cryptography>=43", "pyjwt>=2.9", "python-dotenv>=1.0",
     "langgraph>=0.2", "anthropic>=0.40",
-    "opencv-python-headless>=4.10", "segno>=1.6",
+    "opencv-python-headless>=4.10", "segno>=1.6", "fpdf2>=2.8", "uharfbuzz>=0.40",
     "prometheus-client>=0.20", "opentelemetry-sdk>=1.27",
     "opentelemetry-instrumentation-fastapi>=0.48b0", "opentelemetry-exporter-otlp-proto-http>=1.27",
     "brotli-asgi>=1.4",
@@ -19,7 +19,7 @@ dependencies = [
 [project.optional-dependencies]
 dev = [
     "pytest>=8", "pytest-cov>=5", "pytest-asyncio>=0.24", "hypothesis>=6.100", "respx>=0.21",
-    "fakeredis>=2.24", "locust>=2.31", "ruff>=0.6", "mypy>=1.11", "bandit>=1.7", "pip-audit>=2.7",
+    "fakeredis>=2.24", "pypdf>=5", "locust>=2.31", "ruff>=0.6", "mypy>=1.11", "bandit>=1.7", "pip-audit>=2.7",
 ]
 
 [build-system]
@@ -32,6 +32,7 @@ include = ["core*", "services*", "api*", "adapters*", "agents*", "voice*", "qual
 
 [tool.setuptools.package-data]
 db = ["migrations/*.py", "migrations/*.mako", "migrations/versions/*.py"]
+core = ["fonts/*.ttf", "fonts/OFL.txt"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

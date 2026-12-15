@@ -81,7 +81,9 @@
     "mandateSub": "Your pieces, date and lowest price",
     "call": "Call coordinator",
     "noHelpline": "No helpline set for your cluster",
-    "contactError": "Number did not load."
+    "contactError": "Number did not load.",
+    "agreements": "Order agreements",
+    "agreementsSub": "Read, sign or say no. Demo signature."
   },
   "signOut": "Sign out",
   "signOutShort": "Exit",
@@ -101,5 +103,9 @@
     "loading": "Loading earnings",
     "errorTitle": "Earnings did not load",
     "note": "Amounts are the totals recorded for each job. They can be less than pieces times rate when deductions apply."
+  },
+  "agreement": {
+    "open": "Read and sign your agreement",
+    "sub": "Listen, then sign. Or say no."
   }
 }

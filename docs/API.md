@@ -162,12 +162,48 @@ Signed Capacity Mandates for artisan clusters. Every offer passes a deterministi
 | `GET` | `/v1/orders/{order_id}/makers` | Makers who consented to be named (first name, initials, village) |
 | `GET` | `/v1/orders/{order_id}/passport` | The order's craft passport link, once issued |
 
+## order-mandates
+
+| Method | Path | Summary |
+|---|---|---|
+| `GET` | `/v1/order-mandates` | A maker's own order mandates (every version) |
+| `GET` | `/v1/order-mandates/{mandate_id}` | One order mandate: the maker's own full view, or staff view without money |
+| `GET` | `/v1/order-mandates/{mandate_id}/check` | Run the guard for mandates now (changes nothing) |
+| `POST` | `/v1/order-mandates/{mandate_id}/decline` | Decline, with a reason from the list |
+| `GET` | `/v1/order-mandates/{mandate_id}/pdf` | The agreement as a PDF (maker: full; staff: without money) |
+| `POST` | `/v1/order-mandates/{mandate_id}/question` | Ask the coordinator a question |
+| `POST` | `/v1/order-mandates/{mandate_id}/read-back` | The terms as fixed-template text to read aloud |
+| `POST` | `/v1/order-mandates/{mandate_id}/sign` | Sign with the code from the read-back (demo signature) |
+| `GET` | `/v1/order-mandates/{mandate_id}/verify` | Recompute the hash and check the signature |
+| `POST` | `/v1/order-mandates/{mandate_id}/withdraw` | Withdraw from a signed share; the order re-plans |
+| `GET` | `/v1/orders/{order_id}/order-mandates` | Coordinator or admin: all versions. Buyer: counts and dates only |
+| `POST` | `/v1/orders/{order_id}/order-mandates/issue` | Coordinator: send a maker's mandate again |
+
 ## quality
 
 | Method | Path | Summary |
 |---|---|---|
 | `POST` | `/v1/orders/{order_id}/makers/{maker_id}/photos` | Upload one photo: reference piece on the left, new piece on the right |
 | `GET` | `/v1/quality/queue` | Coordinator review queue (flags are hints, not verdicts) |
+
+## reviews
+
+| Method | Path | Summary |
+|---|---|---|
+| `GET` | `/v1/products/{product_id}/my-review` | Buyer: which delivered orders can review this, and your reviews |
+| `POST` | `/v1/products/{product_id}/reviews` | Buyer: review a product from a delivered order |
+| `GET` | `/v1/public/products/{product_id}/reviews` | Average, breakdown and latest reviews (no sign-in) |
+| `GET` | `/v1/public/review-photos/{photo_id}` | A review photo while its review is shown (no sign-in) |
+| `POST` | `/v1/review-photos` | Buyer: upload one review photo (raw JPEG, PNG or WebP body) |
+| `GET` | `/v1/review-photos/{photo_id}` | A review photo before it is public: its buyer or a moderator |
+| `GET` | `/v1/reviews/queue` | Coordinator or admin: held and reported reviews |
+| `PATCH` | `/v1/reviews/{review_id}` | Buyer: change your review inside the edit window |
+| `DELETE` | `/v1/reviews/{review_id}` | Buyer: delete your review |
+| `GET` | `/v1/reviews/{review_id}/history` | Coordinator or admin: the review and what it said before each edit |
+| `POST` | `/v1/reviews/{review_id}/moderate` | Coordinator or admin: approve, hide, restore or dismiss reports |
+| `POST` | `/v1/reviews/{review_id}/reply` | The maker who sells the product: one public reply |
+| `POST` | `/v1/reviews/{review_id}/report` | Report a review for a person to read |
+| `GET` | `/v1/seller/reviews` | The maker: reviews of the products you sell |
 
 ## live
 

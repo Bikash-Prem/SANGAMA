@@ -13,6 +13,7 @@ const BuyerHome = lazy(() => import("./screens/buyer-wizard/BuyerHome"));
 const BuyerWizard = lazy(() => import("./screens/buyer-wizard"));
 const Tracker = lazy(() => import("./screens/tracker"));
 const Maker = lazy(() => import("./screens/maker"));
+const StaffAgreement = lazy(() => import("./screens/orderMandate").then((m) => ({ default: m.StaffAgreement })));
 const Kanban = lazy(() => import("./screens/kanban"));
 const Passport = lazy(() => import("./screens/passport"));
 const PrivacyPolicy = lazy(() => import("./screens/privacy"));
@@ -34,6 +35,7 @@ const Seller = lazy(() => import("./screens/seller"));
 const SellExplainer = lazy(() => import("./screens/sell/Explainer"));
 const SellApply = lazy(() => import("./screens/sell/Apply"));
 const SellShop = lazy(() => import("./screens/sell/Shop"));
+const ReviewModeration = lazy(() => import("./screens/reviews/Moderation"));
 const SellListingForm = lazy(() => import("./screens/sell/ListingForm"));
 const SellStaff = lazy(() => import("./screens/sell/Staff"));
 const SellAdmin = lazy(() => import("./screens/sell/AdminSellers"));
@@ -107,6 +109,18 @@ export function App() {
             }
           />
           <Route
+            path="/agreements/:id"
+            element={
+              <RequireRole roles={["coordinator", "admin"]}>
+                <div data-surface="staff" className="mx-auto max-w-[720px] px-4 pb-10">
+                  <main id="main" tabIndex={-1} className="outline-none">
+                    <StaffAgreement />
+                  </main>
+                </div>
+              </RequireRole>
+            }
+          />
+          <Route
             path="/coordinator"
             element={
               <RequireRole roles={["coordinator"]}>
@@ -136,6 +150,14 @@ export function App() {
             element={
               <RequireRole roles={["maker"]}>
                 <SellListingForm />
+              </RequireRole>
+            }
+          />
+          <Route
+            path="/coordinator/reviews"
+            element={
+              <RequireRole roles={["coordinator", "admin"]}>
+                <ReviewModeration />
               </RequireRole>
             }
           />

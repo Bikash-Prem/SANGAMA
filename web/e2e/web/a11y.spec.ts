@@ -20,6 +20,7 @@ const OUT = path.resolve(process.cwd(), "../qa/results/axe");
 let settledId = "";
 let openId = "";
 let passportId = "";
+let signedMandateId = "";
 
 test.beforeAll(async ({ request }) => {
   await resetApi(request);
@@ -35,6 +36,9 @@ test.beforeAll(async ({ request }) => {
     data: { design_class: "channapatna-rattle-v1", qty: 20, deadline: "2027-03-01", sourcing_days: 7 },
   });
   openId = o.body.order_id;
+  const mine = await api(request, "maker", "/v1/order-mandates");
+  signedMandateId = mine.body.items.find((m: any) => m.status === "SIGNED")?.id ?? "";
+  expect(signedMandateId, "the demo run leaves a signed order agreement for maker1").not.toBe("");
   fs.mkdirSync(OUT, { recursive: true });
 });
 
@@ -44,6 +48,8 @@ const SCREENS: Screen[] = [
   { name: "landing", role: null, path: () => "/about" },
   { name: "shop-search", role: null, path: () => "/search?category=toys" },
   { name: "shop-product", role: null, path: () => "/item/gift-set-five" },
+  { name: "shop-product-buyer", role: "buyer", path: () => "/item/gift-set-five" },
+  { name: "reviews-queue", role: "coordinator", path: () => "/coordinator/reviews" },
   { name: "shop-cart", role: null, path: () => "/cart" },
   { name: "shop-custom", role: null, path: () => "/custom" },
   { name: "shop-account", role: null, path: () => "/account" },
@@ -68,6 +74,9 @@ const SCREENS: Screen[] = [
   { name: "sell-staff", role: "coordinator", path: () => "/coordinator/sellers" },
   { name: "sell-admin", role: "admin", path: () => "/admin/sellers" },
   { name: "sell-messages", role: "buyer", path: () => "/notifications" },
+  { name: "maker-agreements", role: "maker", path: () => "/maker/agreements" },
+  { name: "maker-agreement-signed", role: "maker", path: () => `/maker/agreements/${signedMandateId}` },
+  { name: "staff-agreement", role: "coordinator", path: () => `/agreements/${signedMandateId}` },
   { name: "maker-earnings", role: "maker", path: () => "/maker/earnings" },
   { name: "kanban", role: "coordinator", path: () => "/coordinator" },
   { name: "kanban-drawer", role: "coordinator", path: () => `/coordinator/orders/${settledId}` },

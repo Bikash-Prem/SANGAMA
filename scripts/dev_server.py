@@ -27,7 +27,7 @@ os.environ.setdefault("SANGAMA_NO_DEFAULT_APP", "1")
 MOBILE_CORS = ("http://localhost", "https://localhost")
 
 
-def build(makers: int = 4, rate_limit: int = 100_000):
+def build(makers: int = 4, rate_limit: int = 100_000, order_demo: bool = True):
     import uvicorn  # noqa: F401  (import check)
 
     from adapters.registry import build_adapters
@@ -54,9 +54,11 @@ def build(makers: int = 4, rate_limit: int = 100_000):
                   jwt_secret=cfg.jwt_secret)
     svc.adapters = ad
     seed_world(svc, makers, buyer=True)
-    from services.demo_scenario import seed_sell_demo
+    from services.demo_scenario import seed_order_mandate_demo, seed_sell_demo
 
     seed_sell_demo(svc)  # two labelled DEMO makers: one verified with a live listing, one waiting
+    if order_demo:
+        seed_order_mandate_demo(svc)  # DEMO: one agreement signed, one waiting, one declined; a demo review with a reply
     return create_app(svc, cfg)
 
 
@@ -67,10 +69,11 @@ def main() -> None:  # pragma: no cover - process entrypoint
     ap.add_argument("--port", type=int, default=8000)
     ap.add_argument("--makers", type=int, default=4)
     ap.add_argument("--host", default=os.environ.get("HOST", "127.0.0.1"))
+    ap.add_argument("--no-order-demo", action="store_true", help="skip the DEMO order agreement and review seed (it promises 180 pieces)")
     ap.add_argument("--rate-limit", type=int, default=100_000, help="requests/min per IP and per user")
     a = ap.parse_args()
     print(f"SANGAMA dev server: SYNTHETIC data, in-memory DB (nothing written to disk), {a.makers} makers signed")
-    uvicorn.run(build(a.makers, a.rate_limit), host=a.host, port=a.port, log_level="warning")
+    uvicorn.run(build(a.makers, a.rate_limit, not a.no_order_demo), host=a.host, port=a.port, log_level="warning")
 
 
 if __name__ == "__main__":  # pragma: no cover
