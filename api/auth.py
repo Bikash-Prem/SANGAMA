@@ -38,6 +38,12 @@ PERMISSIONS: dict[str, frozenset[Role]] = {
     "sell.suspend": frozenset({R.ADMIN}),
     "listing.own": frozenset({R.MAKER}),
     "listing.review": frozenset({R.COORDINATOR}),
+    # Order mandates: one maker's agreement on one order.
+    "omandate.read_own": frozenset({R.MAKER}),
+    "omandate.sign": frozenset({R.MAKER}),
+    "omandate.issue": frozenset({R.COORDINATOR}),
+    "omandate.read_staff": frozenset({R.COORDINATOR, R.ADMIN}),
+    "omandate.read_buyer": frozenset({R.BUYER}),
     "order.read_buyer": frozenset({R.BUYER}),
     "order.accept": frozenset({R.BUYER}),
     "order.revise": frozenset({R.BUYER}),

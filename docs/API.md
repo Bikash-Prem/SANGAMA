@@ -162,6 +162,22 @@ Signed Capacity Mandates for artisan clusters. Every offer passes a deterministi
 | `GET` | `/v1/orders/{order_id}/makers` | Makers who consented to be named (first name, initials, village) |
 | `GET` | `/v1/orders/{order_id}/passport` | The order's craft passport link, once issued |
 
+## order-mandates
+
+| Method | Path | Summary |
+|---|---|---|
+| `GET` | `/v1/order-mandates` | A maker's own order mandates (every version) |
+| `GET` | `/v1/order-mandates/{mandate_id}` | One order mandate: the maker's own full view, or staff view without money |
+| `GET` | `/v1/order-mandates/{mandate_id}/check` | Run the guard for mandates now (changes nothing) |
+| `POST` | `/v1/order-mandates/{mandate_id}/decline` | Decline, with a reason from the list |
+| `POST` | `/v1/order-mandates/{mandate_id}/question` | Ask the coordinator a question |
+| `POST` | `/v1/order-mandates/{mandate_id}/read-back` | The terms as fixed-template text to read aloud |
+| `POST` | `/v1/order-mandates/{mandate_id}/sign` | Sign with the code from the read-back (demo signature) |
+| `GET` | `/v1/order-mandates/{mandate_id}/verify` | Recompute the hash and check the signature |
+| `POST` | `/v1/order-mandates/{mandate_id}/withdraw` | Withdraw from a signed share; the order re-plans |
+| `GET` | `/v1/orders/{order_id}/order-mandates` | Coordinator or admin: all versions. Buyer: counts and dates only |
+| `POST` | `/v1/orders/{order_id}/order-mandates/issue` | Coordinator: send a maker's mandate again |
+
 ## quality
 
 | Method | Path | Summary |

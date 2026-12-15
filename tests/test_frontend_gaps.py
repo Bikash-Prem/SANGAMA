@@ -385,7 +385,10 @@ def test_maker_approvals_tolerates_line_already_approved_in_app(demo_client):
     c = demo_client
     s = _fresh_demo(c, "b9")
     oid = s["request_300"]["order_id"]
-    r = c.post(f"/v1/orders/{oid}/makers/maker1/approve", headers=H("maker", "maker1", "b9-m1"))
+    mid = c.get("/v1/order-mandates", headers=H("maker", "maker1")).json()["items"][0]["id"]
+    rb = c.post(f"/v1/order-mandates/{mid}/read-back", json={"lang": "en"}, headers=H("maker", "maker1", "b9-rb")).json()
+    code = "".join(rb["text"].rstrip(".").split()[-4:])
+    r = c.post(f"/v1/order-mandates/{mid}/sign", json={"code": code}, headers=H("maker", "maker1", "b9-m1"))
     assert r.status_code == 200, r.text
     out = _steps(c, ["maker_approvals"], "b9")["maker_approvals"]
     assert out["ok"] is True and out["result"]["state"] == "APPROVED"

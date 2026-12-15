@@ -44,8 +44,10 @@ class JobsMixin(ServiceBase):
                     expired_proposals += self._expire_proposals(s, v, actor)
                 elif v.state is S.IN_PRODUCTION and v.production_started_at:
                     warnings += self._scan_checkins(s, v, now, actor)
+            expired_mandates = self.expire_order_mandates(s, now)  # type: ignore[attr-defined]
         self.metrics.queue_depth["due_jobs"] = len(due)
-        return {"lapsed": lapsed, "checkin_warnings": warnings, "expired_proposals": expired_proposals}
+        return {"lapsed": lapsed, "checkin_warnings": warnings, "expired_proposals": expired_proposals,
+                "expired_mandates": expired_mandates}
 
     def _hold_expired(self, s: Session, order_id: str, now: datetime) -> bool:
         exp = s.execute(select(ReservationRecord.expires_at).where(

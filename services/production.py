@@ -66,40 +66,49 @@ class ProductionMixin(ServiceBase):
     def _her_lines(self, v: OrderView, maker_id: str):
         return [l for l in v.active_lines() if l.maker_id == maker_id]
 
-    def maker_approve(self, actor: Actor, order_id: str, maker_id: str, idem_key: str | None = None) -> dict:
+    def _approve(self, s: Session, order_id: str, maker_id: str, actor: Actor) -> dict:
+        v = self.order(s, order_id, actor)
+        if v.state not in (S.QUOTED, S.RE_PLANNING):
+            raise IllegalTransition(v.state, S.APPROVED)
+        if not any(not l.approved for l in self._her_lines(v, maker_id)):
+            raise Conflict("nothing awaiting this maker's approval")
+        v = self.emit(s, order_id, "MAKER_APPROVED", {"maker_id": maker_id}, actor)
+        v = self.maybe_advance(s, v, actor)
+        return {"order_id": order_id, "state": v.state.value}
+
+    def maker_approve(self, actor: Actor, order_id: str, maker_id: str, idem_key: str | None = None,
+                      require_signed: bool = False) -> dict:
+        """Approve her share. From the app (``require_signed``) she must sign her order mandate instead while one
+        is waiting; the phone flow, which reads the terms aloud and takes a keypad press, keeps this path."""
         require(actor, "maker.approve_line")
         require_self(actor, maker_id)
 
         def fn(s: Session) -> dict:
-            v = self.order(s, order_id, actor)
-            if v.state not in (S.QUOTED, S.RE_PLANNING):
-                raise IllegalTransition(v.state, S.APPROVED)
-            if not any(not l.approved for l in self._her_lines(v, maker_id)):
-                raise Conflict("nothing awaiting this maker's approval")
-            v = self.emit(s, order_id, "MAKER_APPROVED", {"maker_id": maker_id}, actor)
-            v = self.maybe_advance(s, v, actor)
-            return {"order_id": order_id, "state": v.state.value}
+            if require_signed and any(m.maker_id == maker_id and m.status == "SENT"
+                                      for m in self._live(s, order_id)):  # type: ignore[attr-defined]
+                raise Conflict("open your mandate, listen to it and sign it; that is how you approve")
+            return self._approve(s, order_id, maker_id, actor)
 
         return self.run(actor, "maker.approve", idem_key, {"order_id": order_id, "maker_id": maker_id}, fn)
+
+    def _decline(self, s: Session, order_id: str, maker_id: str, actor: Actor) -> dict:
+        v = self.order(s, order_id, actor)
+        if not any(not l.approved for l in self._her_lines(v, maker_id)):
+            raise Conflict("nothing awaiting this maker's decision")
+        if v.state is S.QUOTED:
+            v = self.move(s, v, S.SOURCING, "MAKER_DECLINED", {"maker_id": maker_id}, actor)
+        elif v.state is S.RE_PLANNING:
+            v = self.emit(s, order_id, "REPLAN_LINE_DECLINED", {"maker_id": maker_id}, actor)
+            v = self.try_replan(s, v, actor)
+        else:
+            raise IllegalTransition(v.state, S.SOURCING)
+        return {"order_id": order_id, "state": v.state.value}
 
     def maker_decline(self, actor: Actor, order_id: str, maker_id: str, idem_key: str | None = None) -> dict:
         require(actor, "maker.approve_line")
         require_self(actor, maker_id)
-
-        def fn(s: Session) -> dict:
-            v = self.order(s, order_id, actor)
-            if not any(not l.approved for l in self._her_lines(v, maker_id)):
-                raise Conflict("nothing awaiting this maker's decision")
-            if v.state is S.QUOTED:
-                v = self.move(s, v, S.SOURCING, "MAKER_DECLINED", {"maker_id": maker_id}, actor)
-            elif v.state is S.RE_PLANNING:
-                v = self.emit(s, order_id, "REPLAN_LINE_DECLINED", {"maker_id": maker_id}, actor)
-                v = self.try_replan(s, v, actor)
-            else:
-                raise IllegalTransition(v.state, S.SOURCING)
-            return {"order_id": order_id, "state": v.state.value}
-
-        return self.run(actor, "maker.decline", idem_key, {"order_id": order_id, "maker_id": maker_id}, fn)
+        return self.run(actor, "maker.decline", idem_key, {"order_id": order_id, "maker_id": maker_id},
+                        lambda s: self._decline(s, order_id, maker_id, actor))
 
     # ---------------------------------------------------------------- production
     def start_production(self, actor: Actor, order_id: str, idem_key: str | None = None) -> dict:
@@ -155,32 +164,32 @@ class ProductionMixin(ServiceBase):
         """She can always withdraw. Before work starts: no penalty. After: finished stages are paid."""
         require(actor, "maker.withdraw")
         require_self(actor, maker_id)
+        return self.run(actor, "maker.withdraw", idem_key, {"order_id": order_id, "maker_id": maker_id},
+                        lambda s: self._withdraw(s, order_id, maker_id, actor))
 
-        def fn(s: Session) -> dict:
-            v = self.order(s, order_id, actor)
-            if not self._her_lines(v, maker_id):
-                raise Conflict("maker has no active lines on this order")
-            if v.state is S.QUOTED:
-                v = self.move(s, v, S.SOURCING, "MAKER_DECLINED", {"maker_id": maker_id, "why": "withdrew"}, actor)
-                return {"order_id": order_id, "state": v.state.value, "wip_owed_paise": 0, "work_started": False}
-            started = settlement.work_started(v.stages_done.get(maker_id, {}))
-            owed = self.wip_owed(s, v, maker_id) if started else 0
-            resume = v.resume_state if v.state is S.RE_PLANNING else (
-                S.APPROVED if v.state is S.APPROVED else S.IN_PRODUCTION)
-            data = {"maker_id": maker_id, "work_started": started, "wip_owed_paise": owed,
-                    "resume_state": resume.value, "penalty_paise": 0}
-            if v.state is S.RE_PLANNING:
-                v = self.emit(s, order_id, "WITHDRAWN", data, actor)
-            else:
-                v = self.move(s, v, S.RE_PLANNING, "WITHDRAWN", data, actor)
-            for mid in {l.mandate_id for l in v.lines.values() if l.maker_id == maker_id}:
-                rec = s.get(MandateRecord, mid)
-                rec.revoked, rec.revoked_reason = True, f"withdrew from {order_id}"
-            v = self.try_replan(s, v, actor)
-            self.track(s, "maker_withdrew", work_started=started)
-            return {"order_id": order_id, "state": v.state.value, "wip_owed_paise": owed, "work_started": started}
-
-        return self.run(actor, "maker.withdraw", idem_key, {"order_id": order_id, "maker_id": maker_id}, fn)
+    def _withdraw(self, s: Session, order_id: str, maker_id: str, actor: Actor) -> dict:
+        v = self.order(s, order_id, actor)
+        if not self._her_lines(v, maker_id):
+            raise Conflict("maker has no active lines on this order")
+        if v.state is S.QUOTED:
+            v = self.move(s, v, S.SOURCING, "MAKER_DECLINED", {"maker_id": maker_id, "why": "withdrew"}, actor)
+            return {"order_id": order_id, "state": v.state.value, "wip_owed_paise": 0, "work_started": False}
+        started = settlement.work_started(v.stages_done.get(maker_id, {}))
+        owed = self.wip_owed(s, v, maker_id) if started else 0
+        resume = v.resume_state if v.state is S.RE_PLANNING else (
+            S.APPROVED if v.state is S.APPROVED else S.IN_PRODUCTION)
+        data = {"maker_id": maker_id, "work_started": started, "wip_owed_paise": owed,
+                "resume_state": resume.value, "penalty_paise": 0}
+        if v.state is S.RE_PLANNING:
+            v = self.emit(s, order_id, "WITHDRAWN", data, actor)
+        else:
+            v = self.move(s, v, S.RE_PLANNING, "WITHDRAWN", data, actor)
+        for mid in {l.mandate_id for l in v.lines.values() if l.maker_id == maker_id}:
+            rec = s.get(MandateRecord, mid)
+            rec.revoked, rec.revoked_reason = True, f"withdrew from {order_id}"
+        v = self.try_replan(s, v, actor)
+        self.track(s, "maker_withdrew", work_started=started)
+        return {"order_id": order_id, "state": v.state.value, "wip_owed_paise": owed, "work_started": started}
 
     def try_replan(self, s: Session, v: OrderView, actor: Actor) -> OrderView:
         """Saga compensation: re-source the gap from spare signed makers, through the guard."""

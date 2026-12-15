@@ -24,12 +24,14 @@ from sqlalchemy import (
     LargeBinary,
     String,
     Text,
+    UniqueConstraint,
     event,
 )
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 from sqlalchemy.types import TypeDecorator
 
 from common import crypto
+from db import order_mandate_triggers
 
 
 class UTCDateTime(TypeDecorator):
@@ -674,6 +676,57 @@ class ShopOrderRecord(Base):
         CheckConstraint("status IN ('PLACED','PACKED','SHIPPED','OUT_FOR_DELIVERY','DELIVERED','CANCELLED')",
                         name="ck_shop_status"),
     )
+
+
+# --------------------------------------------------------------------------- order mandates (migration 0007)
+ORDER_MANDATE_STATUSES = ("DRAFT", "SENT", "SIGNED", "DECLINED", "EXPIRED", "SUPERSEDED", "WITHDRAWN")
+
+
+class OrderMandate(Base):
+    """One maker's agreement for one order: what she makes, for how much, by when. Not to be confused with
+    ``mandates`` (her signed capacity, made before any order). Terms never change after the row is created
+    (a database trigger enforces it); any change is a new version that she signs again."""
+
+    __tablename__ = "order_mandates"
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    order_id: Mapped[str] = mapped_column(String(64), index=True)
+    maker_id: Mapped[str] = mapped_column(ForeignKey("makers.maker_id"))
+    version: Mapped[int] = mapped_column(Integer)
+    status: Mapped[str] = mapped_column(String(12))
+    terms_json: Mapped[dict] = mapped_column(JSON)  # everything shown to her; no private minimum price
+    private_enc: Mapped[str] = mapped_column(EncryptedStr)  # JSON: her private minimum prices, her eyes only
+    terms_hash: Mapped[str] = mapped_column(String(64))  # SHA-256 of the exact terms and private part
+    created_by: Mapped[str] = mapped_column(String(80))
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime)
+    expires_at: Mapped[datetime] = mapped_column(UTCDateTime)
+    readback_at: Mapped[datetime | None] = mapped_column(UTCDateTime, nullable=True)
+    signed_at: Mapped[datetime | None] = mapped_column(UTCDateTime, nullable=True)
+    signature: Mapped[str] = mapped_column(String(64), default="")
+    signature_method: Mapped[str] = mapped_column(String(40), default="")
+    declined_reason: Mapped[str] = mapped_column(String(40), default="")
+    status_note: Mapped[str] = mapped_column(String(200), default="")
+    __table_args__ = (
+        CheckConstraint("status IN ('DRAFT','SENT','SIGNED','DECLINED','EXPIRED','SUPERSEDED','WITHDRAWN')",
+                        name="ck_order_mandate_status"),
+        CheckConstraint("version >= 1", name="ck_order_mandate_version"),
+        UniqueConstraint("order_id", "maker_id", "version", name="uq_order_mandate_version"),
+        Index("ix_order_mandates_maker_status", "maker_id", "status"),
+        Index("ix_order_mandates_order_status", "order_id", "status"),
+    )
+
+
+class OrderMandateMessage(Base):
+    """A maker's question about her mandate, sent to the coordinator."""
+
+    __tablename__ = "order_mandate_messages"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    mandate_id: Mapped[str] = mapped_column(ForeignKey("order_mandates.id"), index=True)
+    sender: Mapped[str] = mapped_column(String(80))
+    text: Mapped[str] = mapped_column(String(500))
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime)
+
+
+order_mandate_triggers.attach(OrderMandate.__table__)
 
 
 # --------------------------------------------------------------------------- append-only guard

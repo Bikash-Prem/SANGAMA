@@ -245,6 +245,19 @@ class DemoScenario:
         self.board = self.call("GET", f"/v1/board/{self.need_order()}", "coordinator", "coord1")
         return self.board
 
+    def sign_in_app(self, oid: str, m: str) -> str:
+        """A maker signs her order mandate in the app: hear the read-back, type its code, sign (demo signature)."""
+        items = self.call("GET", "/v1/order-mandates", "maker", m)["items"]
+        mine = [i for i in items if i["order_id"] == oid and i["status"] == "SENT"]
+        if not mine:  # no mandate waiting (for example the line was approved some other way)
+            self.call("POST", f"/v1/orders/{oid}/makers/{m}/approve", "maker", m)
+            return "approved in the maker app"
+        mid = mine[0]["id"]
+        rb = self.call("POST", f"/v1/order-mandates/{mid}/read-back", "maker", m, {"lang": "en"})
+        code = "".join(rb["text"].rstrip(".").split()[-4:])
+        self.call("POST", f"/v1/order-mandates/{mid}/sign", "maker", m, {"code": code})
+        return "signed the order mandate in the maker app (demo signature, simulated)"
+
     def maker_approvals(self) -> dict:  # 5b: maker5 by phone (menu 3), the rest in the maker app
         """Idempotent against partial progress: lines already approved (in the maker app, say) are skipped."""
         oid = self.need_order()
@@ -260,8 +273,7 @@ class DemoScenario:
                     p = self.ivr("demo-call-2", self.phone, **t)
                 approvals.append((m, "ivr", p["say"]))
             else:
-                self.call("POST", f"/v1/orders/{oid}/makers/{m}/approve", "maker", m)
-                approvals.append((m, "app", "approved in the maker app"))
+                approvals.append((m, "app", self.sign_in_app(oid, m)))
         state = self.call("GET", f"/v1/orders/{oid}", "buyer", "buyer1")["state"]
         if state != "APPROVED":
             raise DemoStepFailed(f"all lines approved but the order is {state}, not APPROVED")
@@ -308,7 +320,7 @@ class DemoScenario:
         b = self.call("POST", f"/v1/orders/{oid}/replan", "coordinator", "coord1")
         proposed = [(l["maker_id"], l["qty"]) for l in b["lines"] if not l["approved"]]
         for m in sorted({l["maker_id"] for l in b["lines"] if not l["approved"]}):
-            self.call("POST", f"/v1/orders/{oid}/makers/{m}/approve", "maker", m)
+            self.sign_in_app(oid, m)
         self.fresh_board()
         return {"proposed": proposed, "state": self.board["state"],
                 "lines": [(l["maker_id"], l["qty"]) for l in self.board["lines"]]}

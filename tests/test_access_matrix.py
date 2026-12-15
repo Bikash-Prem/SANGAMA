@@ -257,3 +257,52 @@ def test_other_cluster_coordinator_cannot_stream_or_watch_order(setup):
     assert exc.value.code == 4404
     assert c.get(f"/v1/board/{oid}", headers={"Authorization": f"Bearer {tok}"}).status_code == 404
     assert c.get("/v1/board", headers={"Authorization": f"Bearer {tok}"}).json()["items"] == []
+
+
+# ------------------------------------------------------------------ order mandates (signed share of an order)
+@pytest.fixture(scope="module")
+def sent():
+    from tests.helpers import BUYER, COORD, PRICE_300
+
+    w = World()
+    w.makers(5)
+    oid = w.order()
+    assert w.svc.quote(COORD, oid, PRICE_300, idem_key="om-q")["ok"]
+    w.svc.accept_quote(BUYER, oid, idem_key="om-acc")
+    c = client(w)
+    mid = c.get("/v1/order-mandates", headers=H("maker", "maker1")).json()["items"][0]["id"]
+    return w, c, oid, mid
+
+
+@pytest.mark.parametrize("path", ["/v1/order-mandates/{mid}", "/v1/order-mandates/{mid}/check",
+                                  "/v1/order-mandates/{mid}/verify"])
+def test_other_maker_and_buyer_cannot_read_a_mandate(sent, path):
+    _, c, _, mid = sent
+    for who in (H("maker", "maker2"), H("buyer", "buyer1")):
+        assert c.get(path.format(mid=mid), headers=who).status_code in DENIED
+
+
+@pytest.mark.parametrize("path,body", [
+    ("/v1/order-mandates/{mid}/read-back", {"lang": "en"}),
+    ("/v1/order-mandates/{mid}/sign", {"code": "0000"}),
+    ("/v1/order-mandates/{mid}/decline", {"reason": "PRICE"}),
+    ("/v1/order-mandates/{mid}/question", {"text": "hello"}),
+    ("/v1/order-mandates/{mid}/withdraw", {}),
+])
+@pytest.mark.parametrize("role,who", [("maker", "maker2"), ("buyer", "buyer1"), ("coordinator", "coord1"), ("admin", "a1")])
+def test_only_the_assigned_maker_can_act_on_a_mandate(sent, path, body, role, who):
+    _, c, _, mid = sent
+    r = c.post(path.format(mid=mid), json=body, headers=H(role, who, f"x-{role}-{path}"))
+    assert r.status_code in DENIED, (role, path, r.status_code, r.text[:200])
+
+
+def test_only_the_coordinator_issues_and_a_buyer_sees_counts_only(sent):
+    _, c, oid, mid = sent
+    for role, who in (("maker", "maker1"), ("buyer", "buyer1"), ("admin", "a1")):
+        r = c.post(f"/v1/orders/{oid}/order-mandates/issue", json={"maker_id": "maker1"}, headers=H(role, who, f"is-{role}"))
+        assert r.status_code in DENIED
+    assert c.get(f"/v1/orders/{oid}/order-mandates", headers=H("maker", "maker1")).status_code in DENIED
+    b = c.get(f"/v1/orders/{oid}/order-mandates", headers=H("buyer", "buyer1")).json()
+    assert set(b) == {"order_id", "makers", "signed", "waiting", "deliver_by"}
+    staff = c.get(f"/v1/orders/{oid}/order-mandates", headers=H("coordinator", "coord1")).json()["items"]
+    assert len(staff) == 5 and "money" not in str(staff)
