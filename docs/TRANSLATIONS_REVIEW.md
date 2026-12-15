@@ -835,7 +835,7 @@ After checking one, remove its `[needs-review] ` mark in the JSON file and run t
 | radio.stop | Stop | ನಿಲ್ಲಿಸಿ |
 | radio.listen | Listen | ಕೇಳಿ |
 | radio.reading | Reading: {{title}} | ಓದುತ್ತಿದೆ: {{title}} |
-| radio.noKannada | This phone has no Kannada voice, so the English voice will read it. You can also read the words below. | ಈ ಫೋನ್‌ನಲ್ಲಿ ಕನ್ನಡ ಧ್ವನಿ ಇಲ್ಲ, ಆದ್ದರಿಂದ ಇಂಗ್ಲಿಷ್ ಧ್ವನಿ ಓದುತ್ತದೆ. ಕೆಳಗಿನ ಪದಗಳನ್ನೂ ಓದಬಹುದು. |
+| radio.noVoiceFor | This phone has no {{language}} voice, so the English voice will read it. You can also read the words below. | ಈ ಫೋನ್‌ನಲ್ಲಿ {{language}} ಧ್ವನಿ ಇಲ್ಲ, ಆದ್ದರಿಂದ ಇಂಗ್ಲಿಷ್ ಧ್ವನಿ ಓದುತ್ತದೆ. ಕೆಳಗಿನ ಪದಗಳನ್ನೂ ಓದಬಹುದು. |
 | radio.noVoice | This phone cannot speak. Please read the words below. | ಈ ಫೋನ್ ಮಾತನಾಡಲು ಸಾಧ್ಯವಿಲ್ಲ. ಕೆಳಗಿನ ಪದಗಳನ್ನು ಓದಿ. |
 | radio.failed | Could not play the sound. Please read the words below. | ಶಬ್ದ ಪ್ಲೇ ಆಗಲಿಲ್ಲ. ಕೆಳಗಿನ ಪದಗಳನ್ನು ಓದಿ. |
 | radio.transcript | Read the words | ಪದಗಳನ್ನು ಓದಿ |

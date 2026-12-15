@@ -9,7 +9,7 @@
   "stop": "Stop",
   "listen": "Listen",
   "reading": "Reading: {{title}}",
-  "noKannada": "This phone has no Kannada voice, so the English voice will read it. You can also read the words below.",
+  "noVoiceFor": "This phone has no {{language}} voice, so the English voice will read it. You can also read the words below.",
   "noVoice": "This phone cannot speak. Please read the words below.",
   "failed": "Could not play the sound. Please read the words below.",
   "transcript": "Read the words",

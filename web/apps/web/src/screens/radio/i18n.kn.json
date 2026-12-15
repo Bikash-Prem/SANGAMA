@@ -9,7 +9,7 @@
   "stop": "[needs-review] ನಿಲ್ಲಿಸಿ",
   "listen": "[needs-review] ಕೇಳಿ",
   "reading": "[needs-review] ಓದುತ್ತಿದೆ: {{title}}",
-  "noKannada": "[needs-review] ಈ ಫೋನ್‌ನಲ್ಲಿ ಕನ್ನಡ ಧ್ವನಿ ಇಲ್ಲ, ಆದ್ದರಿಂದ ಇಂಗ್ಲಿಷ್ ಧ್ವನಿ ಓದುತ್ತದೆ. ಕೆಳಗಿನ ಪದಗಳನ್ನೂ ಓದಬಹುದು.",
+  "noVoiceFor": "[needs-review] ಈ ಫೋನ್‌ನಲ್ಲಿ {{language}} ಧ್ವನಿ ಇಲ್ಲ, ಆದ್ದರಿಂದ ಇಂಗ್ಲಿಷ್ ಧ್ವನಿ ಓದುತ್ತದೆ. ಕೆಳಗಿನ ಪದಗಳನ್ನೂ ಓದಬಹುದು.",
   "noVoice": "[needs-review] ಈ ಫೋನ್ ಮಾತನಾಡಲು ಸಾಧ್ಯವಿಲ್ಲ. ಕೆಳಗಿನ ಪದಗಳನ್ನು ಓದಿ.",
   "failed": "[needs-review] ಶಬ್ದ ಪ್ಲೇ ಆಗಲಿಲ್ಲ. ಕೆಳಗಿನ ಪದಗಳನ್ನು ಓದಿ.",
   "transcript": "[needs-review] ಪದಗಳನ್ನು ಓದಿ",
