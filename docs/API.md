@@ -186,6 +186,24 @@ Signed Capacity Mandates for artisan clusters. Every offer passes a deterministi
 | `POST` | `/v1/orders/{order_id}/makers/{maker_id}/photos` | Upload one photo: reference piece on the left, new piece on the right |
 | `GET` | `/v1/quality/queue` | Coordinator review queue (flags are hints, not verdicts) |
 
+## reviews
+
+| Method | Path | Summary |
+|---|---|---|
+| `GET` | `/v1/products/{product_id}/my-review` | Buyer: which delivered orders can review this, and your reviews |
+| `POST` | `/v1/products/{product_id}/reviews` | Buyer: review a product from a delivered order |
+| `GET` | `/v1/public/products/{product_id}/reviews` | Average, breakdown and latest reviews (no sign-in) |
+| `GET` | `/v1/public/review-photos/{photo_id}` | A review photo while its review is shown (no sign-in) |
+| `POST` | `/v1/review-photos` | Buyer: upload one review photo (raw JPEG, PNG or WebP body) |
+| `GET` | `/v1/review-photos/{photo_id}` | A review photo before it is public: its buyer or a moderator |
+| `GET` | `/v1/reviews/queue` | Coordinator or admin: held and reported reviews |
+| `PATCH` | `/v1/reviews/{review_id}` | Buyer: change your review inside the edit window |
+| `DELETE` | `/v1/reviews/{review_id}` | Buyer: delete your review |
+| `GET` | `/v1/reviews/{review_id}/history` | Coordinator or admin: the review and what it said before each edit |
+| `POST` | `/v1/reviews/{review_id}/moderate` | Coordinator or admin: approve, hide, restore or dismiss reports |
+| `POST` | `/v1/reviews/{review_id}/reply` | The maker who sells the product: one public reply |
+| `POST` | `/v1/reviews/{review_id}/report` | Report a review for a person to read |
+
 ## live
 
 | Method | Path | Summary |

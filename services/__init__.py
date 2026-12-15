@@ -23,11 +23,12 @@ from services.orders import OrdersMixin
 from services.portal import PortalMixin
 from services.production import ProductionMixin
 from services.reporting import ReportingMixin
+from services.reviews import ReviewsMixin
 from services.seller import SellerMixin
 from services.shop import ShopMixin
 
 
-class Sangama(OrderMandatesMixin, ListingsMixin, OnboardingMixin, SellerMixin, ShopMixin, BuyersMixin, PortalMixin, IdentityMixin, ReportingMixin, JobsMixin, ProductionMixin, OrdersMixin, MandatesMixin, MakersMixin,
+class Sangama(ReviewsMixin, OrderMandatesMixin, ListingsMixin, OnboardingMixin, SellerMixin, ShopMixin, BuyersMixin, PortalMixin, IdentityMixin, ReportingMixin, JobsMixin, ProductionMixin, OrdersMixin, MandatesMixin, MakersMixin,
               CatalogMixin, FlagsMixin, ServiceBase):
     """The modular monolith's application facade."""
 

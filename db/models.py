@@ -729,6 +729,80 @@ class OrderMandateMessage(Base):
 order_mandate_triggers.attach(OrderMandate.__table__)
 
 
+# --------------------------------------------------------------------------- product reviews (migration 0008)
+REVIEW_STATUSES = ("PUBLISHED", "HELD", "HIDDEN", "DELETED")
+
+
+class Review(Base):
+    """A buyer's review of one product from one delivered shop order. One per order and product (a unique key).
+    Averages are never stored: they are computed from these rows on every read, so they cannot drift."""
+
+    __tablename__ = "reviews"
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    product_id: Mapped[str] = mapped_column(ForeignKey("products.product_id"), index=True)
+    order_id: Mapped[str] = mapped_column(ForeignKey("shop_orders.order_id"))
+    buyer_id: Mapped[str] = mapped_column(String(64), index=True)
+    stars: Mapped[int] = mapped_column(Integer)
+    text: Mapped[str] = mapped_column(String(1000), default="")
+    tags: Mapped[list] = mapped_column(JSON, default=list)
+    photos: Mapped[list] = mapped_column(JSON, default=list)  # review photo ids, at most 3
+    photo_consent: Mapped[bool] = mapped_column(Boolean, default=False)
+    label: Mapped[str] = mapped_column(String(80))  # "Asha" or "Buyer from Mysuru": all the public sees of the buyer
+    status: Mapped[str] = mapped_column(String(10), default="PUBLISHED")
+    hold_reason: Mapped[str] = mapped_column(String(160), default="")
+    is_demo: Mapped[bool] = mapped_column(Boolean, default=False)  # shown with a label, never counted
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime)
+    edited_at: Mapped[datetime | None] = mapped_column(UTCDateTime, nullable=True)
+    reply_text: Mapped[str] = mapped_column(String(500), default="")
+    replied_at: Mapped[datetime | None] = mapped_column(UTCDateTime, nullable=True)
+    replied_by: Mapped[str] = mapped_column(String(80), default="")
+    __table_args__ = (
+        UniqueConstraint("order_id", "product_id", name="uq_review_order_product"),
+        CheckConstraint("stars BETWEEN 1 AND 5", name="ck_review_stars"),
+        CheckConstraint("status IN ('PUBLISHED','HELD','HIDDEN','DELETED')", name="ck_review_status"),
+        Index("ix_reviews_product_status", "product_id", "status"),
+    )
+
+
+class ReviewEdit(Base):
+    """What a review said before each edit. Kept for moderators; never shown publicly."""
+
+    __tablename__ = "review_edits"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    review_id: Mapped[str] = mapped_column(ForeignKey("reviews.id"), index=True)
+    stars: Mapped[int] = mapped_column(Integer)
+    text: Mapped[str] = mapped_column(String(1000))
+    tags: Mapped[list] = mapped_column(JSON)
+    edited_at: Mapped[datetime] = mapped_column(UTCDateTime)
+
+
+class ReviewReport(Base):
+    """Someone flagged a review. One report per person per review; a person decides, nothing hides on its own."""
+
+    __tablename__ = "review_reports"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    review_id: Mapped[str] = mapped_column(ForeignKey("reviews.id"), index=True)
+    reporter: Mapped[str] = mapped_column(String(80))
+    reason: Mapped[str] = mapped_column(String(40))
+    note: Mapped[str] = mapped_column(String(300), default="")
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime)
+    resolved: Mapped[bool] = mapped_column(Boolean, default=False)
+    __table_args__ = (UniqueConstraint("review_id", "reporter", name="uq_review_report_once"),)
+
+
+class ReviewPhoto(Base):
+    """A photo a buyer attached to a review (EXIF removed). Public only while its review is published and the buyer consented."""
+
+    __tablename__ = "review_photos"
+    photo_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    owner: Mapped[str] = mapped_column(String(64), index=True)
+    review_id: Mapped[str | None] = mapped_column(String(64), nullable=True, index=True)
+    content_type: Mapped[str] = mapped_column(String(32))
+    data: Mapped[bytes] = mapped_column(LargeBinary)
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime)
+
+
+
 # --------------------------------------------------------------------------- append-only guard
 class AppendOnlyViolation(RuntimeError):
     pass

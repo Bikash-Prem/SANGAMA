@@ -15,9 +15,10 @@ router = APIRouter(tags=["shop"], route_class=FastJSONRoute)
 
 @router.get("/v1/public/products", summary="Shop catalog (no sign-in)")
 def products(request: Request, response: Response, q: str = Query("", max_length=80),
-             category: str = Query("", max_length=40, pattern=r"^[a-z]*$")):
+             category: str = Query("", max_length=40, pattern=r"^[a-z]*$"),
+             sort: str = Query("", pattern=r"^(rating)?$")):
     response.headers["Cache-Control"] = "public, max-age=30"
-    return request.app.state.svc.products(q.strip(), category)
+    return request.app.state.svc.products(q.strip(), category, sort)
 
 
 @router.get("/v1/public/products/{product_id}", summary="One product (no sign-in)")

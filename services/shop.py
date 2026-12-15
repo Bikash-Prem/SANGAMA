@@ -65,7 +65,7 @@ class ShopMixin(ServiceBase):
             s.info["wrote"] = True
             return len(new)
 
-    def products(self, q: str = "", category: str = "") -> dict:
+    def products(self, q: str = "", category: str = "", sort: str = "") -> dict:
         with self.tx() as s:
             stmt = select(ProductRecord).where(ProductRecord.active.is_(True))
             if category:
@@ -75,15 +75,24 @@ class ShopMixin(ServiceBase):
                 stmt = stmt.where(or_(func.lower(ProductRecord.title).like(like),
                                       func.lower(ProductRecord.description).like(like),
                                       func.lower(ProductRecord.category).like(like)))
-            rows = s.execute(stmt.order_by(ProductRecord.created_at, ProductRecord.product_id)).scalars()
-            return {"items": [_product_view(p) for p in rows]}
+            rows = list(s.execute(stmt.order_by(ProductRecord.created_at, ProductRecord.product_id)).scalars())
+            ratings = self.rating_summaries(s, [p.product_id for p in rows])  # type: ignore[attr-defined]
+            items = [{**_product_view(p), "rating": ratings[p.product_id]} for p in rows]
+            if sort == "rating":
+                # A product needs MIN_TO_RANK real reviews before its average can lift it; the rest keep catalog order.
+                from core.review_filter import MIN_TO_RANK
+
+                ranked = sorted((i for i in items if i["rating"]["count"] >= MIN_TO_RANK),
+                                key=lambda i: (-i["rating"]["average"], -i["rating"]["count"]))
+                items = ranked + [i for i in items if i["rating"]["count"] < MIN_TO_RANK]
+            return {"items": items}
 
     def product(self, product_id: str) -> dict:
         with self.tx() as s:
             p = s.get(ProductRecord, product_id)
             if p is None or not p.active:
                 raise NotFound("no such product")
-            return _product_view(p)
+            return {**_product_view(p), "rating": self.rating_summaries(s, [product_id])[product_id]}  # type: ignore[attr-defined]
 
     # ------------------------------------------------------------------ orders
     def _shop_view(self, o: ShopOrderRecord, with_address: bool = True) -> dict:

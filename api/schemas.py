@@ -307,3 +307,32 @@ class MandateQuestion(Strict):
 class IssueMandate(Strict):
     maker_id: str = Field(min_length=1, max_length=64)
 
+
+class WriteReview(Strict):
+    order_id: str = Field(min_length=1, max_length=64)
+    stars: int = Field(ge=1, le=5)
+    text: str = Field(default="", max_length=1000)
+    tags: list[str] = Field(default_factory=list, max_length=5)
+    photo_ids: list[str] = Field(default_factory=list, max_length=3)
+    photo_consent: bool = False
+    show_name: bool = False
+
+
+class EditReview(Strict):
+    stars: int = Field(ge=1, le=5)
+    text: str = Field(default="", max_length=1000)
+    tags: list[str] = Field(default_factory=list, max_length=5)
+
+
+class ReviewReply(Strict):
+    text: str = Field(min_length=2, max_length=500)
+
+
+class ReportReview(Strict):
+    reason: str = Field(min_length=1, max_length=40)
+    note: str = Field(default="", max_length=300)
+
+
+class ModerateReview(Strict):
+    action: Literal["approve", "hide", "restore", "dismiss"]
+    note: str = Field(default="", max_length=300)
