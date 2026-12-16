@@ -13,14 +13,21 @@ import { isNative } from "../../native/platform";
 import { day } from "../../lib/format";
 import { getRadio } from "./api";
 
-function hasKannadaVoice(): boolean {
+type Lang = "kn" | "en" | "hi" | "mr";
+const NAME: Record<Lang, string> = { kn: "Kannada", hi: "Hindi", mr: "Marathi", en: "English" };
+const TITLE = { kn: "title_kn", en: "title_en", hi: "title_hi", mr: "title_mr" } as const;
+const LABEL = { kn: "label_kn", en: "label_en", hi: "label_hi", mr: "label_mr" } as const;
+
+/** Does this phone or browser have a voice for the language? English always counts. */
+function hasVoice(lang: Lang): boolean {
+  if (lang === "en") return true;
   if (isNative) return true; // the device engine falls back to English itself; checked on a real phone: UNVERIFIED
-  return typeof speechSynthesis !== "undefined" && speechSynthesis.getVoices().some((v) => v.lang.toLowerCase().startsWith("kn"));
+  return typeof speechSynthesis !== "undefined" && speechSynthesis.getVoices().some((v) => v.lang.toLowerCase().startsWith(lang));
 }
 
 export default function Radio({ back = "/maker" }: { back?: string }) {
   const { t } = useTranslation();
-  const [lang, setLang] = useState<"kn" | "en">("kn");
+  const [lang, setLang] = useState<Lang>("kn");
   const [now, setNow] = useState<string | null>(null); // the segment being read
   const [failed, setFailed] = useState(false);
   const stopped = useRef(true);
@@ -37,7 +44,7 @@ export default function Radio({ back = "/maker" }: { back?: string }) {
       speechSynthesis.cancel();
     };
   }, []);
-  const noKn = lang === "kn" && !hasKannadaVoice();
+  const noLangVoice = !hasVoice(lang); // read the English words instead, and say so
   const noVoice = !canSpeak();
 
   function stop() {
@@ -56,7 +63,7 @@ export default function Radio({ back = "/maker" }: { back?: string }) {
       setNow(id);
       try {
         // A Kannada sentence read by an English voice would be noise: speak the English template instead.
-        await speak(noKn ? s.en : s[lang], noKn ? "en" : lang);
+        await speak(noLangVoice ? s.en : s[lang], noLangVoice ? "en" : lang);
       } catch {
         if (!stopped.current) setFailed(true);
         break;
@@ -88,7 +95,7 @@ export default function Radio({ back = "/maker" }: { back?: string }) {
           </p>
           <p className="mt-2 text-ink-muted">{t("radio.hint")}</p>
           <p className="mt-2 rounded-md bg-surface-sunken px-3 py-2 text-ink-muted" lang={lang}>
-            {lang === "kn" ? q.data.label_kn : q.data.label_en}
+            {q.data[LABEL[lang]]}
           </p>
           <SegmentedControl
             className="mt-3"
@@ -101,6 +108,8 @@ export default function Radio({ back = "/maker" }: { back?: string }) {
             }}
             items={[
               { value: "kn", label: "ಕನ್ನಡ", lang: "kn" },
+              { value: "hi", label: "हिन्दी", lang: "hi" },
+              { value: "mr", label: "मराठी", lang: "mr" },
               { value: "en", label: "English", lang: "en" },
             ]}
           />
@@ -108,9 +117,9 @@ export default function Radio({ back = "/maker" }: { back?: string }) {
             <p role="status" className="mt-3 rounded-md bg-warn-soft px-3 py-2 text-warn-ink">
               {t("radio.noVoice")}
             </p>
-          ) : noKn ? (
+          ) : noLangVoice ? (
             <p role="status" className="mt-3 rounded-md bg-warn-soft px-3 py-2 text-warn-ink">
-              {t("radio.noKannada")}
+              {t("radio.noVoiceFor", { language: NAME[lang] })}
             </p>
           ) : null}
           {failed && (
@@ -137,10 +146,7 @@ export default function Radio({ back = "/maker" }: { back?: string }) {
           <p role="status" className="sr-only">
             {now
               ? t("radio.reading", {
-                  title:
-                    lang === "kn"
-                      ? q.data.segments.find((s) => s.id === now)?.title_kn
-                      : q.data.segments.find((s) => s.id === now)?.title_en,
+                  title: q.data.segments.find((s) => s.id === now)?.[TITLE[lang]],
                 })
               : ""}
           </p>
@@ -152,10 +158,10 @@ export default function Radio({ back = "/maker" }: { back?: string }) {
                 aria-current={now === s.id ? "true" : undefined}
               >
                 <h2 lang={lang} className="font-display text-h3 font-semibold text-ink">
-                  {lang === "kn" ? s.title_kn : s.title_en}
+                  {s[TITLE[lang]]}
                 </h2>
                 <p lang={lang} className="mt-1 text-ink">
-                  {lang === "kn" ? s.kn : s.en}
+                  {s[lang]}
                 </p>
                 <Button
                   className="mt-2"
