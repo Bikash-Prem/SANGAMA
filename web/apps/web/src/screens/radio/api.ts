@@ -7,9 +7,11 @@ const Segment = z.looseObject({
   title_en: z.string(),
   title_kn: z.string(),
   title_hi: z.string(),
+  title_mr: z.string(),
   en: z.string(),
   kn: z.string(),
   hi: z.string(),
+  mr: z.string(),
 });
 export const Bulletin = z.looseObject({
   week: z.string(),
@@ -17,6 +19,7 @@ export const Bulletin = z.looseObject({
   label_en: z.string(),
   label_kn: z.string(),
   label_hi: z.string(),
+  label_mr: z.string(),
   segments: z.array(Segment),
 });
 export type Bulletin = z.infer<typeof Bulletin>;

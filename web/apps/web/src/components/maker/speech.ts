@@ -4,7 +4,9 @@
  */
 import { isNative } from "../../native/platform";
 
-export type SpeakLang = "kn" | "en" | "hi";
+export type SpeakLang = "kn" | "en" | "hi" | "mr";
+
+const TAG: Record<Exclude<SpeakLang, "en">, string> = { kn: "kn-IN", hi: "hi-IN", mr: "mr-IN" };
 
 export function canSpeak(): boolean {
   return isNative || (typeof window !== "undefined" && "speechSynthesis" in window);
@@ -16,7 +18,7 @@ export function canSpeak(): boolean {
  */
 async function speakNative(text: string, lang: SpeakLang): Promise<void> {
   const { TextToSpeech } = await import("@capacitor-community/text-to-speech");
-  const order = lang === "kn" ? ["kn-IN", "en-IN"] : lang === "hi" ? ["hi-IN", "en-IN"] : ["en-IN"];
+  const order = lang === "en" ? ["en-IN"] : [TAG[lang], "en-IN"];
   for (const l of order) {
     const { supported } = await TextToSpeech.isLanguageSupported({ lang: l }).catch(() => ({ supported: false }));
     if (!supported) continue;
@@ -31,10 +33,10 @@ export function speak(text: string, lang: SpeakLang): Promise<void> {
   return new Promise((resolve, reject) => {
     if (!canSpeak()) return reject(new Error("no speech"));
     const voices = speechSynthesis.getVoices();
-    const want = lang === "kn" ? ["kn-IN", "kn", "en-IN"] : lang === "hi" ? ["hi-IN", "hi", "en-IN"] : ["en-IN", "en-GB", "en"];
+    const want = lang === "en" ? ["en-IN", "en-GB", "en"] : [TAG[lang], lang, "en-IN"];
     const voice = want.map((w) => voices.find((v) => v.lang.toLowerCase().startsWith(w.toLowerCase()))).find(Boolean);
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = voice?.lang ?? (lang === "kn" ? "kn-IN" : lang === "hi" ? "hi-IN" : "en-IN");
+    u.lang = voice?.lang ?? (lang === "en" ? "en-IN" : TAG[lang]);
     if (voice) u.voice = voice;
     u.rate = 0.9;
     u.onend = () => resolve();

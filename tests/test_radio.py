@@ -26,7 +26,9 @@ def test_every_number_in_the_text_comes_from_the_facts():
     assert "between 120 and 160 rupees" in text and "7 products" in text and "2 new reviews" in text
     assert "1 order agreement waiting" in text
     assert out["week"] == "2026-12-14" and "not advice" in out["label_en"]
-    assert all(s["kn"] and s["title_kn"] and s["hi"] and s["title_hi"] for s in out["segments"])
+    assert all(s["kn"] and s["title_kn"] and s["hi"] and s["title_hi"] and s["mr"] and s["title_mr"] for s in out["segments"])
+    marathi = " ".join(s["mr"] for s in out["segments"])
+    assert "120 ते 160 रुपयांच्या" in marathi and "7 उत्पादने" in marathi and "2 नवीन अभिप्राय" in marathi
     hindi = " ".join(s["hi"] for s in out["segments"])
     assert "120 से 160 रुपये" in hindi and "7 उत्पाद" in hindi and "2 नई समीक्षाएँ" in hindi  # the same numbers, in Hindi
 

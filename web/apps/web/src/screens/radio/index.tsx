@@ -13,8 +13,10 @@ import { isNative } from "../../native/platform";
 import { day } from "../../lib/format";
 import { getRadio } from "./api";
 
-type Lang = "kn" | "en" | "hi";
-const TITLE = { kn: "title_kn", en: "title_en", hi: "title_hi" } as const;
+type Lang = "kn" | "en" | "hi" | "mr";
+const NAME: Record<Lang, string> = { kn: "Kannada", hi: "Hindi", mr: "Marathi", en: "English" };
+const TITLE = { kn: "title_kn", en: "title_en", hi: "title_hi", mr: "title_mr" } as const;
+const LABEL = { kn: "label_kn", en: "label_en", hi: "label_hi", mr: "label_mr" } as const;
 
 /** Does this phone or browser have a voice for the language? English always counts. */
 function hasVoice(lang: Lang): boolean {
@@ -93,7 +95,7 @@ export default function Radio({ back = "/maker" }: { back?: string }) {
           </p>
           <p className="mt-2 text-ink-muted">{t("radio.hint")}</p>
           <p className="mt-2 rounded-md bg-surface-sunken px-3 py-2 text-ink-muted" lang={lang}>
-            {lang === "kn" ? q.data.label_kn : lang === "hi" ? q.data.label_hi : q.data.label_en}
+            {q.data[LABEL[lang]]}
           </p>
           <SegmentedControl
             className="mt-3"
@@ -107,6 +109,7 @@ export default function Radio({ back = "/maker" }: { back?: string }) {
             items={[
               { value: "kn", label: "ಕನ್ನಡ", lang: "kn" },
               { value: "hi", label: "हिन्दी", lang: "hi" },
+              { value: "mr", label: "मराठी", lang: "mr" },
               { value: "en", label: "English", lang: "en" },
             ]}
           />
@@ -116,7 +119,7 @@ export default function Radio({ back = "/maker" }: { back?: string }) {
             </p>
           ) : noLangVoice ? (
             <p role="status" className="mt-3 rounded-md bg-warn-soft px-3 py-2 text-warn-ink">
-              {t("radio.noVoiceFor", { language: lang === "hi" ? "Hindi" : "Kannada" })}
+              {t("radio.noVoiceFor", { language: NAME[lang] })}
             </p>
           ) : null}
           {failed && (
